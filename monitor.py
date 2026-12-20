@@ -16,6 +16,9 @@ import re
 import sys
 from pathlib import Path
 from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
+
+TZ = ZoneInfo("Asia/Shanghai")  # Actions 机器是 UTC，日期/更新时间按北京时间
 
 HERE = Path(__file__).parent
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15"}
@@ -154,7 +157,7 @@ def check_app(app, epic_free):
 
 def add_new_epic(data, epic_free):
     """把 Epic 当前免费游戏里页面上还没有的，加进当天那一批。"""
-    today = datetime.date.today().isoformat()
+    today = datetime.datetime.now(TZ).date().isoformat()
     known = {a.get("claimUrl", "") for d in data["days"] for a in d["apps"]}
     fresh = []
     for slug, info in epic_free.items():
@@ -200,7 +203,7 @@ def main():
     if not CHANGES:
         print("状态无变化，不写文件")
         return
-    now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    now = datetime.datetime.now(TZ).strftime("%Y-%m-%d %H:%M")
     for day in data["days"]:  # 只更新真正变了的那几天的更新时间
         if before.get(day["date"]) != json.dumps(day["apps"], ensure_ascii=False, sort_keys=True):
             day["updatedAt"] = now
