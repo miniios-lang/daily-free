@@ -76,7 +76,8 @@ def blank():
     return dict(platform="", source="", name="", icon="", category="", developer="",
                 type="", deal="", iapName="", iapPrice="", originalPrice="", price="免费", freeUntil="",
                 rating="", iapCount=0, languages=0, size="", description="",
-                claimUrl="", redeemCode="", sample=False)
+                claimUrl="", redeemCode="", sample=False,
+                regions=[], devices=[], priceCN="", subtitle="", screenshots=[])
 
 def fmt_size(n):
     n = int(n or 0)
@@ -170,14 +171,22 @@ def from_appstore(url, board, typ):
         e.update(platform="ios", source="兑换链接", type="兑换链接",
                  deal="点链接直接兑换，先到先得", redeemCode=code)
     info = {}
+    infos = {}
     if app_id:
         for country in ("us", "cn"):
             try:
                 res = fetch_json(f"https://itunes.apple.com/lookup?id={app_id}&country={country}")
                 if res.get("results"):
-                    info = res["results"][0]; break
+                    infos[country] = res["results"][0]
             except Exception:
                 pass
+        info = infos.get("us") or infos.get("cn") or {}
+        if "cn" in infos: e["regions"].append("国区")
+        if "us" in infos: e["regions"].append("美区")
+        cn = infos.get("cn") or {}
+        fp = cn.get("formattedPrice", "")
+        if fp and fp not in ("免费", "Free", "¥0.00", "CN¥0.00"):
+            e["priceCN"] = fp
     if info:
         e["name"] = info.get("trackName", "")
         e["icon"] = info.get("artworkUrl100", "")
@@ -188,6 +197,16 @@ def from_appstore(url, board, typ):
         cnt = info.get("userRatingCount") or 0
         e["rating"] = f"{info.get('averageUserRating',0):.1f}（{cnt}）" if cnt else "暂无评分"
         e["description"] = trunc(info.get("description", ""))
+        first = re.split(r"[。.!?！？\n]", info.get("description", ""))[0].strip()
+        e["subtitle"] = trunc(first, 36)
+        devs = info.get("supportedDevices") or []
+        for label, prefix in (("iPhone","iPhone"),("iPad","iPad"),("Apple Watch","AppleWatch"),
+                              ("Apple TV","AppleTV"),("Mac","Mac")):
+            if any(d.startswith(prefix) for d in devs):
+                e["devices"].append(label)
+        if info.get("kind") == "mac-software" and "Mac" not in e["devices"]:
+            e["devices"].append("Mac")
+        e["screenshots"] = (info.get("screenshotUrls") or info.get("ipadScreenshotUrls") or [])[:3]
         kind = info.get("kind", "")
         mac_only = kind == "mac-software"
         e["platform"] = board or ("macos" if mac_only else "ios")
@@ -224,7 +243,7 @@ def from_appstore(url, board, typ):
         e["deal"] = "内购限时免费"
     if e["type"] == "本体限免" and not e["deal"]:
         e["deal"] = "本体限时免费"
-        e["originalPrice"] = e["originalPrice"] or "付费应用"
+        e["originalPrice"] = e["originalPrice"] or e["priceCN"] or "付费应用"
     return e
 
 def from_play(url, board, typ):
