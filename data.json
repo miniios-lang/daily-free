@@ -1,7 +1,7 @@
 {
   "title": "每日限免",
   "date": "2026-12-20",
-  "updatedAt": "2026-12-20 21:46",
+  "updatedAt": "2026-12-20 21:49",
   "boards": [
     {
       "id": "ios",
@@ -86,7 +86,7 @@
   "days": [
     {
       "date": "2026-12-20",
-      "updatedAt": "2026-12-20 21:46",
+      "updatedAt": "2026-12-20 21:49",
       "apps": [
         {
           "platform": "ios",
@@ -648,17 +648,17 @@
           "category": "算力",
           "developer": "",
           "type": "网页推荐",
-          "deal": "活动页（时间以页面为准）",
+          "deal": "新用户 1亿 Tokens 免费领 · 0.1元秒杀 · 截止12月31日",
           "iapName": "",
           "iapPrice": "",
           "originalPrice": "",
           "price": "活动页面",
-          "freeUntil": "",
+          "freeUntil": "2026-12-31",
           "rating": "",
           "iapCount": 0,
           "languages": 0,
           "size": "",
-          "description": "超算互联网双11/年终活动页，算力优惠与活动时间以活动页为准。",
+          "description": "超算互联网年终活动：新用户注册登录客户端即领 1亿 Tokens，还有 0.1 元秒杀和算力套餐优惠，秒杀商品截止 12月31日。",
           "claimUrl": "https://www.scnet.cn/home/subject/double11/index.html",
           "redeemCode": "",
           "sample": false
@@ -1273,17 +1273,17 @@
       "category": "算力",
       "developer": "",
       "type": "网页推荐",
-      "deal": "活动页（时间以页面为准）",
+      "deal": "新用户 1亿 Tokens 免费领 · 0.1元秒杀 · 截止12月31日",
       "iapName": "",
       "iapPrice": "",
       "originalPrice": "",
       "price": "活动页面",
-      "freeUntil": "",
+      "freeUntil": "2026-12-31",
       "rating": "",
       "iapCount": 0,
       "languages": 0,
       "size": "",
-      "description": "超算互联网双11/年终活动页，算力优惠与活动时间以活动页为准。",
+      "description": "超算互联网年终活动：新用户注册登录客户端即领 1亿 Tokens，还有 0.1 元秒杀和算力套餐优惠，秒杀商品截止 12月31日。",
       "claimUrl": "https://www.scnet.cn/home/subject/double11/index.html",
       "redeemCode": "",
       "sample": false
