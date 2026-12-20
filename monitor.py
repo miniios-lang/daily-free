@@ -1,0 +1,217 @@
+#!/usr/bin/env python3
+"""每日限免状态监控：由 GitHub Actions 定时运行（无 VPS 也能跑）。
+
+检查 data.json 里所有条目的实时状态，变了就改卡片：
+- TestFlight 名额满/可加入
+- Steam 现价（非免费如实标价）、折扣截止日
+- Epic 当前免费游戏截止日，并把新免费游戏自动加进当天那一批
+- App Store 内购是否仍 $0.00、本体是否仍免费
+- Google Play 页面写明的促销截止日
+只用标准库。状态没变就不写文件，Actions 也就不会产生空提交。
+"""
+import datetime
+import html
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+HERE = Path(__file__).parent
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15"}
+CHANGES = []
+
+
+def fetch(url, timeout=25):
+    with urlopen(Request(url, headers=UA), timeout=timeout) as r:
+        return r.read().decode("utf-8", "ignore")
+
+
+def fetch_json(url):
+    return json.loads(fetch(url))
+
+
+def set_field(app, key, value, why):
+    if value and app.get(key) != value:
+        CHANGES.append(f"{app.get('name')}: {key} {app.get(key)!r} -> {value!r}（{why}）")
+        app[key] = value
+        return True
+    return False
+
+
+# ---------- 各平台状态检查 ----------
+
+def check_testflight(app):
+    page = fetch(app["claimUrl"])
+    i = page.find("beta-status")
+    seg = (page[i:i + 2500] if i >= 0 else page).lower()
+    full = "beta is full" in seg or "not accepting" in seg
+    set_field(app, "price", "名额已满" if full else "可加入", "TestFlight 名额状态")
+
+
+def check_steam(app):
+    m = re.search(r"/app/(\d+)", app["claimUrl"])
+    if not m:
+        return
+    d = fetch_json(f"https://store.steampowered.com/api/appdetails?appids={m.group(1)}&cc=us&l=schinese")
+    po = ((d.get(m.group(1)) or {}).get("data") or {}).get("price_overview") or {}
+    if not po:
+        return
+    if po.get("initial_formatted"):
+        set_field(app, "originalPrice", po["initial_formatted"], "Steam 原价")
+    if po.get("discount_expiration"):
+        until = datetime.datetime.fromtimestamp(po["discount_expiration"]).date().isoformat()
+        set_field(app, "freeUntil", until, "Steam 折扣截止")
+    if po.get("final"):
+        price = po.get("final_formatted") or app.get("price")
+        if set_field(app, "price", price, "Steam 现价非免费"):
+            app["deal"] = f"Steam 现价 {price}（-{po.get('discount_percent', 0)}%），当前非免费，以商店页为准"
+    elif app.get("price") != "免费":
+        if set_field(app, "price", "免费", "Steam 已恢复免费"):
+            app["deal"] = "Steam 限时免费领取入库"
+
+
+def epic_current_free():
+    """Epic 官方免费活动接口，返回 {slug: 条目信息}。"""
+    d = fetch_json("https://store-site-backend-static.ak.epicgames.com/freeGamesPromotions"
+                   "?locale=zh-CN&country=US&allowCountries=US")
+    out = {}
+    for e in d["data"]["Catalog"]["searchStore"]["elements"]:
+        slug = e.get("productSlug")
+        if not isinstance(slug, str) or not slug:
+            continue  # 神秘游戏占位等无 slug 的跳过
+        ends = [o.get("endDate") for p in ((e.get("promotions") or {}).get("promotionalOffers") or [])
+                for o in p.get("promotionalOffers", []) if o.get("endDate")]
+        if not ends:
+            continue
+        end = datetime.datetime.fromisoformat(min(ends).replace("Z", "+00:00"))
+        last_day = (end + datetime.timedelta(hours=8) - datetime.timedelta(minutes=1)).date()
+        imgs = e.get("keyImages") or []
+        icon = next((i["url"] for i in imgs if i.get("type") == "OfferImageTall"),
+                    imgs[0]["url"] if imgs else "")
+        out[slug] = {"title": e.get("title", ""), "icon": icon, "freeUntil": last_day.isoformat()}
+    return out
+
+
+def check_appstore(app):
+    m = re.search(r"id(\d{6,})", app["claimUrl"])
+    if not m or app.get("type") == "兑换链接":
+        return
+    app_id = m.group(1)
+    if app.get("type") == "本体限免":
+        res = fetch_json(f"https://itunes.apple.com/lookup?id={app_id}&country=us")
+        info = (res.get("results") or [{}])[0]
+        price = info.get("formattedPrice", "")
+        if price and price != "Free":
+            if set_field(app, "price", price, "App Store 本体已恢复付费"):
+                app["deal"] = f"本体已恢复 {price}，当前非免费"
+        elif price == "Free" and app.get("price") != "免费":
+            set_field(app, "price", "免费", "App Store 本体免费中")
+    elif app.get("type") == "内购限免":
+        page = fetch(f"https://apps.apple.com/us/app/id{app_id}")
+        i = page.find("In-App Purchases")
+        if i < 0:
+            return
+        seg = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page[i:i + 6000])))
+        seg = seg.split("Learn More")[0].replace("In-App Purchases Yes", "").strip()
+        items = [(n.strip(), p) for n, p in re.findall(r"(.+?)\s+(\$[\d.]+)(?=\s|$)", seg) if n.strip()]
+        if len(items) != 1:
+            return  # 多个内购项目时无法确定限免的是哪个，不乱改
+        price = items[0][1]
+        # 内购限免常是应用内领取、商店页仍显示原价（如 Overlay），
+        # 商店价 >0 不能证明活动结束，不自动改价；只有 $0.00 能证明正在免费。
+        if price in ("$0.00", "$0") and app.get("price") != "免费":
+            set_field(app, "price", "免费", "App Store 内购免费中")
+
+
+def check_play(app):
+    page = fetch(app["claimUrl"])
+    m = re.search(r"(?:sale|offer) ends in\s+(\d+)\s+days?", page, re.I)
+    if m:
+        until = (datetime.date.today() + datetime.timedelta(days=int(m.group(1)))).isoformat()
+        set_field(app, "freeUntil", until, "Google Play 促销截止")
+
+
+def check_app(app, epic_free):
+    url = app.get("claimUrl") or ""
+    try:
+        if "testflight.apple.com" in url:
+            check_testflight(app)
+        elif "store.steampowered.com" in url:
+            check_steam(app)
+        elif "apps.apple.com" in url:
+            check_appstore(app)
+        elif "play.google.com" in url:
+            check_play(app)
+        elif "store.epicgames.com" in url:
+            slug = url.rstrip("/").split("/")[-1]
+            hit = next((v for k, v in epic_free.items() if k.startswith(slug)), None)
+            if hit:
+                set_field(app, "freeUntil", hit["freeUntil"], "Epic 免费活动截止")
+    except Exception as ex:
+        print(f"检查失败 {app.get('name')}: {ex}", file=sys.stderr)
+
+
+def add_new_epic(data, epic_free):
+    """把 Epic 当前免费游戏里页面上还没有的，加进当天那一批。"""
+    today = datetime.date.today().isoformat()
+    known = {a.get("claimUrl", "") for d in data["days"] for a in d["apps"]}
+    fresh = []
+    for slug, info in epic_free.items():
+        url = f"https://store.epicgames.com/p/{slug}"
+        if any(slug in u for u in known):
+            continue
+        fresh.append({
+            "platform": "game", "source": "Epic", "name": info["title"], "icon": info["icon"],
+            "category": "游戏", "developer": "", "type": "本体限免",
+            "deal": "Epic 限时免费领取入库", "iapName": "", "iapPrice": "",
+            "originalPrice": "", "price": "免费", "freeUntil": info["freeUntil"],
+            "rating": "", "iapCount": 0, "languages": 0, "size": "",
+            "description": "Epic 当前免费游戏，点「去领取」加入游戏库，截止前领取永久保留。",
+            "claimUrl": url, "redeemCode": "", "sample": False,
+        })
+        CHANGES.append(f"Epic 新免费游戏上页: {info['title']}（截止 {info['freeUntil']}）")
+    if not fresh:
+        return
+    day = next((d for d in data["days"] if d["date"] == today), None)
+    if day is None:
+        day = {"date": today, "updatedAt": "", "apps": []}
+        data["days"].append(day)
+    day["apps"] = fresh + day["apps"]
+
+
+def main():
+    path = HERE / "data.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    if not data.get("days"):
+        data["days"] = [{"date": data["date"], "updatedAt": data.get("updatedAt", ""),
+                         "apps": data.get("apps", [])}]
+    before = {d["date"]: json.dumps(d["apps"], ensure_ascii=False, sort_keys=True)
+              for d in data["days"]}
+    try:
+        epic_free = epic_current_free()
+    except Exception as ex:
+        print(f"Epic 接口失败: {ex}", file=sys.stderr)
+        epic_free = {}
+    for day in data["days"]:
+        for app in day["apps"]:
+            check_app(app, epic_free)
+    add_new_epic(data, epic_free)
+    if not CHANGES:
+        print("状态无变化，不写文件")
+        return
+    now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    for day in data["days"]:  # 只更新真正变了的那几天的更新时间
+        if before.get(day["date"]) != json.dumps(day["apps"], ensure_ascii=False, sort_keys=True):
+            day["updatedAt"] = now
+    data["days"].sort(key=lambda d: d["date"], reverse=True)
+    latest = data["days"][0]
+    data["date"], data["updatedAt"], data["apps"] = latest["date"], latest["updatedAt"], latest["apps"]
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"已更新 {len(CHANGES)} 处:")
+    for c in CHANGES:
+        print(" -", c)
+
+
+if __name__ == "__main__":
+    main()
