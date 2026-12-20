@@ -109,7 +109,23 @@
           "description": "在 iPhone/iPad 上打开 DWG、DXF 图纸的 CAD 查看工具，面向建筑、工程与技术人员，终身会员内购限时免费。",
           "claimUrl": "https://apps.apple.com/app/id6799877608",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad",
+            "Mac"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/62/c9/f0/62c9f088-f3a4-4e91-affa-57f3d21fea40/_U82f1_1206x2622-1.jpg/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/04/6f/49/046f492e-1ebf-e155-c114-dde8e4617da9/_U82f1_1206x2622-4.jpg/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5e/aa/3f/5eaa3fe9-bfd8-bd71-aba4-21caec53d8f5/_U82f1_1206x2622-3.jpg/320x480bb.jpg"
+          ],
+          "subtitle": "在 iPhone/iPad 上打开 DWG、DXF 图纸的 CAD 查看"
         },
         {
           "platform": "ios",
@@ -132,7 +148,22 @@
           "description": "家庭物品库存管理：记录家里每层架子有什么、什么快用完了，补货不靠记性。",
           "claimUrl": "https://apps.apple.com/app/id6845808179",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4f/05/16/4f05163b-aa35-9f93-8a9d-14945c1d35ad/01-47-shelves.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2b/74/f2/2b74f23a-18d3-9cd0-a678-97293e6374c6/02-61-tap-minus-one.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/79/8f/c4/798fc4a3-d441-2e51-a6e2-354ec9c2f7ea/10-54-shelves-garage.png/320x480bb.jpg"
+          ],
+          "subtitle": "家庭物品库存管理：记录家里每层架子有什么、什么快用完了，补货不靠记性"
         },
         {
           "platform": "ios",
@@ -155,7 +186,22 @@
           "description": "在 iPhone/iPad 上远程控制自己的 Mac：看屏幕、敲终端、传文件、共享剪贴板，还能当第二块显示屏。无账号、无订阅。",
           "claimUrl": "https://apps.apple.com/app/id6789328331",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/8e/c2/67/8ec26736-984d-7db7-b76a-0544bc7d9c9f/mt_iphone_1_reach.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fc/83/3e/fc833e4a-53d1-d73c-25d9-7f701c828c27/mt_iphone_2_screen.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4b/e8/20/4be82054-7764-1301-0828-bff20e1823f8/mt_iphone_3_files.png/320x480bb.jpg"
+          ],
+          "subtitle": "在 iPhone/iPad 上远程控制自己的 Mac：看屏幕、敲终端、传"
         },
         {
           "platform": "ios",
@@ -178,7 +224,22 @@
           "description": "GPS 面积测量工具的官方兑换链接，量土地、农田与房产边界。兑换码可能已被领取，以跳转页为准。",
           "claimUrl": "https://apps.apple.com/redeem?id=6797255038&code=ASDLAJNL",
           "redeemCode": "ASDLAJNL",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/37/60/df/3760dfc0-9f32-c422-373a-383c347ff2ce/1.jpg/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a1/d9/e3/a1d9e307-8f42-8c92-2816-4557c9e7ac96/Frame_118.jpg/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/72/66/11/726611b9-f663-abfa-1550-c306ac1fb7a7/Frame_119.jpg/320x480bb.jpg"
+          ],
+          "subtitle": "GPS 面积测量工具的官方兑换链接，量土地、农田与房产边界"
         },
         {
           "platform": "ios",
@@ -201,7 +262,21 @@
           "description": "AI 收据扫描记账：拍照自动识别商户、金额、日期并分类，可导出报表，识别在本地完成。Pro 终身版内购免费。",
           "claimUrl": "https://apps.apple.com/app/id6837690006",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/65/1f/7b/651f7b20-35e1-f193-dc9e-d10b1e98cb1c/1_list.jpg/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/82/49/75/824975e7-99ad-6779-b553-1eea6bcbe15b/2_detail.jpg/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/19/a0/16/19a016b8-9a95-1845-04d5-f9ebfccb3916/3_reports.jpg/320x480bb.jpg"
+          ],
+          "subtitle": "AI 收据扫描记账：拍照自动识别商户、金额、日期并分类，可导出报表，识别"
         },
         {
           "platform": "ios",
@@ -224,7 +299,21 @@
           "description": "人像与皮肤精修：调光、去瑕疵、按住对比原图，修图全在本地完成。Pro 终身版内购免费。",
           "claimUrl": "https://apps.apple.com/app/id6841252229",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/29/1b/3d/291b3d98-b79c-f7b9-7f17-5745de2b1da9/iphone-1.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1c/ba/19/1cba1969-6f5b-c204-88b2-fb582abc67f4/iphone-2.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/73/af/6a/73af6a8a-0cb8-171a-3e33-32ed92f80bdb/iphone-3.png/320x480bb.jpg"
+          ],
+          "subtitle": "人像与皮肤精修：调光、去瑕疵、按住对比原图，修图全在本地完成"
         },
         {
           "platform": "ios",
@@ -247,7 +336,21 @@
           "description": "iPhone/iPad 照片与视频编辑器，功能齐全。Premium 内购限时免费。",
           "claimUrl": "https://apps.apple.com/app/id6839299836",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fa/b5/8d/fab58d25-ffbd-e21c-fde5-540de145e9be/01.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1b/9b/aa/1b9baab0-e3e8-076e-fc85-5d08301b01ef/02.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a5/c1/ef/a5c1efba-6eef-24a2-caf7-db65e9f86946/03.png/320x480bb.jpg"
+          ],
+          "subtitle": "iPhone/iPad 照片与视频编辑器，功能齐全"
         },
         {
           "platform": "ios",
@@ -270,7 +373,21 @@
           "description": "旅行地图笔记本：把景点、餐厅、酒店钉在地图上，串成一日行程按顺序打卡。Pro 内购限时免费。",
           "claimUrl": "https://apps.apple.com/app/id6840426037",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/53/7d/d7/537dd7a9-f9b7-17a6-0372-b4075d70fad0/iphone63_1.jpg/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ef/0a/98/ef0a98ac-691e-6928-0f8b-d68a27b24d14/iphone63_2.jpg/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1c/81/65/1c8165ee-f608-d59a-75c9-5e9f48259002/iphone63_3.jpg/320x480bb.jpg"
+          ],
+          "subtitle": "旅行地图笔记本：把景点、餐厅、酒店钉在地图上，串成一日行程按顺序打卡"
         },
         {
           "platform": "ios",
@@ -293,7 +410,21 @@
           "description": "3D 冒险游戏，驾驶小龙探索漂浮岛屿与古代遗迹。完整版解锁内购免费，截止以商店为准。",
           "claimUrl": "https://apps.apple.com/app/id6819066146",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/80/45/d1/8045d181-620b-f565-8c5c-09aa7fdf8b25/01_auralis_exploration.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/83/7c/6a/837c6a89-129b-a98a-5305-543be66abe39/03_modular_building.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/27/ac/ff/27acffc1-e410-c336-a1b8-8d8a2f809df6/04_magmus_volcano.png/320x480bb.jpg"
+          ],
+          "subtitle": "3D 冒险游戏，驾驶小龙探索漂浮岛屿与古代遗迹"
         },
         {
           "platform": "ios",
@@ -316,7 +447,21 @@
           "description": "240fps 记录高尔夫、网球、匹克球挥杆动作，完全离线。Pro 终身版内购免费。",
           "claimUrl": "https://apps.apple.com/app/id6845314700",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b4/51/03/b451038c-44a5-82f9-614c-d2156c67db12/iphone-1.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/19/3a/22/193a22f5-3c8b-fb52-1973-66a8e506d89d/iphone-2.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1d/07/f0/1d07f018-0532-7dd2-54b2-dd6129135613/iphone-3.png/320x480bb.jpg"
+          ],
+          "subtitle": "240fps 记录高尔夫、网球、匹克球挥杆动作，完全离线"
         },
         {
           "platform": "ios",
@@ -339,7 +484,21 @@
           "description": "界面干净的数独游戏，每日一题。终身版内购免费。",
           "claimUrl": "https://apps.apple.com/app/id6779174150",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ac/8e/80/ac8e804c-85a8-7de9-995c-212c619edc84/01-hero.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f4/6a/24/f46a240d-b160-f461-2222-bb8f693b48ed/02-device-top.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fd/fe/6a/fdfe6a36-482c-37d3-954e-1d371998ef26/03-device-bottom.png/320x480bb.jpg"
+          ],
+          "subtitle": "界面干净的数独游戏，每日一题"
         },
         {
           "platform": "ios",
@@ -362,7 +521,22 @@
           "description": "拍照识别餐食，自动列出食物、份量、热量与蛋白质/碳水/脂肪。终身版内购免费。",
           "claimUrl": "https://apps.apple.com/app/id1494959592",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1b/7a/22/1b7a221d-fe57-2304-b9b1-56562b89fdb5/01_scan.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f0/b3/8c/f0b38cfb-6b04-a764-3ded-69d2be7c201e/02_diary.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/15/c4/20/15c42052-d444-bded-ec9e-dd8151017c11/03_describe.png/320x480bb.jpg"
+          ],
+          "subtitle": "拍照识别餐食，自动列出食物、份量、热量与蛋白质/碳水/脂肪"
         },
         {
           "platform": "ios",
@@ -385,7 +559,22 @@
           "description": "多轨网格 MIDI 音序器，在 iPhone/iPad 上编曲。Loops Promo 内购免费。",
           "claimUrl": "https://apps.apple.com/app/id6738126393",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/66/f8/b2/66f8b23b-357f-be89-66b8-59fc19316fc0/iphone-01-score.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c6/56/db/c656db5b-e3e5-2e77-d067-ee611912417b/iphone-05-drums.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e1/75/74/e175742c-2340-574d-50ab-02791711e3d8/iphone-07-canon.png/320x480bb.jpg"
+          ],
+          "subtitle": "多轨网格 MIDI 音序器，在 iPhone/iPad 上编曲"
         },
         {
           "platform": "ios",
@@ -408,7 +597,23 @@
           "description": "文件格式转换，图片、文档、视频全在设备本地转换，注重隐私。兑换链接，点开领取。",
           "claimUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6759955312&code=OOAPPS",
           "redeemCode": "OOAPPS",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad",
+            "Mac"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/16/53/a1/1653a120-ecd7-0fc3-216b-4c62b080f56a/iphone-01-home.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a2/38/a4/a238a4e8-70f4-0f05-a395-e36151a464e1/iphone-02-format.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0a/07/31/0a073112-3a73-78d3-fd65-dc919ff1fee7/iphone-03-done.png/320x480bb.jpg"
+          ],
+          "subtitle": "文件格式转换，图片、文档、视频全在设备本地转换，注重隐私"
         },
         {
           "platform": "ios",
@@ -431,7 +636,22 @@
           "description": "随身翻译：点一下聆听，实时把周围对话翻给你听。兑换链接，点开领取。",
           "claimUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6761786603&code=OOAPPS",
           "redeemCode": "OOAPPS",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/56/cf/d1/56cfd1ee-1d14-a4b9-df67-7a081fff6f57/iphone-01-converse.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/af/c0/96/afc0963a-7e43-233f-e3af-87e56db457bc/iphone-02-history.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6c/2b/ff/6c2bffbc-d7a7-93e1-8357-97bea4cb473e/iphone-03-listen.png/320x480bb.jpg"
+          ],
+          "subtitle": "随身翻译：点一下聆听，实时把周围对话翻给你听"
         },
         {
           "platform": "ios",
@@ -454,7 +674,22 @@
           "description": "采蘑菇地图与日志：标记好菌窝，下个季节还能找回来。兑换链接，点开领取。",
           "claimUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6771742569&code=OOAPPS",
           "redeemCode": "OOAPPS",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ed/81/28/ed81285c-d130-50f6-72fb-f071072f08be/01-01.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2f/39/05/2f390543-6262-960f-51df-830aea2735a3/02-02.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ae/01/59/ae015979-b3f7-d17c-fc56-e0002d9d281d/03-03.png/320x480bb.jpg"
+          ],
+          "subtitle": "采蘑菇地图与日志：标记好菌窝，下个季节还能找回来"
         },
         {
           "platform": "ios",
@@ -477,7 +712,22 @@
           "description": "测速摄像头提醒，固定与移动测速都提前预警。兑换链接，点开领取。",
           "claimUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6759491229&code=OOAPPS",
           "redeemCode": "OOAPPS",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b0/3e/5f/b03e5f3c-99dd-d4ba-d053-b36c8074545f/01-navigate.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/de/19/b7/de19b71c-b2e1-be8b-f994-8b60a0e23ce9/02-alert.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/37/a4/57/37a457fc-9a05-352d-5940-61ca6f13660a/03-night.png/320x480bb.jpg"
+          ],
+          "subtitle": "测速摄像头提醒，固定与移动测速都提前预警"
         },
         {
           "platform": "ios",
@@ -500,7 +750,21 @@
           "description": "4X 太空大战略游戏，一个下午建起银河帝国。兑换链接，点开领取完整版。",
           "claimUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6768304669&code=OOAPPS",
           "redeemCode": "OOAPPS",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/57/12/48/5712487b-2dda-7e2c-bc22-b1ea2f2ce0c3/iphone-01-galaxy.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/73/03/cc/7303ccfe-f5bd-ad0d-f12d-1f48a4cfaa1e/iphone-02-system.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2f/d1/2d/2fd12d8c-ca81-eb71-aa2d-d1bbfbaa34df/iphone-03-planet.png/320x480bb.jpg"
+          ],
+          "subtitle": "4X 太空大战略游戏，一个下午建起银河帝国"
         },
         {
           "platform": "ios",
@@ -523,7 +787,22 @@
           "description": "核爆影响范围模拟，在真实地图上看波及区域，数据均可溯源。兑换链接，点开领取。",
           "claimUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6815698182&code=OOAPPS",
           "redeemCode": "OOAPPS",
-          "sample": false
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5d/33/57/5d33577b-9aec-7201-55be-582f7f82613d/iphone-01-01.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/06/25/20/062520b3-3dc1-5f45-edae-b37cbe282314/iphone-02-02.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/19/0e/70/190e701e-e8fe-838e-c7d1-7597ce3df42b/iphone-03-03.png/320x480bb.jpg"
+          ],
+          "subtitle": "核爆影响范围模拟，在真实地图上看波及区域，数据均可溯源"
         },
         {
           "platform": "game",
@@ -734,7 +1013,23 @@
       "description": "在 iPhone/iPad 上打开 DWG、DXF 图纸的 CAD 查看工具，面向建筑、工程与技术人员，终身会员内购限时免费。",
       "claimUrl": "https://apps.apple.com/app/id6799877608",
       "redeemCode": "",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad",
+        "Mac"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/62/c9/f0/62c9f088-f3a4-4e91-affa-57f3d21fea40/_U82f1_1206x2622-1.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/04/6f/49/046f492e-1ebf-e155-c114-dde8e4617da9/_U82f1_1206x2622-4.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5e/aa/3f/5eaa3fe9-bfd8-bd71-aba4-21caec53d8f5/_U82f1_1206x2622-3.jpg/320x480bb.jpg"
+      ],
+      "subtitle": "在 iPhone/iPad 上打开 DWG、DXF 图纸的 CAD 查看"
     },
     {
       "platform": "ios",
@@ -757,7 +1052,22 @@
       "description": "家庭物品库存管理：记录家里每层架子有什么、什么快用完了，补货不靠记性。",
       "claimUrl": "https://apps.apple.com/app/id6845808179",
       "redeemCode": "",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4f/05/16/4f05163b-aa35-9f93-8a9d-14945c1d35ad/01-47-shelves.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2b/74/f2/2b74f23a-18d3-9cd0-a678-97293e6374c6/02-61-tap-minus-one.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/79/8f/c4/798fc4a3-d441-2e51-a6e2-354ec9c2f7ea/10-54-shelves-garage.png/320x480bb.jpg"
+      ],
+      "subtitle": "家庭物品库存管理：记录家里每层架子有什么、什么快用完了，补货不靠记性"
     },
     {
       "platform": "ios",
@@ -780,7 +1090,22 @@
       "description": "在 iPhone/iPad 上远程控制自己的 Mac：看屏幕、敲终端、传文件、共享剪贴板，还能当第二块显示屏。无账号、无订阅。",
       "claimUrl": "https://apps.apple.com/app/id6789328331",
       "redeemCode": "",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/8e/c2/67/8ec26736-984d-7db7-b76a-0544bc7d9c9f/mt_iphone_1_reach.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fc/83/3e/fc833e4a-53d1-d73c-25d9-7f701c828c27/mt_iphone_2_screen.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/4b/e8/20/4be82054-7764-1301-0828-bff20e1823f8/mt_iphone_3_files.png/320x480bb.jpg"
+      ],
+      "subtitle": "在 iPhone/iPad 上远程控制自己的 Mac：看屏幕、敲终端、传"
     },
     {
       "platform": "ios",
@@ -803,7 +1128,22 @@
       "description": "GPS 面积测量工具的官方兑换链接，量土地、农田与房产边界。兑换码可能已被领取，以跳转页为准。",
       "claimUrl": "https://apps.apple.com/redeem?id=6797255038&code=ASDLAJNL",
       "redeemCode": "ASDLAJNL",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/37/60/df/3760dfc0-9f32-c422-373a-383c347ff2ce/1.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a1/d9/e3/a1d9e307-8f42-8c92-2816-4557c9e7ac96/Frame_118.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/72/66/11/726611b9-f663-abfa-1550-c306ac1fb7a7/Frame_119.jpg/320x480bb.jpg"
+      ],
+      "subtitle": "GPS 面积测量工具的官方兑换链接，量土地、农田与房产边界"
     },
     {
       "platform": "ios",
@@ -826,7 +1166,21 @@
       "description": "AI 收据扫描记账：拍照自动识别商户、金额、日期并分类，可导出报表，识别在本地完成。Pro 终身版内购免费。",
       "claimUrl": "https://apps.apple.com/app/id6837690006",
       "redeemCode": "",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/65/1f/7b/651f7b20-35e1-f193-dc9e-d10b1e98cb1c/1_list.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/82/49/75/824975e7-99ad-6779-b553-1eea6bcbe15b/2_detail.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/19/a0/16/19a016b8-9a95-1845-04d5-f9ebfccb3916/3_reports.jpg/320x480bb.jpg"
+      ],
+      "subtitle": "AI 收据扫描记账：拍照自动识别商户、金额、日期并分类，可导出报表，识别"
     },
     {
       "platform": "ios",
@@ -849,7 +1203,21 @@
       "description": "人像与皮肤精修：调光、去瑕疵、按住对比原图，修图全在本地完成。Pro 终身版内购免费。",
       "claimUrl": "https://apps.apple.com/app/id6841252229",
       "redeemCode": "",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/29/1b/3d/291b3d98-b79c-f7b9-7f17-5745de2b1da9/iphone-1.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1c/ba/19/1cba1969-6f5b-c204-88b2-fb582abc67f4/iphone-2.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/73/af/6a/73af6a8a-0cb8-171a-3e33-32ed92f80bdb/iphone-3.png/320x480bb.jpg"
+      ],
+      "subtitle": "人像与皮肤精修：调光、去瑕疵、按住对比原图，修图全在本地完成"
     },
     {
       "platform": "ios",
@@ -872,7 +1240,21 @@
       "description": "iPhone/iPad 照片与视频编辑器，功能齐全。Premium 内购限时免费。",
       "claimUrl": "https://apps.apple.com/app/id6839299836",
       "redeemCode": "",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fa/b5/8d/fab58d25-ffbd-e21c-fde5-540de145e9be/01.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1b/9b/aa/1b9baab0-e3e8-076e-fc85-5d08301b01ef/02.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a5/c1/ef/a5c1efba-6eef-24a2-caf7-db65e9f86946/03.png/320x480bb.jpg"
+      ],
+      "subtitle": "iPhone/iPad 照片与视频编辑器，功能齐全"
     },
     {
       "platform": "ios",
@@ -895,7 +1277,21 @@
       "description": "旅行地图笔记本：把景点、餐厅、酒店钉在地图上，串成一日行程按顺序打卡。Pro 内购限时免费。",
       "claimUrl": "https://apps.apple.com/app/id6840426037",
       "redeemCode": "",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/53/7d/d7/537dd7a9-f9b7-17a6-0372-b4075d70fad0/iphone63_1.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ef/0a/98/ef0a98ac-691e-6928-0f8b-d68a27b24d14/iphone63_2.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1c/81/65/1c8165ee-f608-d59a-75c9-5e9f48259002/iphone63_3.jpg/320x480bb.jpg"
+      ],
+      "subtitle": "旅行地图笔记本：把景点、餐厅、酒店钉在地图上，串成一日行程按顺序打卡"
     },
     {
       "platform": "ios",
@@ -918,7 +1314,21 @@
       "description": "3D 冒险游戏，驾驶小龙探索漂浮岛屿与古代遗迹。完整版解锁内购免费，截止以商店为准。",
       "claimUrl": "https://apps.apple.com/app/id6819066146",
       "redeemCode": "",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/80/45/d1/8045d181-620b-f565-8c5c-09aa7fdf8b25/01_auralis_exploration.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/83/7c/6a/837c6a89-129b-a98a-5305-543be66abe39/03_modular_building.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/27/ac/ff/27acffc1-e410-c336-a1b8-8d8a2f809df6/04_magmus_volcano.png/320x480bb.jpg"
+      ],
+      "subtitle": "3D 冒险游戏，驾驶小龙探索漂浮岛屿与古代遗迹"
     },
     {
       "platform": "ios",
@@ -941,7 +1351,21 @@
       "description": "240fps 记录高尔夫、网球、匹克球挥杆动作，完全离线。Pro 终身版内购免费。",
       "claimUrl": "https://apps.apple.com/app/id6845314700",
       "redeemCode": "",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b4/51/03/b451038c-44a5-82f9-614c-d2156c67db12/iphone-1.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/19/3a/22/193a22f5-3c8b-fb52-1973-66a8e506d89d/iphone-2.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1d/07/f0/1d07f018-0532-7dd2-54b2-dd6129135613/iphone-3.png/320x480bb.jpg"
+      ],
+      "subtitle": "240fps 记录高尔夫、网球、匹克球挥杆动作，完全离线"
     },
     {
       "platform": "ios",
@@ -964,7 +1388,21 @@
       "description": "界面干净的数独游戏，每日一题。终身版内购免费。",
       "claimUrl": "https://apps.apple.com/app/id6779174150",
       "redeemCode": "",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ac/8e/80/ac8e804c-85a8-7de9-995c-212c619edc84/01-hero.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f4/6a/24/f46a240d-b160-f461-2222-bb8f693b48ed/02-device-top.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fd/fe/6a/fdfe6a36-482c-37d3-954e-1d371998ef26/03-device-bottom.png/320x480bb.jpg"
+      ],
+      "subtitle": "界面干净的数独游戏，每日一题"
     },
     {
       "platform": "ios",
@@ -987,7 +1425,22 @@
       "description": "拍照识别餐食，自动列出食物、份量、热量与蛋白质/碳水/脂肪。终身版内购免费。",
       "claimUrl": "https://apps.apple.com/app/id1494959592",
       "redeemCode": "",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1b/7a/22/1b7a221d-fe57-2304-b9b1-56562b89fdb5/01_scan.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f0/b3/8c/f0b38cfb-6b04-a764-3ded-69d2be7c201e/02_diary.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/15/c4/20/15c42052-d444-bded-ec9e-dd8151017c11/03_describe.png/320x480bb.jpg"
+      ],
+      "subtitle": "拍照识别餐食，自动列出食物、份量、热量与蛋白质/碳水/脂肪"
     },
     {
       "platform": "ios",
@@ -1010,7 +1463,22 @@
       "description": "多轨网格 MIDI 音序器，在 iPhone/iPad 上编曲。Loops Promo 内购免费。",
       "claimUrl": "https://apps.apple.com/app/id6738126393",
       "redeemCode": "",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/66/f8/b2/66f8b23b-357f-be89-66b8-59fc19316fc0/iphone-01-score.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c6/56/db/c656db5b-e3e5-2e77-d067-ee611912417b/iphone-05-drums.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e1/75/74/e175742c-2340-574d-50ab-02791711e3d8/iphone-07-canon.png/320x480bb.jpg"
+      ],
+      "subtitle": "多轨网格 MIDI 音序器，在 iPhone/iPad 上编曲"
     },
     {
       "platform": "ios",
@@ -1033,7 +1501,23 @@
       "description": "文件格式转换，图片、文档、视频全在设备本地转换，注重隐私。兑换链接，点开领取。",
       "claimUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6759955312&code=OOAPPS",
       "redeemCode": "OOAPPS",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad",
+        "Mac"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/16/53/a1/1653a120-ecd7-0fc3-216b-4c62b080f56a/iphone-01-home.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a2/38/a4/a238a4e8-70f4-0f05-a395-e36151a464e1/iphone-02-format.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0a/07/31/0a073112-3a73-78d3-fd65-dc919ff1fee7/iphone-03-done.png/320x480bb.jpg"
+      ],
+      "subtitle": "文件格式转换，图片、文档、视频全在设备本地转换，注重隐私"
     },
     {
       "platform": "ios",
@@ -1056,7 +1540,22 @@
       "description": "随身翻译：点一下聆听，实时把周围对话翻给你听。兑换链接，点开领取。",
       "claimUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6761786603&code=OOAPPS",
       "redeemCode": "OOAPPS",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/56/cf/d1/56cfd1ee-1d14-a4b9-df67-7a081fff6f57/iphone-01-converse.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/af/c0/96/afc0963a-7e43-233f-e3af-87e56db457bc/iphone-02-history.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/6c/2b/ff/6c2bffbc-d7a7-93e1-8357-97bea4cb473e/iphone-03-listen.png/320x480bb.jpg"
+      ],
+      "subtitle": "随身翻译：点一下聆听，实时把周围对话翻给你听"
     },
     {
       "platform": "ios",
@@ -1079,7 +1578,22 @@
       "description": "采蘑菇地图与日志：标记好菌窝，下个季节还能找回来。兑换链接，点开领取。",
       "claimUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6771742569&code=OOAPPS",
       "redeemCode": "OOAPPS",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ed/81/28/ed81285c-d130-50f6-72fb-f071072f08be/01-01.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2f/39/05/2f390543-6262-960f-51df-830aea2735a3/02-02.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ae/01/59/ae015979-b3f7-d17c-fc56-e0002d9d281d/03-03.png/320x480bb.jpg"
+      ],
+      "subtitle": "采蘑菇地图与日志：标记好菌窝，下个季节还能找回来"
     },
     {
       "platform": "ios",
@@ -1102,7 +1616,22 @@
       "description": "测速摄像头提醒，固定与移动测速都提前预警。兑换链接，点开领取。",
       "claimUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6759491229&code=OOAPPS",
       "redeemCode": "OOAPPS",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b0/3e/5f/b03e5f3c-99dd-d4ba-d053-b36c8074545f/01-navigate.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/de/19/b7/de19b71c-b2e1-be8b-f994-8b60a0e23ce9/02-alert.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/37/a4/57/37a457fc-9a05-352d-5940-61ca6f13660a/03-night.png/320x480bb.jpg"
+      ],
+      "subtitle": "测速摄像头提醒，固定与移动测速都提前预警"
     },
     {
       "platform": "ios",
@@ -1125,7 +1654,21 @@
       "description": "4X 太空大战略游戏，一个下午建起银河帝国。兑换链接，点开领取完整版。",
       "claimUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6768304669&code=OOAPPS",
       "redeemCode": "OOAPPS",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/57/12/48/5712487b-2dda-7e2c-bc22-b1ea2f2ce0c3/iphone-01-galaxy.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/73/03/cc/7303ccfe-f5bd-ad0d-f12d-1f48a4cfaa1e/iphone-02-system.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2f/d1/2d/2fd12d8c-ca81-eb71-aa2d-d1bbfbaa34df/iphone-03-planet.png/320x480bb.jpg"
+      ],
+      "subtitle": "4X 太空大战略游戏，一个下午建起银河帝国"
     },
     {
       "platform": "ios",
@@ -1148,7 +1691,22 @@
       "description": "核爆影响范围模拟，在真实地图上看波及区域，数据均可溯源。兑换链接，点开领取。",
       "claimUrl": "https://apps.apple.com/redeem?ctx=offercodes&id=6815698182&code=OOAPPS",
       "redeemCode": "OOAPPS",
-      "sample": false
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/5d/33/57/5d33577b-9aec-7201-55be-582f7f82613d/iphone-01-01.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/06/25/20/062520b3-3dc1-5f45-edae-b37cbe282314/iphone-02-02.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/19/0e/70/190e701e-e8fe-838e-c7d1-7597ce3df42b/iphone-03-03.png/320x480bb.jpg"
+      ],
+      "subtitle": "核爆影响范围模拟，在真实地图上看波及区域，数据均可溯源"
     },
     {
       "platform": "game",
