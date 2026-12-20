@@ -197,8 +197,6 @@ def from_appstore(url, board, typ):
         cnt = info.get("userRatingCount") or 0
         e["rating"] = f"{info.get('averageUserRating',0):.1f}（{cnt}）" if cnt else "暂无评分"
         e["description"] = trunc(info.get("description", ""))
-        first = re.split(r"[。.!?！？\n]", info.get("description", ""))[0].strip()
-        e["subtitle"] = trunc(first, 36)
         devs = info.get("supportedDevices") or []
         for label, prefix in (("iPhone","iPhone"),("iPad","iPad"),("Apple Watch","AppleWatch"),
                               ("Apple TV","AppleTV"),("Mac","Mac")):
