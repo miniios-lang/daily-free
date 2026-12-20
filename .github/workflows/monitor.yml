@@ -1,0 +1,34 @@
+name: 限免状态监控
+
+on:
+  schedule:
+    # 每小时第 17 分钟跑一轮（避开整点高峰，GitHub 定时任务可能延迟几分钟）
+    - cron: "17 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 检查限免状态
+        run: python3 monitor.py
+      - name: 状态有变化才提交
+        run: |
+          if git diff --quiet -- data.json; then
+            echo "状态无变化，不提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -m "监控自动更新限免状态 $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
+          git push
