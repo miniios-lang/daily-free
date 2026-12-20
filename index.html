@@ -216,6 +216,29 @@ animation:drift 26s ease-in-out infinite alternate,flow 18s ease-in-out infinite
 .glossary p{margin:8px 0;font-size:14px;line-height:1.7;color:var(--sub)}
 .claim{white-space:nowrap;flex:0 0 auto}
 .grid.big .icon{width:76px;height:76px;border-radius:19px}
+
+/* 动效借鉴：滑动胶囊 / 入场交错 / 颗粒 / 渐变标题 / 悬停倾斜 */
+.tabs,.filters{position:relative}
+.pill{position:absolute;top:5px;bottom:5px;left:0;border-radius:999px;background:var(--thumb);
+border:1px solid var(--edge);box-shadow:inset 0 1px 1px var(--hi),inset 0 -1px 1px var(--lo),0 3px 12px rgba(43,52,110,.16);
+transition:transform .45s cubic-bezier(.32,1.35,.42,1),width .45s cubic-bezier(.32,1.35,.42,1);pointer-events:none}
+.filters .pill{top:4px;bottom:4px}
+.tabs button,.filters button{position:relative;z-index:1}
+.tabs button.active,.filters button.active{background:transparent;border-color:transparent;box-shadow:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.card.rise{animation:rise .55s cubic-bezier(.22,1,.36,1) both}
+body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+h1{background:linear-gradient(100deg,#0071e3,#7d4aff,#ff5fa2,#00b8c4,#0071e3);background-size:220% 100%;
+-webkit-background-clip:text;background-clip:text;color:transparent;animation:titleflow 9s ease-in-out infinite alternate}
+@keyframes titleflow{from{background-position:0% 50%}to{background-position:100% 50%}}
+@media(hover:hover) and (pointer:fine){
+.card{transition:transform .25s ease}
+.card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),transparent 65%)}
+.card:hover::after{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){.card.rise,h1{animation:none}.pill{transition:none}}
 </style>
 </head>
 <body>
@@ -277,13 +300,26 @@ function renderDates(){
   $('dates').innerHTML = days.map(d =>
     `<button class="${d.date===cur.date?'active':''}" data-date="${esc(d.date)}">${esc(dateLabel(d.date))}<span class="cnt">${(d.apps||[]).length}条</span></button>`).join('');
   document.querySelectorAll('[data-date]').forEach(btn => btn.onclick = () => {
-    activeDate = btn.dataset.date; activeFilter = 'all';
+    activeDate = btn.dataset.date; activeFilter = 'all'; animateNext = true;
     const url = new URL(location.href); url.searchParams.set('date', activeDate);
     history.replaceState(null, '', url);
     render(); window.scrollTo({top:0, behavior:'smooth'});
   });
 }
 let activeFilter = 'all';
+let animateNext = true;
+function movePill(container){
+  if(!container) return;
+  let pill = container.querySelector('.pill');
+  if(!pill){ pill = document.createElement('span'); pill.className = 'pill'; container.prepend(pill); }
+  const btn = container.querySelector('button.active');
+  if(!btn){ pill.style.opacity = '0'; return; }
+  pill.style.opacity = '1';
+  pill.style.width = btn.offsetWidth + 'px';
+  pill.style.transform = `translateX(${btn.offsetLeft}px)`;
+}
+function moveAllPills(){ ['dates','tabs','filters'].forEach(id => movePill($(id))); }
+addEventListener('resize', moveAllPills);
 const claimedSet = new Set(JSON.parse(localStorage.getItem('dailyFreeClaimed') || '[]'));
 function saveClaimed(){ localStorage.setItem('dailyFreeClaimed', JSON.stringify([...claimedSet])); }
 const $ = id => document.getElementById(id);
@@ -337,10 +373,10 @@ function renderTabs(){
   if(activeBoard !== 'all' && !DATA.boards.some(b => b.id === activeBoard)) activeBoard = 'all';
   const tabs = [{id:'all', name:'全部', count:dayApps.length}].concat(DATA.boards.map(b => ({id:b.id, name:b.name, count:counts[b.id] || 0})));
   $('tabs').innerHTML = tabs.map(t => `<button class="${activeBoard===t.id?'active':''}${t.count===0?' zero':''}" data-board="${esc(t.id)}">${esc(t.name)}<span class="cnt">${t.count}</span></button>`).join('');
-  document.querySelectorAll('[data-board]').forEach(btn => btn.onclick = () => { activeBoard = btn.dataset.board; activeFilter = 'all'; render(); revealGrid(); });
+  document.querySelectorAll('[data-board]').forEach(btn => btn.onclick = () => { activeBoard = btn.dataset.board; activeFilter = 'all'; animateNext = true; render(); revealGrid(); });
   const filters = filtersFor(activeBoard);
   $('filters').innerHTML = filters.length ? ['all'].concat(filters).map(f => `<button class="${activeFilter===f?'active':''}" data-filter="${esc(f)}">${f==='all'?'全部':esc(f)}</button>`).join('') : '';
-  document.querySelectorAll('[data-filter]').forEach(btn => btn.onclick = () => { activeFilter = btn.dataset.filter; render(); revealGrid(); });
+  document.querySelectorAll('[data-filter]').forEach(btn => btn.onclick = () => { activeFilter = btn.dataset.filter; animateNext = true; render(); revealGrid(); });
 }
 function matches(app, q){
   if(!q && activeBoard !== 'all' && app.platform !== activeBoard) return false;
@@ -351,7 +387,7 @@ function matches(app, q){
   if(!q) return true;
   return [app.name, app.category, app.developer, app.description, app.source, app.type, app.iapName, boardName(app.platform)].join(' ').toLowerCase().includes(q);
 }
-function card(app){
+function card(app, idx){
   const left = daysLeft(app.freeUntil);
   const ended = left !== null && left < 0;
   const deadline = left === null ? '' : ended ? `<span class="badge ended">已结束</span>` : `<span class="badge ${left<=2?'hot':''}">${left===0?'今晚截止':'还剩 '+left+' 天'}</span>`;
@@ -377,7 +413,7 @@ function card(app){
   } else {
     price = `${app.originalPrice ? `<s>${esc(app.originalPrice)}</s> ` : ''}<b>${esc(priceText)}</b>`;
   }
-  return `<article class="card${isClaimed?' claimed':''}${ended?' ended-card':''}">
+  return `<article class="card${isClaimed?' claimed':''}${ended?' ended-card':''}${animateNext?' rise':''}"${animateNext?` style="animation-delay:${Math.min((idx||0)*45,450)}ms"`:''}>
     <div class="head">
       <img class="icon" src="${esc(app.icon)}" alt="" loading="lazy" onload="this.classList.add('loaded')" onerror="this.classList.add('loaded');this.style.visibility='hidden'">
       <div><div class="name">${esc(app.name)}</div><div class="meta">${esc(meta)}</div></div>
@@ -400,11 +436,13 @@ function render(){
   renderContact();
   renderDates();
   renderTabs();
+  requestAnimationFrame(moveAllPills);
   const q = $('search').value.trim().toLowerCase();
   $('clearSearch').classList.toggle('show', !!q);
   const rank = a => { const l = daysLeft(a.freeUntil); return l !== null && l < 0 ? 2 : (l === 0 ? 0 : 1); };
   const apps = dayApps.filter(app => matches(app, q)).slice().sort((a,b) => rank(a) - rank(b));
-  $('grid').innerHTML = apps.map(card).join('');
+  $('grid').innerHTML = apps.map((a,i) => card(a,i)).join('');
+  animateNext = false;
   $('empty').hidden = apps.length > 0;
   $('empty').textContent = !dayApps.length ? '暂无内容，明天再来看看' : q ? '没有找到匹配内容' : boardName(activeBoard) + '今日暂无，明天再来看看';
   document.querySelectorAll('[data-claim]').forEach(a => a.onclick = () => {
@@ -436,7 +474,19 @@ function applyTheme(){
 $('themeBtn').onclick = () => { themeIdx = (themeIdx + 1) % THEMES.length; applyTheme();
 let bigView = localStorage.getItem('dailyFreeBigView') === '1';
 function applyView(){ $('grid').classList.toggle('big', bigView); $('viewBtn').textContent = bigView ? '列表模式' : '大图模式'; }
-$('viewBtn').onclick = () => { bigView = !bigView; localStorage.setItem('dailyFreeBigView', bigView ? '1' : '0'); applyView(); };
+$('viewBtn').onclick = () => { bigView = !bigView; localStorage.setItem('dailyFreeBigView', bigView ? '1' : '0'); applyView();
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  $('grid').addEventListener('mousemove', e => {
+    const card = e.target.closest('.card'); if(!card) return;
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    card.style.setProperty('--mx', (x*100)+'%'); card.style.setProperty('--my', (y*100)+'%');
+    card.style.transform = `perspective(900px) rotateX(${(0.5-y)*4}deg) rotateY(${(x-0.5)*4}deg) translateY(-2px)`;
+  });
+  $('grid').addEventListener('mouseleave', () => {
+    document.querySelectorAll('.card').forEach(c => c.style.transform = '');
+  }, true);
+} };
 applyView(); };
 applyTheme();
 render();
