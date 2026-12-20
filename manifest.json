@@ -1,0 +1,16 @@
+{
+  "name": "每日限免",
+  "short_name": "每日限免",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#e9edfb",
+  "theme_color": "#e9edfb",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
