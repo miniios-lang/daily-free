@@ -40,7 +40,7 @@ HERE = Path(__file__).parent
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15"}
 
 BOARD_HEADERS = {
-    "ios限免": "ios", "ios": "ios", "macos": "macos", "android限免": "android",
+    "ios限免": "ios", "ios": "ios", "macos": "ios", "android限免": "android",
     "android": "android", "游戏限免": "game", "游戏": "game",
     "testflight内测": "testflight", "testflight": "testflight",
     "github开源推荐": "github", "github": "github", "网页推荐": "web", "网页": "web",
@@ -48,8 +48,8 @@ BOARD_HEADERS = {
 LABEL_MAP = {  # 标注 -> (板块或None, 类型或None, 来源或None)
     "内购限免": (None, "内购限免", None), "本体限免": (None, "本体限免", None),
     "兑换链接": ("ios", "兑换链接", "兑换链接"), "兑换码": (None, "兑换码", "网页兑换码"),
-    "macos内购": ("macos", "内购限免", "App Store"), "macos本体": ("macos", "本体限免", "App Store"),
-    "macos兑换码链接": ("macos", "兑换码", "网页兑换码"),
+    "macos内购": ("ios", "内购限免", "App Store"), "macos本体": ("ios", "本体限免", "App Store"),
+    "macos兑换码链接": ("ios", "兑换码", "网页兑换码"),
     "ios内购": ("ios", "内购限免", "App Store"), "ios本体": ("ios", "本体限免", "App Store"),
     "epic": ("game", "本体限免", "Epic"), "steam": ("game", "本体限免", "Steam"),
 }
@@ -207,7 +207,7 @@ def from_appstore(url, board, typ):
         e["screenshots"] = (info.get("screenshotUrls") or info.get("ipadScreenshotUrls") or [])[:3]
         kind = info.get("kind", "")
         mac_only = kind == "mac-software"
-        e["platform"] = board or ("macos" if mac_only else "ios")
+        e["platform"] = board or "ios"
         if not code:
             e["source"] = "App Store"
             e["type"] = typ or "内购限免"
@@ -375,8 +375,8 @@ def from_web(url, board, typ, source_hint=""):
     except Exception:
         e["name"] = host
         e["icon"] = f"https://{host}/favicon.ico"
-    if board == "macos" or typ == "兑换码":
-        e.update(platform="macos", source=source_hint or "网页兑换码", type="兑换码",
+    if typ == "兑换码":
+        e.update(platform="ios", source=source_hint or "网页兑换码", type="兑换码",
                  deal="官网领兑换码/授权")
     elif typ == "兑换链接" or board == "ios":
         e.update(platform="ios", source="兑换链接", type="兑换链接", deal="活动页领取兑换码")
