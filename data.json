@@ -1,7 +1,7 @@
 {
   "title": "每日限免",
   "date": "2026-12-20",
-  "updatedAt": "2026-12-20 15:48",
+  "updatedAt": "2026-12-20 13:03",
   "boards": [
     {
       "id": "ios",
@@ -86,8 +86,31 @@
   "days": [
     {
       "date": "2026-12-20",
-      "updatedAt": "2026-12-20 15:48",
+      "updatedAt": "2026-12-20 13:03",
       "apps": [
+        {
+          "platform": "game",
+          "source": "Epic",
+          "name": "1000xRESIST",
+          "icon": "https://cdn1.epicgames.com/spt-assets/5c9efe4c33014823b7975b59edc59d5d/1000xresist-14ezl.jpg",
+          "category": "游戏",
+          "developer": "",
+          "type": "本体限免",
+          "deal": "Epic 限时免费领取入库",
+          "iapName": "",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "2026-12-20",
+          "rating": "",
+          "iapCount": 0,
+          "languages": 0,
+          "size": "",
+          "description": "Epic 当前免费游戏，点「去领取」加入游戏库，截止前领取永久保留。",
+          "claimUrl": "https://store.epicgames.com/p/1000xresist-fd0537",
+          "redeemCode": "",
+          "sample": false
+        },
         {
           "platform": "ios",
           "source": "App Store",
@@ -552,6 +575,29 @@
     }
   ],
   "apps": [
+    {
+      "platform": "game",
+      "source": "Epic",
+      "name": "1000xRESIST",
+      "icon": "https://cdn1.epicgames.com/spt-assets/5c9efe4c33014823b7975b59edc59d5d/1000xresist-14ezl.jpg",
+      "category": "游戏",
+      "developer": "",
+      "type": "本体限免",
+      "deal": "Epic 限时免费领取入库",
+      "iapName": "",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "2026-12-20",
+      "rating": "",
+      "iapCount": 0,
+      "languages": 0,
+      "size": "",
+      "description": "Epic 当前免费游戏，点「去领取」加入游戏库，截止前领取永久保留。",
+      "claimUrl": "https://store.epicgames.com/p/1000xresist-fd0537",
+      "redeemCode": "",
+      "sample": false
+    },
     {
       "platform": "ios",
       "source": "App Store",
