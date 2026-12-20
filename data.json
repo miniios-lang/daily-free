@@ -1886,5 +1886,127 @@
     "wechatOfficial": "MiniiOS",
     "groupUrl": "https://qr61.cn/oafvc7/qto0XCO?hasredirect=1&lid=yhrdl0dm67ftqchj8&rlid=gcfdespis4btibskv",
     "wechatOfficialUrl": "https://mp.weixin.qq.com/mp/profile_ext?action=home&__biz=Mzg2NjczMzgyOA==&scene=124#wechat_redirect"
+  },
+  "priceHistory": {
+    "6799877608": {
+      "name": "CAD Assistant - dwg viewer",
+      "points": [
+        [
+          "2026-12-20",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6845808179": {
+      "name": "ItemTrail: Home Inventory",
+      "points": [
+        [
+          "2026-12-20",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6789328331": {
+      "name": "MacTrip: Mac Remote Desktop",
+      "points": [
+        [
+          "2026-12-20",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6837690006": {
+      "name": "DuckReceipt: Receipt Scanner",
+      "points": [
+        [
+          "2026-12-20",
+          0.0,
+          null
+        ]
+      ]
+    },
+    "6841252229": {
+      "name": "Pyur: Face & Skin Retouch",
+      "points": [
+        [
+          "2026-12-20",
+          0.0,
+          null
+        ]
+      ]
+    },
+    "6839299836": {
+      "name": "ProCut: Photo & Video Editor",
+      "points": [
+        [
+          "2026-12-20",
+          0.0,
+          null
+        ]
+      ]
+    },
+    "6840426037": {
+      "name": "Pinora: Trip Planner & Map",
+      "points": [
+        [
+          "2026-12-20",
+          0.0,
+          null
+        ]
+      ]
+    },
+    "6819066146": {
+      "name": "Sparky: Worlds of Auralis",
+      "points": [
+        [
+          "2026-12-20",
+          0.0,
+          null
+        ]
+      ]
+    },
+    "6845314700": {
+      "name": "SwingLab: Golf Swing Tracker",
+      "points": [
+        [
+          "2026-12-20",
+          0.0,
+          null
+        ]
+      ]
+    },
+    "6779174150": {
+      "name": "Sudoku - Daily Number Puzzle",
+      "points": [
+        [
+          "2026-12-20",
+          0.0,
+          null
+        ]
+      ]
+    },
+    "1494959592": {
+      "name": "AI Calorie Tracker One",
+      "points": [
+        [
+          "2026-12-20",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6738126393": {
+      "name": "Sequincer: MIDI Sequencer",
+      "points": [
+        [
+          "2026-12-20",
+          0.0,
+          0.0
+        ]
+      ]
+    }
   }
 }
