@@ -365,6 +365,17 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 #toTop{background:#ffd23f;color:#1c1a17;border:2px solid #1c1a17;box-shadow:3px 3px 0 #1c1a17;
 border-radius:50% 46% 52% 48%/48% 52% 46% 50%;backdrop-filter:none;-webkit-backdrop-filter:none;font-weight:900}
 @media(prefers-reduced-motion:reduce){.mascot,.mascot .d-star,.mascot .d-bolt{animation:none}.card,.claim{transition:none}}
+
+/* 大图模式溢出修复：网格列与卡片允许收缩，截图条在卡内横滑，不再被 min-content 撑宽 */
+.grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{min-width:0;max-width:100%}
+.card>*{min-width:0;max-width:100%}
+.head>div{min-width:0}
+.name,.meta,.desc{overflow-wrap:break-word}
+.shots{min-width:0;max-width:100%;overflow-x:auto;padding:2px 8px 8px 2px}
+.shots img{flex:0 0 auto;width:auto;height:230px;aspect-ratio:2/3;object-fit:cover}
+.card.headline .shots img{flex:0 0 100%;width:100%;height:190px;aspect-ratio:auto}
 </style>
 </head>
 <body>
