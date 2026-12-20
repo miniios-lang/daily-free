@@ -183,6 +183,40 @@ def add_new_epic(data, epic_free):
     day["apps"] = fresh + day["apps"]
 
 
+def snapshot_prices(data):
+    """每天给出现过的 App Store 应用存一次美区/国区本体价，攒价格历史。
+    存 data.json 的 priceHistory，监控提交 data.json 时一并带上，不用改 workflow。"""
+    today = datetime.datetime.now(TZ).date().isoformat()
+    hist = data.setdefault("priceHistory", {})
+    seen = {}
+    for day in data["days"]:
+        for app in day["apps"]:
+            m = re.search(r"apps\.apple\.com/.*id(\d{6,})", app.get("claimUrl") or "")
+            if m:
+                seen[m.group(1)] = app.get("name", "")
+    added = 0
+    for app_id, name in seen.items():
+        entry = hist.setdefault(app_id, {"name": name, "points": []})
+        entry["name"] = name or entry.get("name", "")
+        if entry["points"] and entry["points"][-1][0] == today:
+            continue  # 今天已存过，每天一次足够
+        prices = []
+        for country in ("us", "cn"):
+            try:
+                res = fetch_json(f"https://itunes.apple.com/lookup?id={app_id}&country={country}")
+                info = (res.get("results") or [{}])[0]
+                prices.append(info.get("price") if info else None)
+            except Exception:
+                prices.append(None)
+        if prices == [None, None]:
+            continue
+        entry["points"].append([today, prices[0], prices[1]])
+        entry["points"] = entry["points"][-120:]
+        added += 1
+    if added:
+        CHANGES.append(f"价格快照新增 {added} 个应用（{today}）")
+
+
 def main():
     path = HERE / "data.json"
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -200,6 +234,7 @@ def main():
         for app in day["apps"]:
             check_app(app, epic_free)
     add_new_epic(data, epic_free)
+    snapshot_prices(data)
     if not CHANGES:
         print("状态无变化，不写文件")
         return
