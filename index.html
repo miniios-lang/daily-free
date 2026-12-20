@@ -215,6 +215,7 @@ animation:drift 26s ease-in-out infinite alternate,flow 18s ease-in-out infinite
 .glossary summary{cursor:pointer;font-weight:700;font-size:14.5px;color:var(--sub)}
 .glossary p{margin:8px 0;font-size:14px;line-height:1.7;color:var(--sub)}
 .claim{white-space:nowrap;flex:0 0 auto}
+.grid.big .icon{width:76px;height:76px;border-radius:19px}
 </style>
 </head>
 <body>
@@ -355,6 +356,11 @@ function card(app){
   const ended = left !== null && left < 0;
   const deadline = left === null ? '' : ended ? `<span class="badge ended">已结束</span>` : `<span class="badge ${left<=2?'hot':''}">${left===0?'今晚截止':'还剩 '+left+' 天'}</span>`;
   const isClaimed = app.claimUrl && claimedSet.has(app.claimUrl);
+  const histId = (app.claimUrl || '').match(/id(\d{6,})/);
+  const hist = histId && DATA.priceHistory ? (DATA.priceHistory[histId[1]] || {}).points || [] : [];
+  const usPrices = hist.map(p => p[1]).filter(p => typeof p === 'number');
+  const histBadge = usPrices.length >= 3 && Math.min(...usPrices) === 0 && Math.max(...usPrices) > 0
+    ? `<span class="badge hot">近${usPrices.length}天最低</span>` : '';
   const claimedBadge = isClaimed ? `<span class="badge done" data-unclaim="${esc(app.claimUrl)}" title="点击取消标记">已领取 ✓</span>` : '';
   const meta = [app.category, app.developer, app.size].filter(Boolean).join(' · ');
   const code = app.redeemCode ? `<div class="code"><span>${esc(app.redeemCode)}</span><button data-copy="${esc(app.redeemCode)}">复制</button></div>` : '';
@@ -376,7 +382,7 @@ function card(app){
       <img class="icon" src="${esc(app.icon)}" alt="" loading="lazy" onload="this.classList.add('loaded')" onerror="this.classList.add('loaded');this.style.visibility='hidden'">
       <div><div class="name">${esc(app.name)}</div><div class="meta">${esc(meta)}</div></div>
     </div>
-    <div class="badges"><span class="badge">${esc(boardName(app.platform))}</span><span class="badge">${esc(app.source)}</span><span class="badge">${esc(app.type)}</span>${(app.regions||[]).map(r=>`<span class="badge region">${esc(r)}</span>`).join('')}${(app.devices||[]).length?`<span class="badge">${esc(app.devices.join(' / '))}</span>`:''}${deadline}${claimedBadge}</div>
+    <div class="badges"><span class="badge">${esc(boardName(app.platform))}</span><span class="badge">${esc(app.source)}</span><span class="badge">${esc(app.type)}</span>${(app.regions||[]).map(r=>`<span class="badge region">${esc(r)}</span>`).join('')}${(app.devices||[]).length?`<span class="badge">${esc(app.devices.join(' / '))}</span>`:''}${deadline}${histBadge}${claimedBadge}</div>
     ${(app.screenshots||[]).length?`<div class="shots">${app.screenshots.map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join('')}</div>`:''}
     ${app.deal ? `<div class="deal">${esc(app.deal)}</div>` : ''}
     <div class="desc">${esc(app.description)}</div>
@@ -434,7 +440,7 @@ $('viewBtn').onclick = () => { bigView = !bigView; localStorage.setItem('dailyFr
 applyView(); };
 applyTheme();
 render();
-fetch('data.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(json => { DATA = json; render(); }).catch(() => {});
+fetch('data.json?t=' + Date.now(), {cache:'no-cache'}).then(r => r.ok ? r.json() : Promise.reject()).then(json => { DATA = json; render(); }).catch(() => {});
 </script>
 </body>
 </html>
