@@ -239,6 +239,32 @@ background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,
 .card:hover::after{opacity:1}
 }
 @media(prefers-reduced-motion:reduce){.card.rise,h1{animation:none}.pill{transition:none}}
+
+/* 重做：Apple 官方克制结构 + 多彩背景压淡 */
+.aurora{opacity:.72;animation:drift 34s ease-in-out infinite alternate,flow 24s ease-in-out infinite alternate,huespin 70s linear infinite}
+@keyframes huespin{from{filter:hue-rotate(0deg) saturate(1.05)}to{filter:hue-rotate(360deg) saturate(1.05)}}
+.card{background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+border-radius:24px;padding:18px;gap:10px;box-shadow:0 8px 28px rgba(43,52,110,.10),inset 0 1px 1px rgba(255,255,255,.8)}
+html[data-theme="dark"] .card{background:rgba(28,32,50,.66);box-shadow:0 8px 28px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.18)}
+@media(prefers-color-scheme:dark){.card{background:rgba(28,32,50,.66);box-shadow:0 8px 28px rgba(0,0,0,.35),inset 0 1px 1px rgba(255,255,255,.18)}}
+html[data-theme="light"] .card{background:rgba(255,255,255,.74)}
+.card::before{display:none}
+.icon{width:56px;height:56px;border-radius:13px}
+.name{font-size:17px}
+.meta{font-size:13px}
+.desc{font-size:14.5px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.badges{gap:6px}
+.badge{font-size:12px;padding:3px 10px;background:rgba(120,130,160,.12);border-color:transparent;box-shadow:none}
+.deal{font-size:13.5px}
+h1{font-size:clamp(30px,5.4vw,38px)}
+.wrap{padding-top:26px}
+.card.headline{padding:0;overflow:hidden}
+.card.headline .shots{display:flex}
+.card.headline .shots img{height:190px;width:100%;object-fit:cover;border-radius:0}
+.card.headline .head,.card.headline .badges,.card.headline .deal,.card.headline .desc,.card.headline .code,.card.headline .foot{margin-left:18px;margin-right:18px}
+.card.headline .foot{margin-bottom:18px}
+.card.headline .head{margin-top:14px}
+@media(prefers-reduced-motion:reduce){.aurora{animation:none}}
 </style>
 </head>
 <body>
@@ -398,7 +424,7 @@ function card(app, idx){
   const histBadge = usPrices.length >= 3 && Math.min(...usPrices) === 0 && Math.max(...usPrices) > 0
     ? `<span class="badge hot">近${usPrices.length}天最低</span>` : '';
   const claimedBadge = isClaimed ? `<span class="badge done" data-unclaim="${esc(app.claimUrl)}" title="点击取消标记">已领取 ✓</span>` : '';
-  const meta = [app.category, app.developer, app.size].filter(Boolean).join(' · ');
+  const meta = [app.type, app.category, (app.devices||[]).join('/'), app.size, app.rating].filter(Boolean).join(' · ');
   const code = app.redeemCode ? `<div class="code"><span>${esc(app.redeemCode)}</span><button data-copy="${esc(app.redeemCode)}">复制</button></div>` : '';
   const priceText = (!app.price || app.price === 'Free') ? '免费' : app.price;
   let price;
@@ -413,12 +439,12 @@ function card(app, idx){
   } else {
     price = `${app.originalPrice ? `<s>${esc(app.originalPrice)}</s> ` : ''}<b>${esc(priceText)}</b>`;
   }
-  return `<article class="card${isClaimed?' claimed':''}${ended?' ended-card':''}${animateNext?' rise':''}"${animateNext?` style="animation-delay:${Math.min((idx||0)*45,450)}ms"`:''}>
+  return `<article class="card${left===0 && (app.screenshots||[]).length ? ' headline':''}${isClaimed?' claimed':''}${ended?' ended-card':''}${animateNext?' rise':''}"${animateNext?` style="animation-delay:${Math.min((idx||0)*45,450)}ms"`:''}>
     <div class="head">
       <img class="icon" src="${esc(app.icon)}" alt="" loading="lazy" onload="this.classList.add('loaded')" onerror="this.classList.add('loaded');this.style.visibility='hidden'">
       <div><div class="name">${esc(app.name)}</div><div class="meta">${esc(meta)}</div></div>
     </div>
-    <div class="badges"><span class="badge">${esc(boardName(app.platform))}</span><span class="badge">${esc(app.source)}</span><span class="badge">${esc(app.type)}</span>${(app.regions||[]).map(r=>`<span class="badge region">${esc(r)}</span>`).join('')}${(app.devices||[]).length?`<span class="badge">${esc(app.devices.join(' / '))}</span>`:''}${deadline}${histBadge}${claimedBadge}</div>
+    <div class="badges">${(app.regions||[]).map(r=>`<span class="badge region">${esc(r)}</span>`).join('')}${deadline}${histBadge}${claimedBadge}</div>
     ${(app.screenshots||[]).length?`<div class="shots">${app.screenshots.map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join('')}</div>`:''}
     ${app.deal ? `<div class="deal">${esc(app.deal)}</div>` : ''}
     <div class="desc">${esc(app.description)}</div>
