@@ -32,6 +32,9 @@ import json, re, sys, html, datetime
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlparse, parse_qs
+from zoneinfo import ZoneInfo
+
+TZ = ZoneInfo("Asia/Shanghai")
 
 HERE = Path(__file__).parent
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15"}
@@ -418,7 +421,7 @@ def main():
         return
     data_path = HERE / "data.json"
     data = json.loads(data_path.read_text(encoding="utf-8"))
-    now = datetime.datetime.now()
+    now = datetime.datetime.now(TZ)
     # 按日期归档：每天一批，往期保留、跨日可访问（页面用 ?date=YYYY-MM-DD 直达）
     if not data.get("days"):
         data["days"] = [{"date": data["date"], "updatedAt": data.get("updatedAt", data["date"]),
