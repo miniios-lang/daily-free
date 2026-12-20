@@ -193,6 +193,15 @@ html,body{overflow-x:clip}
 .tabs{-webkit-mask-image:linear-gradient(90deg,#000 92%,transparent);mask-image:linear-gradient(90deg,#000 92%,transparent)}
 @media(max-width:400px){.wrap{padding:24px 12px 32px}h1{font-size:32px}.icon{width:54px;height:54px;border-radius:14px}
 .contact button,.contact a{font-size:13.5px;padding:8px 13px}.claim{padding:11px 18px}}
+
+/* 多彩流动背景加强版 */
+.aurora{background-size:160% 160%,160% 160%,160% 160%,160% 160%,160% 160%,100% 100%;
+animation:drift 26s ease-in-out infinite alternate,flow 18s ease-in-out infinite alternate,huespin 40s linear infinite}
+@keyframes flow{0%{background-position:0% 0%,100% 0%,100% 100%,0% 100%,50% 50%,0 0}
+50%{background-position:60% 40%,40% 60%,30% 20%,70% 30%,20% 80%,0 0}
+100%{background-position:100% 100%,0% 100%,0% 0%,100% 0%,80% 20%,0 0}}
+@keyframes huespin{from{filter:hue-rotate(0deg) saturate(1.25)}to{filter:hue-rotate(360deg) saturate(1.25)}}
+@media(prefers-reduced-motion:reduce){.aurora{animation:none}}
 </style>
 </head>
 <body>
