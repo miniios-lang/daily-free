@@ -373,7 +373,7 @@ function card(app){
   return `<article class="card${isClaimed?' claimed':''}${ended?' ended-card':''}">
     <div class="head">
       <img class="icon" src="${esc(app.icon)}" alt="" loading="lazy" onload="this.classList.add('loaded')" onerror="this.classList.add('loaded');this.style.visibility='hidden'">
-      <div><div class="name">${esc(app.name)}</div>${app.subtitle?`<div class="subtitle">${esc(app.subtitle)}</div>`:''}<div class="meta">${esc(meta)}</div></div>
+      <div><div class="name">${esc(app.name)}</div><div class="meta">${esc(meta)}</div></div>
     </div>
     <div class="badges"><span class="badge">${esc(boardName(app.platform))}</span><span class="badge">${esc(app.source)}</span><span class="badge">${esc(app.type)}</span>${(app.regions||[]).map(r=>`<span class="badge region">${esc(r)}</span>`).join('')}${(app.devices||[]).length?`<span class="badge">${esc(app.devices.join(' / '))}</span>`:''}${deadline}${claimedBadge}</div>
     ${(app.screenshots||[]).length?`<div class="shots">${app.screenshots.map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join('')}</div>`:''}
