@@ -1554,6 +1554,13 @@ body{background-color:var(--color-bg)!important;color:var(--color-text)}
 .feature #featIcon{transform:translateZ(30px)}
 .feature .price-tag{transform:translateZ(46px)}
 .feature .sticker{transform:translateZ(22px)}
+
+/* 分类标签液态分段滑块 */
+#tabs .pill{display:block!important;top:12px;bottom:auto;height:44px;border-radius:999px;background:radial-gradient(ellipse 90% 80% at 50% 10%,color-mix(in srgb,var(--color-primary) 55%,#fff),var(--color-primary) 75%);border:2px solid var(--color-line);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),3px 3px 0 var(--color-line);transition:transform .56s linear(0,.04,.14,.274,.421,.566,.699,.812,.905,.976,1.026,1.059,1.077,1.083,1.082,1.074,1.063,1.051,1.039,1.028,1.018,1.01,1.003,.999,.996,.994,.993,.993,.994,.994,.995,.996,1),width .56s cubic-bezier(.32,1.2,.42,1);z-index:0}
+#tabs .pill.stretch{animation:ls-stretch .3s ease}
+@keyframes ls-stretch{0%{scale:1 1}45%{scale:1.14 .91}100%{scale:1 1}}
+#tabs button.active{background:transparent!important;box-shadow:none!important;color:var(--color-on-primary)!important}
+@media (prefers-reduced-motion:reduce){#tabs .pill{transition:none}#tabs .pill.stretch{animation:none}}
 </style>
 </head>
 <body>
@@ -2402,6 +2409,14 @@ fetch('data.json?t=' + Date.now(), {cache:'no-cache'}).then(r => r.ok ? r.json()
   paint();
 })();
 
+</script>
+<script>
+/* 分类标签液态拉伸 */
+(function(){var tabs=document.getElementById('tabs');if(!tabs)return;
+tabs.addEventListener('click',function(e){if(!e.target.closest('button'))return;
+setTimeout(function(){var pill=tabs.querySelector('.pill');if(!pill)return;
+pill.classList.remove('stretch');void pill.offsetWidth;pill.classList.add('stretch');},30);});
+})();
 </script>
 </body>
 </html>
