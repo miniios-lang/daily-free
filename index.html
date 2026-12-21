@@ -1539,6 +1539,9 @@ body{background-color:var(--color-bg)!important;color:var(--color-text)}
 .c-m-wheel .wh-item{height:34px;line-height:34px;text-align:center;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--color-muted)}
 .c-m-wheel .wh-item.on{color:var(--color-text);font-weight:800}
 @media (prefers-reduced-motion:reduce){.c-m-wheel *{transition:none!important}}
+
+/* 日期行只露今日，其他日期进滚轮 */
+#dates button[data-date]:not(:first-of-type){display:none!important}
 </style>
 </head>
 <body>
@@ -2336,9 +2339,13 @@ fetch('data.json?t=' + Date.now(), {cache:'no-cache'}).then(r => r.ok ? r.json()
   };
   function addBtn(){
     var box=document.getElementById('dates');
-    if(!box||box.querySelector('.wheel-open'))return;
+    if(!box)return;
+    var cur=currentDay().date, latest=daysOf(DATA)[0].date;
+    var label=cur===latest?'滚轮选日期':'往期 '+dateLabel(cur)+' · 滚轮选日期';
+    var exist=box.querySelector('.wheel-open');
+    if(exist){ if(exist.textContent!==label)exist.textContent=label; return; }
     var b=document.createElement('button');
-    b.type='button'; b.className='wheel-open'; b.textContent='滚轮选日期';
+    b.type='button'; b.className='wheel-open'; b.textContent=label;
     b.onclick=open;
     box.appendChild(b);
   }
