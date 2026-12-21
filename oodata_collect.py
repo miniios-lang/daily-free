@@ -1,0 +1,153 @@
+#!/usr/bin/env python3
+"""oodata 每日限免自动采集：抓 https://apps.oodata.net/rss.xml 当天新帖，
+提取官方 App Store / 兑换链接合并进 data.json 当天批次。
+
+跳过规则:
+  - 吐槽帖: 没有官方应用/兑换链接 (只有开发者页、纯文字吐槽等)
+  - 汇总帖: 标题含汇总/合集/清单/回顾等, 或一篇含 4 个以上不同应用
+  - 推广链接: 只认 apps.apple.com 的应用与兑换链接, kee.so/t.me/promies.net
+    等第三方跳转与推广域名一律不采
+类型判定: 标题 #内购限免/#IAP -> 内购限免; #本体限免/#LTF -> 本体限免;
+  带兑换链接 -> 兑换链接 (同时标内购的按内购限免收, 领取链接用兑换链接)。
+去重: 与当天批次已有条目按 claimUrl 和应用 ID 去重; 无新增不改文件。
+
+用法: python3 oodata_collect.py [--dry-run] [--date YYYY-MM-DD]
+"""
+import datetime, html, json, re, sys
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import collect as C
+
+TZ = ZoneInfo("Asia/Shanghai")
+HERE = Path(__file__).parent
+RSS = "https://apps.oodata.net/rss.xml"
+NS = {"c": "http://purl.org/rss/1.0/modules/content/"}
+SUMMARY_WORDS = ("汇总", "合集", "清单", "回顾", "往日", "昨日限免", "今日限免汇总", "限免汇总")
+
+APP_RE = re.compile(r"^https://apps\.apple\.com/(?:[a-z]{2}/)?app/(?:[^/]+/)?id(\d+)")
+REDEEM_RE = re.compile(r"^https://apps\.apple\.com/redeem/?\?id=(\d+)&code=([A-Za-z0-9]+)")
+
+
+def fetch_posts():
+    raw = C.fetch(RSS)
+    root = ET.fromstring(raw.encode("utf-8"))
+    posts = []
+    for it in root.findall(".//item"):
+        title = (it.findtext("title") or "").strip()
+        link = (it.findtext("link") or "").strip()
+        pub = parsedate_to_datetime(it.findtext("pubDate")).astimezone(TZ)
+        body = it.findtext("c:encoded", namespaces=NS) or it.findtext("description") or ""
+        links = [html.unescape(u) for u in re.findall(r'href="([^"]+)"', html.unescape(body))]
+        posts.append(dict(title=title, link=link, pub=pub, links=links))
+    return posts
+
+
+def classify(post):
+    """返回 (条目链接列表[(url,类型)], 跳过原因或None)"""
+    apps, redeems = {}, {}
+    for u in post["links"]:
+        m = REDEEM_RE.match(u)
+        if m:
+            redeems[m.group(1)] = f"https://apps.apple.com/redeem?id={m.group(1)}&code={m.group(2)}"
+            continue
+        m = APP_RE.match(u)
+        if m:
+            apps[m.group(1)] = f"https://apps.apple.com/app/id{m.group(1)}"
+    ids = list(dict.fromkeys(list(apps) + list(redeems)))
+    if not ids:
+        return [], "无官方应用/兑换链接（吐槽或推广帖）"
+    if any(w in post["title"] for w in SUMMARY_WORDS) or len(ids) >= 4:
+        return [], "汇总帖"
+    if "内购限免" in post["title"] or "#IAP" in post["title"]:
+        typ = "内购限免"
+    elif "本体限免" in post["title"] or "#LTF" in post["title"]:
+        typ = "本体限免"
+    else:
+        typ = None
+    out = []
+    for app_id in ids:
+        if app_id in redeems:
+            out.append((redeems[app_id], typ or "兑换链接"))
+        else:
+            out.append((apps[app_id], typ or "内购限免"))
+    return out, None
+
+
+def app_id_of(url):
+    m = re.search(r"id[=/](\d{6,})", url or "")
+    return m.group(1) if m else ""
+
+
+def main():
+    dry = "--dry-run" in sys.argv
+    target = None
+    if "--date" in sys.argv:
+        target = sys.argv[sys.argv.index("--date") + 1]
+    now = datetime.datetime.now(TZ)
+    day_date = target or now.strftime("%Y-%m-%d")
+
+    data_path = HERE / "data.json"
+    data = json.loads(data_path.read_text(encoding="utf-8"))
+    day = next((d for d in data.get("days", []) if d["date"] == day_date), None)
+    existing_urls = {a.get("claimUrl") for a in (day or {}).get("apps", [])}
+    existing_ids = {app_id_of(a.get("claimUrl")) for a in (day or {}).get("apps", [])} - {""}
+
+    posts = fetch_posts()
+    todo, seen_ids = [], set()
+    for p in posts:
+        if p["pub"].strftime("%Y-%m-%d") != day_date:
+            continue
+        entries, skip = classify(p)
+        if skip:
+            print(f"跳过 [{skip}] {p['pub']:%H:%M} {p['title'][:60]}")
+            continue
+        for url, typ in entries:
+            aid = app_id_of(url)
+            if url in existing_urls or aid in existing_ids or aid in seen_ids:
+                print(f"跳过 [已收录] {url}")
+                continue
+            seen_ids.add(aid)
+            todo.append((url, typ, p))
+
+    if not todo:
+        print(f"{day_date} 无新增，不改文件")
+        return
+
+    fresh = []
+    for url, typ, p in todo:
+        e = C.collect(url, "ios", typ if typ != "兑换链接" else None)
+        if "redeem" in url:  # 兑换链接统一来源 App Store，类型按帖子标注
+            e["source"] = "App Store"
+            e["type"] = typ
+            e["deal"] = "内购限时免费" if typ == "内购限免" else "点链接直接兑换，先到先得"
+        if not e.get("name"):
+            print(f"跳过 [核实不到应用信息] {url}")
+            continue
+        fresh.append(e)
+        print(f"新增 [{e['platform']}/{e['type']}] {e['name']} <- {url}")
+
+    if dry:
+        print(json.dumps(fresh, ensure_ascii=False, indent=2))
+        print(f"dry-run：将新增 {len(fresh)} 条，未写文件")
+        return
+    if not fresh:
+        print("无可新增条目，不改文件")
+        return
+
+    if day is None:
+        day = {"date": day_date, "updatedAt": "", "apps": []}
+        data.setdefault("days", []).append(day)
+    day["apps"] = fresh + day["apps"]
+    day["updatedAt"] = now.strftime("%Y-%m-%d %H:%M")
+    data["days"].sort(key=lambda d: d["date"], reverse=True)
+    latest = data["days"][0]
+    data["date"], data["updatedAt"], data["apps"] = latest["date"], latest["updatedAt"], latest["apps"]
+    data_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"已写入 data.json：{day_date} 新增 {len(fresh)} 条，共 {len(day['apps'])} 条")
+
+
+if __name__ == "__main__":
+    main()
