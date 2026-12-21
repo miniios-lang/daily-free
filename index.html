@@ -171,7 +171,7 @@ function storyHtml(item,idx){var a=item.app;
  return '<article class="story fade'+(status(a)==='ended'?' ended':'')+'" data-idx="'+idx+'">'
  +(a.icon?'<img class="icon" src="'+esc(a.icon)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'<div class="icon" style="width:64px;height:64px;border-radius:14px;background:var(--surface-2);flex:0 0 auto"></div>')
  +'<div class="story-body"><h3 class="story-title">'+esc(a.name)+'</h3>'
- +'<p class="story-deck">'+esc(a.deal||a.subtitle||a.description||'')+'</p>'
+ +'<p class="story-deck">点开卡片，查看详情、截图与领取方式 ›</p>'
  +'<div class="tags">'+tagsHtml(a)+'</div></div>'
  +'<div class="story-side"><div class="price">'+priceHtml(a)+'</div>'
  +(a.claimUrl?'<a class="btn" href="'+esc(a.claimUrl)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+claimLabel(a)+' ›</a>':'')
