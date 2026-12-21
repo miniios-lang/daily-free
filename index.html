@@ -44,7 +44,7 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 .sec-head h2{font-family:var(--font-serif);font-size:20px;font-weight:800;letter-spacing:.06em}
 .sec-head h2::before{content:"";display:inline-block;width:4px;height:16px;background:var(--primary);margin-right:8px;vertical-align:-2px}
 .sec-more{font-size:12px;color:var(--muted)}
-.brief-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.brief-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:10px}
 .brief-cell{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:12px 8px;text-align:center;cursor:pointer}
 .brief-cell b{font-family:var(--font-serif);font-size:24px;display:block;line-height:1.1}
 .brief-cell span{font-size:12px;color:var(--muted)}
@@ -179,7 +179,7 @@ function render(){var app=document.getElementById('app');var ds=days();var lates
  var todayItems=items.filter(function(i){return i.date===latest.date});
  var tc={};BOARDS.slice(1).forEach(function(b){tc[b[0]]=todayItems.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
  html+='<section class="brief"><div class="sec-head"><h2>今日速览</h2><span class="sec-more">今日共 '+todayItems.length+' 条</span></div><div class="brief-grid">'
-  +[['ios','iOS'],['code','兑换码'],['game','游戏'],['testflight','TestFlight']].map(function(b){return '<div class="brief-cell" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>'}).join('')
+  +BOARDS.slice(1).filter(function(b){return tc[b[0]]>0}).map(function(b){return '<div class="brief-cell" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>'}).join('')
   +'</div></section>';
  html+='<div class="toolbar"><nav class="channels">'+BOARDS.map(function(b){return '<button class="ch'+(board===b[0]?' on':'')+'" data-board="'+b[0]+'">'+b[1]+'<small>'+counts[b[0]]+'</small></button>'}).join('')+'</nav>'
   +'<label class="search"><span>⌕</span><input id="q" type="search" placeholder="搜索应用、分类…" value="'+esc(query)+'"></label></div>';
