@@ -154,7 +154,7 @@ function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMont
 function days(){return (DATA.days||[]).slice().sort(function(a,b){return b.date<a.date?-1:1})}
 function allApps(){var out=[];days().forEach(function(d){(d.apps||[]).forEach(function(a){out.push({date:d.date,app:a})})});return out}
 function status(a){if(!a.freeUntil)return'';var t=todayStr();if(a.freeUntil<t)return'ended';if(a.freeUntil===t)return'tonight';return''}
-function priceHtml(a){var p=a.price||'免费';var orig=a.iapPrice||a.originalPrice||a.priceCN||'';return esc(p)+(orig&&orig!==p?'<s>'+esc(orig)+'</s>':'')}
+function priceHtml(a){if(a.platform==='testflight')return'内测';var p=a.price||'免费';var orig=a.iapPrice||a.originalPrice||a.priceCN||'';return esc(p)+(orig&&orig!==p?'<s>'+esc(orig)+'</s>':'')}
 function tagsHtml(a){var t=[];var st=status(a);
  if(st==='tonight')t.push('<span class="tag hot">今晚截止</span>');
  if(st==='ended')t.push('<span class="tag">已结束</span>');
