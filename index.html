@@ -38,7 +38,7 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 .btn{display:inline-flex;align-items:center;gap:4px;background:var(--primary);color:#fff;font-weight:700;padding:10px 20px;border-radius:999px;white-space:nowrap}
 .btn:active{background:var(--primary-dark)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule-strong)}
-/* 晨间速览 */
+/* 今日速览 */
 .brief{padding:18px 0;border-bottom:1px solid var(--rule)}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
 .sec-head h2{font-family:var(--font-serif);font-size:20px;font-weight:800;letter-spacing:.06em}
@@ -176,8 +176,10 @@ function render(){var app=document.getElementById('app');var ds=days();var lates
   +(h.icon?'<img src="'+esc(h.icon)+'" alt="" onerror="this.remove()">':'')
   +'<div class="price">'+priceHtml(h)+'</div><div class="tags">'+tagsHtml(h)+'</div>'
   +(h.claimUrl?'<a class="btn" href="'+esc(h.claimUrl)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+claimLabel(h)+' ›</a>':'')+'</div></section>'}
- html+='<section class="brief"><div class="sec-head"><h2>晨间速览</h2><span class="sec-more">近 '+ds.length+' 刊共 '+items.length+' 条</span></div><div class="brief-grid">'
-  +[['ios','iOS限免'],['game','游戏'],['testflight','TestFlight'],['github','GitHub']].map(function(b){return '<div class="brief-cell" data-board="'+b[0]+'"><b>'+counts[b[0]]+'</b><span>'+b[1]+'</span></div>'}).join('')
+ var todayItems=items.filter(function(i){return i.date===latest.date});
+ var tc={};BOARDS.slice(1).forEach(function(b){tc[b[0]]=todayItems.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
+ html+='<section class="brief"><div class="sec-head"><h2>今日速览</h2><span class="sec-more">今日共 '+todayItems.length+' 条</span></div><div class="brief-grid">'
+  +[['ios','iOS'],['code','兑换码'],['game','游戏'],['testflight','TestFlight']].map(function(b){return '<div class="brief-cell" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>'}).join('')
   +'</div></section>';
  html+='<div class="toolbar"><nav class="channels">'+BOARDS.map(function(b){return '<button class="ch'+(board===b[0]?' on':'')+'" data-board="'+b[0]+'">'+b[1]+'<small>'+counts[b[0]]+'</small></button>'}).join('')+'</nav>'
   +'<label class="search"><span>⌕</span><input id="q" type="search" placeholder="搜索应用、分类…" value="'+esc(query)+'"></label></div>';
