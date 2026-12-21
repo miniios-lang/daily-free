@@ -206,7 +206,11 @@ function render(){computeRepeats();var app=document.getElementById('app');var ds
   var body=list.map(function(i){return storyHtml(i,items.indexOf(i))}).join('');
   html+=head+body});
  if(!any)html+='<div class="empty">本频道今日暂无，明天再来看看。<br><button class="btn ghost" style="margin-top:16px" data-board="all">看全部</button></div>';
- html+='<footer><div class="slogan">每天瞄一眼 · 捡点免费的</div><div>每日限免 · iOS / Android / 游戏限免与 TestFlight 内测，每天更新，点开就能领 · 公众号 MiniiOS</div></footer>';
+ var c=DATA.contact||{};
+ html+='<footer><div class="slogan">限免不等人，看到就先领</div><div>价格与名额以打开页面为准 · 往期点上方「往期日期」查看</div><div style="margin-top:10px">'
+ +(c.wechatOfficialUrl?'<a href="'+esc(c.wechatOfficialUrl)+'" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700">公众号 MiniiOS</a>':'')
+ +(c.groupUrl?'　·　<a href="'+esc(c.groupUrl)+'" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700">加入交流群</a>':'')
+ +'</div></footer>';
  app.innerHTML=html;bindList();
  var q=document.getElementById('q');q.addEventListener('input',function(){query=q.value.trim();var pos=q.selectionStart;render();var nq=document.getElementById('q');nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}})}
 function bindList(){var wb=document.getElementById('wheelBtn');if(wb)wb.onclick=openWheel;document.querySelectorAll('[data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');render();window.scrollTo({top:0,behavior:'smooth'})}});
