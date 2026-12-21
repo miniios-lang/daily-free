@@ -1,7 +1,7 @@
 {
   "title": "每日限免",
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22 03:08",
+  "updatedAt": "2026-12-22 07:32",
   "boards": [
     {
       "id": "ios",
@@ -75,8 +75,121 @@
   "days": [
     {
       "date": "2026-12-22",
-      "updatedAt": "2026-12-22 03:08",
+      "updatedAt": "2026-12-22 07:32",
       "apps": [
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "Korean Dictionary 한국어: Offline",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/74/45/e8/7445e836-e1b1-8ee8-6525-fb86ee5c8e4c/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+          "category": "Reference",
+          "developer": "Paul Chavarria",
+          "type": "内购限免",
+          "deal": "内购限时免费",
+          "iapName": "TOPIK Hangul & Voice Lifetime $0.00 / Offline Camera OCR Monthly $2.99 / Korean Grammar & SRS Yearly $9.99",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "5.0（1）",
+          "iapCount": 3,
+          "languages": 9,
+          "size": "72.3 MB",
+          "description": "Type a Korean word as it appears in a sentence. Find its dictionary form and English meaning, even offline. SE…",
+          "claimUrl": "https://apps.apple.com/app/id6836852162",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/76/15/a6/7615a6e6-091b-78e1-fe17-448fe61d8e1e/iphone-1.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/36/a8/30/36a830a5-0671-febe-3222-aacc68653820/iphone-2.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/86/7d/05/867d0599-82a8-a0c0-9a88-03cd4e8c8cd2/iphone-3.png/320x480bb.jpg"
+          ]
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "iPrinter - Wireless Printer",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a6/b8/1b/a6b81b40-a0e1-c73f-0aa6-cb0155ddf2ae/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+          "category": "Utilities",
+          "developer": "FAEM SOFTWARE YAZILIM BILISIM SANAYI VE TICARET LIMITED SIRKETI",
+          "type": "内购限免",
+          "deal": "内购限时免费",
+          "iapName": "Quick Print $3.99 / Print Documents & Photos $17.99",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "暂无评分",
+          "iapCount": 2,
+          "languages": 15,
+          "size": "8.5 MB",
+          "description": "Anladım: haftalık subscription + lifetime (tek seferlik) satın alma, free trial yok. İngilizce'yi buna göre dü…",
+          "claimUrl": "https://apps.apple.com/redeem?id=6784219489&code=REDDITPRINT",
+          "redeemCode": "REDDITPRINT",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3d/45/ec/3d45ec69-d1ce-051a-6367-7bb718d28eed/01.jpg/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/08/40/1e/08401e18-7775-86df-b698-d16c0af825eb/02.jpg/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/29/51/f3/2951f31c-21ce-70a6-ab97-1815048601e1/06.jpg/320x480bb.jpg"
+          ]
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "Net Worth Tracker - Holdings",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5d/66/89/5d6689d5-5203-639a-7d72-7b9540d26832/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/100x100bb.jpg",
+          "category": "Finance",
+          "developer": "Gianfilippo Cisternino",
+          "type": "兑换链接",
+          "deal": "点链接直接兑换，先到先得",
+          "iapName": "Holdings Pro $19.99 / AI Analysis Monthly $4.99 / AI Analysis Yearly $45.99 / 10 AI analyses $18.99 / 5 AI analyses $10.99 / 3 AI analyses $7.99 / 1 AI analysis $3.99",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "暂无评分",
+          "iapCount": 7,
+          "languages": 2,
+          "size": "25.6 MB",
+          "description": "Holdings is a private net worth tracker that brings your entire financial life into one clear picture — month…",
+          "claimUrl": "https://apps.apple.com/redeem?id=6771145916&code=HOLDINGSPRORAVEN2026",
+          "redeemCode": "HOLDINGSPRORAVEN2026",
+          "sample": false,
+          "regions": [
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad",
+            "Mac"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c7/9a/55/c79a55fd-e1cd-5938-8f53-3bae659a7056/01-overview.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b3/89/da/b389daf5-33b2-92a6-13da-c9ccecdecb1e/02-goal-fire.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bc/3f/e4/bc3fe429-84be-afa8-1489-a8fda57f24a6/03-history.png/320x480bb.jpg"
+          ]
+        },
         {
           "platform": "game",
           "source": "Epic",
@@ -2446,6 +2559,119 @@
     }
   ],
   "apps": [
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "Korean Dictionary 한국어: Offline",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/74/45/e8/7445e836-e1b1-8ee8-6525-fb86ee5c8e4c/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+      "category": "Reference",
+      "developer": "Paul Chavarria",
+      "type": "内购限免",
+      "deal": "内购限时免费",
+      "iapName": "TOPIK Hangul & Voice Lifetime $0.00 / Offline Camera OCR Monthly $2.99 / Korean Grammar & SRS Yearly $9.99",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "5.0（1）",
+      "iapCount": 3,
+      "languages": 9,
+      "size": "72.3 MB",
+      "description": "Type a Korean word as it appears in a sentence. Find its dictionary form and English meaning, even offline. SE…",
+      "claimUrl": "https://apps.apple.com/app/id6836852162",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/76/15/a6/7615a6e6-091b-78e1-fe17-448fe61d8e1e/iphone-1.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/36/a8/30/36a830a5-0671-febe-3222-aacc68653820/iphone-2.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/86/7d/05/867d0599-82a8-a0c0-9a88-03cd4e8c8cd2/iphone-3.png/320x480bb.jpg"
+      ]
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "iPrinter - Wireless Printer",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a6/b8/1b/a6b81b40-a0e1-c73f-0aa6-cb0155ddf2ae/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+      "category": "Utilities",
+      "developer": "FAEM SOFTWARE YAZILIM BILISIM SANAYI VE TICARET LIMITED SIRKETI",
+      "type": "内购限免",
+      "deal": "内购限时免费",
+      "iapName": "Quick Print $3.99 / Print Documents & Photos $17.99",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "暂无评分",
+      "iapCount": 2,
+      "languages": 15,
+      "size": "8.5 MB",
+      "description": "Anladım: haftalık subscription + lifetime (tek seferlik) satın alma, free trial yok. İngilizce'yi buna göre dü…",
+      "claimUrl": "https://apps.apple.com/redeem?id=6784219489&code=REDDITPRINT",
+      "redeemCode": "REDDITPRINT",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3d/45/ec/3d45ec69-d1ce-051a-6367-7bb718d28eed/01.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/08/40/1e/08401e18-7775-86df-b698-d16c0af825eb/02.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/29/51/f3/2951f31c-21ce-70a6-ab97-1815048601e1/06.jpg/320x480bb.jpg"
+      ]
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "Net Worth Tracker - Holdings",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5d/66/89/5d6689d5-5203-639a-7d72-7b9540d26832/AppIcon-0-0-1x_U007epad-0-11-0-85-220.png/100x100bb.jpg",
+      "category": "Finance",
+      "developer": "Gianfilippo Cisternino",
+      "type": "兑换链接",
+      "deal": "点链接直接兑换，先到先得",
+      "iapName": "Holdings Pro $19.99 / AI Analysis Monthly $4.99 / AI Analysis Yearly $45.99 / 10 AI analyses $18.99 / 5 AI analyses $10.99 / 3 AI analyses $7.99 / 1 AI analysis $3.99",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "暂无评分",
+      "iapCount": 7,
+      "languages": 2,
+      "size": "25.6 MB",
+      "description": "Holdings is a private net worth tracker that brings your entire financial life into one clear picture — month…",
+      "claimUrl": "https://apps.apple.com/redeem?id=6771145916&code=HOLDINGSPRORAVEN2026",
+      "redeemCode": "HOLDINGSPRORAVEN2026",
+      "sample": false,
+      "regions": [
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad",
+        "Mac"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c7/9a/55/c79a55fd-e1cd-5938-8f53-3bae659a7056/01-overview.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b3/89/da/b389daf5-33b2-92a6-13da-c9ccecdecb1e/02-goal-fire.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bc/3f/e4/bc3fe429-84be-afa8-1489-a8fda57f24a6/03-history.png/320x480bb.jpg"
+      ]
+    },
     {
       "platform": "game",
       "source": "Epic",
