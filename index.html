@@ -148,7 +148,7 @@ details.fold>summary{list-style:none;cursor:pointer}details.fold>summary::-webki
 <div class="toast" id="toast"></div>
 <script>
 var DATA=null, board='all', query='', selDate=null;
-var BOARDS=[['all','全部'],['ios','iOS'],['code','兑换码'],['android','Android'],['game','游戏'],['testflight','TestFlight'],['github','GitHub'],['web','福利推荐']];
+var BOARDS=[['all','全部'],['ios','iOS'],['android','Android'],['game','游戏'],['testflight','TestFlight'],['github','GitHub'],['web','福利推荐']];
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function days(){return (DATA.days||[]).slice().sort(function(a,b){return b.date<a.date?-1:1})}
@@ -165,7 +165,7 @@ function tagsHtml(a){var t=[];var st=status(a);
  if(a.category)t.push('<span class="tag">'+esc(a.category)+'</span>');
  return t.join('')}
 function claimLabel(a){if(a.platform==='testflight')return'去加入';if(a.platform==='github')return'去看看';if(a.platform==='web')return'官网下载';return'去领取'}
-function match(a){if(board==='code'){if(!a.redeemCode)return false}else if(board!=='all'&&a.platform!==board)return false;if(!query)return true;var q=query.toLowerCase();return (a.name+' '+(a.description||'')+' '+(a.category||'')+' '+(a.type||'')).toLowerCase().indexOf(q)>-1}
+function match(a){if(board!=='all'&&a.platform!==board)return false;if(!query)return true;var q=query.toLowerCase();return (a.name+' '+(a.description||'')+' '+(a.category||'')+' '+(a.type||'')).toLowerCase().indexOf(q)>-1}
 function sortedApps(list){return list.slice().sort(function(x,y){var sx=status(x.app),sy=status(y.app);var w={tonight:0,'':1,ended:2};return w[sx]-w[sy]})}
 function storyHtml(item,idx){var a=item.app;
  return '<article class="story fade'+(status(a)==='ended'?' ended':'')+'" data-idx="'+idx+'">'
@@ -174,7 +174,6 @@ function storyHtml(item,idx){var a=item.app;
  +'<p class="story-deck">'+esc(a.deal||a.subtitle||a.description||'')+'</p>'
  +'<div class="tags">'+tagsHtml(a)+'</div></div>'
  +'<div class="story-side"><div class="price">'+priceHtml(a)+'</div>'
- +(a.redeemCode?'<button class="copy-btn" data-code="'+esc(a.redeemCode)+'">复制兑换码</button>':'')
  +(a.claimUrl?'<a class="btn" href="'+esc(a.claimUrl)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+claimLabel(a)+' ›</a>':'')
  +'</div></article>'}
 function render(){var app=document.getElementById('app');var ds=days();var latest=ds[0]||{date:'',apps:[]};
