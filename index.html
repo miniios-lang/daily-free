@@ -894,76 +894,122 @@ body[data-active-board="all"] .grid:not(.big) .card:nth-child(2)::after{backgrou
 body[data-active-board="all"] .grid:not(.big) .card:nth-child(2){margin-top:40px;z-index:2}
 body[data-active-board="all"] .grid:not(.big) .card:nth-child(2)::after{left:auto;right:14px;top:-48px;width:96px;height:58px;z-index:5;opacity:1;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20150%2092%22%3E%3Cpath%20d%3D%22M20%2014l-8%2018h7l-5%2014%2015-20h-8l6-12z%22%20fill%3D%22%23ffd400%22%20stroke%3D%22%23141414%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M58%2092q4-34%2032-38t32%2038z%22%20fill%3D%22%23ff7d9c%22%20stroke%3D%22%23141414%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M66%2060q-16-12-18-32%22%20fill%3D%22none%22%20stroke%3D%22%23ff7d9c%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%2F%3E%3Cellipse%20cx%3D%2247%22%20cy%3D%2222%22%20rx%3D%227%22%20ry%3D%229%22%20fill%3D%22%23f6c79b%22%20stroke%3D%22%23141414%22%20stroke-width%3D%223%22%20transform%3D%22rotate%28-18%2047%2022%29%22%2F%3E%3Cpath%20d%3D%22M106%2058q16%206%2026%2022%22%20fill%3D%22none%22%20stroke%3D%22%23ff7d9c%22%20stroke-width%3D%2211%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2285%22%20y%3D%2240%22%20width%3D%2210%22%20height%3D%2216%22%20rx%3D%224%22%20fill%3D%22%23f6c79b%22%20stroke%3D%22%23141414%22%20stroke-width%3D%223%22%2F%3E%3Cellipse%20cx%3D%2290%22%20cy%3D%2230%22%20rx%3D%2216%22%20ry%3D%2218%22%20fill%3D%22%23f9d0aa%22%20stroke%3D%22%23141414%22%20stroke-width%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M73%2029q-2-22%2017-24%2019%202%2017%2022-5-12-17-13-12%201-17%2015z%22%20fill%3D%22%2317171c%22%2F%3E%3Cpath%20d%3D%22M105%2014q14%2010%2012%2034l-9%202q0-24-9-31z%22%20fill%3D%22%2317171c%22%2F%3E%3Ccircle%20cx%3D%2284%22%20cy%3D%2231%22%20r%3D%221.7%22%20fill%3D%22%23141414%22%2F%3E%3Ccircle%20cx%3D%2296%22%20cy%3D%2231%22%20r%3D%221.7%22%20fill%3D%22%23141414%22%2F%3E%3Cpath%20d%3D%22M85%2040q5%203%2010%200%22%20fill%3D%22none%22%20stroke%3D%22%23b04a5a%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
 }
+
+/* ===== 周末去哪模板视觉接入（转代码包 daily-free-weekendgo-app） ===== */
+:root{--wk-bg:#FFF7E8;--wk-surface:#fff;--wk-ink:#1D1B3A;--wk-muted:#5D5A82;--wk-primary:#FF6A3D;--wk-primary-soft:#FFE0D3;--wk-accent:#1F9E92;--wk-accent-soft:#D3EFEB;--wk-warning:#FFD23F;--wk-shadow:4px 4px 0 #1D1B3A;--wk-shadow-sm:2px 2px 0 #1D1B3A}
+html[data-theme="dark"]{--wk-bg:#1D1B3A;--wk-surface:#2A2850;--wk-ink:#FFF7E8;--wk-muted:#B8B3D9;--wk-primary:#FF8A5C;--wk-primary-soft:#4A2B3A;--wk-accent:#5EC8BD;--wk-accent-soft:#1F4A4A;--wk-shadow:4px 4px 0 #FFF7E8;--wk-shadow-sm:2px 2px 0 #FFF7E8}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]){--wk-bg:#1D1B3A;--wk-surface:#2A2850;--wk-ink:#FFF7E8;--wk-muted:#B8B3D9;--wk-primary:#FF8A5C;--wk-primary-soft:#4A2B3A;--wk-accent:#5EC8BD;--wk-accent-soft:#1F4A4A;--wk-shadow:4px 4px 0 #FFF7E8;--wk-shadow-sm:2px 2px 0 #FFF7E8}}
+body{background:var(--wk-bg)!important;background-image:radial-gradient(circle,rgba(29,27,58,.10) 1.5px,transparent 1.6px)!important;background-size:28px 28px!important;color:var(--wk-ink)!important;font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",system-ui,sans-serif!important}
+.aurora{display:none!important}
+.wrap{max-width:1080px}
+#title{color:var(--wk-ink)!important;text-shadow:none!important;font-family:"SF Pro Rounded","PingFang SC",system-ui,sans-serif;letter-spacing:-.02em}
+.sub{color:var(--wk-muted)!important}
+.lede{margin-top:8px;color:var(--wk-muted);font-size:15px;line-height:1.6;max-width:34em}
+.sticker-chip{display:inline-flex;margin-top:12px;padding:5px 13px;border:2px solid var(--wk-ink);border-radius:999px;background:var(--wk-primary);color:#1D1B3A;box-shadow:var(--wk-shadow-sm);font-size:12.5px;font-weight:800;transform:rotate(-3deg)}
+.people{border:2px solid var(--wk-ink);border-radius:24px;box-shadow:var(--wk-shadow);overflow:hidden;background:#FFE0D3;transform:rotate(1.5deg)}
+.people svg{width:100%;height:auto;display:block}
+#themeBtn{background:var(--wk-surface)!important;border:2px solid var(--wk-ink)!important;color:var(--wk-ink)!important;box-shadow:var(--wk-shadow-sm)!important;border-radius:999px!important;font-weight:800}
+.toolbar{background:var(--wk-surface)!important;border:2px solid var(--wk-ink)!important;border-radius:22px!important;box-shadow:var(--wk-shadow)!important}
+.toolbar.compact{box-shadow:var(--wk-shadow-sm)!important;border-radius:18px!important}
+.searchwrap{background:var(--wk-bg)!important;border:2px solid var(--wk-ink)!important;border-radius:999px!important;box-shadow:none!important}
+#search{color:var(--wk-ink)!important;background:transparent!important}
+#searchBtn{background:var(--wk-accent)!important;color:#fff!important;border:2px solid var(--wk-ink)!important;box-shadow:var(--wk-shadow-sm)!important;border-radius:999px!important;font-weight:800}
+#tabs button,.dates button,.filters button{background:var(--wk-surface)!important;border:2px solid var(--wk-ink)!important;color:var(--wk-ink)!important;box-shadow:none!important;border-radius:999px!important;font-weight:700}
+#tabs button.active,.dates button.active,.filters button.active{background:var(--wk-primary)!important;color:#1D1B3A!important;box-shadow:var(--wk-shadow-sm)!important;font-weight:800}
+.grid{grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--wk-surface)!important;border:2px solid var(--wk-ink)!important;border-radius:22px!important;box-shadow:var(--wk-shadow)!important;color:var(--wk-ink)!important;min-width:0;max-width:100%}
+.card::after{display:none!important}
+.grid .card:nth-child(2){margin-top:0!important}
+.icon{border:2px solid var(--wk-ink)!important;border-radius:16px!important;box-shadow:var(--wk-shadow-sm);background:var(--wk-accent-soft)}
+.name{color:var(--wk-ink)!important}
+.meta,.desc{color:var(--wk-muted)!important}
+.badge{background:var(--wk-accent-soft)!important;border:1.5px solid var(--wk-ink)!important;color:var(--wk-ink)!important;border-radius:999px!important;font-weight:700}
+.badge.hot,.badge.deadline{background:var(--wk-primary-soft)!important}
+.badge.done{background:var(--wk-accent-soft)!important}
+.deal{color:var(--wk-accent)!important;font-weight:700}
+.foot{border-top:2px dashed color-mix(in srgb,var(--wk-ink) 35%,transparent)}
+.price{background:var(--wk-primary-soft);border-radius:10px;padding:4px 12px;color:var(--wk-ink)!important}
+.price b{color:#E64A1E!important}
+html[data-theme="dark"] .price b{color:var(--wk-primary)!important}
+.claim{background:var(--wk-primary)!important;color:#1D1B3A!important;border:2px solid var(--wk-ink)!important;border-radius:999px!important;box-shadow:3px 3px 0 var(--wk-ink)!important;font-weight:800;white-space:nowrap}
+.card:nth-child(even) .claim{background:var(--wk-accent)!important;color:#fff!important}
+.claim:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--wk-ink)!important}
+.code{background:var(--wk-bg)!important;border:2px dashed var(--wk-ink)!important;border-radius:14px!important;color:var(--wk-ink)!important}
+.code button{background:var(--wk-warning)!important;border:2px solid var(--wk-ink)!important;border-radius:999px!important;color:#1D1B3A;font-weight:800}
+.empty,.glossary{background:var(--wk-surface)!important;border:2px solid var(--wk-ink)!important;border-radius:20px!important;box-shadow:var(--wk-shadow)!important;color:var(--wk-ink)!important}
+.shots{min-width:0;max-width:100%;overflow-x:auto}
+.shots img{border:2px solid var(--wk-ink);border-radius:14px}
+.bottomnav{background:var(--wk-surface)!important;border:2px solid var(--wk-ink)!important;box-shadow:var(--wk-shadow)!important;border-radius:22px!important}
+.bottomnav button{color:var(--wk-muted)!important}
+.bottomnav button.active{color:var(--wk-ink)!important;background:var(--wk-primary-soft)!important;border-radius:16px}
+#viewBtn{background:var(--wk-accent)!important;color:#fff!important;border:2px solid var(--wk-ink)!important;box-shadow:var(--wk-shadow)!important;border-radius:999px!important;font-weight:800}
+#viewBtn.active{background:var(--wk-primary)!important;color:#1D1B3A!important}
+#toTop{background:var(--wk-warning)!important;color:#1D1B3A!important;border:2px solid var(--wk-ink)!important;box-shadow:var(--wk-shadow)!important}
+.note{color:var(--wk-muted)!important}
+@media(max-width:759px){.people{transform:rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
 <main class="wrap">
-  <div class="toprow"><div class="titleblock"><h1 id="title">每日限免</h1><div class="sub" id="subtitle"></div><button id="themeBtn" type="button" aria-label="切换深浅色">跟随系统</button></div><div class="people" aria-hidden="true"><svg viewBox="0 0 470 450" role="img" aria-label="街头穿搭年轻人插画">
-<!-- 涂鸦背景 -->
-<circle cx="70" cy="392" r="66" fill="#1463ff"/>
-<circle cx="428" cy="330" r="78" fill="#ffd400"/>
-<path d="M6 64q16-18 32 0t32 0 32 0" fill="none" stroke="#1463ff" stroke-width="7" stroke-linecap="round"/>
-<path d="M238 22l-20 44h17l-12 40 38-52h-19l14-32z" fill="#ff5a5f" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
-<path d="M222 190l-16 36h14l-10 32 30-42h-15l11-26z" fill="#ffd400" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
-<path d="M404 44l5 14 15 1-12 9 4 15-12-9-12 9 4-15-12-9 15-1z" fill="none" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
-<g fill="#141414"><circle cx="436" cy="120" r="3.4"/><circle cx="452" cy="120" r="3.4"/><circle cx="436" cy="136" r="3.4"/><circle cx="452" cy="136" r="3.4"/><circle cx="436" cy="152" r="3.4"/><circle cx="452" cy="152" r="3.4"/></g>
-<path d="M96 150l4 11 12 1-9 7 3 12-10-7-10 7 3-12-9-7 12-1z" fill="#ffd400" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/>
-<path d="M40 300q14-16 28 0t28 0" fill="none" stroke="#ff5a5f" stroke-width="6" stroke-linecap="round"/>
-<circle cx="452" cy="228" r="7" fill="#ff7d9c" stroke="#141414" stroke-width="3.5"/>
-<!-- 左：蓝卫衣抱礼物 -->
-<g class="bob1" stroke="#141414" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-<path d="M118 262l-8 140h34l12-112 14 112h34l-10-140z" fill="#1c1c22"/>
-<path d="M122 322h26v30h-26zM168 322h26v30h-26z" fill="#26262e"/>
-<path d="M100 402h52q12 0 12 10t-14 10h-50z" fill="#fff"/><path d="M100 414h64" fill="none" stroke-width="4"/>
-<path d="M160 402h52q12 0 12 10t-14 10h-50z" fill="#fff"/><path d="M160 414h64" fill="none" stroke-width="4"/>
-<path d="M108 150q48-18 96 0l10 122q-58 12-116 0z" fill="#1463ff"/>
-<path d="M132 138q24 14 48 0l-4 20q-20 10-40 0z" fill="#0f4fd0"/>
-<path d="M148 160v22M166 160v22" fill="none" stroke="#fff" stroke-width="5"/>
-<circle cx="157" cy="216" r="17" fill="none" stroke="#fff" stroke-width="4"/>
-<path d="M146 212q4-5 8 0M160 212q4-5 8 0M148 224q9 7 18 0" fill="none" stroke="#fff" stroke-width="3.5"/>
-<path d="M112 164q-26 36-16 74" fill="none" stroke="#1463ff" stroke-width="24"/>
-<path d="M202 164q26 32 18 70" fill="none" stroke="#1463ff" stroke-width="24"/>
-<rect x="104" y="202" width="104" height="76" rx="7" fill="#ffd400"/>
-<rect x="96" y="186" width="120" height="24" rx="7" fill="#ffcf00"/>
-<rect x="148" y="186" width="16" height="92" fill="#ff5a5f" stroke="none"/>
-<path d="M156 186c-24 2-36-20-19-27 13-6 20 10 19 27zm0 0c24 2 36-20 19-27-13-6-20 10-19 27z" fill="#ff5a5f"/>
-<circle cx="102" cy="240" r="11" fill="#f0b98c"/><circle cx="212" cy="238" r="11" fill="#f0b98c"/>
-<rect x="146" y="116" width="20" height="28" rx="7" fill="#f0b98c"/>
-<ellipse cx="156" cy="88" rx="29" ry="33" fill="#f6c79b"/>
-<path d="M126 84q-6-38 22-44l-4 12 16-16-2 14 18-10-6 16q16 6 14 30-12-20-30-21-20 1-28 19z" fill="#17171c"/>
-<circle cx="145" cy="90" r="2.6" fill="#141414" stroke="none"/><circle cx="167" cy="90" r="2.6" fill="#141414" stroke="none"/>
-<path d="M139 80q6-4 12 0M161 80q6-4 12 0" fill="none" stroke-width="3"/>
-<path d="M157 92q4 7 0 11" fill="none" stroke="#c98a5e" stroke-width="2.6"/>
-<path d="M146 110q10 8 21 0" fill="none" stroke="#8a4b2a" stroke-width="3.2"/>
-</g>
-<!-- 右：粉卫衣拿手机 -->
-<g class="bob2" stroke="#141414" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-<path d="M372 118q34 26 30 96l-22 4q-2-58-20-84z" fill="#17171c"/>
-<path d="M300 266l-8 136h34l12-108 14 108h34l-10-136z" fill="#f3ead8"/>
-<path d="M304 324h27v32h-27zM350 324h27v32h-27z" fill="#e9dcC4"/>
-<path d="M282 402h52q12 0 12 10t-14 10h-50z" fill="#fff"/><path d="M282 414h64" fill="none" stroke-width="4"/>
-<path d="M342 402h52q12 0 12 10t-14 10h-50z" fill="#fff"/><path d="M342 414h64" fill="none" stroke-width="4"/>
-<path d="M290 154q48-18 96 0l10 120q-58 12-116 0z" fill="#ff7d9c"/>
-<path d="M314 142q24 14 48 0l-4 20q-20 10-40 0z" fill="#f25c84"/>
-<path d="M330 164v22M348 164v22" fill="none" stroke="#fff" stroke-width="5"/>
-<path d="M312 238h52l-6 34h-40z" fill="#f25c84"/>
-<path d="M294 168q-28-22-30-62" fill="none" stroke="#ff7d9c" stroke-width="24"/>
-<rect x="238" y="52" width="34" height="60" rx="8" fill="#1c1c22" transform="rotate(-10 255 82)"/>
-<rect x="244" y="60" width="22" height="40" rx="4" fill="#bcd7ff" stroke="none" transform="rotate(-10 255 82)"/>
-<circle cx="266" cy="112" r="11" fill="#f6c79b"/>
-<path d="M384 168q26 36 16 78" fill="none" stroke="#ff7d9c" stroke-width="24"/>
-<path d="M392 196l34 66" fill="none" stroke-width="6"/>
-<rect x="398" y="252" width="52" height="44" rx="10" fill="#1c1c22"/>
-<circle cx="404" cy="250" r="11" fill="#f6c79b"/>
-<rect x="328" y="120" width="20" height="28" rx="7" fill="#f6c79b"/>
-<ellipse cx="338" cy="92" rx="29" ry="33" fill="#f9d0aa"/>
-<path d="M308 96q-6-42 30-46 34 3 31 42-4-24-20-30-24-8-41 34z" fill="#17171c"/>
-<circle cx="327" cy="94" r="2.6" fill="#141414" stroke="none"/><circle cx="349" cy="94" r="2.6" fill="#141414" stroke="none"/>
-<path d="M321 84q6-4 12 0M343 84q6-4 12 0" fill="none" stroke-width="3"/>
-<path d="M339 96q4 7 0 11" fill="none" stroke="#c98a5e" stroke-width="2.6"/>
-<path d="M328 114q10 8 21 0" fill="none" stroke="#b04a5a" stroke-width="3.2"/>
-</g>
+  <div class="toprow"><div class="titleblock"><h1 id="title">每日限免</h1><div class="sub" id="subtitle"></div><p class="lede">iOS / Android / 游戏限免与内测，每天更新，点开就能领。</p><span class="sticker-chip">每天 10 秒 · 捡点免费的</span><button id="themeBtn" type="button" aria-label="切换深浅色">跟随系统</button></div><div class="people" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" preserveAspectRatio="xMidYMid slice">
+  <rect width="640" height="320" fill="#FFE0D3"/>
+  <g stroke="#1D1B3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- sun -->
+    <circle cx="548" cy="78" r="38" fill="#FF6A3D"/>
+    <path d="M548 22v-10M548 134v10M492 78h-10M604 78h10M508 38l-7-7M588 118l7 7M508 118l-7 7M588 38l7-7" fill="none"/>
+    <!-- cloud -->
+    <path d="M74 78c0-12 10-20 22-18 4-14 20-20 32-12 9-6 24-2 24 10 10 0 18 8 18 18H74z" fill="#FFFFFF"/>
+    <!-- hills -->
+    <path d="M-20 252Q120 190 280 235T660 215V340H-20z" fill="#D3EFEB"/>
+    <path d="M-20 288Q160 232 340 272T660 262V340H-20z" fill="#1F9E92"/>
+    <!-- phone -->
+    <rect x="228" y="62" width="164" height="226" rx="28" fill="#FFFFFF"/>
+    <rect x="242" y="80" width="136" height="188" rx="18" fill="#FFF7E8"/>
+    <rect x="286" y="70" width="48" height="8" rx="4" fill="#1D1B3A"/>
+    <rect x="258" y="98" width="40" height="40" rx="10" fill="#1F9E92"/>
+    <path d="M270 118l6-8 6 8z" fill="#FFFFFF" stroke="none"/>
+    <rect x="322" y="98" width="40" height="40" rx="10" fill="#FF6A3D"/>
+    <circle cx="342" cy="118" r="9" fill="#FFFFFF" stroke="none"/>
+    <!-- gift -->
+    <rect x="270" y="166" width="78" height="64" rx="8" fill="#FF6A3D"/>
+    <rect x="264" y="156" width="90" height="20" rx="6" fill="#FFFFFF"/>
+    <path d="M309 156v74" fill="none"/>
+    <path d="M309 156c-18 0-26-8-26-16 0-8 8-12 16-8 6 3 10 12 10 24z" fill="#FFFFFF"/>
+    <path d="M309 156c18 0 26-8 26-16 0-8-8-12-16-8-6 3-10 12-10 24z" fill="#FFFFFF"/>
+    <rect x="270" y="244" width="80" height="10" rx="5" fill="#D3EFEB"/>
+    <!-- game controller -->
+    <g transform="translate(62 186) rotate(-8)">
+      <path d="M18 24c6-12 18-18 30-18h28c12 0 24 6 30 18l12 26c5 12-3 24-14 24-7 0-12-4-16-10l-4-7H44l-4 7c-4 6-9 10-16 10-11 0-19-12-14-24z" fill="#FFFFFF"/>
+      <path d="M50 34h14M57 27v14" fill="none"/>
+      <circle cx="94" cy="32" r="4" fill="#FF6A3D"/>
+      <circle cx="106" cy="42" r="4" fill="#1F9E92"/>
+    </g>
+    <!-- floating app tiles -->
+    <g transform="translate(58 96) rotate(-8)">
+      <rect width="46" height="46" rx="12" fill="#FF6A3D"/>
+      <path d="M23 12l4 8 9 1-7 6 2 9-8-4-8 4 2-9-7-6 9-1z" fill="#FFFFFF" stroke="none"/>
+    </g>
+    <g transform="translate(500 150) rotate(8)">
+      <rect width="54" height="54" rx="14" fill="#FFFFFF"/>
+      <path d="M27 14v26M14 27h26" fill="none"/>
+    </g>
+    <!-- free tag -->
+    <g transform="translate(452 232) rotate(6)">
+      <path d="M0 12L12 0h70a8 8 0 0 1 8 8v22a8 8 0 0 1-8 8H12L0 26z" fill="#1F9E92"/>
+      <circle cx="14" cy="19" r="4" fill="#FFF7E8"/>
+      <path d="M30 14h38M30 24h26" fill="none" stroke="#FFF7E8" stroke-width="3"/>
+    </g>
+    <!-- confetti -->
+    <path d="M180 50l8 8M188 50l-8 8" stroke="#FF6A3D"/>
+    <path d="M430 42l8 8M438 42l-8 8" stroke="#1F9E92"/>
+    <path d="M370 150l8 8M378 150l-8 8"/>
+    <circle cx="470" cy="110" r="4" fill="#FF6A3D" stroke="none"/>
+    <circle cx="150" cy="140" r="4" fill="#1F9E92" stroke="none"/>
+    <path d="M610 190q10-12 20 0t20 0" fill="none"/>
+  </g>
 </svg></div></div>
   <div class="tabs dates" id="dates" aria-label="按日期查看往期限免"></div>
   <details class="glossary"><summary>名词解释：内购限免 / 本体限免 / 兑换链接是什么？</summary>
