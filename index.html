@@ -742,83 +742,215 @@ html[data-theme="dark"] .bottomnav button.active{color:#eef2f8}
 html[data-theme="light"] .bottomnav button.active{color:#17365d}
 .empty .emptybtn{background:#f0b429;color:#3a2a00;box-shadow:0 8px 18px rgba(240,180,41,.36)}
 .people svg{-webkit-mask-image:linear-gradient(to bottom,#000 92%,transparent 100%);mask-image:linear-gradient(to bottom,#000 92%,transparent 100%)}
+
+/* ===== 孟菲斯潮流风覆盖层 ===== */
+:root{--ink:#141414;--sub:#3d3d46;--faint:#6d6d78;--accent:#1463ff;--free:#e8321e;--danger:#e8321e;
+--paper:#fff7e8;--cardbg:#ffffff;--line:#141414;--soft:#fff1d6;--glass-soft:#fff1d6;
+--tint:#dbe9ff;--tint-ink:#0f4fd0;--hot-bg:#ffb3ab;--hot-ink:#141414;
+--done-bg:#c9f2d8;--done-ink:#0c5c34;--deal-bg:#c9f2d8;--deal-ink:#0c5c34;--dot:rgba(20,20,20,.16)}
+html[data-theme="light"]{--ink:#141414;--sub:#3d3d46;--faint:#6d6d78;--accent:#1463ff;--free:#e8321e;--danger:#e8321e;
+--paper:#fff7e8;--cardbg:#ffffff;--line:#141414;--soft:#fff1d6;--glass-soft:#fff1d6;
+--tint:#dbe9ff;--tint-ink:#0f4fd0;--hot-bg:#ffb3ab;--hot-ink:#141414;
+--done-bg:#c9f2d8;--done-ink:#0c5c34;--deal-bg:#c9f2d8;--deal-ink:#0c5c34;--dot:rgba(20,20,20,.16)}
+@media(prefers-color-scheme:dark){:root{--ink:#fff7e8;--sub:#d9d2c4;--faint:#a89f92;--accent:#7db4ff;--free:#ff8a7a;--danger:#ff8a7a;
+--paper:#17141f;--cardbg:#262030;--line:#0d0d12;--soft:#322a42;--glass-soft:#322a42;
+--tint:#274a8f;--tint-ink:#cfe2ff;--hot-bg:#8f3a34;--hot-ink:#ffd9d4;
+--done-bg:#17452e;--done-ink:#8fe6b4;--deal-bg:#17452e;--deal-ink:#8fe6b4;--dot:rgba(255,247,232,.18)}}
+html[data-theme="dark"]{--ink:#fff7e8;--sub:#d9d2c4;--faint:#a89f92;--accent:#7db4ff;--free:#ff8a7a;--danger:#ff8a7a;
+--paper:#17141f;--cardbg:#262030;--line:#0d0d12;--soft:#322a42;--glass-soft:#322a42;
+--tint:#274a8f;--tint-ink:#cfe2ff;--hot-bg:#8f3a34;--hot-ink:#ffd9d4;
+--done-bg:#17452e;--done-ink:#8fe6b4;--deal-bg:#17452e;--deal-ink:#8fe6b4;--dot:rgba(255,247,232,.18)}
+body{background:var(--paper)}
+.aurora,html[data-theme="light"] .aurora{inset:0;opacity:1;animation:none;filter:none;background:
+radial-gradient(300px 300px at 108% 6%,rgba(255,212,0,.85),transparent 70%),
+radial-gradient(240px 240px at -8% 30%,rgba(20,99,255,.28),transparent 70%),
+radial-gradient(260px 260px at 112% 62%,rgba(255,125,156,.42),transparent 70%),
+radial-gradient(220px 220px at -10% 88%,rgba(62,207,142,.36),transparent 70%),
+radial-gradient(rgba(255,90,95,.75) 3px,transparent 4px),
+radial-gradient(rgba(20,99,255,.65) 2.8px,transparent 3.8px),
+radial-gradient(var(--dot) 1.6px,transparent 1.8px);
+background-size:auto,auto,auto,auto,340px 420px,430px 520px,30px 30px;
+background-position:0 0,0 0,0 0,0 0,50px 80px,230px 190px,0 0}
+@media(prefers-color-scheme:dark){.aurora{background:
+radial-gradient(300px 300px at 108% 6%,rgba(255,212,0,.30),transparent 70%),
+radial-gradient(240px 240px at -8% 30%,rgba(20,99,255,.34),transparent 70%),
+radial-gradient(260px 260px at 112% 62%,rgba(255,125,156,.30),transparent 70%),
+radial-gradient(220px 220px at -10% 88%,rgba(62,207,142,.26),transparent 70%),
+radial-gradient(rgba(255,90,95,.6) 3px,transparent 4px),
+radial-gradient(var(--dot) 1.6px,transparent 1.8px);
+background-size:auto,auto,auto,auto,340px 420px,30px 30px;background-position:0 0,0 0,0 0,0 0,50px 80px,0 0}}
+html[data-theme="dark"] .aurora{background:
+radial-gradient(300px 300px at 108% 6%,rgba(255,212,0,.30),transparent 70%),
+radial-gradient(240px 240px at -8% 30%,rgba(20,99,255,.34),transparent 70%),
+radial-gradient(260px 260px at 112% 62%,rgba(255,125,156,.30),transparent 70%),
+radial-gradient(220px 220px at -10% 88%,rgba(62,207,142,.26),transparent 70%),
+radial-gradient(rgba(255,90,95,.6) 3px,transparent 4px),
+radial-gradient(var(--dot) 1.6px,transparent 1.8px);
+background-size:auto,auto,auto,auto,340px 420px,30px 30px;background-position:0 0,0 0,0 0,0 0,50px 80px,0 0}
+.wrap{padding-left:18px;padding-right:18px}
+h1{color:#fff;-webkit-text-stroke:2.5px #141414;paint-order:stroke fill;
+text-shadow:3px 3px 0 #141414,6px 6px 0 #ffd400;font-weight:900;letter-spacing:.01em}
+html[data-theme="dark"] h1{color:#fff7e8}
+.sub{background:var(--cardbg);border:2.5px solid #141414;border-radius:14px;box-shadow:4px 4px 0 #141414;
+padding:7px 14px;font-weight:800;color:var(--ink)}
+.sub::before{background:#ffd400;border:2px solid #141414;box-shadow:none}
+#themeBtn{background:var(--cardbg);border:2.5px solid #141414;color:var(--ink);font-weight:800;
+box-shadow:4px 4px 0 #141414;border-radius:999px}
+#themeBtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #141414}
+.people{width:min(430px,52vw);margin:-8px -6px -16px -16px}
+.people svg{-webkit-mask-image:none;mask-image:none}
+@media(max-width:640px){.people{width:182px;margin:-6px -4px -12px -26px}h1{font-size:36px}.sub{font-size:13.5px;padding:6px 11px}}
+@media(max-width:380px){.people{width:176px}h1{font-size:33px}}
+.glossary{background:var(--cardbg);border:2.5px solid #141414;border-radius:18px;box-shadow:5px 5px 0 #141414}
+.toolbar{background:transparent;border:none;box-shadow:none}
+.toolbar.compact{background:var(--paper);border:2.5px solid #141414;border-radius:20px;box-shadow:5px 5px 0 #141414;padding:2px 10px}
+.searchwrap{background:var(--cardbg);border:3px solid #141414;border-radius:18px;box-shadow:5px 5px 0 #141414;padding:5px 5px 5px 16px}
+.searchwrap .mag{color:var(--ink)}
+.searchwrap input{color:var(--ink);font-weight:600}
+#searchBtn{background:#1463ff;color:#fff;border:2.5px solid #141414;border-radius:13px;box-shadow:3px 3px 0 #141414;font-weight:900}
+#searchBtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #141414}
+#clearSearch{background:#ffb3ab;color:#141414;border:2px solid #141414;font-weight:900}
+.tabs,.filters,.dates{gap:10px;padding:12px 6px 14px 2px}
+#tabs button,.filters button,.dates button{background:var(--cardbg);border:2.5px solid #141414;color:var(--ink);
+border-radius:16px;box-shadow:4px 4px 0 #141414;font-weight:900}
+#tabs button:active,.filters button:active,.dates button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #141414}
+#tabs button.active{background:#ffd400;color:#141414;border-color:#141414;box-shadow:4px 4px 0 #141414}
+button .cnt{opacity:1;background:#bcd7ff;color:#141414;border-radius:999px;padding:1px 9px;font-weight:900;margin-left:5px}
+#tabs button:nth-of-type(3) .cnt{background:#ffb3ab}
+#tabs button:nth-of-type(4) .cnt{background:#b9f0d2}
+#tabs button:nth-of-type(5) .cnt{background:#e2d4ff}
+#tabs button:nth-of-type(6) .cnt{background:#ffd9ae}
+#tabs button:nth-of-type(7) .cnt{background:#b8ecec}
+#tabs button.active .cnt{background:#141414;color:#ffd400}
+.filters .pill,.dates .pill{background:#ffd400;border:2.5px solid #141414;border-radius:16px;box-shadow:4px 4px 0 #141414}
+.filters button.active,.dates button.active{color:#141414;background:transparent;border-color:transparent;box-shadow:none}
+.grid{gap:20px}
+.card{background:var(--cardbg);border:3px solid #141414;border-radius:22px;box-shadow:6px 6px 0 #141414;
+-webkit-backdrop-filter:none;backdrop-filter:none}
+.card::before,.card::after{display:none}
+@media(hover:hover) and (pointer:fine){.card:hover{transform:translate(-2px,-2px);box-shadow:9px 9px 0 #141414}}
+.icon{border:2.5px solid #141414;border-radius:18px;box-shadow:3px 3px 0 #141414}
+.name{color:var(--ink);font-weight:900}
+.meta{color:var(--accent);font-weight:700}
+.meta .mic{color:#ff5a5f}
+.badge{background:var(--cardbg);border:2px solid #141414;color:var(--ink);border-radius:10px;font-weight:800;box-shadow:2px 2px 0 #141414}
+.badge.region{background:var(--cardbg);color:var(--ink)}
+.badges .badge.region:nth-child(2){background:var(--cardbg);color:var(--ink)}
+html[data-theme="dark"] .badges .badge.region:nth-child(2){background:var(--cardbg);color:var(--ink)}
+@media(prefers-color-scheme:dark){.badges .badge.region:nth-child(2){background:var(--cardbg);color:var(--ink)}}
+html[data-theme="light"] .badges .badge.region:nth-child(2){background:#fff;color:#141414}
+.badge.hot{background:#ffb3ab;color:#141414}
+html[data-theme="dark"] .badge.hot{background:#8f3a34;color:#ffd9d4}
+@media(prefers-color-scheme:dark){.badge.hot{background:#8f3a34;color:#ffd9d4}}
+html[data-theme="light"] .badge.hot{background:#ffb3ab;color:#141414}
+.badge.done{background:var(--done-bg);color:var(--done-ink)}
+.badge.ended{background:transparent;color:var(--faint);border:2px dashed var(--faint);box-shadow:none}
+.deal{background:var(--deal-bg);color:var(--deal-ink);border:2px solid #141414;border-radius:10px;box-shadow:2px 2px 0 #141414}
+.foot{border-top:2px dashed var(--faint);padding-top:12px}
+.price{background:transparent;padding:0;border-radius:0}
+html[data-theme="dark"] .price,html[data-theme="light"] .price{background:transparent}
+.price::before{display:none}
+.price b{color:var(--free);font-size:24px;font-weight:900}
+.claim{background:#ffd400;color:#141414;border:2.5px solid #141414;border-radius:14px;box-shadow:4px 4px 0 #141414;font-weight:900}
+.grid .card:nth-child(even) .claim{background:#ff8fa3;color:#141414;box-shadow:4px 4px 0 #141414}
+.claim .arr{background:transparent}
+.claim:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #141414}
+.claim.disabled{background:var(--soft);color:var(--faint);border:2px dashed var(--faint);box-shadow:none}
+.grid .card:nth-child(even) .claim.disabled{background:var(--soft);color:var(--faint);box-shadow:none}
+.code{background:var(--soft);border:2px dashed #141414;border-radius:14px;color:var(--ink)}
+html[data-theme="dark"] .code,html[data-theme="light"] .code{background:var(--soft);border-color:#141414}
+.code button{background:#ff8fa3;color:#141414;border:2px solid #141414;border-radius:10px;box-shadow:3px 3px 0 #141414;font-weight:900}
+.shots img{border:2.5px solid #141414;border-radius:14px;box-shadow:4px 4px 0 #141414}
+.card.headline .shots img{border:none;box-shadow:none;border-radius:0}
+.skel{background:var(--cardbg);border:3px solid #141414;border-radius:22px;box-shadow:6px 6px 0 #141414}
+.empty{background:var(--cardbg);border:2.5px dashed #141414;border-radius:22px;box-shadow:6px 6px 0 #141414;color:var(--sub);font-weight:700}
+.empty::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20190%20140%22%3E%3Ccircle%20cx%3D%22160%22%20cy%3D%22112%22%20r%3D%2230%22%20fill%3D%22%23ffd400%22%2F%3E%3Cpath%20d%3D%22M22%2018l-10%2022h9l-7%2018%2019-24h-10l8-16z%22%20fill%3D%22%23ff5a5f%22%20stroke%3D%22%23141414%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M8%20118q12-13%2024%200t24%200%22%20fill%3D%22none%22%20stroke%3D%22%231463ff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cg%20stroke%3D%22%23141414%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M62%20104q30-16%2058%200l6%2022H56z%22%20fill%3D%22%231c1c22%22%2F%3E%3Cpath%20d%3D%22M66%2058q26-12%2052%200l6%2052q-32%208-64%200z%22%20fill%3D%22%231463ff%22%2F%3E%3Cpath%20d%3D%22M70%2070q-16%2020-8%2040M116%2070q16%2018%2010%2038%22%20fill%3D%22none%22%20stroke%3D%22%231463ff%22%20stroke-width%3D%2215%22%2F%3E%3Crect%20x%3D%2282%22%20y%3D%2284%22%20width%3D%2224%22%20height%3D%2242%22%20rx%3D%226%22%20fill%3D%22%231c1c22%22%20transform%3D%22rotate%28-6%2094%20105%29%22%2F%3E%3Crect%20x%3D%2287%22%20y%3D%2290%22%20width%3D%2215%22%20height%3D%2228%22%20rx%3D%223%22%20fill%3D%22%23bcd7ff%22%20stroke%3D%22none%22%20transform%3D%22rotate%28-6%2094%20105%29%22%2F%3E%3Crect%20x%3D%2285%22%20y%3D%2238%22%20width%3D%2215%22%20height%3D%2220%22%20rx%3D%225%22%20fill%3D%22%23f0b98c%22%2F%3E%3Cellipse%20cx%3D%2293%22%20cy%3D%2226%22%20rx%3D%2221%22%20ry%3D%2224%22%20fill%3D%22%23f6c79b%22%2F%3E%3Cpath%20d%3D%22M72%2024q-3-26%2021-28%2023%202%2021%2026-7-14-21-15-14%201-21%2017z%22%20fill%3D%22%2317171c%22%2F%3E%3Ccircle%20cx%3D%2286%22%20cy%3D%2227%22%20r%3D%222%22%20fill%3D%22%23141414%22%20stroke%3D%22none%22%2F%3E%3Ccircle%20cx%3D%22101%22%20cy%3D%2227%22%20r%3D%222%22%20fill%3D%22%23141414%22%20stroke%3D%22none%22%2F%3E%3Cpath%20d%3D%22M87%2038q6%204%2013%200%22%20fill%3D%22none%22%20stroke%3D%22%238a4b2a%22%20stroke-width%3D%222.6%22%2F%3E%3C%2Fg%3E%3Crect%20x%3D%22138%22%20y%3D%2296%22%20width%3D%2236%22%20height%3D%2230%22%20rx%3D%224%22%20fill%3D%22%23ffd400%22%20stroke%3D%22%23141414%22%20stroke-width%3D%223.5%22%2F%3E%3Crect%20x%3D%22152%22%20y%3D%2296%22%20width%3D%228%22%20height%3D%2230%22%20fill%3D%22%23ff5a5f%22%2F%3E%3C%2Fsvg%3E")}
+.empty .emptybtn{background:#ffd400;color:#141414;border:2.5px solid #141414;box-shadow:4px 4px 0 #141414;font-weight:900;border-radius:14px}
+.bottomnav{background:var(--cardbg);border:3px solid #141414;border-radius:22px;box-shadow:6px 6px 0 #141414}
+.bottomnav button{color:var(--faint)}
+.bottomnav button.active{color:var(--ink)}
+.bottomnav button.active .nic{background:#ffd400;color:#141414;border:2px solid #141414;box-shadow:2px 2px 0 #141414}
+.bottomnav button.active .ndot{background:#141414}
+html[data-theme="dark"] .bottomnav button.active{color:#fff7e8}
+@media(prefers-color-scheme:dark){.bottomnav button.active{color:#fff7e8}}
+html[data-theme="light"] .bottomnav button.active{color:#141414}
+#viewBtn{background:#ffd400;color:#141414;border:2.5px solid #141414;box-shadow:4px 4px 0 #141414;font-weight:900}
+#viewBtn.active{background:#ff8fa3;color:#141414;border-color:#141414;box-shadow:4px 4px 0 #141414}
+#viewBtn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #141414}
+#toTop{background:#3ecf8e;color:#141414;border:2.5px solid #141414;box-shadow:4px 4px 0 #141414;font-weight:900}
+@media(max-width:759px){
+body[data-active-board="all"] .grid:not(.big) .card:nth-child(2)::after{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20150%2092%22%3E%3Cpath%20d%3D%22M18%2016l-9%2020h8l-6%2016%2017-22h-9l7-14z%22%20fill%3D%22%23ffd400%22%20stroke%3D%22%23141414%22%20stroke-width%3D%223%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M56%2092q4-36%2034-40t34%2040z%22%20fill%3D%22%23ff7d9c%22%20stroke%3D%22%23141414%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M64%2062q-18-10-22-34%22%20fill%3D%22none%22%20stroke%3D%22%23ff7d9c%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2241%22%20cy%3D%2222%22%20r%3D%228%22%20fill%3D%22%23f6c79b%22%20stroke%3D%22%23141414%22%20stroke-width%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M34%2012l-3-9M42%2011V1M50%2013l5-8%22%20stroke%3D%22%23f6c79b%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M108%2044q24%208%2034%2028%22%20fill%3D%22none%22%20stroke%3D%22%23ff7d9c%22%20stroke-width%3D%2212%22%20stroke-linecap%3D%22round%22%2F%3E%3Crect%20x%3D%2282%22%20y%3D%2240%22%20width%3D%2211%22%20height%3D%2217%22%20rx%3D%224%22%20fill%3D%22%23f6c79b%22%20stroke%3D%22%23141414%22%20stroke-width%3D%223%22%2F%3E%3Cellipse%20cx%3D%2288%22%20cy%3D%2230%22%20rx%3D%2217%22%20ry%3D%2219%22%20fill%3D%22%23f9d0aa%22%20stroke%3D%22%23141414%22%20stroke-width%3D%223.5%22%2F%3E%3Cpath%20d%3D%22M70%2030q-3-24%2018-26%2020%202%2018%2024-5-13-18-14-13%201-18%2016z%22%20fill%3D%22%2317171c%22%2F%3E%3Cpath%20d%3D%22M104%2012q16%2012%2014%2038l-10%202q0-26-10-34z%22%20fill%3D%22%2317171c%22%2F%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%2231%22%20r%3D%221.8%22%20fill%3D%22%23141414%22%2F%3E%3Ccircle%20cx%3D%2294%22%20cy%3D%2231%22%20r%3D%221.8%22%20fill%3D%22%23141414%22%2F%3E%3Cpath%20d%3D%22M83%2040q5%204%2011%200%22%20fill%3D%22none%22%20stroke%3D%22%23b04a5a%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E");filter:none;box-shadow:none;border-radius:0}
+}
+@media(max-width:400px){.wrap{padding-left:14px;padding-right:14px}.card{padding:16px}}
 </style>
 </head>
 <body>
 <div class="aurora" aria-hidden="true"></div>
 <main class="wrap">
-  <div class="toprow"><div class="titleblock"><h1 id="title">每日限免</h1><div class="sub" id="subtitle"></div><button id="themeBtn" type="button" aria-label="切换深浅色">跟随系统</button></div><div class="people" aria-hidden="true"><svg viewBox="0 0 540 440" role="img" aria-label="三位成年人插画">
-<circle cx="70" cy="86" r="34" fill="#f4c95d" opacity=".55"/>
-<g fill="#d98c6a" opacity=".65"><circle cx="118" cy="52" r="2.6"/><circle cx="134" cy="52" r="2.6"/><circle cx="150" cy="52" r="2.6"/><circle cx="118" cy="68" r="2.6"/><circle cx="134" cy="68" r="2.6"/><circle cx="150" cy="68" r="2.6"/><circle cx="118" cy="84" r="2.6"/><circle cx="134" cy="84" r="2.6"/><circle cx="150" cy="84" r="2.6"/></g>
-<path d="M0 384q110-58 230-34t310-22v112H0z" fill="#f2d7c9" opacity=".75"/>
-<path d="M300 440q60-70 150-66t90 10v56z" fill="#b9cdb4" opacity=".8"/>
-<path d="M0 440q40-44 120-40t120 14v26z" fill="#cfd8c2" opacity=".7"/>
-<!-- 左：深蓝外套抱礼物 -->
-<g class="bob1">
-<path d="M132 252l-6 138h24l10-118 12 118h24l-8-138z" fill="#2e3440"/>
-<path d="M118 390h38q10 0 10 8t-12 8h-36z" fill="#f5f1e8"/><path d="M118 402h48" stroke="#c9c2b2" stroke-width="4"/>
-<path d="M166 390h38q10 0 10 8t-12 8h-36z" fill="#f5f1e8"/><path d="M166 402h48" stroke="#c9c2b2" stroke-width="4"/>
-<path d="M124 138q36-14 72 0l8 122q-44 10-88 0z" fill="#1d4e79"/>
-<path d="M146 132h28l4 126h-36z" fill="#f3ead9"/>
-<path d="M146 132l14 22 14-22" fill="none" stroke="#d8cdb4" stroke-width="4"/>
-<path d="M128 148q-22 34-14 66" stroke="#1d4e79" stroke-width="19" fill="none" stroke-linecap="round"/>
-<path d="M192 148q22 30 16 62" stroke="#1d4e79" stroke-width="19" fill="none" stroke-linecap="round"/>
-<rect x="118" y="196" width="84" height="62" rx="6" fill="#e9b44c"/>
-<rect x="112" y="184" width="96" height="18" rx="5" fill="#d99a2b"/>
-<rect x="154" y="184" width="12" height="74" fill="#b3402f"/>
-<path d="M160 184c-20 2-30-16-16-22 11-5 17 8 16 22zm0 0c20 2 30-16 16-22-11-5-17 8-16 22z" fill="none" stroke="#b3402f" stroke-width="5"/>
-<circle cx="116" cy="224" r="10" fill="#e8b08a"/><circle cx="206" cy="222" r="10" fill="#e8b08a"/>
-<rect x="152" y="112" width="16" height="24" rx="6" fill="#e8b08a"/>
-<ellipse cx="160" cy="88" rx="25" ry="29" fill="#eebd97"/>
-<path d="M134 84q-2-30 26-32 28 2 26 32-8-18-26-19-18 1-26 19z" fill="#2b2622"/>
-<circle cx="151" cy="90" r="2.2" fill="#2b2622"/><circle cx="170" cy="90" r="2.2" fill="#2b2622"/>
-<path d="M146 81q5-3 10 0M165 81q5-3 10 0" stroke="#2b2622" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-<path d="M161 92q3 6 0 9" stroke="#c98a5e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-<path d="M153 106q8 5 16 0" stroke="#8a5a3b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <div class="toprow"><div class="titleblock"><h1 id="title">每日限免</h1><div class="sub" id="subtitle"></div><button id="themeBtn" type="button" aria-label="切换深浅色">跟随系统</button></div><div class="people" aria-hidden="true"><svg viewBox="0 0 470 450" role="img" aria-label="街头穿搭年轻人插画">
+<!-- 涂鸦背景 -->
+<circle cx="70" cy="392" r="66" fill="#1463ff"/>
+<circle cx="428" cy="330" r="78" fill="#ffd400"/>
+<path d="M6 64q16-18 32 0t32 0 32 0" fill="none" stroke="#1463ff" stroke-width="7" stroke-linecap="round"/>
+<path d="M238 22l-20 44h17l-12 40 38-52h-19l14-32z" fill="#ff5a5f" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+<path d="M222 190l-16 36h14l-10 32 30-42h-15l11-26z" fill="#ffd400" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+<path d="M404 44l5 14 15 1-12 9 4 15-12-9-12 9 4-15-12-9 15-1z" fill="none" stroke="#141414" stroke-width="4" stroke-linejoin="round"/>
+<g fill="#141414"><circle cx="436" cy="120" r="3.4"/><circle cx="452" cy="120" r="3.4"/><circle cx="436" cy="136" r="3.4"/><circle cx="452" cy="136" r="3.4"/><circle cx="436" cy="152" r="3.4"/><circle cx="452" cy="152" r="3.4"/></g>
+<path d="M96 150l4 11 12 1-9 7 3 12-10-7-10 7 3-12-9-7 12-1z" fill="#ffd400" stroke="#141414" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M40 300q14-16 28 0t28 0" fill="none" stroke="#ff5a5f" stroke-width="6" stroke-linecap="round"/>
+<circle cx="452" cy="228" r="7" fill="#ff7d9c" stroke="#141414" stroke-width="3.5"/>
+<!-- 左：蓝卫衣抱礼物 -->
+<g class="bob1" stroke="#141414" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M118 262l-8 140h34l12-112 14 112h34l-10-140z" fill="#1c1c22"/>
+<path d="M122 322h26v30h-26zM168 322h26v30h-26z" fill="#26262e"/>
+<path d="M100 402h52q12 0 12 10t-14 10h-50z" fill="#fff"/><path d="M100 414h64" fill="none" stroke-width="4"/>
+<path d="M160 402h52q12 0 12 10t-14 10h-50z" fill="#fff"/><path d="M160 414h64" fill="none" stroke-width="4"/>
+<path d="M108 150q48-18 96 0l10 122q-58 12-116 0z" fill="#1463ff"/>
+<path d="M132 138q24 14 48 0l-4 20q-20 10-40 0z" fill="#0f4fd0"/>
+<path d="M148 160v22M166 160v22" fill="none" stroke="#fff" stroke-width="5"/>
+<circle cx="157" cy="216" r="17" fill="none" stroke="#fff" stroke-width="4"/>
+<path d="M146 212q4-5 8 0M160 212q4-5 8 0M148 224q9 7 18 0" fill="none" stroke="#fff" stroke-width="3.5"/>
+<path d="M112 164q-26 36-16 74" fill="none" stroke="#1463ff" stroke-width="24"/>
+<path d="M202 164q26 32 18 70" fill="none" stroke="#1463ff" stroke-width="24"/>
+<rect x="104" y="202" width="104" height="76" rx="7" fill="#ffd400"/>
+<rect x="96" y="186" width="120" height="24" rx="7" fill="#ffcf00"/>
+<rect x="148" y="186" width="16" height="92" fill="#ff5a5f" stroke="none"/>
+<path d="M156 186c-24 2-36-20-19-27 13-6 20 10 19 27zm0 0c24 2 36-20 19-27-13-6-20 10-19 27z" fill="#ff5a5f"/>
+<circle cx="102" cy="240" r="11" fill="#f0b98c"/><circle cx="212" cy="238" r="11" fill="#f0b98c"/>
+<rect x="146" y="116" width="20" height="28" rx="7" fill="#f0b98c"/>
+<ellipse cx="156" cy="88" rx="29" ry="33" fill="#f6c79b"/>
+<path d="M126 84q-6-38 22-44l-4 12 16-16-2 14 18-10-6 16q16 6 14 30-12-20-30-21-20 1-28 19z" fill="#17171c"/>
+<circle cx="145" cy="90" r="2.6" fill="#141414" stroke="none"/><circle cx="167" cy="90" r="2.6" fill="#141414" stroke="none"/>
+<path d="M139 80q6-4 12 0M161 80q6-4 12 0" fill="none" stroke-width="3"/>
+<path d="M157 92q4 7 0 11" fill="none" stroke="#c98a5e" stroke-width="2.6"/>
+<path d="M146 110q10 8 21 0" fill="none" stroke="#8a4b2a" stroke-width="3.2"/>
 </g>
-<!-- 中：针织衫看手机 -->
-<g class="bob2">
-<path d="M282 258l-5 132h23l10-112 11 112h23l-7-132z" fill="#1f5c46"/>
-<path d="M269 390h36q10 0 10 8t-12 8h-34z" fill="#f5f1e8"/><path d="M269 402h46" stroke="#c9c2b2" stroke-width="4"/>
-<path d="M315 390h36q10 0 10 8t-12 8h-34z" fill="#f5f1e8"/><path d="M315 402h46" stroke="#c9c2b2" stroke-width="4"/>
-<path d="M272 146q38-14 76 0l7 118q-45 10-90 0z" fill="#efe3cf"/>
-<path d="M272 196h83M270 222h87M268 248h89" stroke="#ddcdb0" stroke-width="4"/>
-<path d="M294 140q16 10 32 0l-3 14q-13 7-26 0z" fill="#e2d2b6"/>
-<path d="M278 158q-18 34-6 62" stroke="#efe3cf" stroke-width="18" fill="none" stroke-linecap="round"/>
-<path d="M344 158q18 30 8 58" stroke="#efe3cf" stroke-width="18" fill="none" stroke-linecap="round"/>
-<rect x="296" y="196" width="30" height="54" rx="6" fill="#22304a" transform="rotate(-6 311 223)"/>
-<rect x="301" y="203" width="20" height="36" rx="3" fill="#bcd3e8" transform="rotate(-6 311 223)"/>
-<circle cx="292" cy="232" r="9" fill="#f0c39c"/><circle cx="330" cy="228" r="9" fill="#f0c39c"/>
-<rect x="302" y="118" width="15" height="24" rx="6" fill="#f0c39c"/>
-<ellipse cx="310" cy="94" rx="24" ry="28" fill="#f4c9a4"/>
-<circle cx="310" cy="58" r="13" fill="#3a2a24"/>
-<path d="M285 92q-2-28 25-30 27 2 25 30-7-17-25-18-18 1-25 18z" fill="#3a2a24"/>
-<circle cx="301" cy="96" r="2.1" fill="#2b2622"/><circle cx="319" cy="96" r="2.1" fill="#2b2622"/>
-<path d="M296 87q5-3 10 0M314 87q5-3 10 0" stroke="#2b2622" stroke-width="2.3" fill="none" stroke-linecap="round"/>
-<path d="M311 98q3 6 0 9" stroke="#c98a5e" stroke-width="2.1" fill="none" stroke-linecap="round"/>
-<path d="M304 112q7 4 14 0" stroke="#8a5a3b" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-</g>
-<!-- 右：砖红衬衫举手 -->
-<g class="bob3">
-<path d="M432 254l-5 136h24l10-116 12 116h24l-8-136z" fill="#ece2cf"/>
-<path d="M419 390h38q10 0 10 8t-12 8h-36z" fill="#f5f1e8"/><path d="M419 402h48" stroke="#c9c2b2" stroke-width="4"/>
-<path d="M467 390h38q10 0 10 8t-12 8h-36z" fill="#f5f1e8"/><path d="M467 402h48" stroke="#c9c2b2" stroke-width="4"/>
-<path d="M424 140q36-14 72 0l8 120q-44 10-88 0z" fill="#b3402f"/>
-<path d="M460 134v124" stroke="#93301f" stroke-width="4"/>
-<g fill="#f3ead9"><circle cx="460" cy="168" r="3"/><circle cx="460" cy="192" r="3"/><circle cx="460" cy="216" r="3"/><circle cx="460" cy="240" r="3"/></g>
-<path d="M446 132l14 18 14-18" fill="none" stroke="#93301f" stroke-width="5"/>
-<path d="M428 152q-26-30-28-72" stroke="#b3402f" stroke-width="19" fill="none" stroke-linecap="round"/>
-<circle cx="399" cy="68" r="11" fill="#dfa276"/>
-<path d="M390 56l-4-12M399 54l0-14M408 56l5-12" stroke="#dfa276" stroke-width="6" stroke-linecap="round"/>
-<path d="M492 152q20 38 8 78" stroke="#b3402f" stroke-width="19" fill="none" stroke-linecap="round"/>
-<circle cx="499" cy="238" r="10" fill="#dfa276"/>
-<rect x="452" y="114" width="16" height="24" rx="6" fill="#dfa276"/>
-<ellipse cx="460" cy="90" rx="25" ry="29" fill="#e8b08a"/>
-<path d="M434 86q-1-30 26-32 27 2 26 30-9-16-26-17-17 1-26 19z" fill="#241f1c"/>
-<circle cx="451" cy="92" r="2.2" fill="#2b2622"/><circle cx="470" cy="92" r="2.2" fill="#2b2622"/>
-<path d="M446 83q5-3 10 0M465 83q5-3 10 0" stroke="#2b2622" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-<path d="M461 94q3 6 0 9" stroke="#c98a5e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-<path d="M452 108q9 6 18 0" stroke="#8a5a3b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<!-- 右：粉卫衣拿手机 -->
+<g class="bob2" stroke="#141414" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+<path d="M372 118q34 26 30 96l-22 4q-2-58-20-84z" fill="#17171c"/>
+<path d="M300 266l-8 136h34l12-108 14 108h34l-10-136z" fill="#f3ead8"/>
+<path d="M304 324h27v32h-27zM350 324h27v32h-27z" fill="#e9dcC4"/>
+<path d="M282 402h52q12 0 12 10t-14 10h-50z" fill="#fff"/><path d="M282 414h64" fill="none" stroke-width="4"/>
+<path d="M342 402h52q12 0 12 10t-14 10h-50z" fill="#fff"/><path d="M342 414h64" fill="none" stroke-width="4"/>
+<path d="M290 154q48-18 96 0l10 120q-58 12-116 0z" fill="#ff7d9c"/>
+<path d="M314 142q24 14 48 0l-4 20q-20 10-40 0z" fill="#f25c84"/>
+<path d="M330 164v22M348 164v22" fill="none" stroke="#fff" stroke-width="5"/>
+<path d="M312 238h52l-6 34h-40z" fill="#f25c84"/>
+<path d="M294 168q-28-22-30-62" fill="none" stroke="#ff7d9c" stroke-width="24"/>
+<rect x="238" y="52" width="34" height="60" rx="8" fill="#1c1c22" transform="rotate(-10 255 82)"/>
+<rect x="244" y="60" width="22" height="40" rx="4" fill="#bcd7ff" stroke="none" transform="rotate(-10 255 82)"/>
+<circle cx="266" cy="112" r="11" fill="#f6c79b"/>
+<path d="M384 168q26 36 16 78" fill="none" stroke="#ff7d9c" stroke-width="24"/>
+<path d="M392 196l34 66" fill="none" stroke-width="6"/>
+<rect x="398" y="252" width="52" height="44" rx="10" fill="#1c1c22"/>
+<circle cx="404" cy="250" r="11" fill="#f6c79b"/>
+<rect x="328" y="120" width="20" height="28" rx="7" fill="#f6c79b"/>
+<ellipse cx="338" cy="92" rx="29" ry="33" fill="#f9d0aa"/>
+<path d="M308 96q-6-42 30-46 34 3 31 42-4-24-20-30-24-8-41 34z" fill="#17171c"/>
+<circle cx="327" cy="94" r="2.6" fill="#141414" stroke="none"/><circle cx="349" cy="94" r="2.6" fill="#141414" stroke="none"/>
+<path d="M321 84q6-4 12 0M343 84q6-4 12 0" fill="none" stroke-width="3"/>
+<path d="M339 96q4 7 0 11" fill="none" stroke="#c98a5e" stroke-width="2.6"/>
+<path d="M328 114q10 8 21 0" fill="none" stroke="#b04a5a" stroke-width="3.2"/>
 </g>
 </svg></div></div>
   <div class="tabs dates" id="dates" aria-label="按日期查看往期限免"></div>
