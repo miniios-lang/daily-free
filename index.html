@@ -1546,6 +1546,14 @@ body{background-color:var(--color-bg)!important;color:var(--color-text)}
 /* 空状态去内层边框，只留外层卡片 */
 .empty .c-m-empty{background:transparent!important;box-shadow:none!important;border:none!important;width:auto!important;height:auto!important}
 .empty{padding:36px 20px!important}
+
+/* 主推卡 3D 倾斜 */
+.feature.tilt-feature{position:relative;transform-style:preserve-3d;will-change:transform;touch-action:pan-y}
+.feature .tilt-gloss{position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:inherit;mix-blend-mode:screen;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,calc(.06 + var(--tc-m,0)*.18)) 47%,transparent 64%) calc(50% - var(--tc-px,0)*38%) calc(50% - var(--tc-py,0)*38%)/220% 220% no-repeat}
+.feature .tilt-gloss::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at calc(50% + var(--tc-px,0)*48%) calc(50% + var(--tc-py,0)*48%),rgba(255,255,255,calc(var(--tc-m,0)*.25)),transparent 55%)}
+.feature #featIcon{transform:translateZ(30px)}
+.feature .price-tag{transform:translateZ(46px)}
+.feature .sticker{transform:translateZ(22px)}
 </style>
 </head>
 <body>
@@ -2355,6 +2363,43 @@ fetch('data.json?t=' + Date.now(), {cache:'no-cache'}).then(r => r.ok ? r.json()
   }
   addBtn();
   new MutationObserver(addBtn).observe(document.getElementById('dates'),{childList:true});
+})();
+
+</script>
+<script>
+/* 主推卡 3D 倾斜（改写自 Motion Primitives Tilt，MIT） */
+(function(){
+  var el=document.querySelector('.feature'); if(!el)return;
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  el.classList.add('tilt-feature');
+  var gloss=document.createElement('i'); gloss.className='tilt-gloss'; gloss.setAttribute('aria-hidden','true');
+  el.appendChild(gloss);
+  var S={x:0,y:0,s:1},V={x:0,y:0,s:0},T={x:0,y:0,s:1},raf=0,last=0;
+  function paint(){
+    el.style.transform='perspective(900px) rotateX('+(-S.y*10).toFixed(2)+'deg) rotateY('+(S.x*13).toFixed(2)+'deg) scale('+S.s.toFixed(4)+')';
+    el.style.setProperty('--tc-px',S.x.toFixed(3));
+    el.style.setProperty('--tc-py',S.y.toFixed(3));
+    el.style.setProperty('--tc-m',Math.min(1,Math.hypot(S.x,S.y)).toFixed(3));
+  }
+  function tick(t){
+    var dt=Math.min(0.032,(t-(last||t))/1000)||0.016; last=t; var moving=false;
+    ['x','y','s'].forEach(function(k){
+      var K=k==='s'?420:170,C=k==='s'?22:17;
+      for(var i=0,m=Math.ceil(dt/0.002),h=dt/m;i<m;i++){V[k]+=(-K*(S[k]-T[k])-C*V[k])*h;S[k]+=V[k]*h;}
+      if(Math.abs(S[k]-T[k])>0.0008||Math.abs(V[k])>0.004)moving=true;else{S[k]=T[k];V[k]=0;}
+    });
+    paint(); raf=moving?requestAnimationFrame(tick):0; if(!raf)last=0;
+  }
+  function kick(){ if(reduced){Object.assign(S,T);paint();} else if(!raf)raf=requestAnimationFrame(tick); }
+  function aim(x,y){T.x=Math.max(-1,Math.min(1,x));T.y=Math.max(-1,Math.min(1,y));kick();}
+  function fromEvent(e){var r=el.getBoundingClientRect();aim((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1);}
+  el.addEventListener('pointermove',fromEvent);
+  el.addEventListener('pointerdown',function(e){T.s=0.99;fromEvent(e);});
+  function up(){T.s=1;kick();}
+  el.addEventListener('pointerup',up);
+  el.addEventListener('pointercancel',function(){up();aim(0,0);});
+  el.addEventListener('pointerleave',function(){T.s=1;aim(0,0);});
+  paint();
 })();
 
 </script>
