@@ -125,7 +125,7 @@ footer .slogan{font-family:var(--font-serif);font-size:18px;color:var(--ink);fon
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .fade{animation:fade .5s ease both}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+details.fold>summary{list-style:none;cursor:pointer}details.fold>summary::-webkit-details-marker{display:none}details.fold .fold-hint{display:block;text-align:center;font-size:12px;color:var(--muted,#888);padding:2px 0 10px}details.fold[open] .fold-hint{display:none}</style>
 </head>
 <body>
 <header class="masthead">
@@ -187,8 +187,10 @@ function render(){var app=document.getElementById('app');var ds=days();var lates
  var any=false;
  ds.forEach(function(d){var list=sortedApps(items.filter(function(i){return i.date===d.date&&match(i.app)}));
   if(!list.length)return;any=true;var dd=new Date(d.date+'T00:00:00');
-  html+='<div class="day-head"><h2>'+(d.date===latest.date?'今日刊':'往期')+' · '+esc(d.date.slice(5).replace('-','月'))+'日</h2><span>'+(isNaN(dd)?'':week[dd.getDay()])+' · '+list.length+' 条</span></div>'
-   +list.map(function(i){return storyHtml(i,items.indexOf(i))}).join('')});
+  var head='<div class="day-head"><h2>'+(d.date===latest.date?'今日刊':'往期')+' · '+esc(d.date.slice(5).replace('-','月'))+'日</h2><span>'+(isNaN(dd)?'':week[dd.getDay()])+' · '+list.length+' 条</span></div>';
+  var body=list.map(function(i){return storyHtml(i,items.indexOf(i))}).join('');
+  if(d.date===latest.date){html+=head+body}
+  else{html+='<details class="fold"'+((query||board!=='all')?' open':'')+'><summary>'+head+'<span class="fold-hint">展开 ›</span></summary>'+body+'</details>'}});
  if(!any)html+='<div class="empty">本频道今日暂无，明天再来看看。<br><button class="btn ghost" style="margin-top:16px" data-board="all">看全部</button></div>';
  if(codes.length&&board==='all'&&!query){html+='<div class="day-head"><h2>兑换码专栏</h2><span>'+codes.length+' 张票券 · 点码复制</span></div><div class="tickets">'
   +codes.map(function(i){var a=i.app;return '<div class="ticket"><div class="ticket-main"><b>'+esc(a.name)+'</b><span>'+esc(a.deal||a.type||'兑换码')+' · '+esc(i.date)+'</span><div class="tags">'+tagsHtml(a)+'</div></div><div class="ticket-stub"><span class="code">'+esc(a.redeemCode)+'</span><button class="copy-btn" data-code="'+esc(a.redeemCode)+'">复制</button>'
