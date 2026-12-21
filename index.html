@@ -218,7 +218,7 @@ function render(){computeRepeats();var app=document.getElementById('app');var ds
  if(!any)html+='<div class="empty">本频道今日暂无，明天再来看看。<br><button class="btn ghost" style="margin-top:16px" data-board="all">看全部</button></div>';
  var c=DATA.contact||{};
  html+='<footer><div class="slogan">限免不等人，看到就先领</div><div>价格与名额以打开页面为准 · 往期点上方「往期日期」查看</div><div style="margin-top:10px">'
- +(c.wechatOfficialUrl?'<a href="'+esc(c.wechatOfficialUrl)+'" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700">公众号 MiniiOS</a>':'')
+ +'<img src="wechat.jpg" alt="微信搜一搜 MiniiOS" style="display:block;width:min(420px,100%);margin:0 auto;border-radius:12px">'
  +(c.groupUrl?'　·　<a href="'+esc(c.groupUrl)+'" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700">加入交流群</a>':'')
  +'</div></footer>';
  app.innerHTML=html;bindList();
@@ -253,7 +253,7 @@ function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={a
  document.getElementById('drawer').innerHTML='<h2>版面目录 <small style="font-size:12px;color:var(--muted)">累计</small></h2>'
  +BOARDS.map(function(b){return '<button class="row" data-board="'+b[0]+'"><span>'+b[1]+'</span><span class="mono">'+counts[b[0]]+'</span></button>'}).join('')
  +'<h2>关注我们</h2>'
- +(c.wechatOfficialUrl?'<a class="row" href="'+esc(c.wechatOfficialUrl)+'" target="_blank" rel="noopener"><span>公众号 '+(esc(c.wechatOfficial||'MiniiOS'))+'</span><span>›</span></a>':'')
+ +'<img src="wechat.jpg" alt="微信搜一搜 MiniiOS" style="display:block;width:100%;border-radius:10px;margin:8px 0">'
  +(c.groupUrl?'<a class="row" href="'+esc(c.groupUrl)+'" target="_blank" rel="noopener"><span>交流群</span><span>›</span></a>':'')
  +'<h2>名词解释</h2>'
  +[['内购限免','应用免费下载，里面的付费项目（会员、解锁功能等）限时免费，按详情页说明在应用内领取。'],['本体限免','应用本身原价收费，限时免费下载，下载后永久拥有。'],['TestFlight','苹果官方内测平台，点链接加入后用 TestFlight 应用安装测试版，名额有限、可能已满，以打开页面为准。']].map(function(g){return '<div class="gloss"><b>'+g[0]+'</b>　'+g[1]+'</div>'}).join('');
