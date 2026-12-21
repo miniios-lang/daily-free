@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>福利推荐 · 每天瞄一眼，捡点免费的</title>
-<meta name="description" content="福利推荐 · iOS / Android / 游戏限免与 TestFlight 内测，每天更新，点开就能领 · 公众号 MiniiOS">
-<meta property="og:title" content="福利推荐">
+<title>每日限免 · 每天瞄一眼，捡点免费的</title>
+<meta name="description" content="每日限免 · iOS / Android / 游戏限免与 TestFlight 内测，每天更新，点开就能领 · 公众号 MiniiOS">
+<meta property="og:title" content="每日限免">
 <meta property="og:description" content="每天瞄一眼 · 捡点免费的">
 <meta property="og:type" content="website">
 <style>
@@ -125,11 +125,11 @@ footer .slogan{font-family:var(--font-serif);font-size:18px;color:var(--ink);fon
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .fade{animation:fade .5s ease both}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-details.fold>summary{list-style:none;cursor:pointer}details.fold>summary::-webkit-details-marker{display:none}details.fold .fold-hint{display:block;text-align:center;font-size:12px;color:var(--muted,#888);padding:2px 0 10px}details.fold[open] .fold-hint{display:none}</style>
+</style>
 </head>
 <body>
 <header class="masthead">
-  <div class="brand"><div class="seal">福利</div><div><div class="brand-name">福利推荐</div><div class="brand-sub">WELFARE PICKS · 公众号 MiniiOS</div></div></div>
+  <div class="brand"><div class="seal">限免</div><div><div class="brand-name">每日限免</div><div class="brand-sub">DAILY FREE PICKS · 公众号 MiniiOS</div></div></div>
   <button class="nav-btn" id="drawerBtn" aria-label="版面目录">☰</button>
 </header>
 <main class="page" id="app"><div class="empty">正在排版今日刊…</div></main>
@@ -140,7 +140,7 @@ details.fold>summary{list-style:none;cursor:pointer}details.fold>summary::-webki
 <div class="toast" id="toast"></div>
 <script>
 var DATA=null, board='all', query='';
-var BOARDS=[['all','全部'],['ios','iOS限免'],['android','Android'],['game','游戏'],['testflight','TestFlight'],['github','GitHub'],['web','网页']];
+var BOARDS=[['all','全部'],['ios','iOS限免'],['android','Android'],['game','游戏'],['testflight','TestFlight'],['github','GitHub'],['web','福利推荐']];
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function days(){return (DATA.days||[]).slice().sort(function(a,b){return b.date<a.date?-1:1})}
@@ -187,15 +187,13 @@ function render(){var app=document.getElementById('app');var ds=days();var lates
  var any=false;
  ds.forEach(function(d){var list=sortedApps(items.filter(function(i){return i.date===d.date&&match(i.app)}));
   if(!list.length)return;any=true;var dd=new Date(d.date+'T00:00:00');
-  var head='<div class="day-head"><h2>'+(d.date===latest.date?'今日刊':'往期')+' · '+esc(d.date.slice(5).replace('-','月'))+'日</h2><span>'+(isNaN(dd)?'':week[dd.getDay()])+' · '+list.length+' 条</span></div>';
-  var body=list.map(function(i){return storyHtml(i,items.indexOf(i))}).join('');
-  if(d.date===latest.date){html+=head+body}
-  else{html+='<details class="fold"'+((query||board!=='all')?' open':'')+'><summary>'+head+'<span class="fold-hint">展开 ›</span></summary>'+body+'</details>'}});
+  html+='<div class="day-head"><h2>'+(d.date===latest.date?'今日刊':'往期')+' · '+esc(d.date.slice(5).replace('-','月'))+'日</h2><span>'+(isNaN(dd)?'':week[dd.getDay()])+' · '+list.length+' 条</span></div>'
+   +list.map(function(i){return storyHtml(i,items.indexOf(i))}).join('')});
  if(!any)html+='<div class="empty">本频道今日暂无，明天再来看看。<br><button class="btn ghost" style="margin-top:16px" data-board="all">看全部</button></div>';
  if(codes.length&&board==='all'&&!query){html+='<div class="day-head"><h2>兑换码专栏</h2><span>'+codes.length+' 张票券 · 点码复制</span></div><div class="tickets">'
   +codes.map(function(i){var a=i.app;return '<div class="ticket"><div class="ticket-main"><b>'+esc(a.name)+'</b><span>'+esc(a.deal||a.type||'兑换码')+' · '+esc(i.date)+'</span><div class="tags">'+tagsHtml(a)+'</div></div><div class="ticket-stub"><span class="code">'+esc(a.redeemCode)+'</span><button class="copy-btn" data-code="'+esc(a.redeemCode)+'">复制</button>'
    +(a.claimUrl?'<a href="'+esc(a.claimUrl)+'" target="_blank" rel="noopener" style="font-size:12px;color:var(--primary);font-weight:700">立即领 ›</a>':'')+'</div></div>'}).join('')+'</div>'}
- html+='<footer><div class="slogan">每天瞄一眼 · 捡点免费的</div><div>福利推荐 · iOS / Android / 游戏限免与 TestFlight 内测，每天更新，点开就能领 · 公众号 MiniiOS</div></footer>';
+ html+='<footer><div class="slogan">每天瞄一眼 · 捡点免费的</div><div>每日限免 · iOS / Android / 游戏限免与 TestFlight 内测，每天更新，点开就能领 · 公众号 MiniiOS</div></footer>';
  app.innerHTML=html;bindList();
  var q=document.getElementById('q');q.addEventListener('input',function(){query=q.value.trim();var pos=q.selectionStart;render();var nq=document.getElementById('q');nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}})}
 function bindList(){document.querySelectorAll('[data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');render();window.scrollTo({top:0,behavior:'smooth'})}});
@@ -208,7 +206,7 @@ function copyCode(code,btn){function done(){toast('兑换码 '+code+' 已复制'
 function openDetail(item){if(!item)return;var a=item.app;var d=document.getElementById('detail');var cta=document.getElementById('detailCta');
  var facts=[['价格',a.price||'免费'],['类型',a.type||'—'],['来源',a.source||'—'],['截止',a.freeUntil||'—'],['刊期',item.date]];
  if(a.rating)facts.push(['评分',a.rating]);if(a.size)facts.push(['大小',a.size]);
- d.innerHTML='<div class="detail-bar"><button class="nav-btn" id="backBtn" aria-label="返回">←</button><b>福利推荐 · 详情</b></div><div class="detail-in">'
+ d.innerHTML='<div class="detail-bar"><button class="nav-btn" id="backBtn" aria-label="返回">←</button><b>每日限免 · 详情</b></div><div class="detail-in">'
   +'<span class="kicker">'+esc((BOARDS.filter(function(b){return b[0]===a.platform})[0]||['','限免'])[1])+'</span><h1>'+esc(a.name)+'</h1>'
   +(a.subtitle?'<p class="hero-deck">'+esc(a.subtitle)+'</p>':'')
   +'<div class="tags">'+tagsHtml(a)+'</div>'
