@@ -1,7 +1,7 @@
 {
   "title": "每日限免",
   "date": "2026-12-21",
-  "updatedAt": "2026-12-21 17:47",
+  "updatedAt": "2026-12-21 17:53",
   "boards": [
     {
       "id": "ios",
@@ -75,7 +75,7 @@
   "days": [
     {
       "date": "2026-12-21",
-      "updatedAt": "2026-12-21 17:03",
+      "updatedAt": "2026-12-21 17:53",
       "apps": [
         {
           "platform": "ios",
@@ -1407,6 +1407,29 @@
           "screenshots": [
             "https://cdn.nodeimage.com/i/BsJE6VcN4nxgnlKhEGAacHtaDEYCaJQf.webp"
           ]
+        },
+        {
+          "platform": "github",
+          "source": "GitHub",
+          "name": "聚合助手 JuheAssistant",
+          "icon": "https://raw.githubusercontent.com/iosjs520/JuheAssistant/main/docs/logo.png",
+          "category": "iOS 工具",
+          "developer": "iosjs520",
+          "type": "开源推荐",
+          "deal": "GPL-3.0 开源",
+          "iapName": "",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "开源免费",
+          "freeUntil": "",
+          "rating": "★ 16",
+          "iapCount": 0,
+          "languages": 0,
+          "size": "",
+          "description": "免越狱 iPhone 系统工具（hotd0g 沙盒逃逸）：状态栏、图标角标、铃声、微信液态玻璃、应用容器管理，iOS 17.0+ 自签名可用。",
+          "claimUrl": "https://github.com/iosjs520/JuheAssistant",
+          "redeemCode": "",
+          "sample": false
         }
       ]
     },
@@ -3648,6 +3671,29 @@
       "screenshots": [
         "https://cdn.nodeimage.com/i/BsJE6VcN4nxgnlKhEGAacHtaDEYCaJQf.webp"
       ]
+    },
+    {
+      "platform": "github",
+      "source": "GitHub",
+      "name": "聚合助手 JuheAssistant",
+      "icon": "https://raw.githubusercontent.com/iosjs520/JuheAssistant/main/docs/logo.png",
+      "category": "iOS 工具",
+      "developer": "iosjs520",
+      "type": "开源推荐",
+      "deal": "GPL-3.0 开源",
+      "iapName": "",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "开源免费",
+      "freeUntil": "",
+      "rating": "★ 16",
+      "iapCount": 0,
+      "languages": 0,
+      "size": "",
+      "description": "免越狱 iPhone 系统工具（hotd0g 沙盒逃逸）：状态栏、图标角标、铃声、微信液态玻璃、应用容器管理，iOS 17.0+ 自签名可用。",
+      "claimUrl": "https://github.com/iosjs520/JuheAssistant",
+      "redeemCode": "",
+      "sample": false
     }
   ],
   "contact": {
