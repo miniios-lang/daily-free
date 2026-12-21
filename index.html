@@ -180,6 +180,7 @@ function tagsHtml(a,item){var t=[];var st=status(a);
  return t.join('')}
 function claimLabel(a){if(a.platform==='testflight')return'去加入';if(a.platform==='github')return'去看看';if(a.platform==='web')return'官网下载';return'去领取'}
 function match(a){if(board!=='all'&&a.platform!==board)return false;if(!query)return true;var q=query.toLowerCase();return (a.name+' '+(a.description||'')+' '+(a.category||'')+' '+(a.type||'')).toLowerCase().indexOf(q)>-1}
+function ratingOf(a){var m=/^([0-9.]+)（([0-9]+)）/.exec(a.rating||'');return m?[parseFloat(m[1]),parseInt(m[2],10)]:[0,0]}
 function sortedApps(list){return list.slice().sort(function(x,y){var sx=status(x.app),sy=status(y.app);var w={tonight:0,'':1,ended:2};return w[sx]-w[sy]})}
 function storyHtml(item,idx){var a=item.app;
  return '<article class="story fade'+(status(a)==='ended'?' ended':'')+'" data-idx="'+idx+'">'
@@ -193,7 +194,7 @@ function storyHtml(item,idx){var a=item.app;
 function fmtUpdated(t){if(!t)return'';var d=new Date(String(t).replace(' ','T'));if(isNaN(d))return'更新于 '+t;var now=new Date();var hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');if(d.toDateString()===now.toDateString())return'今日 '+hm+' 更新';return (d.getMonth()+1)+'月'+d.getDate()+'日 '+hm+' 更新'}
 function render(){computeRepeats();var app=document.getElementById('app');var ds=days();var latest=ds[0]||{date:'',apps:[]};
  var items=allApps();var dayItems=items.filter(function(i){return i.date===(selDate||latest.date)});var counts={all:dayItems.length};BOARDS.slice(1).forEach(function(b){counts[b[0]]=dayItems.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
- var heroItem=sortedApps(items.filter(function(i){return i.date===latest.date}))[0]||sortedApps(items)[0];
+ var heroItem=items.filter(function(i){return i.date===latest.date}).slice().sort(function(x,y){var rx=ratingOf(x.app),ry=ratingOf(y.app);return ry[0]-rx[0]||ry[1]-rx[1]})[0]||sortedApps(items)[0];
  var codes=items.filter(function(i){return i.app.redeemCode});
  var week=['周日','周一','周二','周三','周四','周五','周六'];
  var ld=new Date(latest.date+'T00:00:00');
