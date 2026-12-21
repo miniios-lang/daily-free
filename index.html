@@ -1542,6 +1542,10 @@ body{background-color:var(--color-bg)!important;color:var(--color-text)}
 
 /* 日期行只露今日，其他日期进滚轮 */
 #dates button[data-date]:not(:first-of-type){display:none!important}
+
+/* 空状态去内层边框，只留外层卡片 */
+.empty .c-m-empty{background:transparent!important;box-shadow:none!important;border:none!important;width:auto!important;height:auto!important}
+.empty{padding:36px 20px!important}
 </style>
 </head>
 <body>
@@ -1613,7 +1617,7 @@ body{background-color:var(--color-bg)!important;color:var(--color-text)}
   <p><b>兑换链接</b>：点开跳转 App Store 兑换页直接领取，多为先到先得，领完链接就失效。</p>
   <p><b>区服</b>：卡片标注国区/美区，国区账号只能下国区有的应用；只有美区的需要美区账号。限免有时效性，最终价格以 App Store 为准。</p></details>
   <div class="toolbar">
-    <div class="search-row"><label class="c-search-expand searchwrap"><span class="se-bg"></span><svg class="se-ico" class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="search" class="se-in" type="search" placeholder="搜索应用、游戏、项目…" autocomplete="off"></label></div>
+    <div class="search-row"><label class="c-search-expand searchwrap"><span class="se-bg"></span><svg class="se-ico" class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg><input id="search" class="se-in" type="search" placeholder="搜索应用、游戏、项目…" autocomplete="off"></label><button id="clearSearch" type="button" aria-label="清空搜索">✕</button><button id="searchBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>搜索</button><span class="search-hint">点一下展开搜索</span></div>
     <div class="tabs chips" id="tabs"></div>
     <div class="filters" id="filters"></div>
   </div>
@@ -1963,7 +1967,7 @@ function render(){
   renderTabs();
   requestAnimationFrame(moveAllPills);
   const q = $('search').value.trim().toLowerCase();
-  
+  $('clearSearch').classList.toggle('show', !!q);
   const rank = a => { const l = daysLeft(a.freeUntil); return l !== null && l < 0 ? 2 : (l === 0 ? 0 : 1); };
   document.body.dataset.activeBoard = activeBoard;
   const apps = dayApps.filter(app => matches(app, q)).slice().sort((a,b) => rank(a) - rank(b));
@@ -1983,8 +1987,8 @@ function render(){
   });
 }
 $('search').addEventListener('input', () => { if($('search').value.trim()){ navState = ''; } render(); });
-
-
+$('searchBtn').onclick = () => { render(); $('search').blur(); revealGrid(); };
+$('clearSearch').onclick = () => { $('search').value = ''; render(); $('search').focus(); };
 $('grid').innerHTML = '<div class="card skel"><div class="bar" style="width:55%"></div><div class="bar" style="width:85%"></div><div class="bar" style="width:70%"></div></div>'.repeat(4);
 const toolbarEl = document.querySelector('.toolbar');
 addEventListener('scroll', () => {
