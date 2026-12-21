@@ -201,7 +201,7 @@ function render(){computeRepeats();var app=document.getElementById('app');var ds
  html+='<section class="brief"><div class="sec-head"><h2>今日速览</h2><span class="sec-more">今日共 '+todayItems.length+' 条</span></div><div class="brief-grid">'
   +BOARDS.slice(1).filter(function(b){return tc[b[0]]>0}).map(function(b){return '<div class="brief-cell" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>'}).join('')
   +'</div></section>';
- html+='<div class="toolbar"><nav class="channels">'+BOARDS.map(function(b){return '<button class="ch'+(board===b[0]?' on':'')+'" data-board="'+b[0]+'">'+b[1]+'<small>'+counts[b[0]]+'</small></button>'}).join('')+'</nav>'
+ html+='<div class="toolbar"><nav class="channels">'+BOARDS.filter(function(b){return b[0]==='all'||counts[b[0]]>0||board===b[0]}).map(function(b){return '<button class="ch'+(board===b[0]?' on':'')+'" data-board="'+b[0]+'">'+b[1]+'<small>'+counts[b[0]]+'</small></button>'}).join('')+'</nav>'
   +'<label class="search"><input id="q" type="search" placeholder="搜索应用、分类…" value="'+esc(query)+'"></label></div>';
  var any=false;
  var showDs=query?ds:ds.filter(function(d){return d.date===(selDate||latest.date)});
