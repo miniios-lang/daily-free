@@ -155,7 +155,11 @@ function days(){return (DATA.days||[]).slice().sort(function(a,b){return b.date<
 function allApps(){var out=[];days().forEach(function(d){(d.apps||[]).forEach(function(a){out.push({date:d.date,app:a})})});return out}
 function status(a){if(!a.freeUntil)return'';var t=todayStr();if(a.freeUntil<t)return'ended';if(a.freeUntil===t)return'tonight';return''}
 function priceHtml(a){if(a.platform==='testflight')return'内测';var p=a.price||'免费';var orig=a.iapPrice||a.originalPrice||a.priceCN||'';return esc(p)+(orig&&orig!==p?'<s>'+esc(orig)+'</s>':'')}
-function tagsHtml(a){var t=[];var st=status(a);
+var repeatKeys={};
+function appKey(a){return (a.claimUrl||a.name||'').toLowerCase()}
+function computeRepeats(){repeatKeys={};var seen={};days().slice().reverse().forEach(function(d){(d.apps||[]).forEach(function(a){var k=appKey(a);if(seen[k]&&seen[k]!==d.date)repeatKeys[k+'|'+d.date]=seen[k];else if(!seen[k])seen[k]=d.date})})}
+function tagsHtml(a,item){var t=[];var st=status(a);
+ if(item&&repeatKeys[appKey(a)+'|'+item.date])t.push('<span class="tag hot">再次限免</span>');
  if(st==='tonight')t.push('<span class="tag hot">今晚截止</span>');
  if(st==='ended')t.push('<span class="tag">已结束</span>');
  if(a.type)t.push('<span class="tag amber">'+esc(a.type)+'</span>');
@@ -172,11 +176,11 @@ function storyHtml(item,idx){var a=item.app;
  +(a.icon?'<img class="icon" src="'+esc(a.icon)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':'<div class="icon" style="width:64px;height:64px;border-radius:14px;background:var(--surface-2);flex:0 0 auto"></div>')
  +'<div class="story-body"><h3 class="story-title">'+esc(a.name)+'</h3>'
  +'<p class="story-deck">点开卡片，查看详情、截图与领取方式 ›</p>'
- +'<div class="tags">'+tagsHtml(a)+'</div></div>'
+ +'<div class="tags">'+tagsHtml(a,item)+'</div></div>'
  +'<div class="story-side"><div class="price">'+priceHtml(a)+'</div>'
  +(a.claimUrl?'<a class="btn" href="'+esc(a.claimUrl)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+claimLabel(a)+' ›</a>':'')
  +'</div></article>'}
-function render(){var app=document.getElementById('app');var ds=days();var latest=ds[0]||{date:'',apps:[]};
+function render(){computeRepeats();var app=document.getElementById('app');var ds=days();var latest=ds[0]||{date:'',apps:[]};
  var items=allApps();var dayItems=items.filter(function(i){return i.date===(selDate||latest.date)});var counts={all:dayItems.length};BOARDS.slice(1).forEach(function(b){counts[b[0]]=dayItems.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
  var heroItem=sortedApps(items.filter(function(i){return i.date===latest.date}))[0]||sortedApps(items)[0];
  var codes=items.filter(function(i){return i.app.redeemCode});
@@ -185,7 +189,7 @@ function render(){var app=document.getElementById('app');var ds=days();var lates
  var html='<div class="edition"><span>今日刊 <b>'+esc(latest.date)+' '+(isNaN(ld)?'':week[ld.getDay()])+'</b> · 共 '+latest.apps.length+' 条</span><span>更新于 '+esc(DATA.updatedAt||latest.updatedAt||'')+'</span><span>每天瞄一眼 · 捡点免费的</span><button class="wheel-btn" id="wheelBtn" type="button">往期日期 ▾</button></div>';
  if(heroItem&&board==='all'&&!query){var h=heroItem.app;html+='<section class="hero fade" data-idx="'+items.indexOf(heroItem)+'"><span class="kicker">头条 · '+(status(h)==='tonight'?'今晚截止':'今日主推')+'</span><h1>'+esc(h.name)+'</h1><p class="hero-deck">'+esc(h.description||h.deal||'')+'</p><div class="hero-foot">'
   +(h.icon?'<img src="'+esc(h.icon)+'" alt="" onerror="this.remove()">':'')
-  +'<div class="price">'+priceHtml(h)+'</div><div class="tags">'+tagsHtml(h)+'</div>'
+  +'<div class="price">'+priceHtml(h)+'</div><div class="tags">'+tagsHtml(h,heroItem)+'</div>'
   +(h.claimUrl?'<a class="btn" href="'+esc(h.claimUrl)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+claimLabel(h)+' ›</a>':'')+'</div></section>'}
  var todayItems=items.filter(function(i){return i.date===latest.date});
  var tc={};BOARDS.slice(1).forEach(function(b){tc[b[0]]=todayItems.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
@@ -218,7 +222,7 @@ function openDetail(item){if(!item)return;var a=item.app;var d=document.getEleme
  d.innerHTML='<div class="detail-bar"><button class="nav-btn" id="backBtn" aria-label="返回">←</button><b>每日限免 · 详情</b></div><div class="detail-in">'
   +'<span class="kicker">'+esc((BOARDS.filter(function(b){return b[0]===a.platform})[0]||['','限免'])[1])+'</span><h1>'+esc(a.name)+'</h1>'
   +(a.subtitle?'<p class="hero-deck">'+esc(a.subtitle)+'</p>':'')
-  +'<div class="tags">'+tagsHtml(a)+'</div>'
+  +'<div class="tags">'+tagsHtml(a,item)+'</div>'
   +'<div class="fact">'+facts.map(function(f){return '<div><span>'+f[0]+'</span><b>'+esc(f[1])+'</b></div>'}).join('')+'</div>'
   +((a.screenshots&&a.screenshots.length)?'<div class="shots">'+a.screenshots.map(function(s){return '<img src="'+esc(s)+'" alt="" loading="lazy" onerror="this.remove()">'}).join('')+'</div>':'')
   +'<p class="desc">'+esc(a.description||a.deal||'')+'</p>'
