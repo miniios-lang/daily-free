@@ -1511,6 +1511,15 @@ body{background-color:var(--color-bg)!important;color:var(--color-text)}
 @media(max-width:720px){.wrap{padding:24px 16px calc(120px + env(safe-area-inset-bottom,0px))!important}.c-app-fab{right:16px}#viewBtn{right:16px}.source-strip{grid-template-columns:1fr}}
 @media(prefers-color-scheme:dark){html:not([data-theme="light"]){--color-bg:#1D1B3A;--color-surface:#2A2850;--color-text:#FFF7E8;--color-muted:#B8B3D9;--color-line:#FFF7E8;--color-primary:#FF8A5C;--color-primary-soft:#4A2B3A;--color-accent:#5EC8BD;--color-accent-soft:#1F4A4A;--shadow:4px 4px 0 #FFF7E8;--shadow-sm:2px 2px 0 #FFF7E8}}
 @media(prefers-reduced-motion:reduce){.hello,.feature,.daily-card,.note-card,.hello .when,.feature-ill .s1,.today-card{animation:none!important}}
+
+/* 吸顶紧凑条：板块单行横滑，不再换行撑厚面板 */
+.toolbar .tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.toolbar .tabs::-webkit-scrollbar{display:none}
+.toolbar .tabs button{flex:0 0 auto;white-space:nowrap}
+.toolbar.compact{padding:6px 8px!important}
+.toolbar.compact .search-row,.toolbar.compact .filters{display:none!important}
+.toolbar.compact .tabs{padding:2px!important;margin:0!important;gap:8px!important}
+.toolbar.compact #tabs button{min-height:38px!important;padding:6px 13px!important;font-size:14.5px!important}
 </style>
 </head>
 <body>
@@ -1599,19 +1608,7 @@ body{background-color:var(--color-bg)!important;color:var(--color-text)}
               <div class="tags" id="featTags"><span class="tag">游戏</span><span class="tag o">本体限免</span></div>
               <h3 id="featName">今日热门</h3>
             </div>
-            <span class="c-copy-morph" aria-label="复制限免信息">
-              <button class="cm-btn" type="button" aria-label="复制限免信息">
-                <span class="cm-ico" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <rect class="cm-back" x="8" y="4" width="12" height="14" rx="3"/>
-                    <rect class="cm-front" x="4" y="7" width="12" height="14" rx="3"/>
-                    <path class="cm-check" d="M8.5 13.5l2.6 2.6 5-5.4"/>
-                  </svg>
-                </span>
-                <span class="cm-slot" aria-hidden="true"><span class="cm-reel"><span>复制</span><span>已复制</span></span></span>
-              </button>
-              <span class="cm-ring" aria-hidden="true"></span>
-            </span>
+            
           </div>
           <p class="meta" id="featMeta"></p>
           <p class="desc" id="featDesc"></p>
@@ -1969,7 +1966,7 @@ $('clearSearch').onclick = () => { $('search').value = ''; render(); $('search')
 $('grid').innerHTML = '<div class="card skel"><div class="bar" style="width:55%"></div><div class="bar" style="width:85%"></div><div class="bar" style="width:70%"></div></div>'.repeat(4);
 const toolbarEl = document.querySelector('.toolbar');
 addEventListener('scroll', () => {
-  toolbarEl.classList.toggle('compact', scrollY > 320 && document.activeElement !== $('search'));
+  toolbarEl.classList.toggle('compact', scrollY > 160 && document.activeElement !== $('search'));
   $('toTop').classList.toggle('show', scrollY > 900);
 }, {passive:true});
 $('search').addEventListener('focus', () => toolbarEl.classList.remove('compact'));
