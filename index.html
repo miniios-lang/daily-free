@@ -79,13 +79,9 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 .story-side .price{font-size:18px}
 .story-side .btn{padding:7px 14px;font-size:13px;margin-top:8px}
 .ended{opacity:.55}
-/* 兑换码专栏 */
 .tickets{display:grid;gap:12px;padding:6px 0 4px}
 @media(min-width:700px){.tickets{grid-template-columns:1fr 1fr}}
 .ticket{display:flex;background:var(--surface);border:1px solid var(--rule-strong);border-radius:6px;overflow:hidden}
-.ticket-main{flex:1;padding:14px;min-width:0}
-.ticket-main b{font-family:var(--font-serif);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ticket-main span{font-size:12px;color:var(--muted)}
 .ticket-stub{flex:0 0 118px;border-left:2px dashed var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px 6px;background:var(--primary-soft)}
 .code{font-family:var(--font-mono);font-weight:700;letter-spacing:.06em;color:var(--primary-dark);user-select:all;-webkit-user-select:all}
 .copy-btn{background:var(--primary);color:#fff;font-size:12px;font-weight:700;padding:6px 14px;border-radius:999px;white-space:nowrap}
@@ -125,7 +121,7 @@ footer .slogan{font-family:var(--font-serif);font-size:18px;color:var(--ink);fon
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .fade{animation:fade .5s ease both}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
+details.fold>summary{list-style:none;cursor:pointer}details.fold>summary::-webkit-details-marker{display:none}details.fold .fold-hint{display:block;text-align:center;font-size:12px;color:var(--muted,#888);padding:2px 0 10px}details.fold[open] .fold-hint{display:none}</style>
 </head>
 <body>
 <header class="masthead">
@@ -140,7 +136,7 @@ footer .slogan{font-family:var(--font-serif);font-size:18px;color:var(--ink);fon
 <div class="toast" id="toast"></div>
 <script>
 var DATA=null, board='all', query='';
-var BOARDS=[['all','全部'],['ios','iOS限免'],['android','Android'],['game','游戏'],['testflight','TestFlight'],['github','GitHub'],['web','福利推荐']];
+var BOARDS=[['all','全部'],['ios','iOS'],['code','兑换码'],['android','Android'],['game','游戏'],['testflight','TestFlight'],['github','GitHub'],['web','福利推荐']];
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function days(){return (DATA.days||[]).slice().sort(function(a,b){return b.date<a.date?-1:1})}
@@ -157,7 +153,7 @@ function tagsHtml(a){var t=[];var st=status(a);
  if(a.category)t.push('<span class="tag">'+esc(a.category)+'</span>');
  return t.join('')}
 function claimLabel(a){if(a.platform==='testflight')return'去加入';if(a.platform==='github')return'去看看';if(a.platform==='web')return'官网下载';return'去领取'}
-function match(a){if(board!=='all'&&a.platform!==board)return false;if(!query)return true;var q=query.toLowerCase();return (a.name+' '+(a.description||'')+' '+(a.category||'')+' '+(a.type||'')).toLowerCase().indexOf(q)>-1}
+function match(a){if(board==='code'){if(!a.redeemCode)return false}else if(board!=='all'&&a.platform!==board)return false;if(!query)return true;var q=query.toLowerCase();return (a.name+' '+(a.description||'')+' '+(a.category||'')+' '+(a.type||'')).toLowerCase().indexOf(q)>-1}
 function sortedApps(list){return list.slice().sort(function(x,y){var sx=status(x.app),sy=status(y.app);var w={tonight:0,'':1,ended:2};return w[sx]-w[sy]})}
 function storyHtml(item,idx){var a=item.app;
  return '<article class="story fade'+(status(a)==='ended'?' ended':'')+'" data-idx="'+idx+'">'
@@ -166,10 +162,11 @@ function storyHtml(item,idx){var a=item.app;
  +'<p class="story-deck">'+esc(a.deal||a.subtitle||a.description||'')+'</p>'
  +'<div class="tags">'+tagsHtml(a)+'</div></div>'
  +'<div class="story-side"><div class="price">'+priceHtml(a)+'</div>'
+ +(a.redeemCode?'<button class="copy-btn" data-code="'+esc(a.redeemCode)+'">复制兑换码</button>':'')
  +(a.claimUrl?'<a class="btn" href="'+esc(a.claimUrl)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">'+claimLabel(a)+' ›</a>':'')
  +'</div></article>'}
 function render(){var app=document.getElementById('app');var ds=days();var latest=ds[0]||{date:'',apps:[]};
- var items=allApps();var counts={all:items.length};BOARDS.slice(1).forEach(function(b){counts[b[0]]=items.filter(function(i){return i.app.platform===b[0]}).length});
+ var items=allApps();var counts={all:items.length};BOARDS.slice(1).forEach(function(b){counts[b[0]]=items.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
  var heroItem=sortedApps(items.filter(function(i){return i.date===latest.date}))[0]||sortedApps(items)[0];
  var codes=items.filter(function(i){return i.app.redeemCode});
  var week=['周日','周一','周二','周三','周四','周五','周六'];
@@ -187,12 +184,11 @@ function render(){var app=document.getElementById('app');var ds=days();var lates
  var any=false;
  ds.forEach(function(d){var list=sortedApps(items.filter(function(i){return i.date===d.date&&match(i.app)}));
   if(!list.length)return;any=true;var dd=new Date(d.date+'T00:00:00');
-  html+='<div class="day-head"><h2>'+(d.date===latest.date?'今日刊':'往期')+' · '+esc(d.date.slice(5).replace('-','月'))+'日</h2><span>'+(isNaN(dd)?'':week[dd.getDay()])+' · '+list.length+' 条</span></div>'
-   +list.map(function(i){return storyHtml(i,items.indexOf(i))}).join('')});
+  var head='<div class="day-head"><h2>'+(d.date===latest.date?'今日刊':'往期')+' · '+esc(d.date.slice(5).replace('-','月'))+'日</h2><span>'+(isNaN(dd)?'':week[dd.getDay()])+' · '+list.length+' 条</span></div>';
+  var body=list.map(function(i){return storyHtml(i,items.indexOf(i))}).join('');
+  if(d.date===latest.date){html+=head+body}
+  else{html+='<details class="fold"'+((query||board!=='all')?' open':'')+'><summary>'+head+'<span class="fold-hint">展开 ›</span></summary>'+body+'</details>'}});
  if(!any)html+='<div class="empty">本频道今日暂无，明天再来看看。<br><button class="btn ghost" style="margin-top:16px" data-board="all">看全部</button></div>';
- if(codes.length&&board==='all'&&!query){html+='<div class="day-head"><h2>兑换码专栏</h2><span>'+codes.length+' 张票券 · 点码复制</span></div><div class="tickets">'
-  +codes.map(function(i){var a=i.app;return '<div class="ticket"><div class="ticket-main"><b>'+esc(a.name)+'</b><span>'+esc(a.deal||a.type||'兑换码')+' · '+esc(i.date)+'</span><div class="tags">'+tagsHtml(a)+'</div></div><div class="ticket-stub"><span class="code">'+esc(a.redeemCode)+'</span><button class="copy-btn" data-code="'+esc(a.redeemCode)+'">复制</button>'
-   +(a.claimUrl?'<a href="'+esc(a.claimUrl)+'" target="_blank" rel="noopener" style="font-size:12px;color:var(--primary);font-weight:700">立即领 ›</a>':'')+'</div></div>'}).join('')+'</div>'}
  html+='<footer><div class="slogan">每天瞄一眼 · 捡点免费的</div><div>每日限免 · iOS / Android / 游戏限免与 TestFlight 内测，每天更新，点开就能领 · 公众号 MiniiOS</div></footer>';
  app.innerHTML=html;bindList();
  var q=document.getElementById('q');q.addEventListener('input',function(){query=q.value.trim();var pos=q.selectionStart;render();var nq=document.getElementById('q');nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}})}
@@ -212,7 +208,6 @@ function openDetail(item){if(!item)return;var a=item.app;var d=document.getEleme
   +'<div class="tags">'+tagsHtml(a)+'</div>'
   +'<div class="fact">'+facts.map(function(f){return '<div><span>'+f[0]+'</span><b>'+esc(f[1])+'</b></div>'}).join('')+'</div>'
   +((a.screenshots&&a.screenshots.length)?'<div class="shots">'+a.screenshots.map(function(s){return '<img src="'+esc(s)+'" alt="" loading="lazy" onerror="this.remove()">'}).join('')+'</div>':'')
-  +(a.redeemCode?'<div class="tickets"><div class="ticket"><div class="ticket-main"><b>兑换码</b><span>复制后到 App Store 兑换</span></div><div class="ticket-stub"><span class="code">'+esc(a.redeemCode)+'</span><button class="copy-btn" data-code="'+esc(a.redeemCode)+'">复制</button></div></div></div>':'')
   +'<p class="desc">'+esc(a.description||a.deal||'')+'</p>'
   +(a.developer?'<p style="color:var(--muted);margin-top:14px;font-size:13px">开发者：'+esc(a.developer)+'</p>':'')
   +'</div>';
@@ -223,7 +218,7 @@ function openDetail(item){if(!item)return;var a=item.app;var d=document.getEleme
  d.querySelectorAll('[data-code]').forEach(function(el){el.onclick=function(){copyCode(el.getAttribute('data-code'),el)}});
  cta.querySelectorAll('[data-code]').forEach(function(el){el.onclick=function(){copyCode(el.getAttribute('data-code'),el)}})}
 function closeDetail(){document.getElementById('detail').classList.remove('open');document.getElementById('detailCta').classList.remove('show');document.body.style.overflow=''}
-function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={all:items.length};BOARDS.slice(1).forEach(function(b){counts[b[0]]=items.filter(function(i){return i.app.platform===b[0]}).length});
+function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={all:items.length};BOARDS.slice(1).forEach(function(b){counts[b[0]]=items.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
  document.getElementById('drawer').innerHTML='<h2>版面目录</h2>'
  +BOARDS.map(function(b){return '<button class="row" data-board="'+b[0]+'"><span>'+b[1]+'</span><span class="mono">'+counts[b[0]]+'</span></button>'}).join('')
  +'<h2>关注我们</h2>'
