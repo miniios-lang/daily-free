@@ -121,7 +121,17 @@ footer .slogan{font-family:var(--font-serif);font-size:18px;color:var(--ink);fon
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .fade{animation:fade .5s ease both}@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-details.fold>summary{list-style:none;cursor:pointer}details.fold>summary::-webkit-details-marker{display:none}details.fold .fold-hint{display:block;text-align:center;font-size:12px;color:var(--muted,#888);padding:2px 0 10px}details.fold[open] .fold-hint{display:none}</style>
+details.fold>summary{list-style:none;cursor:pointer}details.fold>summary::-webkit-details-marker{display:none}details.fold .fold-hint{display:block;text-align:center;font-size:12px;color:var(--muted,#888);padding:2px 0 10px}details.fold[open] .fold-hint{display:none}.wheel-btn{border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:12px;cursor:pointer;color:inherit}
+.wh-mask{position:fixed;inset:0;background:rgba(20,16,10,.45);display:none;align-items:flex-end;justify-content:center;z-index:90}
+.wh-mask.on{display:flex}.wh-card{background:var(--surface,#fff);color:inherit;width:min(430px,100%);border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.wh-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.wh-head b{font-family:var(--font-serif)}
+.wh-cols{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;height:170px;overflow:hidden}
+.wh-cols:before{content:'';position:absolute;left:0;right:0;top:68px;height:34px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:rgba(127,127,127,.08);pointer-events:none}
+.wh-col{overflow-y:auto;scroll-snap-type:y mandatory;padding:68px 0;scrollbar-width:none}.wh-col::-webkit-scrollbar{display:none}
+.wh-item{height:34px;line-height:34px;text-align:center;scroll-snap-align:center;font-size:15px;opacity:.45;cursor:pointer}
+.wh-item.on{opacity:1;font-weight:700}
+.wh-actions{display:flex;gap:10px;margin-top:12px}.wh-actions button{flex:1;padding:12px;border-radius:10px;border:1px solid var(--rule);background:transparent;color:inherit;cursor:pointer}
+.wh-actions .ok{background:var(--primary,#b03a2e);color:#fff;border:none;font-weight:700}</style>
 </head>
 <body>
 <header class="masthead">
@@ -135,7 +145,7 @@ details.fold>summary{list-style:none;cursor:pointer}details.fold>summary::-webki
 <div class="detail-cta" id="detailCta"></div>
 <div class="toast" id="toast"></div>
 <script>
-var DATA=null, board='all', query='';
+var DATA=null, board='all', query='', selDate=null;
 var BOARDS=[['all','全部'],['ios','iOS'],['code','兑换码'],['android','Android'],['game','游戏'],['testflight','TestFlight'],['github','GitHub'],['web','福利推荐']];
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -171,7 +181,7 @@ function render(){var app=document.getElementById('app');var ds=days();var lates
  var codes=items.filter(function(i){return i.app.redeemCode});
  var week=['周日','周一','周二','周三','周四','周五','周六'];
  var ld=new Date(latest.date+'T00:00:00');
- var html='<div class="edition"><span>今日刊 <b>'+esc(latest.date)+' '+(isNaN(ld)?'':week[ld.getDay()])+'</b> · 共 '+latest.apps.length+' 条</span><span>更新于 '+esc(DATA.updatedAt||latest.updatedAt||'')+'</span><span>每天瞄一眼 · 捡点免费的</span></div>';
+ var html='<div class="edition"><span>今日刊 <b>'+esc(latest.date)+' '+(isNaN(ld)?'':week[ld.getDay()])+'</b> · 共 '+latest.apps.length+' 条</span><span>更新于 '+esc(DATA.updatedAt||latest.updatedAt||'')+'</span><span>每天瞄一眼 · 捡点免费的</span><button class="wheel-btn" id="wheelBtn" type="button">往期日期 ▾</button></div>';
  if(heroItem&&board==='all'&&!query){var h=heroItem.app;html+='<section class="hero fade" data-idx="'+items.indexOf(heroItem)+'"><span class="kicker">头条 · '+(status(h)==='tonight'?'今晚截止':'今日主推')+'</span><h1>'+esc(h.name)+'</h1><p class="hero-deck">'+esc(h.description||h.deal||'')+'</p><div class="hero-foot">'
   +(h.icon?'<img src="'+esc(h.icon)+'" alt="" onerror="this.remove()">':'')
   +'<div class="price">'+priceHtml(h)+'</div><div class="tags">'+tagsHtml(h)+'</div>'
@@ -184,7 +194,8 @@ function render(){var app=document.getElementById('app');var ds=days();var lates
  html+='<div class="toolbar"><nav class="channels">'+BOARDS.map(function(b){return '<button class="ch'+(board===b[0]?' on':'')+'" data-board="'+b[0]+'">'+b[1]+'<small>'+counts[b[0]]+'</small></button>'}).join('')+'</nav>'
   +'<label class="search"><span>⌕</span><input id="q" type="search" placeholder="搜索应用、分类…" value="'+esc(query)+'"></label></div>';
  var any=false;
- ds.forEach(function(d){var list=sortedApps(items.filter(function(i){return i.date===d.date&&match(i.app)}));
+ var showDs=query?ds:ds.filter(function(d){return d.date===(selDate||latest.date)});
+ showDs.forEach(function(d){var list=sortedApps(items.filter(function(i){return i.date===d.date&&match(i.app)}));
   if(!list.length)return;any=true;var dd=new Date(d.date+'T00:00:00');
   var head='<div class="day-head"><h2>'+(d.date===latest.date?'今日刊':'往期')+' · '+esc(d.date.slice(5).replace('-','月'))+'日</h2><span>'+(isNaN(dd)?'':week[dd.getDay()])+' · '+list.length+' 条</span></div>';
   var body=list.map(function(i){return storyHtml(i,items.indexOf(i))}).join('');
@@ -194,7 +205,7 @@ function render(){var app=document.getElementById('app');var ds=days();var lates
  html+='<footer><div class="slogan">每天瞄一眼 · 捡点免费的</div><div>每日限免 · iOS / Android / 游戏限免与 TestFlight 内测，每天更新，点开就能领 · 公众号 MiniiOS</div></footer>';
  app.innerHTML=html;bindList();
  var q=document.getElementById('q');q.addEventListener('input',function(){query=q.value.trim();var pos=q.selectionStart;render();var nq=document.getElementById('q');nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}})}
-function bindList(){document.querySelectorAll('[data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');render();window.scrollTo({top:0,behavior:'smooth'})}});
+function bindList(){var wb=document.getElementById('wheelBtn');if(wb)wb.onclick=openWheel;document.querySelectorAll('[data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');render();window.scrollTo({top:0,behavior:'smooth'})}});
  document.querySelectorAll('[data-idx]').forEach(function(el){el.onclick=function(){openDetail(allApps()[+el.getAttribute('data-idx')])}});
  document.querySelectorAll('[data-code]').forEach(function(el){el.onclick=function(ev){ev.stopPropagation();copyCode(el.getAttribute('data-code'),el)}})}
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200)}
@@ -234,6 +245,37 @@ document.getElementById('drawerBtn').onclick=function(){toggleDrawer(true)};
 document.getElementById('mask').onclick=function(){toggleDrawer(false)};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDetail();toggleDrawer(false)}});
 fetch('data.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){DATA=d;render();renderDrawer()}).catch(function(){document.getElementById('app').innerHTML='<div class="empty">今日刊排版失败，请刷新重试。</div>'});
+
+function openWheel(){
+ var ds=days();if(!ds.length)return;
+ var cur=(selDate||ds[0].date).split('-').map(Number);
+ var years=[...new Set(ds.map(function(d){return +d.date.slice(0,4)}))];
+ function months(y){return [...new Set(ds.filter(function(d){return +d.date.slice(0,4)===y}).map(function(d){return +d.date.slice(5,7)}))]}
+ function dayList(y,m){return ds.filter(function(d){return +d.date.slice(0,4)===y&&+d.date.slice(5,7)===m}).map(function(d){return +d.date.slice(8,10)})}
+ var mask=document.createElement('div');mask.className='wh-mask on';
+ mask.innerHTML='<div class="wh-card"><div class="wh-head"><b>选择往期日期</b><span id="whRead"></span></div><div class="wh-cols"><div class="wh-col" id="whY"></div><div class="wh-col" id="whM"></div><div class="wh-col" id="whD"></div></div><div class="wh-actions"><button id="whToday" type="button">回到今日刊</button><button id="whCancel" type="button">取消</button><button class="ok" id="whOk" type="button">确定</button></div></div>';
+ document.body.appendChild(mask);
+ var sel={y:cur[0],m:cur[1],d:cur[2]};
+ function fill(id,vals,unit,key){
+  var col=mask.querySelector(id);col.innerHTML=vals.map(function(v){return '<div class="wh-item'+(v===sel[key]?' on':'')+'" data-v="'+v+'">'+v+unit+'</div>'}).join('');
+  col.querySelectorAll('.wh-item').forEach(function(el){el.onclick=function(){sel[key]=+el.getAttribute('data-v');sync()}});
+  var on=col.querySelector('.on');if(on)col.scrollTop=on.offsetTop-68;
+  col.onscroll=function(){clearTimeout(col._t);col._t=setTimeout(function(){var idx=Math.round(col.scrollTop/34);var v=vals[Math.max(0,Math.min(vals.length-1,idx))];if(v!==sel[key]){sel[key]=v;sync()}},120)};
+ }
+ function sync(){
+  if(months(sel.y).indexOf(sel.m)<0)sel.m=months(sel.y)[0];
+  if(dayList(sel.y,sel.m).indexOf(sel.d)<0)sel.d=dayList(sel.y,sel.m)[0];
+  fill('#whY',years,'年','y');fill('#whM',months(sel.y),'月','m');fill('#whD',dayList(sel.y,sel.m),'日','d');
+  mask.querySelector('#whRead').textContent=sel.y+'年'+sel.m+'月'+sel.d+'日';
+ }
+ sync();
+ mask.onclick=function(e){if(e.target===mask)mask.remove()};
+ mask.querySelector('#whCancel').onclick=function(){mask.remove()};
+ mask.querySelector('#whToday').onclick=function(){selDate=null;mask.remove();render();window.scrollTo(0,0)};
+ mask.querySelector('#whOk').onclick=function(){
+  var ds2=sel.y+'-'+String(sel.m).padStart(2,'0')+'-'+String(sel.d).padStart(2,'0');
+  selDate=(ds2===ds[0].date)?null:ds2;mask.remove();render();window.scrollTo(0,0)};
+}
 </script>
 </body>
 </html>
