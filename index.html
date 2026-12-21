@@ -224,7 +224,7 @@ function openDetail(item){if(!item)return;var a=item.app;var d=document.getEleme
   +'<p class="desc">'+esc(a.description||a.deal||'')+'</p>'
   +(a.developer?'<p style="color:var(--muted);margin-top:14px;font-size:13px">开发者：'+esc(a.developer)+'</p>':'')
   +'</div>';
- cta.innerHTML=(a.redeemCode?'<button class="btn ghost" data-code="'+esc(a.redeemCode)+'">复制兑换码</button>':'')
+ cta.innerHTML=''
   +(a.claimUrl?'<a class="btn" href="'+esc(a.claimUrl)+'" target="_blank" rel="noopener">'+claimLabel(a)+' ›</a>':'');
  d.classList.add('open');cta.classList.add('show');document.body.style.overflow='hidden';d.scrollTop=0;
  document.getElementById('backBtn').onclick=closeDetail;
