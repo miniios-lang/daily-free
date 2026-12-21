@@ -3,8 +3,8 @@
   "short_name": "每日限免",
   "start_url": ".",
   "display": "standalone",
-  "background_color": "#e9edfb",
-  "theme_color": "#e9edfb",
+  "background_color": "#F6F3EC",
+  "theme_color": "#F6F3EC",
   "icons": [
     {
       "src": "icon.png",
