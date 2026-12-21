@@ -201,8 +201,7 @@ function render(){var app=document.getElementById('app');var ds=days();var lates
   if(!list.length)return;any=true;var dd=new Date(d.date+'T00:00:00');
   var head='<div class="day-head"><h2>'+(d.date===latest.date?'今日刊':'往期')+' · '+esc(d.date.slice(5).replace('-','月'))+'日</h2><span>'+(isNaN(dd)?'':week[dd.getDay()])+' · '+list.length+' 条</span></div>';
   var body=list.map(function(i){return storyHtml(i,items.indexOf(i))}).join('');
-  if(d.date===latest.date){html+=head+body}
-  else{html+='<details class="fold"'+((query||board!=='all')?' open':'')+'><summary>'+head+'<span class="fold-hint">展开 ›</span></summary>'+body+'</details>'}});
+  html+=head+body});
  if(!any)html+='<div class="empty">本频道今日暂无，明天再来看看。<br><button class="btn ghost" style="margin-top:16px" data-board="all">看全部</button></div>';
  html+='<footer><div class="slogan">每天瞄一眼 · 捡点免费的</div><div>每日限免 · iOS / Android / 游戏限免与 TestFlight 内测，每天更新，点开就能领 · 公众号 MiniiOS</div></footer>';
  app.innerHTML=html;bindList();
