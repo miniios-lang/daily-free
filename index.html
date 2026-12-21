@@ -242,7 +242,7 @@ function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={a
  +(c.wechatOfficialUrl?'<a class="row" href="'+esc(c.wechatOfficialUrl)+'" target="_blank" rel="noopener"><span>公众号 '+(esc(c.wechatOfficial||'MiniiOS'))+'</span><span>›</span></a>':'')
  +(c.groupUrl?'<a class="row" href="'+esc(c.groupUrl)+'" target="_blank" rel="noopener"><span>交流群</span><span>›</span></a>':'')
  +'<h2>名词解释</h2>'
- +[['本体限免','应用本身原价收费，限时免费下载。'],['内购限免','应用免费，里面的付费项目限时免费。'],['兑换码','复制后到 App Store 兑换页粘贴领取。'],['TestFlight','苹果内测平台，名额有限，先到先得。'],['今晚截止','今天是最后一天，过了就恢复原价。']].map(function(g){return '<div class="gloss"><b>'+g[0]+'</b>　'+g[1]+'</div>'}).join('');
+ +[['内购限免','应用免费下载，里面的付费项目（会员、解锁功能等）限时免费，按详情页说明在应用内领取。'],['本体限免','应用本身原价收费，限时免费下载，下载后永久拥有。'],['TestFlight','苹果官方内测平台，点链接加入后用 TestFlight 应用安装测试版，名额有限、可能已满，以打开页面为准。']].map(function(g){return '<div class="gloss"><b>'+g[0]+'</b>　'+g[1]+'</div>'}).join('');
  document.querySelectorAll('#drawer [data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');toggleDrawer(false);render();window.scrollTo(0,0)}})}
 function toggleDrawer(open){document.getElementById('drawer').classList.toggle('open',open);document.getElementById('mask').classList.toggle('open',open)}
 document.getElementById('drawerBtn').onclick=function(){toggleDrawer(true)};
