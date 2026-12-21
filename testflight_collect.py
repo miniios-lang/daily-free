@@ -4,7 +4,7 @@
 优先 Google，抓不到（被限流/拦截/无结果）自动降级 Bing、DuckDuckGo，
 多个查询词轮换扩大覆盖。每个 join 链接逐个打开核实：打不开、已满员、
 已关闭的跳过；与 data.json 全部日期按 join code 去重；单次最多新增 10 条；
-无新增不改文件。条目 price 写「内测」，不写「可加入」（名额非实时监测）。
+无新增不改文件。只采中文应用（应用名或 join 页简介含中文）。条目 price 写「内测」，不写「可加入」（名额非实时监测）。
 
 用法: python3 testflight_collect.py [--dry-run]
 """
@@ -35,7 +35,11 @@ QUERIES = [
     'site:testflight.apple.com "Join the" beta',
     '"testflight.apple.com/join" iOS beta',
     '"testflight.apple.com/join" 内测',
+    'site:testflight.apple.com/join 中文',
+    '"testflight.apple.com/join" 中文 内测',
+    'site:testflight.apple.com/join 应用 内测',
 ]
+CJK_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]")
 CODE_RE = re.compile(r"testflight\.apple\.com/join/([A-Za-z0-9]{6,})")
 
 
@@ -125,6 +129,12 @@ def main():
         e = C.from_testflight(url, None, None)
         if e.get("price") == "名额已满":
             skipped.append((code, f"{e['name']} 名额已满"))
+            continue
+        # 只采中文应用：应用名或 join 页简介含中文才收（简介取 og:description，
+        # 不用 collect.py 生成的通用中文模板文案判断）
+        intro = C.og(page, "description")
+        if not CJK_RE.search(e.get("name") or "") and not CJK_RE.search(intro):
+            skipped.append((code, f"{e['name']} 非中文应用，跳过"))
             continue
         e["price"] = "内测"  # 名额非实时监测，不写「可加入」
         fresh.append(e)
