@@ -1520,6 +1520,25 @@ body{background-color:var(--color-bg)!important;color:var(--color-text)}
 .toolbar.compact .search-row,.toolbar.compact .filters{display:none!important}
 .toolbar.compact .tabs{padding:2px!important;margin:0!important;gap:8px!important}
 .toolbar.compact #tabs button{min-height:38px!important;padding:6px 13px!important;font-size:14.5px!important}
+
+/* 日期滚轮选择器 */
+.wh-mask{position:fixed;inset:0;z-index:90;background:rgba(20,18,40,.45);display:grid;place-items:center;padding:16px}
+.wh-mask[hidden]{display:none}
+.c-m-wheel{width:min(320px,100%);height:210px;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;background:var(--color-surface,#fff);border:2px solid var(--color-line);box-shadow:6px 6px 0 var(--color-line);color:var(--color-text,#141413)}
+.c-m-wheel .wh-hd{flex:none;height:44px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;border-bottom:1.5px solid color-mix(in srgb,var(--color-text) 12%,transparent)}
+.c-m-wheel .wh-out{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+.c-m-wheel .wh-ok,.c-m-wheel .wh-cancel{border:0;background:none;padding:6px 8px;font:700 14px/1 inherit;cursor:pointer;border-radius:8px}
+.c-m-wheel .wh-ok{color:var(--color-accent,#1F9E92)}
+.c-m-wheel .wh-cancel{color:var(--color-muted)}
+.c-m-wheel .wh-ok:active,.c-m-wheel .wh-cancel:active{transform:scale(.92)}
+.c-m-wheel .wh-bd{position:relative;flex:1;display:flex;padding:0 8px;overflow:hidden}
+.c-m-wheel .wh-ind{position:absolute;left:10px;right:10px;top:50%;height:34px;margin-top:-17px;border-radius:9px;background:color-mix(in srgb,var(--color-text) 7%,transparent);pointer-events:none;z-index:1}
+.c-m-wheel .wh-col{position:relative;flex:1;height:100%;overflow:hidden;touch-action:none;cursor:grab;z-index:2;outline:none;-webkit-mask:linear-gradient(180deg,transparent 8%,rgba(0,0,0,.7) 32%,#000 40%,#000 60%,rgba(0,0,0,.7) 68%,transparent 92%);mask:linear-gradient(180deg,transparent 8%,rgba(0,0,0,.7) 32%,#000 40%,#000 60%,rgba(0,0,0,.7) 68%,transparent 92%)}
+.c-m-wheel .wh-col.is-drag{cursor:grabbing}
+.c-m-wheel .wh-list{position:absolute;left:0;right:0;top:50%;margin-top:-17px;will-change:transform}
+.c-m-wheel .wh-item{height:34px;line-height:34px;text-align:center;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--color-muted)}
+.c-m-wheel .wh-item.on{color:var(--color-text);font-weight:800}
+@media (prefers-reduced-motion:reduce){.c-m-wheel *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -2189,6 +2208,144 @@ fetch('data.json?t=' + Date.now(), {cache:'no-cache'}).then(r => r.ok ? r.json()
  // feature copy morph uses package handler via cmTrigger if present; ensure copy action
  document.addEventListener('click',e=>{const b=e.target.closest('#featureCard .cm-btn'); if(!b)return; const t=$('featureCard').dataset.copyText||''; if(window.copyText)copyText(t); else if(navigator.clipboard)navigator.clipboard.writeText(t).catch(()=>{});},true);
 })();
+</script>
+<script>
+/* 日期滚轮选择器（改写自 WeUI MIT 滚轮组件）：只列有数据的年月日，拖动惯性吸附，确定后切换日期 */
+(function(){
+  var H=34, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var modal=document.createElement('div');
+  modal.className='wh-mask'; modal.hidden=true;
+  modal.innerHTML='<div class="c-m-wheel" role="dialog" aria-modal="true" aria-label="选择日期">'
+    +'<div class="wh-hd"><button class="wh-cancel" type="button">取消</button><strong class="wh-out" aria-live="polite"></strong><button class="wh-ok" type="button">确定</button></div>'
+    +'<div class="wh-bd"><i class="wh-ind" aria-hidden="true"></i>'
+    +'<div class="wh-col" tabindex="0" role="spinbutton" aria-label="年份"></div>'
+    +'<div class="wh-col" tabindex="0" role="spinbutton" aria-label="月份"></div>'
+    +'<div class="wh-col" tabindex="0" role="spinbutton" aria-label="日期"></div>'
+    +'</div></div>';
+  document.body.appendChild(modal);
+  var out=modal.querySelector('.wh-out');
+  var sel={y:0,m:0,d:0}; // indices into lists
+  var lists=[[],[],[]];
+  function avail(){ return daysOf(DATA).map(function(x){return x.date;}).filter(Boolean); }
+  function buildLists(){
+    var dates=avail();
+    var years=[...new Set(dates.map(function(s){return s.slice(0,4);}))].sort();
+    sel.y=Math.max(0,Math.min(years.length-1,sel.y));
+    var months=[...new Set(dates.filter(function(s){return s.slice(0,4)===years[sel.y];}).map(function(s){return s.slice(5,7);}))].sort();
+    sel.m=Math.max(0,Math.min(months.length-1,sel.m));
+    var days=dates.filter(function(s){return s.slice(0,7)===years[sel.y]+'-'+months[sel.m];}).map(function(s){return s.slice(8,10);}).sort();
+    sel.d=Math.max(0,Math.min(days.length-1,sel.d));
+    lists=[years.map(function(y){return y+'年';}),months.map(function(m){return m+'月';}),days.map(function(d){return d+'日';})];
+  }
+  var wheels=[...modal.querySelectorAll('.wh-col')].map(function(col,ci){
+    return {col:col,ci:ci,list:null,nodes:[],idx:0,pos:0,goal:0,vel:0,raf:0,last:0,drag:null};
+  });
+  function paint(w){
+    if(w.list) w.list.style.transform='translateY('+(-w.pos).toFixed(2)+'px)';
+    var i=Math.max(0,Math.min(lists[w.ci].length-1,Math.round(w.pos/H)));
+    if(i!==w.idx){ w.idx=i; onIdx(w); }
+    w.nodes.forEach(function(n,j){ var dd=Math.abs(j*H-w.pos)/H; n.classList.toggle('on',j===w.idx); n.style.opacity=dd>=1.55?0:(1-Math.max(0,dd-0.45)*0.55).toFixed(2); });
+  }
+  function onIdx(w){
+    if(w.ci===0){ sel.y=w.idx; sel.m=0; sel.d=0; rebuild(1); rebuild(2); }
+    else if(w.ci===1){ sel.m=w.idx; sel.d=0; rebuild(2); }
+    else sel.d=w.idx;
+    syncOut();
+  }
+  function rebuild(ci){
+    buildLists();
+    var w=wheels[ci];
+    w.list=document.createElement('div'); w.list.className='wh-list';
+    w.list.innerHTML=lists[ci].map(function(t,i){return '<div class="wh-item" data-i="'+i+'">'+t+'</div>';}).join('');
+    w.col.replaceChildren(w.list); w.nodes=[...w.list.children];
+    w.idx=[sel.y,sel.m,sel.d][ci]; w.pos=w.goal=w.idx*H; w.vel=0;
+    paint(w);
+  }
+  function syncOut(){
+    buildLists();
+    var y=lists[0][sel.y]||'',m=lists[1][sel.m]||'',d=lists[2][sel.d]||'';
+    out.textContent=y+' '+m+' '+d;
+  }
+  function clamp(w,x){ return Math.max(0,Math.min((lists[w.ci].length-1)*H,x)); }
+  function snap(w,x){ return Math.round(clamp(w,x)/H)*H; }
+  function tick(w){ return function(t){
+    var dt=Math.min(0.032,(t-(w.last||t))/1000)||0.016; w.last=t;
+    for(var s=0,n=Math.ceil(dt/0.002),h=dt/n;s<n;s++){ w.vel+=(-165*(w.pos-w.goal)-22*w.vel)*h; w.pos+=w.vel*h; }
+    if(Math.abs(w.pos-w.goal)<0.05&&Math.abs(w.vel)<2){ w.pos=w.goal;w.vel=0;w.raf=0;w.last=0; } else w.raf=requestAnimationFrame(tick(w));
+    paint(w);
+  };}
+  function run(w){ if(reduced){w.pos=w.goal;w.vel=0;paint(w);} else if(!w.raf) w.raf=requestAnimationFrame(tick(w)); }
+  wheels.forEach(function(w){
+    w.col.addEventListener('pointerdown',function(e){
+      cancelAnimationFrame(w.raf);w.raf=0;w.last=0;
+      try{w.col.setPointerCapture(e.pointerId);}catch(_){}
+      w.col.classList.add('is-drag');
+      w.drag={y:e.clientY,p:w.pos,moved:false,item:e.target.closest('.wh-item'),s:[[e.timeStamp,w.pos]]};
+    });
+    w.col.addEventListener('pointermove',function(e){
+      if(!w.drag)return;
+      var dy=e.clientY-w.drag.y; if(Math.abs(dy)>3)w.drag.moved=true;
+      var raw=w.drag.p-dy, c=clamp(w,raw);
+      w.pos=c+(raw-c)*0.3; paint(w);
+      w.drag.s.push([e.timeStamp,raw]);
+      while(w.drag.s.length>2&&e.timeStamp-w.drag.s[0][0]>80)w.drag.s.shift();
+    });
+    var end=function(e){
+      if(!w.drag)return;
+      var d=w.drag,s=d.s,a=s[0],b=s[s.length-1]; w.drag=null; w.col.classList.remove('is-drag');
+      if(!d.moved&&d.item){ w.goal=clamp(w,Number(d.item.dataset.i)*H); w.vel=0; run(w); return; }
+      var v=(b[0]-a[0]>8&&e.timeStamp-b[0]<70)?(b[1]-a[1])/(b[0]-a[0])*1000:0;
+      v=Math.max(-2200,Math.min(2200,v));
+      w.vel=v; w.goal=snap(w,w.pos+v*0.2); run(w);
+    };
+    w.col.addEventListener('pointerup',end);
+    w.col.addEventListener('pointercancel',end);
+    w.col.addEventListener('keydown',function(e){
+      var d={ArrowDown:1,ArrowUp:-1}[e.key]; if(!d)return;
+      e.preventDefault(); w.goal=snap(w,w.goal+d*H); w.vel=0; run(w);
+    });
+  });
+  function open(){
+    var cur=currentDay().date, dates=avail();
+    buildLists();
+    var years=[...new Set(dates.map(function(s){return s.slice(0,4);}))].sort();
+    sel.y=Math.max(0,years.indexOf(cur.slice(0,4)));
+    buildLists();
+    var months=[...new Set(dates.filter(function(s){return s.slice(0,4)===cur.slice(0,4);}).map(function(s){return s.slice(5,7);}))].sort();
+    sel.m=Math.max(0,months.indexOf(cur.slice(5,7)));
+    buildLists();
+    var days=dates.filter(function(s){return s.slice(0,7)===cur.slice(0,7);}).map(function(s){return s.slice(8,10);}).sort();
+    sel.d=Math.max(0,days.indexOf(cur.slice(8,10)));
+    buildLists();
+    modal.hidden=false;
+    rebuild(0);rebuild(1);rebuild(2);syncOut();
+  }
+  function close(){ modal.hidden=true; }
+  modal.addEventListener('click',function(e){ if(e.target===modal)close(); });
+  modal.querySelector('.wh-cancel').onclick=close;
+  modal.querySelector('.wh-ok').onclick=function(){
+    buildLists();
+    var date=(lists[0][sel.y]||'').replace('年','')+'-'+(lists[1][sel.m]||'').replace('月','')+'-'+(lists[2][sel.d]||'').replace('日','');
+    close();
+    if(avail().indexOf(date)<0)return;
+    activeDate=date; activeFilter='all'; animateNext=true;
+    navState=(activeDate===daysOf(DATA)[0].date&&activeBoard==='all')?'today':'';
+    var url=new URL(location.href); url.searchParams.set('date',activeDate);
+    history.replaceState(null,'',url);
+    render(); window.scrollTo({top:0,behavior:'smooth'});
+  };
+  function addBtn(){
+    var box=document.getElementById('dates');
+    if(!box||box.querySelector('.wheel-open'))return;
+    var b=document.createElement('button');
+    b.type='button'; b.className='wheel-open'; b.textContent='滚轮选日期';
+    b.onclick=open;
+    box.appendChild(b);
+  }
+  addBtn();
+  new MutationObserver(addBtn).observe(document.getElementById('dates'),{childList:true});
+})();
+
 </script>
 </body>
 </html>
