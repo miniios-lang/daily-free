@@ -116,9 +116,10 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 .hl-segs{flex:1;display:flex;gap:8px;min-width:0}
 .hl-seg{flex:1;min-width:0;padding:4px 0 2px;text-align:left}
 .hl-seg .n{display:block;font-size:11px;font-weight:800;color:var(--faint);letter-spacing:.08em;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hl-seg .bar{display:block;height:3px;background:var(--hair)}
+.hl-seg .bar{display:block;height:3px;background:var(--hair);position:relative;overflow:hidden}
+.hl-seg .bar i{position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:left center;will-change:transform}
 .hl-seg.on .n{color:var(--red)}
-.hl-seg.on .bar{background:var(--red)}
+.hl-seg.on .bar{background:var(--hair)}
 .hl-seg:hover .n{color:var(--ink)}
 .hl-count{flex:0 0 auto;font-size:13px;font-weight:800;letter-spacing:.1em;white-space:nowrap}
 .hl-count b{color:var(--red);font-size:18px}
@@ -293,7 +294,7 @@ body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .
 <script>
 var DATA=null, board='all', query='', selDate=null;
 var firstRender=true, animateList=true;
-var heroIdx=0, heroTimer=null, heroSuppressClick=false;
+var heroIdx=0, heroRaf=null, heroSuppressClick=false;
 var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var BOARDS=[['all','全部'],['ios','iOS'],['android','Android'],['game','游戏'],['testflight','TestFlight'],['github','GitHub'],['web','福利推荐']];
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -357,7 +358,7 @@ function heroMeta(h,label){var meta=[];var hr=ratingOf(h);
  meta.push(['优惠',priceHtml(h)]);
  if(h.freeUntil)meta.push(['截止',esc(h.freeUntil.replace(/-/g,'/'))]);
  return meta.slice(0,5)}
-function render(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}computeRepeats();var app=document.getElementById('app');var ds=days();var latest=ds[0]||{date:'',apps:[]};
+function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}computeRepeats();var app=document.getElementById('app');var ds=days();var latest=ds[0]||{date:'',apps:[]};
  var items=allApps();var dayItems=items.filter(function(i){return i.date===(selDate||latest.date)});var counts={all:dayItems.length};BOARDS.slice(1).forEach(function(b){counts[b[0]]=dayItems.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
  var heroSlides=pickHeroSlides(items,latest.date);
  var carouselShown=heroSlides.length>0&&board==='all'&&!query&&!selDate;
@@ -383,7 +384,7 @@ function render(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}computeR
    +'</div></div></article>'}).join('')
   +'</div></div>'
   +(heroSlides.length>1?'<div class="hl-controls"><button class="hl-arrow" id="hlPrev" type="button" aria-label="上一条头条">←</button>'
-   +'<div class="hl-segs">'+heroSlides.map(function(sl,k){return '<button class="hl-seg'+(k===heroIdx?' on':'')+'" type="button" data-slide="'+k+'" aria-label="第'+(k+1)+'条 '+esc(sl.label)+'头条"><span class="n">'+String(k+1).padStart(2,'0')+' <span class="lbl">'+esc(sl.label)+'</span></span><span class="bar"></span></button>'}).join('')+'</div>'
+   +'<div class="hl-segs">'+heroSlides.map(function(sl,k){return '<button class="hl-seg'+(k===heroIdx?' on':'')+'" type="button" data-slide="'+k+'" aria-label="第'+(k+1)+'条 '+esc(sl.label)+'头条"><span class="n">'+String(k+1).padStart(2,'0')+' <span class="lbl">'+esc(sl.label)+'</span></span><span class="bar"><i></i></span></button>'}).join('')+'</div>'
    +'<span class="hl-count"><b id="hlCur">'+String(heroIdx+1).padStart(2,'0')+'</b> / '+String(heroSlides.length).padStart(2,'0')+'</span>'
    +'<button class="hl-arrow" id="hlNext" type="button" aria-label="下一条头条">→</button></div>':'')
   +'</section>'}
@@ -430,21 +431,27 @@ function render(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}computeR
 function initCarousel(){var root=document.getElementById('heroCarousel');if(!root)return;
  var track=document.getElementById('hlTrack');var slides=root.querySelectorAll('.hl-slide');var segs=root.querySelectorAll('.hl-seg');var cur=document.getElementById('hlCur');
  var n=slides.length;if(!n)return;if(heroIdx>=n)heroIdx=0;
- var paused=false;
+ var paused=false,DURATION=4500,elapsed=0,lastTs=null;
+ function paint(){var pr=REDUCED||n<2?1:Math.min(elapsed/DURATION,1);
+  segs.forEach(function(sg,k){var f=sg.querySelector('.bar i');if(f)f.style.transform='scaleX('+(k===heroIdx?pr:0)+')'})}
  function apply(){track.style.transform='translateX(-'+(heroIdx*100)+'%)';
   slides.forEach(function(sl,k){var on=k===heroIdx;sl.setAttribute('aria-hidden',on?'false':'true');if(on)sl.removeAttribute('inert');else sl.setAttribute('inert','')});
   segs.forEach(function(sg,k){sg.classList.toggle('on',k===heroIdx)});
-  if(cur)cur.textContent=String(heroIdx+1).padStart(2,'0')}
- function stop(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}}
- function play(){stop();if(REDUCED||n<2||paused||document.hidden)return;heroTimer=setInterval(function(){heroIdx=(heroIdx+1)%n;apply()},4500)}
- function go(k){heroIdx=((k%n)+n)%n;apply();play()}
+  if(cur)cur.textContent=String(heroIdx+1).padStart(2,'0');paint()}
+ function stop(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}lastTs=null}
+ function tick(ts){heroRaf=null;if(REDUCED||n<2||paused||document.hidden)return;
+  if(lastTs!==null)elapsed+=ts-lastTs;lastTs=ts;
+  if(elapsed>=DURATION){heroIdx=(heroIdx+1)%n;elapsed=0;apply()}else paint();
+  heroRaf=requestAnimationFrame(tick)}
+ function play(){stop();paint();if(REDUCED||n<2||paused||document.hidden)return;heroRaf=requestAnimationFrame(tick)}
+ function go(k){heroIdx=((k%n)+n)%n;elapsed=0;apply();play()}
  var prev=document.getElementById('hlPrev'),next=document.getElementById('hlNext');
  if(prev)prev.onclick=function(e){e.stopPropagation();go(heroIdx-1)};
  if(next)next.onclick=function(e){e.stopPropagation();go(heroIdx+1)};
  segs.forEach(function(sg){sg.onclick=function(e){e.stopPropagation();go(+sg.getAttribute('data-slide'))}});
  root.addEventListener('mouseenter',function(){paused=true;stop()});
  root.addEventListener('mouseleave',function(){paused=false;play()});
- root.addEventListener('focusin',function(){paused=true;stop()});
+ root.addEventListener('focusin',function(e){var kb=false;try{kb=e.target.matches(':focus-visible')}catch(err){}if(kb){paused=true;stop()}});
  root.addEventListener('focusout',function(){paused=false;play()});
  var vp=document.getElementById('hlViewport'),tx=null,ty=null;
  vp.addEventListener('touchstart',function(e){paused=true;stop();tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
