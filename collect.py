@@ -35,6 +35,8 @@ from urllib.request import Request, urlopen
 from urllib.parse import urlparse, parse_qs
 from zoneinfo import ZoneInfo
 
+import common
+
 TZ = ZoneInfo("Asia/Shanghai")
 
 HERE = Path(__file__).parent
@@ -576,8 +578,7 @@ def main():
     if dry:
         print(json.dumps(entries, ensure_ascii=False, indent=2))
         return
-    data_path = HERE / "data.json"
-    data = json.loads(data_path.read_text(encoding="utf-8"))
+    data = common.load_data()
     now = datetime.datetime.now(TZ)
     # 按日期归档：每天一批，往期保留、跨日可访问（页面用 ?date=YYYY-MM-DD 直达）
     if not data.get("days"):
@@ -599,9 +600,8 @@ def main():
     day["updatedAt"] = now.strftime("%Y-%m-%d %H:%M")
     data["days"].sort(key=lambda d: d["date"], reverse=True)
     latest = data["days"][0]  # 顶层镜像最新一天，兼容旧页面缓存
-    data["date"], data["updatedAt"], data["apps"] = latest["date"], latest["updatedAt"], latest["apps"]
-    data_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"已写入 {data_path}：{day_date} 共 {len(day['apps'])} 条，归档 {len(data['days'])} 天", file=sys.stderr)
+    common.save_data(data)
+    print(f"已写入 data.json：{day_date} 共 {len(day['apps'])} 条，归档 {len(data['days'])} 天", file=sys.stderr)
 
 if __name__ == "__main__":
     main()
