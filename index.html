@@ -103,11 +103,13 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 .detail-bar b{font-family:var(--font-sans);letter-spacing:.06em}
 .detail-in{max-width:760px;margin:0 auto;padding:22px var(--gutter) 110px}
 .detail-in h1{font-family:var(--font-serif);font-size:clamp(26px,6vw,38px);line-height:1.25;margin:8px 0}
-.fact{display:flex;gap:0;border-top:2px solid var(--rule-strong);border-bottom:1px solid var(--rule);margin:18px 0;flex-wrap:wrap}
-.fact div{flex:1;min-width:100px;padding:12px 10px;border-right:1px solid var(--rule)}
-.fact div:last-child{border-right:0}
-.fact span{font-size:11px;color:var(--muted);display:block;letter-spacing:.1em}
-.fact b{font-family:var(--font-sans);font-size:16px}
+.fact{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--rule);border-top:2px solid var(--rule-strong);border-bottom:1px solid var(--rule);margin:18px 0}
+.fact>div{grid-column:span 2;min-width:0;background:var(--bg);padding:12px 10px}
+.fact.rem1>div:last-child{grid-column:span 6}
+.fact.rem2>div:nth-last-child(-n+2){grid-column:span 3}
+.fact span{font-size:11px;color:var(--muted);display:block;letter-spacing:.1em;margin-bottom:3px}
+.fact b{font-family:var(--font-sans);font-size:15px;line-height:1.35;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:700px){.fact{grid-template-columns:repeat(12,minmax(0,1fr))}.fact>div{grid-column:span 3}.fact.drem1>div:last-child{grid-column:span 12}.fact.drem2>div:nth-last-child(-n+2){grid-column:span 6}.fact.drem3>div:nth-last-child(-n+3){grid-column:span 4}.fact b{font-size:16px}}
 .shots{display:flex;gap:10px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:none}
 .shots::-webkit-scrollbar{display:none}
 .shots img{height:340px;width:auto;border-radius:10px;border:1px solid var(--rule);flex:0 0 auto}
@@ -238,15 +240,16 @@ function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.c
 function copyCode(code,btn){function done(){toast('兑换码 '+code+' 已复制');if(btn){var o=btn.textContent;btn.textContent='已复制';setTimeout(function(){btn.textContent=o},1800)}}
  function fallback(){var ta=document.createElement('textarea');ta.value=code;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');done()}catch(e){toast('长按兑换码手动复制：'+code)}ta.remove()}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done).catch(fallback)}else fallback()}
+function fmtFact(label,v){v=String(v==null?'—':v);var m=v.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)return m[1]+'/'+m[2]+'/'+m[3];if(label==='评分'){var r=v.match(/^([\d.]+)[（(](\d+)[）)]$/);if(r&&+r[2]>=10000)return r[1]+'（'+(+r[2]/10000).toFixed(1).replace(/\.0$/,'')+'万）'}return v}
 function openDetail(item){if(!item)return;var a=item.app;var d=document.getElementById('detail');var cta=document.getElementById('detailCta');
  var facts=[['价格',a.platform==='testflight'?betaLabel(a):(a.price||'免费')],['类型',a.type||'—'],['来源',a.source==='兑换链接'?'App Store':(a.source||'—')],['截止',a.freeUntil||'—'],['刊期',item.date]];
- if(a.platform==='testflight')facts.push(['名额',a.betaStatus==='active'?'可加入（以打开页面为准）':betaLabel(a)]);
+ if(a.platform==='testflight')facts.push(['名额',a.betaStatus==='active'?'可加入':betaLabel(a)]);
  if(a.rating)facts.push(['评分',a.rating]);if(a.size)facts.push(['大小',a.size]);if(a.minOS)facts.push(['系统',/mac/i.test((a.devices||[]).join(' '))&&!/iPhone|iPad/.test((a.devices||[]).join(' '))?'macOS '+a.minOS:'iOS '+a.minOS+' 起']);if(a.version)facts.push(['版本',a.version]);if(a.updatedDate)facts.push(['更新',a.updatedDate]);if(a.ageRating)facts.push(['年龄',a.ageRating]);
  d.innerHTML='<div class="detail-bar"><button class="nav-btn" id="backBtn" aria-label="返回">←</button><b>每日限免 · 详情</b></div><div class="detail-in">'
   +'<span class="kicker">'+esc((BOARDS.filter(function(b){return b[0]===a.platform})[0]||['','限免'])[1])+'</span><h1>'+esc(a.name)+'</h1>'
   +(a.subtitle?'<p class="hero-deck">'+esc(a.subtitle)+'</p>':'')
   +'<div class="tags">'+tagsHtml(a,item)+'</div>'
-  +'<div class="fact">'+facts.map(function(f){return '<div><span>'+f[0]+'</span><b>'+esc(f[1])+'</b></div>'}).join('')+'</div>'
+  +'<div class="fact rem'+(facts.length%3)+' drem'+(facts.length%4)+'">'+facts.map(function(f){return '<div><span>'+f[0]+'</span><b title="'+esc(f[1])+'">'+esc(fmtFact(f[0],f[1]))+'</b></div>'}).join('')+'</div>'
   +((a.screenshots&&a.screenshots.length)?'<div class="shots">'+a.screenshots.map(function(s){return '<img src="'+esc(s)+'" alt="" loading="lazy" onerror="this.remove()">'}).join('')+'</div>':'')
   +'<p class="desc">'+esc(a.description||a.deal||'')+'</p>'
   +(a.developer?'<p style="color:var(--muted);margin-top:14px;font-size:13px">开发者：'+esc(a.developer)+'</p>':'')
