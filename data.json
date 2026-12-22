@@ -1,7 +1,7 @@
 {
   "title": "每日限免",
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22 15:55",
+  "updatedAt": "2026-12-22 16:09",
   "boards": [
     {
       "id": "ios",
@@ -75,8 +75,227 @@
   "days": [
     {
       "date": "2026-12-22",
-      "updatedAt": "2026-12-22 15:55",
+      "updatedAt": "2026-12-22 16:09",
       "apps": [
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "Litchi for DJI Drones",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/79/cd/98/79cd9824-a74d-e9b0-1eff-26d164830af7/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/100x100bb.jpg",
+          "category": "Photo & Video",
+          "developer": "VC TECHNOLOGY LTD",
+          "type": "本体限免",
+          "deal": "本体限时免费",
+          "iapName": "Litchi Plus ¥298.00 / Litchi Pro ¥1,298.00 / Litchi Fly (owner price) ¥168.00 / Litchi Fly (upgrade) ¥130.00 / Litchi Fly ¥298.00 / Litchi Essentials ¥168.00",
+          "iapPrice": "",
+          "originalPrice": "付费应用",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "4.6（2289）",
+          "ratingCn": "4.1（175）",
+          "ratingUs": "4.6（2289）",
+          "iapCount": 6,
+          "languages": 24,
+          "size": "188.7 MB",
+          "description": "Unlock the full potential of your DJI drone with Litchi, everyone's favorite flight app With over 10 million a…",
+          "claimUrl": "https://apps.apple.com/app/id1059218666",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/61/53/61/615361ca-d20b-0b04-eca7-e9397185c3ab/28687eaa-502a-49b4-a549-49d4a1f81eed_i7-wp.jpg/406x228bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f1/82/60/f182600d-77ca-267d-20c6-aa4ebacecb7a/8396baa7-57d4-40ff-9cf7-e398ee94b5f3_i7-follow.jpg/406x228bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/70/35/27/70352733-f524-1edd-5a28-a99276aa97dd/9fb435d3-7538-4aa6-b0c9-8ec4773fe3c1_i7-track.jpg/406x228bb.jpg"
+          ],
+          "minOS": "15.0",
+          "version": "3.0.0",
+          "updatedDate": "2026-12-17",
+          "ageRating": "12+"
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "Skyrim Database: Map & Alchemy",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/80/f1/82/80f182aa-9b81-7cf3-8699-f5159405cc43/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+          "category": "Reference",
+          "developer": "skoroapps s.r.o.",
+          "type": "本体限免",
+          "deal": "本体限时免费",
+          "iapName": "Medium tip ¥22.00 / Large tip ¥38.00 / Small tip ¥8.00 / Master Supporter ¥88.00 / Expert Supporter ¥58.00 / Master Supporter ¥38.00 / Expert Supporter ¥68.00 / Adept Supporter ¥15.00 / Master Supporter ¥98.00 / Expert Supporter ¥98.00",
+          "iapPrice": "",
+          "originalPrice": "付费应用",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "4.2（93）",
+          "ratingCn": "5.0（1）",
+          "ratingUs": "4.2（93）",
+          "iapCount": 10,
+          "languages": 1,
+          "size": "134.3 MB",
+          "description": "Unofficial companion for Skyrim: the full map, every item and quest, real calculators and your characters' pro…",
+          "claimUrl": "https://apps.apple.com/app/id620009806",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/65/f1/7c/65f17c42-dfee-64c3-e9ea-106dfdfc7c4d/01_mapwide.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/45/b4/8f/45b48f68-1856-e21d-eff1-09f2df4dc1aa/02_build.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/12/5c/6a/125c6a34-b1ee-06cf-6ad0-7cd600a35ec4/03_tree.png/320x480bb.jpg"
+          ],
+          "minOS": "17.0",
+          "version": "3.0",
+          "updatedDate": "2026-12-14",
+          "ageRating": "9+"
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "2nd in Command: The Old World",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a0/23/ba/a023ba13-0cf5-c939-8430-17231f70ac33/appicon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+          "category": "Utilities",
+          "developer": "Ben Knoll",
+          "type": "本体限免",
+          "deal": "原价 $3.99，本体限时免费",
+          "iapName": "",
+          "iapPrice": "",
+          "originalPrice": "$3.99",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "4.9（190）",
+          "ratingCn": "5.0（1）",
+          "ratingUs": "4.9（190）",
+          "iapCount": 0,
+          "languages": 0,
+          "size": "81.4 MB",
+          "description": "Second in Command: The Old World - Prepare for Waaaagh! The time of reckoning is at hand. From the mist-shroud…",
+          "claimUrl": "https://apps.apple.com/app/id6502619005",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/45/6b/6e/456b6e09-9cc2-90b0-050d-f0edbaedd198/0ead6103-a7a0-465c-b4e7-af43fb0d5dfe_1.png/392x696bb.png",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/27/7b/7f/277b7fcc-aea0-882e-f674-a6e377c5d3e0/c2e3c4f6-b538-4367-9f87-79654426d654_2.png/392x696bb.png",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8c/83/ef/8c83ef0e-da93-353f-3d5a-9bb7bf1e1932/a847fd94-d68b-4823-8504-8b6804ae425e_3.png/392x696bb.png"
+          ],
+          "minOS": "15.0",
+          "version": "1.5.035",
+          "updatedDate": "2026-11-28",
+          "ageRating": "9+"
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "Hairtechapp - Cutting Diagrams",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7d/61/52/7d615210-e2e8-febf-7594-d4028d029608/AppIcon-0-0-1x_U007emarketing-0-0-0-8-0-0-sRGB-85-220.png/100x100bb.jpg",
+          "category": "Education",
+          "developer": "Oleksandr Prent",
+          "type": "本体限免",
+          "deal": "本体限时免费",
+          "iapName": "7-day Trial ¥0.00 / Hairtechapp Pro Lifetime ¥128.00",
+          "iapPrice": "",
+          "originalPrice": "付费应用",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "4.6（50）",
+          "ratingCn": "3.9（25）",
+          "ratingUs": "4.6（50）",
+          "iapCount": 2,
+          "languages": 10,
+          "size": "72.1 MB",
+          "description": "Hairtechapp：终极理发示意图工具 使用 Hairtechapp 轻松创建和整理专业的理发示意图！ 无论您是专业发型师、新手，还是正在参加大师课程，我们的应用程序都能帮助您精准规划发型、保存头部示意图，并提升客户…",
+          "claimUrl": "https://apps.apple.com/app/id625740630",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/02/10/a6/0210a635-4744-aa94-ff9a-a6e85f2b98f4/bff25945-4236-4d3c-9c00-60380ff98bfb_screenshot1.jpeg/392x696bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/20/04/ca/2004ca1d-1631-0007-8b63-ed95ef8c4c08/369d81b6-e0f1-43ed-84ba-fe73cfa82c92_screenshot2.jpeg/392x696bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/aa/d3/41/aad3417a-5ead-769a-722c-721e596f1fc3/3796fa12-b24f-40f0-a310-50d148634a3a_screenshot3.jpeg/392x696bb.jpg"
+          ],
+          "minOS": "17.6",
+          "version": "11.1.2",
+          "updatedDate": "2026-12-16",
+          "ageRating": "4+"
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "Hours Clocker: Ai Time Tracker",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6f/94/29/6f9429f1-3de1-f48c-7bad-71c101ed35c1/AppIcon-0-0-1x_U007epad-0-1-85-220.jpeg/100x100bb.jpg",
+          "category": "Finance",
+          "developer": "Anass Damri",
+          "type": "本体限免",
+          "deal": "本体限时免费（美区限免）",
+          "iapName": "Hours Clocker AI Monthly $4.99 / Hours Clocker AI Yearly $29.99",
+          "iapPrice": "",
+          "originalPrice": "付费应用",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "4.3（23）",
+          "ratingCn": "",
+          "ratingUs": "4.3（23）",
+          "iapCount": 2,
+          "languages": 13,
+          "size": "5.4 MB",
+          "description": "Hours Clocker is the most advanced and intuitive time tracking application designed for freelancers, contracto…",
+          "claimUrl": "https://apps.apple.com/app/id6737988336",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/15/60/9c/15609c48-47c9-438d-7f9c-1edd20c90687/6_1-Frame-en-1.jpg/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a7/aa/fa/a7aafa81-2d34-347d-5f5f-17375fbdef61/6_1-Frame-en-4.jpg/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/db/9f/49/db9f4934-a328-baa1-d1a1-9019cfd56879/6_1-Frame-en-5.jpg/320x480bb.jpg"
+          ],
+          "minOS": "17.6",
+          "version": "1.8",
+          "updatedDate": "2026-12-15",
+          "ageRating": "4+"
+        },
         {
           "platform": "android",
           "source": "Google Play",
@@ -4694,6 +4913,225 @@
     }
   ],
   "apps": [
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "Litchi for DJI Drones",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/79/cd/98/79cd9824-a74d-e9b0-1eff-26d164830af7/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/100x100bb.jpg",
+      "category": "Photo & Video",
+      "developer": "VC TECHNOLOGY LTD",
+      "type": "本体限免",
+      "deal": "本体限时免费",
+      "iapName": "Litchi Plus ¥298.00 / Litchi Pro ¥1,298.00 / Litchi Fly (owner price) ¥168.00 / Litchi Fly (upgrade) ¥130.00 / Litchi Fly ¥298.00 / Litchi Essentials ¥168.00",
+      "iapPrice": "",
+      "originalPrice": "付费应用",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "4.6（2289）",
+      "ratingCn": "4.1（175）",
+      "ratingUs": "4.6（2289）",
+      "iapCount": 6,
+      "languages": 24,
+      "size": "188.7 MB",
+      "description": "Unlock the full potential of your DJI drone with Litchi, everyone's favorite flight app With over 10 million a…",
+      "claimUrl": "https://apps.apple.com/app/id1059218666",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/61/53/61/615361ca-d20b-0b04-eca7-e9397185c3ab/28687eaa-502a-49b4-a549-49d4a1f81eed_i7-wp.jpg/406x228bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f1/82/60/f182600d-77ca-267d-20c6-aa4ebacecb7a/8396baa7-57d4-40ff-9cf7-e398ee94b5f3_i7-follow.jpg/406x228bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/70/35/27/70352733-f524-1edd-5a28-a99276aa97dd/9fb435d3-7538-4aa6-b0c9-8ec4773fe3c1_i7-track.jpg/406x228bb.jpg"
+      ],
+      "minOS": "15.0",
+      "version": "3.0.0",
+      "updatedDate": "2026-12-17",
+      "ageRating": "12+"
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "Skyrim Database: Map & Alchemy",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/80/f1/82/80f182aa-9b81-7cf3-8699-f5159405cc43/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/100x100bb.jpg",
+      "category": "Reference",
+      "developer": "skoroapps s.r.o.",
+      "type": "本体限免",
+      "deal": "本体限时免费",
+      "iapName": "Medium tip ¥22.00 / Large tip ¥38.00 / Small tip ¥8.00 / Master Supporter ¥88.00 / Expert Supporter ¥58.00 / Master Supporter ¥38.00 / Expert Supporter ¥68.00 / Adept Supporter ¥15.00 / Master Supporter ¥98.00 / Expert Supporter ¥98.00",
+      "iapPrice": "",
+      "originalPrice": "付费应用",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "4.2（93）",
+      "ratingCn": "5.0（1）",
+      "ratingUs": "4.2（93）",
+      "iapCount": 10,
+      "languages": 1,
+      "size": "134.3 MB",
+      "description": "Unofficial companion for Skyrim: the full map, every item and quest, real calculators and your characters' pro…",
+      "claimUrl": "https://apps.apple.com/app/id620009806",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/65/f1/7c/65f17c42-dfee-64c3-e9ea-106dfdfc7c4d/01_mapwide.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/45/b4/8f/45b48f68-1856-e21d-eff1-09f2df4dc1aa/02_build.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/12/5c/6a/125c6a34-b1ee-06cf-6ad0-7cd600a35ec4/03_tree.png/320x480bb.jpg"
+      ],
+      "minOS": "17.0",
+      "version": "3.0",
+      "updatedDate": "2026-12-14",
+      "ageRating": "9+"
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "2nd in Command: The Old World",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a0/23/ba/a023ba13-0cf5-c939-8430-17231f70ac33/appicon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+      "category": "Utilities",
+      "developer": "Ben Knoll",
+      "type": "本体限免",
+      "deal": "原价 $3.99，本体限时免费",
+      "iapName": "",
+      "iapPrice": "",
+      "originalPrice": "$3.99",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "4.9（190）",
+      "ratingCn": "5.0（1）",
+      "ratingUs": "4.9（190）",
+      "iapCount": 0,
+      "languages": 0,
+      "size": "81.4 MB",
+      "description": "Second in Command: The Old World - Prepare for Waaaagh! The time of reckoning is at hand. From the mist-shroud…",
+      "claimUrl": "https://apps.apple.com/app/id6502619005",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/45/6b/6e/456b6e09-9cc2-90b0-050d-f0edbaedd198/0ead6103-a7a0-465c-b4e7-af43fb0d5dfe_1.png/392x696bb.png",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/27/7b/7f/277b7fcc-aea0-882e-f674-a6e377c5d3e0/c2e3c4f6-b538-4367-9f87-79654426d654_2.png/392x696bb.png",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8c/83/ef/8c83ef0e-da93-353f-3d5a-9bb7bf1e1932/a847fd94-d68b-4823-8504-8b6804ae425e_3.png/392x696bb.png"
+      ],
+      "minOS": "15.0",
+      "version": "1.5.035",
+      "updatedDate": "2026-11-28",
+      "ageRating": "9+"
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "Hairtechapp - Cutting Diagrams",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7d/61/52/7d615210-e2e8-febf-7594-d4028d029608/AppIcon-0-0-1x_U007emarketing-0-0-0-8-0-0-sRGB-85-220.png/100x100bb.jpg",
+      "category": "Education",
+      "developer": "Oleksandr Prent",
+      "type": "本体限免",
+      "deal": "本体限时免费",
+      "iapName": "7-day Trial ¥0.00 / Hairtechapp Pro Lifetime ¥128.00",
+      "iapPrice": "",
+      "originalPrice": "付费应用",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "4.6（50）",
+      "ratingCn": "3.9（25）",
+      "ratingUs": "4.6（50）",
+      "iapCount": 2,
+      "languages": 10,
+      "size": "72.1 MB",
+      "description": "Hairtechapp：终极理发示意图工具 使用 Hairtechapp 轻松创建和整理专业的理发示意图！ 无论您是专业发型师、新手，还是正在参加大师课程，我们的应用程序都能帮助您精准规划发型、保存头部示意图，并提升客户…",
+      "claimUrl": "https://apps.apple.com/app/id625740630",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/02/10/a6/0210a635-4744-aa94-ff9a-a6e85f2b98f4/bff25945-4236-4d3c-9c00-60380ff98bfb_screenshot1.jpeg/392x696bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/20/04/ca/2004ca1d-1631-0007-8b63-ed95ef8c4c08/369d81b6-e0f1-43ed-84ba-fe73cfa82c92_screenshot2.jpeg/392x696bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/aa/d3/41/aad3417a-5ead-769a-722c-721e596f1fc3/3796fa12-b24f-40f0-a310-50d148634a3a_screenshot3.jpeg/392x696bb.jpg"
+      ],
+      "minOS": "17.6",
+      "version": "11.1.2",
+      "updatedDate": "2026-12-16",
+      "ageRating": "4+"
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "Hours Clocker: Ai Time Tracker",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6f/94/29/6f9429f1-3de1-f48c-7bad-71c101ed35c1/AppIcon-0-0-1x_U007epad-0-1-85-220.jpeg/100x100bb.jpg",
+      "category": "Finance",
+      "developer": "Anass Damri",
+      "type": "本体限免",
+      "deal": "本体限时免费（美区限免）",
+      "iapName": "Hours Clocker AI Monthly $4.99 / Hours Clocker AI Yearly $29.99",
+      "iapPrice": "",
+      "originalPrice": "付费应用",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "4.3（23）",
+      "ratingCn": "",
+      "ratingUs": "4.3（23）",
+      "iapCount": 2,
+      "languages": 13,
+      "size": "5.4 MB",
+      "description": "Hours Clocker is the most advanced and intuitive time tracking application designed for freelancers, contracto…",
+      "claimUrl": "https://apps.apple.com/app/id6737988336",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/15/60/9c/15609c48-47c9-438d-7f9c-1edd20c90687/6_1-Frame-en-1.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a7/aa/fa/a7aafa81-2d34-347d-5f5f-17375fbdef61/6_1-Frame-en-4.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/db/9f/49/db9f4934-a328-baa1-d1a1-9019cfd56879/6_1-Frame-en-5.jpg/320x480bb.jpg"
+      ],
+      "minOS": "17.6",
+      "version": "1.8",
+      "updatedDate": "2026-12-15",
+      "ageRating": "4+"
+    },
     {
       "platform": "android",
       "source": "Google Play",
