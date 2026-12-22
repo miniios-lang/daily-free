@@ -174,7 +174,7 @@ def check_appstore(app):
             set_field(app, "price", "免费", "App Store 本体免费中")
     elif app.get("type") == "内购限免":
         region = "cn" if "国区" in (app.get("regions") or []) else "us"
-        page = fetch(f"https://apps.apple.com/{region}/app/id{app_id}")
+        page = fetch(f"https://apps.apple.com/{region}/app/id{app_id}?l=zh-Hans-CN")
         items = parse_iap_json(page)
         if not items:
             i = page.find("In-App Purchases")
