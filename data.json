@@ -4082,6 +4082,116 @@
           0.0
         ]
       ]
+    },
+    "380800734": {
+      "name": "Hike, Sail, Fly: GPS Locator",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6819235842": {
+      "name": "DotBot: Morse Code Trainer",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          null
+        ]
+      ]
+    },
+    "1517364362": {
+      "name": "EasyResume: ATS Resume Builder",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "1539241240": {
+      "name": "EasySeal: PDF Stamp & Seal",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6809166944": {
+      "name": "Dürer: AR Photo Drawing Trace",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6812008204": {
+      "name": "Light Meter: Shutter Speed",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6847540313": {
+      "name": "豆有数 - 拼豆图纸助手",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "1621285774": {
+      "name": "Train Valley II",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          null
+        ]
+      ]
+    },
+    "6835798489": {
+      "name": "PromptDirector Studio",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6478790242": {
+      "name": "AI Upscale: Enlarge Images",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6836852162": {
+      "name": "Korean Dictionary 한국어: Offline",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          null
+        ]
+      ]
     }
   }
 }
