@@ -1,7 +1,7 @@
 {
   "title": "每日限免",
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22 10:19",
+  "updatedAt": "2026-12-22 10:20",
   "boards": [
     {
       "id": "ios",
@@ -75,8 +75,43 @@
   "days": [
     {
       "date": "2026-12-22",
-      "updatedAt": "2026-12-22 10:19",
+      "updatedAt": "2026-12-22 10:20",
       "apps": [
+        {
+          "platform": "web",
+          "source": "Firecore 官网",
+          "name": "Infuse 节日抽奖：Pro 终身版等你抽",
+          "icon": "https://static.firecore.com/fav/favicon-96x96.png",
+          "category": "影音播放",
+          "developer": "Firecore",
+          "type": "网页推荐",
+          "deal": "免费参加抽奖",
+          "iapName": "",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "2026-12-31",
+          "rating": "",
+          "iapCount": 0,
+          "languages": 0,
+          "size": "",
+          "description": "Firecore 官方节日抽奖：奖品含 10 份 Infuse Pro 终身版、25 份 Pro 年付版（全球可抽，邮件发放），另有 3 台 Apple TV 4K 仅限美国境内寄送。每人限参加一次，无需购买，12 月 31 日截止，2027 年 1 月 2 日抽奖并邮件通知。",
+          "claimUrl": "https://firecore.com/giveaway",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [],
+          "devices": [
+            "iPhone",
+            "iPad",
+            "Mac",
+            "Apple TV"
+          ],
+          "priceCN": "",
+          "subtitle": "Infuse Holiday Giveaway 2026",
+          "screenshots": [
+            "https://firecore.com/sites/default/files/styles/original/public/2026-12/infuse-holiday-giveaway-og-win_0.png?itok=tQILl1rj"
+          ]
+        },
         {
           "platform": "ios",
           "source": "App Store",
@@ -2994,6 +3029,41 @@
     }
   ],
   "apps": [
+    {
+      "platform": "web",
+      "source": "Firecore 官网",
+      "name": "Infuse 节日抽奖：Pro 终身版等你抽",
+      "icon": "https://static.firecore.com/fav/favicon-96x96.png",
+      "category": "影音播放",
+      "developer": "Firecore",
+      "type": "网页推荐",
+      "deal": "免费参加抽奖",
+      "iapName": "",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "2026-12-31",
+      "rating": "",
+      "iapCount": 0,
+      "languages": 0,
+      "size": "",
+      "description": "Firecore 官方节日抽奖：奖品含 10 份 Infuse Pro 终身版、25 份 Pro 年付版（全球可抽，邮件发放），另有 3 台 Apple TV 4K 仅限美国境内寄送。每人限参加一次，无需购买，12 月 31 日截止，2027 年 1 月 2 日抽奖并邮件通知。",
+      "claimUrl": "https://firecore.com/giveaway",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [],
+      "devices": [
+        "iPhone",
+        "iPad",
+        "Mac",
+        "Apple TV"
+      ],
+      "priceCN": "",
+      "subtitle": "Infuse Holiday Giveaway 2026",
+      "screenshots": [
+        "https://firecore.com/sites/default/files/styles/original/public/2026-12/infuse-holiday-giveaway-og-win_0.png?itok=tQILl1rj"
+      ]
+    },
     {
       "platform": "ios",
       "source": "App Store",
