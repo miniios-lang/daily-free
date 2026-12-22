@@ -139,6 +139,23 @@ def epic_current_free():
     return out
 
 
+
+IAP_TITLE_RE = re.compile(r"(in[\s-]?app\s*purchase|app\s*[内內]购买|app\s*[內内]購買|應用程式內購買|應用內購買)", re.I)
+def _json_str(raw):
+    try: return json.loads('"' + raw + '"')
+    except Exception: return raw
+def parse_iap_json(page):
+    """内嵌 JSON 抠内购清单（参考 Omni Extractor），国区页为中文名+人民币价。"""
+    if "leadingText" not in page: return []
+    block_re = re.compile(r'"title"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"summary"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"items"\s*:\s*\[([\s\S]{0,8000}?)\]')
+    pair_re = re.compile(r'"leadingText"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"trailingText"\s*:\s*"((?:[^"\\]|\\.)*)"')
+    for m in block_re.finditer(page):
+        if not IAP_TITLE_RE.search(_json_str(m.group(1))): continue
+        items=[(_json_str(q.group(1)).strip(),_json_str(q.group(2)).strip()) for q in pair_re.finditer(m.group(3))]
+        items=[x for x in items if x[0] or x[1]]
+        if items: return items
+    return []
+
 def check_appstore(app):
     m = re.search(r"id(\d{6,})", app["claimUrl"])
     if not m or app.get("type") == "兑换链接":
@@ -154,19 +171,21 @@ def check_appstore(app):
         elif price == "Free" and app.get("price") != "免费":
             set_field(app, "price", "免费", "App Store 本体免费中")
     elif app.get("type") == "内购限免":
-        page = fetch(f"https://apps.apple.com/us/app/id{app_id}")
-        i = page.find("In-App Purchases")
-        if i < 0:
+        region = "cn" if "国区" in (app.get("regions") or []) else "us"
+        page = fetch(f"https://apps.apple.com/{region}/app/id{app_id}")
+        items = parse_iap_json(page)
+        if not items:
+            i = page.find("In-App Purchases")
+            if i < 0:
+                return
+            seg = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page[i:i + 6000])))
+            seg = seg.split("Learn More")[0].replace("In-App Purchases Yes", "").strip()
+            items = [(n.strip(), p) for n, p in re.findall(r"(.+?)\s+([\$¥][\d.]+)(?=\s|$)", seg) if n.strip()]
+        if not items:
             return
-        seg = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page[i:i + 6000])))
-        seg = seg.split("Learn More")[0].replace("In-App Purchases Yes", "").strip()
-        items = [(n.strip(), p) for n, p in re.findall(r"(.+?)\s+(\$[\d.]+)(?=\s|$)", seg) if n.strip()]
-        if len(items) != 1:
-            return  # 多个内购项目时无法确定限免的是哪个，不乱改
-        price = items[0][1]
-        # 内购限免常是应用内领取、商店页仍显示原价（如 Overlay），
-        # 商店价 >0 不能证明活动结束，不自动改价；只有 $0.00 能证明正在免费。
-        if price in ("$0.00", "$0") and app.get("price") != "免费":
+        # 内购限免常是应用内领取、商店页仍显示原价，商店价 >0 不能证明活动结束，
+        # 不自动改价；任一内购项为 0 能证明正在免费（多内购也可判断）。
+        if any(p in ("$0.00", "$0", "¥0.00", "¥0", "免费") for _, p in items) and app.get("price") != "免费":
             set_field(app, "price", "免费", "App Store 内购免费中")
 
 
