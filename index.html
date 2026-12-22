@@ -359,7 +359,8 @@ function heroCompare(boardKey){return function(x,y){var a=x.app,b=y.app;
  if(boardKey==='testflight'){var ha3=heatOf(a),hb3=heatOf(b);if(hb3!==ha3)return hb3-ha3;var bw={active:0,'not-accepting':1,full:2,expired:3,ended:3};var ba=bw[a.betaStatus]==null?1:bw[a.betaStatus],bb=bw[b.betaStatus]==null?1:bw[b.betaStatus];if(ba!==bb)return ba-bb;var dv=(b.devices||[]).length-(a.devices||[]).length;if(dv)return dv;return (/[\u4e00-\u9fff]/.test(b.name)?1:0)-(/[\u4e00-\u9fff]/.test(a.name)?1:0)}
  if(boardKey==='web'){var fa=a.freeUntil||'9999-12-31',fb=b.freeUntil||'9999-12-31';if(fa!==fb)return fa<fb?-1:1;return heatOf(b)-heatOf(a)}
  var rx=ratingOf(x.app),ry=ratingOf(y.app);return ry[1]-rx[1]||ry[0]-rx[0]}}
-function pickHeroSlides(items,latestDate){var out=[];BOARDS.slice(1).forEach(function(b){var pool=items.filter(function(i){return i.date===latestDate&&i.app.platform===b[0]});if(b[0]==='game')pool=pool.filter(function(i){return i.app.source==='Epic'||/store\.epicgames\.com/.test(i.app.claimUrl||'')});if(!pool.length)return;pool.sort(heroCompare(b[0]));out.push({board:b[0],label:b[1],item:pool[0]})});return out}
+function gameTier(a){if(a.source==='Epic'||/store\.epicgames\.com/.test(a.claimUrl||''))return 0;if(a.source==='Steam'||/store\.steampowered\.com/.test(a.claimUrl||''))return 1;return 2}
+function pickHeroSlides(items,latestDate){var out=[];BOARDS.slice(1).forEach(function(b){var pool=items.filter(function(i){return i.date===latestDate&&i.app.platform===b[0]});if(!pool.length)return;var cmp=heroCompare(b[0]);if(b[0]==='game')pool.sort(function(x,y){return gameTier(x.app)-gameTier(y.app)||cmp(x,y)});else pool.sort(cmp);out.push({board:b[0],label:b[1],item:pool[0]})});return out}
 function heroMeta(h,label){var meta=[];var hr=ratingOf(h);
  if(hr[1]>0)meta.push(['评分','<span class="star">★</span> '+hr[0].toFixed(1)+'（'+hr[1].toLocaleString('en-US')+'）']);
  else if(h.rating)meta.push(['评分',esc(h.rating)]);
