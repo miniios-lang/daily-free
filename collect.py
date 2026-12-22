@@ -90,6 +90,9 @@ def trunc(s, n=110):
     s = re.sub(r"\s+", " ", (s or "")).strip()
     return s if len(s) <= n else s[:n].rstrip() + "…"
 
+def has_cjk(s):
+    return bool(re.search(r"[\u4e00-\u9fff]", s or ""))
+
 
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
@@ -177,7 +180,7 @@ def iap_all_tips(iap_name):
             return False
     return True
 
-def from_appstore(url, board, typ):
+def from_appstore(url, board, typ, desc_hint=""):
     e = blank(); e["claimUrl"] = url
     q = parse_qs(urlparse(url).query)
     m = re.search(r"id(\d{6,})", url)
@@ -212,7 +215,14 @@ def from_appstore(url, board, typ):
         e["languages"] = len(info.get("languageCodesISO2A") or [])
         cnt = info.get("userRatingCount") or 0
         e["rating"] = f"{info.get('averageUserRating',0):.1f}（{cnt}）" if cnt else "暂无评分"
-        e["description"] = trunc(info.get("description", ""))
+        # 简介优先国区中文，其次外部传入的中文说明（如 oodata 帖子标题），最后才用美区英文
+        cn_desc = (infos.get("cn") or {}).get("description", "")
+        if has_cjk(cn_desc):
+            e["description"] = trunc(cn_desc)
+        elif has_cjk(desc_hint):
+            e["description"] = trunc(desc_hint)
+        else:
+            e["description"] = trunc(info.get("description", ""))
         devs = info.get("supportedDevices") or []
         for label, prefix in (("iPhone","iPhone"),("iPad","iPad"),("Apple Watch","AppleWatch"),
                               ("Apple TV","AppleTV"),("Mac","Mac")):
@@ -281,7 +291,7 @@ def from_play(url, board, typ):
         e["name"] = f"（抓取失败 {ex}）"
     return e
 
-def from_steam(url, board, typ):
+def from_steam(url, board, typ, desc_hint=""):
     e = blank(); e.update(platform="game", source="Steam", type="本体限免", claimUrl=url,
                            deal="Steam 限时免费领取入库（以商店为准）")
     m = re.search(r"/app/(\d+)", url)
@@ -315,7 +325,7 @@ def from_steam(url, board, typ):
             pass
     return e
 
-def from_epic(url, board, typ):
+def from_epic(url, board, typ, desc_hint=""):
     e = blank(); e.update(platform="game", source="Epic", type="本体限免", claimUrl=url,
                            deal="Epic 限时免费领取入库", category="游戏")
     slug = urlparse(url).path.rstrip("/").split("/")[-1]
@@ -336,6 +346,8 @@ def from_epic(url, board, typ):
         e["name"] = title
     if icon and not e["icon"]:
         e["icon"] = icon
+    if has_cjk(desc_hint) and not has_cjk(e["description"]):
+        e["description"] = trunc(desc_hint)
     return e
 
 def from_testflight(url, board, typ):
@@ -405,12 +417,12 @@ def from_web(url, board, typ, source_hint=""):
         e.update(platform="web", source="网页", type="网页推荐", price="网页工具", deal="网页推荐")
     return e
 
-def collect(url, board=None, typ=None, source_hint=""):
+def collect(url, board=None, typ=None, source_hint="", desc_hint=""):
     host = urlparse(url).netloc.lower()
-    if "apps.apple.com" in host: return from_appstore(url, board, typ)
+    if "apps.apple.com" in host: return from_appstore(url, board, typ, desc_hint)
     if "play.google.com" in host: return from_play(url, board, typ)
-    if "store.steampowered.com" in host: return from_steam(url, board, typ)
-    if "store.epicgames.com" in host: return from_epic(url, board, typ)
+    if "store.steampowered.com" in host: return from_steam(url, board, typ, desc_hint)
+    if "store.epicgames.com" in host: return from_epic(url, board, typ, desc_hint)
     if "testflight.apple.com" in host: return from_testflight(url, board, typ)
     if host in ("github.com", "www.github.com"): return from_github(url, board, typ)
     return from_web(url, board, typ, source_hint)
