@@ -2,8 +2,8 @@ name: oodata 限免采集
 
 on:
   schedule:
-    # 每 30 分钟跑一轮（避开整点高峰，GitHub 定时任务可能延迟几分钟）
-    - cron: "7,37 * * * *"
+    # 每 10 分钟触发做冗余（GitHub 定时常丢轮次）；无新帖只发 1 次 RSS 请求就退出
+    - cron: "3,13,23,33,43,53 * * * *"
   workflow_dispatch: {}
 
 permissions:
