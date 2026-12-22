@@ -87,6 +87,11 @@ def discover():
                 ok += 1
                 codes.update(found)
                 print(f"[{engine}] {query} -> {len(found)} 个链接", file=sys.stderr)
+                if engine == "google" and ok == 1 and not found:
+                    # Google 返回 JS 页面提取不到链接（或被限流），
+                    # 首查无结果就降级，不再连发剩余查询（防限流）
+                    print("[google] 首查无结果，降级下一引擎", file=sys.stderr)
+                    break
             except Exception as ex:
                 print(f"[{engine}] {query} 失败: {ex}", file=sys.stderr)
                 if "429" in str(ex) or "403" in str(ex):
