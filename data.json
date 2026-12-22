@@ -1455,7 +1455,7 @@
     },
     {
       "date": "2026-12-21",
-      "updatedAt": "2026-12-22 03:08",
+      "updatedAt": "2026-12-22 11:20",
       "apps": [
         {
           "platform": "ios",
@@ -2319,7 +2319,7 @@
           "iapName": "",
           "iapPrice": "",
           "originalPrice": "",
-          "price": "可加入",
+          "price": "内测",
           "freeUntil": "",
           "rating": "",
           "iapCount": 0,
@@ -2342,7 +2342,7 @@
           "iapName": "",
           "iapPrice": "",
           "originalPrice": "",
-          "price": "可加入",
+          "price": "内测",
           "freeUntil": "",
           "rating": "",
           "iapCount": 0,
@@ -2365,7 +2365,7 @@
           "iapName": "",
           "iapPrice": "",
           "originalPrice": "",
-          "price": "可加入",
+          "price": "内测",
           "freeUntil": "",
           "rating": "",
           "iapCount": 0,
@@ -2388,7 +2388,7 @@
           "iapName": "",
           "iapPrice": "",
           "originalPrice": "",
-          "price": "可加入",
+          "price": "内测",
           "freeUntil": "",
           "rating": "",
           "iapCount": 0,
@@ -2411,7 +2411,7 @@
           "iapName": "",
           "iapPrice": "",
           "originalPrice": "",
-          "price": "可加入",
+          "price": "内测",
           "freeUntil": "",
           "rating": "",
           "iapCount": 0,
@@ -2751,7 +2751,7 @@
           "iapName": "",
           "iapPrice": "",
           "originalPrice": "",
-          "price": "名额已满",
+          "price": "内测",
           "freeUntil": "",
           "rating": "",
           "iapCount": 0,
@@ -2815,7 +2815,7 @@
     },
     {
       "date": "2026-12-20",
-      "updatedAt": "2026-12-21 17:03",
+      "updatedAt": "2026-12-22 11:20",
       "apps": [
         {
           "platform": "ios",
@@ -3683,7 +3683,7 @@
           "iapName": "",
           "iapPrice": "",
           "originalPrice": "",
-          "price": "名额已满",
+          "price": "内测",
           "freeUntil": "",
           "rating": "",
           "iapCount": 0,
@@ -3706,7 +3706,7 @@
           "iapName": "",
           "iapPrice": "",
           "originalPrice": "",
-          "price": "可加入",
+          "price": "内测",
           "freeUntil": "",
           "rating": "",
           "iapCount": 0,
@@ -5668,7 +5668,7 @@
       ]
     },
     "380800734": {
-      "name": "Hike, Sail, Fly: GPS Locator",
+      "name": "GPSLocator：跑步、徒步与航海",
       "points": [
         [
           "2026-12-22",
@@ -5688,7 +5688,7 @@
       ]
     },
     "1517364362": {
-      "name": "EasyResume: ATS Resume Builder",
+      "name": "Easy resume简历助手",
       "points": [
         [
           "2026-12-22",
@@ -5698,7 +5698,7 @@
       ]
     },
     "1539241240": {
-      "name": "EasySeal: PDF Stamp & Seal",
+      "name": "电子公章大师 - 电子印章生成器、PDF盖章与印章制作",
       "points": [
         [
           "2026-12-22",
@@ -5708,7 +5708,7 @@
       ]
     },
     "6809166944": {
-      "name": "Dürer: AR Photo Drawing Trace",
+      "name": "Dürer: AR描图临摹画画",
       "points": [
         [
           "2026-12-22",
@@ -5718,7 +5718,7 @@
       ]
     },
     "6812008204": {
-      "name": "Light Meter: Shutter Speed",
+      "name": "测光表: 胶片相机曝光",
       "points": [
         [
           "2026-12-22",
@@ -5748,7 +5748,7 @@
       ]
     },
     "6835798489": {
-      "name": "PromptDirector Studio",
+      "name": "提词导演 - 多机协作｜悬浮提词｜提示卡｜拍摄条次管理",
       "points": [
         [
           "2026-12-22",
@@ -5769,6 +5769,136 @@
     },
     "6836852162": {
       "name": "Korean Dictionary 한국어: Offline",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          null
+        ]
+      ]
+    },
+    "6789017609": {
+      "name": "Smokeplan - BBQ Cook Planner",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          null
+        ]
+      ]
+    },
+    "6739994780": {
+      "name": "GoalHabit",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6779182581": {
+      "name": "东西在哪",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "1665917003": {
+      "name": "Chloe: Logic Puzzle Brain Game",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6761458858": {
+      "name": "Subatomic: Navidrome Client",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "1313357241": {
+      "name": "Glass & Island  - Custom Notch",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6805007155": {
+      "name": "day.txt",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6760254865": {
+      "name": "LAN Share Pro",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6814685719": {
+      "name": "相框故事 - 照片边框、摄影水印与EXIF参数",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6821776327": {
+      "name": "图帆CAD - DXF看图、测量与图纸批注",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6825435548": {
+      "name": "CupTally: Water Tracker",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          null
+        ]
+      ]
+    },
+    "6825438069": {
+      "name": "小迈：计步器与步数挑战",
+      "points": [
+        [
+          "2026-12-22",
+          0.0,
+          0.0
+        ]
+      ]
+    },
+    "6825611661": {
+      "name": "Google Antigravity",
       "points": [
         [
           "2026-12-22",
