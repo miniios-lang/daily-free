@@ -65,17 +65,14 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 .brief-cell b{font-size:38px;font-weight:800;line-height:1;letter-spacing:-.03em;display:block}
 .brief-cell span{display:block;font-size:13px;font-weight:700;letter-spacing:.06em;white-space:nowrap;overflow:hidden}
 .brief-cell span::before{content:"";display:inline-block;width:7px;height:7px;background:var(--ink);margin-right:8px;vertical-align:1px}
+.brief-cell.on{box-shadow:inset 0 -4px 0 var(--red)}
 .brief-cell.on b{color:var(--red)}
+.brief-cell.on span{color:var(--red)}
 .brief-cell.on span::before{background:var(--red)}
+@media(max-width:759px){.brief-cell.all{grid-column:span 3;min-height:64px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px}.brief-cell.all span{font-size:15px}}
 /* 筛选+搜索 */
-.toolbar{position:sticky;top:0;z-index:30;background:var(--bg);margin-top:34px;padding-top:12px;border-top:6px solid var(--line)}
-.channels{display:flex;flex-wrap:wrap;gap:2px 4px;padding-bottom:12px;border-bottom:1px solid var(--hair)}
-.ch{flex:0 0 auto;min-height:40px;padding:8px 12px;font-weight:700;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent}
-.ch small{color:var(--muted);font-weight:700;font-size:11px;margin-left:5px}
-.ch:hover{color:var(--red)}
-.ch.on{border-bottom-color:var(--red)}
-.ch.on small{color:var(--red)}
-.search{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--line);margin-top:4px}
+.toolbar{position:sticky;top:0;z-index:30;background:var(--bg);margin-top:34px;padding-top:6px;border-top:6px solid var(--line)}
+.search{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--line)}
 .search input{flex:1;border:0;background:none;outline:none;height:52px;min-width:0;font-size:17px;font-weight:700}
 .search input::placeholder{color:var(--faint);font-weight:500}
 .search .sq{width:10px;height:10px;background:var(--red);flex:0 0 auto}
@@ -231,7 +228,7 @@ footer{margin-top:64px;border-top:6px solid var(--line);padding-top:30px}
 
 /* 动效：克制的瑞士式入场与反馈 */
 body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
-.story,.brief-cell,.ch,.claim-btn,.btn,.wheel-btn,.foot-cell,.nav-btn,.drawer .row{transition:background-color .22s ease,color .22s ease,border-color .22s ease,transform .18s ease}
+.story,.brief-cell,.claim-btn,.btn,.wheel-btn,.foot-cell,.nav-btn,.drawer .row{transition:background-color .22s ease,color .22s ease,border-color .22s ease,transform .18s ease}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes ruleGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes dotIn{0%{opacity:0;transform:translateY(-.35em)}60%{opacity:1;transform:translateY(.06em)}100%{opacity:1;transform:none}}
@@ -251,9 +248,6 @@ body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .
 .claim-btn:active,.btn:active,.wheel-btn:active{transform:scale(.98)}
 .brief-cell b{transition:transform .25s ease,color .22s ease}
 .brief-cell:hover b{transform:translateY(-2px)}
-.channels{position:relative}
-.ch{border-bottom-color:transparent!important}
-.ch-ink{position:absolute;bottom:-1px;height:3px;background:var(--red);transition:left .32s cubic-bezier(.22,.8,.28,1),width .32s cubic-bezier(.22,.8,.28,1);pointer-events:none}
 .search .sq{transition:transform .3s ease}
 .search:focus-within .sq{transform:rotate(45deg) scale(1.15)}
 .detail{transition:transform .38s cubic-bezier(.32,.72,.24,1),visibility .38s,background-color .35s ease}
@@ -394,10 +388,12 @@ function render(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}computeR
   +'</section>'}
  var todayItems=items.filter(function(i){return i.date===latest.date});
  var tc={};BOARDS.slice(1).forEach(function(b){tc[b[0]]=todayItems.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
- html+='<section class="brief'+(firstRender?' enter d2':'')+'"><div class="sec-head"><span class="no">01</span><h2>今日速览</h2><span class="rule"></span><span class="hint">点按筛选</span></div><div class="brief-grid" style="--n:'+BOARDS.slice(1).filter(function(b){return tc[b[0]]>0}).length+'">'
-  +BOARDS.slice(1).filter(function(b){return tc[b[0]]>0}).map(function(b){return '<div class="brief-cell'+(board===b[0]?' on':'')+'" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>'}).join('')
+ var briefBoards=BOARDS.slice(1).filter(function(b){return tc[b[0]]>0||board===b[0]});
+ html+='<section class="brief'+(firstRender?' enter d2':'')+'"><div class="sec-head"><span class="no">01</span><h2>今日速览</h2><span class="rule"></span><span class="hint">点按筛选</span></div><div class="brief-grid" style="--n:'+(briefBoards.length+1)+'">'
+  +'<div class="brief-cell all'+(board==='all'?' on':'')+'" data-board="all"><b>'+todayItems.length+'</b><span>全部</span></div>'
+  +briefBoards.map(function(b){return '<div class="brief-cell'+(board===b[0]?' on':'')+'" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>'}).join('')
   +'</div></section>';
- html+='<div class="toolbar'+(firstRender?' enter d3':'')+'"><nav class="channels">'+BOARDS.filter(function(b){return b[0]==='all'||counts[b[0]]>0||board===b[0]}).map(function(b){return '<button class="ch'+(board===b[0]?' on':'')+'" data-board="'+b[0]+'">'+b[1]+'<small>'+counts[b[0]]+'</small></button>'}).join('')+'<span class="ch-ink" id="chInk"></span></nav>'
+ html+='<div class="toolbar'+(firstRender?' enter d3':'')+'">'
   +'<label class="search"><span class="sq"></span><input id="q" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="搜索应用、分类…" value="'+esc(query)+'"></label></div>';
  var any=false;
  var showDs=query?ds:ds.filter(function(d){return d.date===(selDate||latest.date)});
@@ -416,7 +412,7 @@ function render(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}computeR
   +'<button class="foot-cell" id="footWx" type="button"><span><span class="k">公众号</span><span class="v">MiniiOS</span></span><span class="arr">→</span></button>'
   +(c.groupUrl?'<a class="foot-cell" href="'+esc(c.groupUrl)+'" target="_blank" rel="noopener"><span><span class="k">交流群</span><span class="v">iOS限免推送</span></span><span class="arr">→</span></a>':'')
   +'</div><div class="foot-note"><strong>限免不等人，看到就先领</strong><br>价格与名额以打开页面为准 · 往期点上方「往期日期」查看</div></footer>';
- app.innerHTML=html;bindList();initCarousel();placeInk();if(firstRender){countUp();firstRender=false}
+ app.innerHTML=html;bindList();initCarousel();if(firstRender){countUp();firstRender=false}
  var q=document.getElementById('q');var composing=false;
  q.addEventListener('compositionstart',function(){composing=true});
  q.addEventListener('compositionend',function(){composing=false;doSearch()});
@@ -451,10 +447,8 @@ function initCarousel(){var root=document.getElementById('heroCarousel');if(!roo
  vp.addEventListener('click',function(e){if(heroSuppressClick){e.preventDefault();e.stopPropagation()}},true);
  document.onvisibilitychange=function(){if(document.hidden)stop();else play()};
  apply();play()}
-function placeInk(){var ink=document.getElementById('chInk');if(!ink)return;var on=document.querySelector('.channels .ch.on');if(!on){ink.style.width='0';return}ink.style.left=on.offsetLeft+'px';ink.style.width=on.offsetWidth+'px'}
-window.addEventListener('resize',placeInk);
 function countUp(){if(REDUCED)return;document.querySelectorAll('.brief-cell b,.mast-count b').forEach(function(el){var target=parseInt(el.textContent,10);if(isNaN(target)||target<2)return;var t0=null;function step(ts){if(!t0)t0=ts;var k=Math.min((ts-t0)/650,1);el.textContent=Math.round(target*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);else el.textContent=target}requestAnimationFrame(step)})}
-function bindList(){var wb=document.getElementById('wheelBtn');if(wb)wb.onclick=openWheel;var fw=document.getElementById('footWx');if(fw)fw.onclick=function(){toggleDrawer(true);loadArchives()};document.querySelectorAll('[data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');render();window.scrollTo({top:0,behavior:'smooth'})}});
+function bindList(){var wb=document.getElementById('wheelBtn');if(wb)wb.onclick=openWheel;var fw=document.getElementById('footWx');if(fw)fw.onclick=function(){toggleDrawer(true);loadArchives()};document.querySelectorAll('[data-board]').forEach(function(el){el.onclick=function(){var nb=el.getAttribute('data-board');board=(nb===board&&nb!=='all')?'all':nb;render();window.scrollTo({top:0,behavior:'smooth'})}});
  document.querySelectorAll('[data-idx]').forEach(function(el){el.onclick=function(){openDetail(allApps()[+el.getAttribute('data-idx')])}});
  document.querySelectorAll('[data-code]').forEach(function(el){el.onclick=function(ev){ev.stopPropagation();copyCode(el.getAttribute('data-code'),el)}})}
 function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200)}
