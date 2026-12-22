@@ -9,7 +9,8 @@ GitHub 仓库链接合并进 data.json 当天批次。
   - 推广链接: 只认 apps.apple.com 应用/兑换、Epic/Steam 游戏、play.google.com、
     testflight.apple.com/join、github.com 仓库官方链接, kee.so/t.me/promies.net
     等第三方跳转与推广域名一律不采
-  - TestFlight: 核实 join 页应用名与名额状态, 满员/不接受/过期/结束跳过, 按 join code 全日期去重
+  - TestFlight: 核实 join 页应用名与名额状态, 满员/暂不接受也收 (betaStatus 标签展示),
+    已结束/过期/无应用名跳过, 按 join code 全日期去重
     (oodata 为中文源, 不受自动检索的中文过滤限制)
   - GitHub: 只取仓库根 (issues/releases 等子路径归一到仓库), 查 star/语言/许可证,
     按仓库全名全日期去重, 已归档或查不到的跳过
@@ -198,35 +199,23 @@ def key_of(url):
     return app_id_of(u) or u
 
 
-# TestFlight 名额状态文案 (与 monitor.py 同口径)
-TF_PATTERNS = [
-    ("not-accepting", re.compile(r"This beta isn'?t accepting any new testers right now"
-                                 r"|版本目前不接受任何新测试员|此测试目前不接受新测试员"
-                                 r"|Beta\s*版目前不接受", re.I)),
-    ("full", re.compile(r"This beta is full|(?:此|该)?(?:Beta\s*)?(?:版本的?)?测试(?:员|人员)?已满", re.I)),
-    ("expired", re.compile(r"this beta has expired|beta\s*已过期|测试已过期", re.I)),
-    ("ended", re.compile(r"this beta has ended|beta\s*已结束|测试已结束", re.I)),
-]
-
-
 def collect_testflight(url, hint):
-    """核实 join 页: 返回条目或 (None, 跳过原因)。只收可加入的。"""
+    """核实 join 页: 返回条目或 (None, 跳过原因)。
+    名额不限: 满员/暂不接受也收 (betaStatus 标签展示), 已结束/过期/无应用名跳过。"""
     try:
         page = C.fetch(url)
     except Exception as ex:
         return None, f"join 页打不开 {ex}"
-    title = C.page_title(page)
-    m = (re.search(r"Join the (.+?) beta", title)
-         or re.search(r"加入 Beta 版[“\"](.+?)[”\"]", title))
-    if not m:
+    name = C.testflight_name(page)
+    if not name:
         return None, "join 页无应用名（可能已关闭）"
-    for status, pat in TF_PATTERNS:
-        if pat.search(page):
-            return None, f"{m.group(1)} 名额状态 {status}"
+    status = C.testflight_status(page)
+    if status in ("expired", "ended"):
+        return None, f"{name} 测试已结束/过期"
     e = C.blank()
     e.update(platform="testflight", source="TestFlight", type="内测", price="内测",
-             claimUrl=url, deal="TestFlight 公开内测", name=m.group(1),
-             betaStatus="active")
+             claimUrl=url, deal="TestFlight 公开内测", name=name,
+             betaStatus=status)
     icon = re.search(r"app-icon[^>]*background-image:\s*url\((https://[^)]+)\)", page)
     if icon:
         e["icon"] = icon.group(1)
