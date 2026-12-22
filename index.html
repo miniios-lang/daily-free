@@ -381,7 +381,7 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
  var html='<section class="mast'+(firstRender?' enter':'')+'"><div><h1>每日限免<span class="dot">.</span></h1><p class="mast-sub">每天汇总 <strong>iOS / Android / 游戏 / TestFlight / GitHub</strong> 的限时免费与开源推荐，看到就先领，过期不候。</p></div>'
   +'<div class="mast-meta"><div class="mast-date">'+esc(latest.date.slice(5).replace('-','.'))+' <small>'+esc(latest.date.slice(0,4))+' · '+(isNaN(ld)?'':week[ld.getDay()])+'</small></div>'
   +'<div class="mast-count">今日共 <b>'+latest.apps.length+'</b> 条</div>'
-  +'<button class="wheel-btn" id="wheelBtn" type="button">往期日期 ▾</button></div></section>';
+  +'<button class="wheel-btn" id="wheelBtn" type="button">往期日期 ▾</button> <a class="wheel-btn" href="jb.html" style="display:inline-block;text-decoration:none">越狱进展 ›</a></div></section>';
  if(carouselShown){
   if(heroIdx>=heroSlides.length)heroIdx=0;
   html+='<section class="hero-carousel'+(firstRender?' enter d1':'')+'" id="heroCarousel" role="region" aria-roledescription="轮播" aria-label="各板块头条">'
