@@ -1,7 +1,7 @@
 {
   "title": "每日限免",
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22 14:32",
+  "updatedAt": "2026-12-22 14:53",
   "boards": [
     {
       "id": "ios",
@@ -75,7 +75,7 @@
   "days": [
     {
       "date": "2026-12-22",
-      "updatedAt": "2026-12-22 14:32",
+      "updatedAt": "2026-12-22 14:53",
       "apps": [
         {
           "platform": "ios",
@@ -112,7 +112,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f3/1b/38/f31b38cb-bceb-2cd7-119b-b21e013fa34d/01_verse_before_scroll.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/34/48/fb/3448fb5b-8cb0-5879-7392-2487e637a676/02_15min_relock.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/06/99/70/0699706f-0032-9a6d-64d7-22e99356967b/03_home_widgets.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "18.0",
+          "version": "1.0",
+          "updatedDate": "2026-12-18",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -150,7 +154,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/80/99/0c/80990c8f-bc9f-839c-eb80-6bb8c37a7573/canvas-1.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/cd/c6/e8/cdc6e828-e939-4682-0d7a-a589406bc9f8/canvas-6.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d0/9e/14/d09e14cc-b489-c762-4e20-7676bec2d468/canvas-1.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "26",
+          "version": "4.7",
+          "updatedDate": "2026-12-16",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -161,7 +169,7 @@
           "developer": "江 吴",
           "type": "内购限免",
           "deal": "内购限时免费",
-          "iapName": "Daylumen Full (Launch Half) $7.49 / Daylumen Full (Lifetime) $0.00",
+          "iapName": "完整版 · 一次买断 ¥98.00 / 完整版 · 一次买断 · 首周半价 ¥52.00",
           "iapPrice": "",
           "originalPrice": "",
           "price": "免费",
@@ -188,7 +196,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9b/41/df/9b41df61-3040-1022-5d19-556b6f4c25b9/01_promo.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/59/84/9e/59849ebe-62e9-b51f-7b7f-dab9f03215bb/02_promo.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/53/3a/45/533a4502-0fb3-a9db-eb9f-7918d60de512/03_promo.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "17.0",
+          "version": "1.17.4",
+          "updatedDate": "2026-12-12",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -199,7 +211,7 @@
           "developer": "udictio LLC",
           "type": "兑换链接",
           "deal": "点链接直接兑换，先到先得",
-          "iapName": "Cinetune Premium Lifetime $89.99 / Cinetune Premium Yearly $29.99 / Cinetune Premium Monthly $3.99",
+          "iapName": "Cinetune Premium 永久 ¥148.00 / Cinetune Premium 包年 ¥48.00 / Cinetune Premium 包月 ¥6.00",
           "iapPrice": "",
           "originalPrice": "",
           "price": "免费",
@@ -226,7 +238,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/52/c9/8d/52c98d6e-c21c-0deb-c165-4c59338aa7ec/01_hero.jpg/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/89/85/85/89858599-b0f4-bc58-2679-22759bd35f84/02_before_after.jpg/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1f/ec/9d/1fec9d46-682e-c18e-3fb5-2dd59b8d28df/03_movies.jpg/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "26.0",
+          "version": "1.0.3",
+          "updatedDate": "2026-12-18",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -237,7 +253,7 @@
           "developer": "希 陈",
           "type": "内购限免",
           "deal": "内购限时免费",
-          "iapName": "极简天气-永久会员 $0.00 / 极简天气年度专业版 $3.99 / 极简天气月度专业版 $0.99 / 极简天气去广告 $0.99 / 极简天气季度专业版 $2.99 / 极简天气动态图标主题 $0.99 / 极简天气可爱天气图标 $0.99",
+          "iapName": "极简天气-永久会员 ¥0.00 / 极简天气年度专业版 ¥28.00 / 极简天气去广告 ¥3.00 / 极简天气动态图标主题 ¥1.00 / 极简天气可爱天气图标 ¥1.00 / 极简天气月度专业版 ¥6.00 / 极简天气季度专业版 ¥18.00",
           "iapPrice": "",
           "originalPrice": "",
           "price": "免费",
@@ -264,7 +280,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b9/77/29/b977290f-d03d-913d-3816-01c17b661834/c2bac56d-7eab-4024-bfe9-2a652cc2971d__U77e9_U5f62_2.png/392x696bb.png",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d7/87/de/d787de4e-1b44-a7c4-f3c7-4d2ed7ec6d08/82b0ee64-aa2a-4c9c-9430-b10779c7dd3c_iPhone71.png/392x696bb.png",
             "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3d/ce/d4/3dced4d7-d8a1-a9c2-ce07-ad31d61ad264/5e029b43-f3cd-4e4d-8939-14278903fbf3_iPhone_11_Pro_Max.png/392x696bb.png"
-          ]
+          ],
+          "minOS": "16.0",
+          "version": "2.2.14",
+          "updatedDate": "2026-12-08",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -301,7 +321,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3b/3b/1a/3b3b1ac9-d2bd-2b7a-b1f4-1351082f7c7c/Frame_80.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3a/04/d0/3a04d080-2cfe-94dc-883a-3db75e1fc804/Frame_81.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/41/e0/2d/41e02d88-91ab-62ad-b142-c09e4e69c5f6/Frame_92.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "16.0",
+          "version": "1.4",
+          "updatedDate": "2026-12-21",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -339,7 +363,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e5/5e/18/e55e1855-7618-122e-273c-97f58124cf0d/pr_source.jpg/320x180bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5c/49/c2/5c49c2b5-720b-e9c2-4b79-2d8a08f5ab2b/pr_source.jpg/320x180bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/52/e0/c3/52e0c397-b100-702d-10e5-6fb6b897c57f/pr_source.jpg/320x180bb.jpg"
-          ]
+          ],
+          "minOS": "16.0",
+          "version": "1.6",
+          "updatedDate": "2026-10-20",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -350,7 +378,7 @@
           "developer": "Smash Game Studios LLP",
           "type": "内购限免",
           "deal": "内购限时免费",
-          "iapName": "Lifetime Access $69.99 / Monthly Subscription $4.99 / Yearly Subscription $49.99",
+          "iapName": "Lifetime Access ¥498.00 / Monthly Subscription ¥38.00 / Yearly Subscription ¥328.00",
           "iapPrice": "",
           "originalPrice": "",
           "price": "免费",
@@ -377,7 +405,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c0/ce/15/c0ce155e-3ef6-2ff3-a02f-a3aa1d99d379/Apple_iPhone_16_Pro_Max_Screenshot_1.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3e/17/0d/3e170d64-35f9-36b5-27f9-55d946083f49/Apple_iPhone_16_Pro_Max_Screenshot_2.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/85/36/47/85364765-fbfe-7ac1-7e2a-ac7b917400ef/Apple_iPhone_16_Pro_Max_Screenshot_3.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "18.0",
+          "version": "1.1",
+          "updatedDate": "2026-12-07",
+          "ageRating": "12+"
         },
         {
           "platform": "ios",
@@ -414,7 +446,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/86/1e/ab/861eabc7-63c5-2674-e4d4-ebeda2372310/01-plan-around-dinner.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ca/07/08/ca0708c6-7924-ff89-904d-1d51f40277b5/02-know-when-to-start.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fe/4b/4e/fe4b4e23-320e-d0ea-b84f-c87e86dd40fd/03-watch-the-serving-window.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "17.0",
+          "version": "1.1",
+          "updatedDate": "2026-12-12",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -425,7 +461,7 @@
           "developer": "羽 唐",
           "type": "内购限免",
           "deal": "内购限时免费",
-          "iapName": "Habit member $9.99 / GoalHabit member $0.00",
+          "iapName": "GoalHabit会员 ¥0.00 / Habit会员 ¥78.00",
           "iapPrice": "",
           "originalPrice": "",
           "price": "免费",
@@ -452,7 +488,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/92/4d/4b/924d4b58-a909-b86e-5997-166fccd9e5bf/01-Meet.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/55/af/bb/55afbb13-4be1-fac1-6a2b-2436add96098/02-Growth.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/46/be/2c/46be2c57-cf41-ee7c-2467-fb3f9cb77a1b/03-Year.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "17.0",
+          "version": "1.1.0",
+          "updatedDate": "2026-12-22",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -463,7 +503,7 @@
           "developer": "晓峰 左",
           "type": "内购限免",
           "deal": "内购限时免费",
-          "iapName": "Lifetime Membership",
+          "iapName": "永久会员",
           "iapPrice": "",
           "originalPrice": "",
           "price": "免费",
@@ -490,7 +530,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ef/37/18/ef371824-a8c5-2b21-aaa8-9e423e7d27e2/mw02_Group_32.jpeg/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a0/77/7c/a0777c17-dc72-9692-658e-6df6a95cd222/mw03_Group_33.jpeg/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/96/01/38/960138d9-f2d5-3124-c933-dfeceb73e5fd/mw04_Group_34.jpeg/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "13.0",
+          "version": "1.5.0",
+          "updatedDate": "2026-08-23",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -528,7 +572,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/89/9c/14/899c1490-ec54-abda-a5df-d1a1e1029874/74e4e48e-13f7-4cd5-ae88-ba73c649d1df_SIiiSC4.png/392x696bb.png",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fc/7e/f3/fc7ef3d3-9f6a-f864-b60d-931d94b5a333/2dcb5b4e-aeb5-431a-b6d6-a2a7fe377f4c_SIiiSC5.png/392x696bb.png",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/87/a8/f3/87a8f376-3041-e984-c518-2120ec5e4ea1/3029a253-ad6e-4c7c-89be-17d369798808_SIiiSC6.png/392x696bb.png"
-          ]
+          ],
+          "minOS": "16.0",
+          "version": "3.5.0",
+          "updatedDate": "2026-09-25",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -566,7 +614,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2c/c0/aa/2cc0aa16-608f-3c0f-8793-4e8040fe1f01/screenshot-1.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ba/2f/51/ba2f5146-b195-e5da-f93a-c3bb523a1820/screenshot-2.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/64/aa/60/64aa6041-7e07-aedb-7715-414e49d0415a/screenshot-3.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "17.0",
+          "version": "2.0.0",
+          "updatedDate": "2026-12-21",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -604,7 +656,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/86/5b/d1/865bd1d5-99cc-c742-97f5-f4de1faeb9e8/mzl.gvgkhqpe.png/392x696bb.png",
             "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0f/57/92/0f5792f5-4de8-1573-5cb4-56288581eef5/mzl.jbdanasd.png/392x696bb.png",
             "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/db/08/25/db0825c5-eb16-e02e-7947-a2d026d21fce/mzl.rvzzvibn.png/392x696bb.png"
-          ]
+          ],
+          "minOS": "18.0",
+          "version": "26.3",
+          "updatedDate": "2026-02-17",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -643,7 +699,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e6/ef/d8/e6efd827-9252-2b4f-f1f1-709983bed7d5/05-dictation-and-editing.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/22/3c/10/223c10c6-d89c-289a-3685-760608cce886/07-appearance-settings.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/28/7c/87/287c8783-d727-61a0-b02b-cb86b89e6b68/08-feature-overview.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "17.0",
+          "version": "2.2.3",
+          "updatedDate": "2026-11-22",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -680,7 +740,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d0/0c/40/d00c40c1-e7a6-7c13-09c4-1772ebb5961e/01_start_and_scan_2880x1800-20260518182013.png/800x500bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d5/3f/ba/d53fbaaf-2fcc-3320-10ae-e95c9178a98f/02_share_and_manage_2880x1800-20260518182020.png/800x500bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/04/5f/58/045f58af-6641-85a6-87c8-be63edabbb7a/03_http_api_and_security_2880x1800-20260518182024.png/800x500bb.jpg"
-          ]
+          ],
+          "minOS": "10.15",
+          "version": "1.0.2",
+          "updatedDate": "2026-05-18",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -691,13 +755,13 @@
           "developer": "Keito Cedric Gerber",
           "type": "内购限免",
           "deal": "内购限时免费",
-          "iapName": "",
-          "iapPrice": "",
+          "iapName": "Coche Premium",
+          "iapPrice": "¥38.00",
           "originalPrice": "",
           "price": "免费",
           "freeUntil": "",
           "rating": "暂无评分",
-          "iapCount": 0,
+          "iapCount": 1,
           "languages": 1,
           "size": "38.7 MB",
           "description": "Coche 是一款极简的待办清单和每日计划工具，里面藏着一个小游戏：你完成的每一项任务，都是小小攀登者 Pip 向梦想迈出的一步。无需账号，没有广告，所有数据都留在你的设备上，离线也能用。 专为容易分心的人设计：一份清晰的清单、温和的提醒、帮你开始的计时器，还有一个让每项完成的任务都充满成就感的小小攀登者。 像游戏一样的待办清单 每完成一项任务，Pip 的攀登就多一级台阶。沿途结识可爱的朋友，跟随从草地到星空的故事，解锁新造型。喜欢简洁…",
@@ -718,7 +782,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f1/d6/92/f1d69271-3373-9a38-a180-09c75027b46a/zh-Hans_iphone_01.jpg/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/63/9e/d5/639ed5dd-df0d-0da3-8969-9eabc444d608/zh-Hans_iphone_02.jpg/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f8/fc/38/f8fc3830-240b-b545-a7cd-a584c5903cc0/zh-Hans_iphone_03.jpg/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "15.0",
+          "version": "1.39.1",
+          "updatedDate": "2026-12-21",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -729,13 +797,13 @@
           "developer": "Midnytt Origin Pty Ltd",
           "type": "兑换链接",
           "deal": "点链接直接兑换，先到先得",
-          "iapName": "",
+          "iapName": "Recall Premium Lifetime ¥148.00 / Recall Premium Yearly ¥139.00 / Recall Premium Monthly ¥17.80",
           "iapPrice": "",
           "originalPrice": "",
           "price": "免费",
           "freeUntil": "",
           "rating": "暂无评分",
-          "iapCount": 0,
+          "iapCount": 3,
           "languages": 4,
           "size": "21.2 MB",
           "description": "记忆助手 - 让对话更精彩",
@@ -757,7 +825,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b6/4b/19/b64b19cc-4517-2ccc-2c52-7d54f56be6e3/Slice_1.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/93/cb/97/93cb9766-7a22-cbb1-cf3d-cd14304aa530/Slice_2.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f3/03/b3/f303b3aa-d631-18a2-0d43-7395380aec37/Slice_3.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "26.0",
+          "version": "1.3.5",
+          "updatedDate": "2026-12-21",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -795,7 +867,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b2/09/57/b209575b-0efd-1535-ebf6-93f7fa78b59a/iphone-01-story.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/bb/99/f6/bb99f680-467e-6bfb-a6b9-633037cb2185/iphone-02-margins.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/82/ef/4b/82ef4bad-9059-5b52-2ab8-91ec18fc3b56/iphone-03-exif.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "16.0",
+          "version": "1.0.1",
+          "updatedDate": "2026-12-17",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -833,7 +909,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c4/48/98/c4489835-c1c1-dab3-cdec-c266f2898a19/iphone_01_library.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/04/80/04/048004ac-2aaf-50ed-6c95-cf20b6fcfe44/iphone_02_viewer.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e8/41/67/e8416790-2aec-7010-a397-4c3dce542ad9/iphone_03_layers.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "16.0",
+          "version": "1.0.1",
+          "updatedDate": "2026-12-20",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -870,7 +950,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/63/fb/40/63fb40a7-c7a8-a9d6-661f-a1420c24799c/iphone-01-today.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e0/a6/92/e0a692cd-f776-3642-3aa7-bf3060b88b16/iphone-02-record.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/cf/54/29/cf542959-2986-21fb-7d26-cfa4de12d7ee/iphone-03-weekly.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "18.0",
+          "version": "1.0",
+          "updatedDate": "2026-11-10",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -908,7 +992,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/77/42/81/774281c6-5dfa-23bc-fe22-99fbde203add/01-welcome.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1a/6a/44/1a6a446e-977a-4d45-b9b4-8a29fb150028/02-profile.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/66/7d/63/667d631e-9faa-a5d9-ebdb-fc7c31e1da36/03-plan.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "18.0",
+          "version": "1.0.1",
+          "updatedDate": "2026-12-19",
+          "ageRating": "4+"
         },
         {
           "platform": "github",
@@ -1106,7 +1194,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/53/87/cd/5387cd60-7440-8ae0-2993-7993ac1c76ac/APP_IPHONE_67-1.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/15/1c/eb/151ceb70-53cf-0ad1-69c4-1065bd5ea1f6/APP_IPHONE_67-2.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/dd/f1/fdddf196-3470-8e0f-80a8-a7182ac2c1cc/APP_IPHONE_67-3.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "26.0",
+          "version": "1.1",
+          "updatedDate": "2026-12-21",
+          "ageRating": "17+"
         },
         {
           "platform": "android",
@@ -1172,7 +1264,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9b/df/c6/9bdfc6ed-a30f-6e48-4fab-d916d61d803b/01-gps.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2f/48/04/2f4804f1-ed7e-e503-671f-85498b8ddbab/02-map.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0a/8c/52/0a8c529b-4774-d737-966d-c14978214cc2/03-track-detail.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "17.0",
+          "version": "4.3.0",
+          "updatedDate": "2026-11-30",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -1209,7 +1305,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f3/d6/9c/f3d69c88-c37f-bb86-e6a3-a52f7b8dd8f0/01-Survival-1320x2868.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/40/c1/6b/40c16ba0-e922-9b7e-7673-0e4b2e3652c1/02-Learn-1320x2868.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fe/50/cb/fe50cba4-ffb2-4187-c5b5-cf2215659bb7/03-Takeover-1320x2868.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "18.0",
+          "version": "2.1",
+          "updatedDate": "2026-12-19",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -1220,7 +1320,7 @@
           "developer": "Wuhan Yitesi Technology Co., Ltd",
           "type": "内购限免",
           "deal": "内购限时免费",
-          "iapName": "Pro Lifetime $0.00 / Monthly subscription $1.99 / Weekly subscription $0.99 / Annual Subscription $19.99 / Quarterly subscription $5.99",
+          "iapName": "Pro 永久专业版 ¥0.00 / 周卡 ¥3.00 / 月卡 ¥15.00 / 季卡 ¥38.00 / 年卡 ¥148.00",
           "iapPrice": "",
           "originalPrice": "",
           "price": "免费",
@@ -1248,7 +1348,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/10/af/6e/10af6e9b-b0bb-c2bc-f814-ab4c4baea1bb/0f53f08e-c08c-449d-84ef-b71f6195542b_App1.png/406x228bb.png",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/cb/a4/b0/cba4b0a8-c1ca-ff8e-adb2-2a9cc5969303/63636aab-a9d7-42fa-9654-d135e49222c6_App2.png/406x228bb.png",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d3/b5/86/d3b58680-6751-0ae5-97aa-5e454427ebe3/b413c5a4-8efb-4d22-8c66-e083941f12a0_App3.png/406x228bb.png"
-          ]
+          ],
+          "minOS": "15.6",
+          "version": "2.1.3",
+          "updatedDate": "2026-12-20",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -1259,7 +1363,7 @@
           "developer": "Wuhan Yitesi Technology Co., Ltd",
           "type": "内购限免",
           "deal": "内购限时免费",
-          "iapName": "Professional Edition $0.00 / 年度订阅 $19.99 / 按月订阅 $1.99 / 季度订阅 $4.99",
+          "iapName": "专业版 ¥0.00 / 年度订阅 ¥148.00 / 按月订阅 ¥15.00 / 季度订阅 ¥38.00",
           "iapPrice": "",
           "originalPrice": "",
           "price": "免费",
@@ -1287,7 +1391,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/41/f7/9c/41f79c59-5b4a-7d09-f8a1-5d9c86fc77c3/01-home.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/ec/28/fdec288a-21bb-2a1e-e227-27222a2bf53f/02-templates.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7f/1b/1e/7f1b1e86-228e-b8c0-c6ae-e2c228b44cd9/03-editor.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "18.0",
+          "version": "1.5.6",
+          "updatedDate": "2026-12-20",
+          "ageRating": "4+"
         },
         {
           "platform": "game",
@@ -1353,7 +1461,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/36/15/fe/3615fe1c-86e8-c835-1a6e-1604310cb3c0/01.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f5/aa/b3/f5aab32e-7b17-95cf-3d26-15cb1b219353/02.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/82/3f/f0/823ff0c4-f543-1f84-baee-f0f53d521e66/03.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "16.0",
+          "version": "1.2.7",
+          "updatedDate": "2026-12-08",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -1391,7 +1503,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ff/25/0f/ff250ff2-dee8-2a1b-6c02-d52209ace352/panorama-a-2026-12-en-US-1.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/de/03/3f/de033f02-73c2-5a50-ec26-07cc8055f6c3/panorama-a-2026-12-en-US-2.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/46/45/4d/46454dca-2c07-be43-9560-be4b75b8840a/panorama-a-2026-12-en-US-3.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "26.0",
+          "version": "1.2.8",
+          "updatedDate": "2026-12-09",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -1429,7 +1545,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e2/89/f1/e289f193-99fd-dad5-014c-7e815b7fa050/01.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a9/f7/af/a9f7afb6-640b-fcf6-c69d-11d997402953/02.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e4/38/1d/e4381d88-0d3d-c2f1-e776-a0d587fa235d/03.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "18.0",
+          "version": "1.0",
+          "updatedDate": "2026-12-17",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -1440,13 +1560,13 @@
           "developer": "Postmeta Games Limited",
           "type": "内购限免",
           "deal": "内购限时免费",
-          "iapName": "",
+          "iapName": "Passenger Flow Pack $0.99 / Epic Bundle $3.99 / Starter Pack $0.99 / Emerald Bundle $0.00 / Ruby Bundle $0.99 / Sapphire Bundle $0.99",
           "iapPrice": "",
           "originalPrice": "",
           "price": "免费",
           "freeUntil": "",
           "rating": "4.7（109）",
-          "iapCount": 0,
+          "iapCount": 6,
           "languages": 8,
           "size": "312.2 MB",
           "description": "火车谷 II - 火车大亨益智游戏，只免「客流捆绑包」Passenger Flow",
@@ -1466,7 +1586,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource112/v4/34/63/2c/34632ce6-317e-1e9c-75c5-0a7b2fd75443/15251759-7dd9-48e9-baeb-c03bdacb638f_1_EN.jpg/406x228bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource122/v4/9b/a1/b2/9ba1b204-338a-2040-8484-b80e1c9b2f6f/e083353c-055c-4eca-be49-c90c0d82a7a7_2_EN.jpg/406x228bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource112/v4/3b/e3/05/3be305fc-87eb-0e4b-e043-9529cc0766e9/36eae886-0ec8-4b05-8479-2165324df505_3_EN.jpg/406x228bb.jpg"
-          ]
+          ],
+          "minOS": "13.0",
+          "version": "1.1.0.6",
+          "updatedDate": "2025-06-07",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -1477,7 +1601,7 @@
           "developer": "小虎 周",
           "type": "内购限免",
           "deal": "内购限时免费",
-          "iapName": "Lifetime Premium Member $0.00 / Monthly $3.99 / Annual $39.99",
+          "iapName": "终身高级会员 ¥0.00 / 连续包月 ¥28.00 / 连续包年 ¥298.00",
           "iapPrice": "",
           "originalPrice": "",
           "price": "免费",
@@ -1504,7 +1628,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/04/19/02/04190270-9c70-f96d-3221-29a80da1f85b/PromptDirector_Studio_iPhone.001.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/48/52/58/485258ba-a937-8f82-7f0f-1f92a820d10b/PromptDirector_Studio_iPhone.002.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/14/e6/f0/14e6f077-8d77-5211-56b7-ce9c92301c05/PromptDirector_Studio_iPhone.003.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "26.0",
+          "version": "1.0",
+          "updatedDate": "2026-12-14",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -1515,7 +1643,7 @@
           "developer": "NEURALFUL AI LTD",
           "type": "内购限免",
           "deal": "内购限时免费",
-          "iapName": "Lifetime Lite $0.00 / lifetime $24.99 / Weekly $3.99 / 50 Credits $2.99 / Yearly plan $24.00 / Monthly $3.99 / Pro Yearly Offer $12.00 / 500 Credits $19.99 / 200 Credits $9.99 / 1000 Credits $34.99",
+          "iapName": "Lifetime Lite ¥0.00 / lifetime ¥66.00 / Weekly ¥16.80 / Yearly plan ¥168.00 / Pro Yearly Offer ¥88.00 / 500 Credits ¥48.80 / 200 Credits ¥34.00 / 50 Credits ¥8.50 / 1000 Credits ¥80.00 / Monthly ¥16.80",
           "iapPrice": "",
           "originalPrice": "",
           "price": "免费",
@@ -1542,7 +1670,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/43/7e/fd437ed5-8e85-f611-6503-40e3967e3eb8/03-upscale.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3c/c9/c1/3cc9c1c6-819b-9268-3c58-4bb8d5dc2077/07-video.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/12/fa/57/12fa57c1-d20e-e8b7-bc71-1e5ca740ca05/01-unblur.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "15.0",
+          "version": "7.6.2",
+          "updatedDate": "2026-12-15",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -1579,7 +1711,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/76/15/a6/7615a6e6-091b-78e1-fe17-448fe61d8e1e/iphone-1.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/36/a8/30/36a830a5-0671-febe-3222-aacc68653820/iphone-2.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/86/7d/05/867d0599-82a8-a0c0-9a88-03cd4e8c8cd2/iphone-3.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "18.0",
+          "version": "1.1.1",
+          "updatedDate": "2026-12-21",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -1590,7 +1726,7 @@
           "developer": "FAEM SOFTWARE YAZILIM BILISIM SANAYI VE TICARET LIMITED SIRKETI",
           "type": "内购限免",
           "deal": "内购限时免费",
-          "iapName": "Quick Print $3.99 / Print Documents & Photos $17.99",
+          "iapName": "Print Documents & Photos ¥128.00 / Quick Print ¥28.00",
           "iapPrice": "",
           "originalPrice": "",
           "price": "免费",
@@ -1617,7 +1753,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3d/45/ec/3d45ec69-d1ce-051a-6367-7bb718d28eed/01.jpg/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/08/40/1e/08401e18-7775-86df-b698-d16c0af825eb/02.jpg/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/29/51/f3/2951f31c-21ce-70a6-ab97-1815048601e1/06.jpg/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "26.2",
+          "version": "1.0",
+          "updatedDate": "2026-07-07",
+          "ageRating": "4+"
         },
         {
           "platform": "ios",
@@ -1655,7 +1795,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c7/9a/55/c79a55fd-e1cd-5938-8f53-3bae659a7056/01-overview.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b3/89/da/b389daf5-33b2-92a6-13da-c9ccecdecb1e/02-goal-fire.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bc/3f/e4/bc3fe429-84be-afa8-1489-a8fda57f24a6/03-history.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "18.6",
+          "version": "1.6",
+          "updatedDate": "2026-12-20",
+          "ageRating": "4+"
         },
         {
           "platform": "game",
@@ -1689,7 +1833,7 @@
           "developer": "HSIANG-HSUAN HSU",
           "type": "内购限免",
           "deal": "内购限时免费",
-          "iapName": "Contrail Plus $9.99 / Contrail Ultimate $24.99 / Upgrade to Ultimate $14.99 / Seat Upgrade $4.99 / Captain's Tip $49.99 / Huge Tip $29.99 / Big Tip $19.99 / Generous Tip $14.99 / Kind Tip $2.99 / Small Tip $0.99",
+          "iapName": "Contrail Plus ¥68.00 / Upgrade to Ultimate ¥98.00 / Contrail Ultimate ¥168.00 / Seat Upgrade ¥38.00 / Captain's Tip ¥328.00 / Huge Tip ¥198.00 / Big Tip ¥148.00 / Generous Tip ¥98.00 / Kind Tip ¥22.00 / Small Tip ¥8.00",
           "iapPrice": "",
           "originalPrice": "",
           "price": "免费",
@@ -1716,7 +1860,11 @@
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/90/ab/64/90ab642e-fb16-6d9e-d43c-ea7d17bb3613/1-cover.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/66/25/cc/6625ccb4-f286-a085-4ee9-48d44abc5488/2-board.png/320x480bb.jpg",
             "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/dc/c0/ec/dcc0ec55-f23e-4a24-2301-cdfd15e59ace/3-alerts.png/320x480bb.jpg"
-          ]
+          ],
+          "minOS": "17.0",
+          "version": "1.3",
+          "updatedDate": "2026-12-16",
+          "ageRating": "4+"
         }
       ]
     },
@@ -4031,7 +4179,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f3/1b/38/f31b38cb-bceb-2cd7-119b-b21e013fa34d/01_verse_before_scroll.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/34/48/fb/3448fb5b-8cb0-5879-7392-2487e637a676/02_15min_relock.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/06/99/70/0699706f-0032-9a6d-64d7-22e99356967b/03_home_widgets.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "18.0",
+      "version": "1.0",
+      "updatedDate": "2026-12-18",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4069,7 +4221,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/80/99/0c/80990c8f-bc9f-839c-eb80-6bb8c37a7573/canvas-1.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/cd/c6/e8/cdc6e828-e939-4682-0d7a-a589406bc9f8/canvas-6.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d0/9e/14/d09e14cc-b489-c762-4e20-7676bec2d468/canvas-1.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "26",
+      "version": "4.7",
+      "updatedDate": "2026-12-16",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4080,7 +4236,7 @@
       "developer": "江 吴",
       "type": "内购限免",
       "deal": "内购限时免费",
-      "iapName": "Daylumen Full (Launch Half) $7.49 / Daylumen Full (Lifetime) $0.00",
+      "iapName": "完整版 · 一次买断 ¥98.00 / 完整版 · 一次买断 · 首周半价 ¥52.00",
       "iapPrice": "",
       "originalPrice": "",
       "price": "免费",
@@ -4107,7 +4263,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9b/41/df/9b41df61-3040-1022-5d19-556b6f4c25b9/01_promo.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/59/84/9e/59849ebe-62e9-b51f-7b7f-dab9f03215bb/02_promo.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/53/3a/45/533a4502-0fb3-a9db-eb9f-7918d60de512/03_promo.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "17.0",
+      "version": "1.17.4",
+      "updatedDate": "2026-12-12",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4118,7 +4278,7 @@
       "developer": "udictio LLC",
       "type": "兑换链接",
       "deal": "点链接直接兑换，先到先得",
-      "iapName": "Cinetune Premium Lifetime $89.99 / Cinetune Premium Yearly $29.99 / Cinetune Premium Monthly $3.99",
+      "iapName": "Cinetune Premium 永久 ¥148.00 / Cinetune Premium 包年 ¥48.00 / Cinetune Premium 包月 ¥6.00",
       "iapPrice": "",
       "originalPrice": "",
       "price": "免费",
@@ -4145,7 +4305,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/52/c9/8d/52c98d6e-c21c-0deb-c165-4c59338aa7ec/01_hero.jpg/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/89/85/85/89858599-b0f4-bc58-2679-22759bd35f84/02_before_after.jpg/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1f/ec/9d/1fec9d46-682e-c18e-3fb5-2dd59b8d28df/03_movies.jpg/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "26.0",
+      "version": "1.0.3",
+      "updatedDate": "2026-12-18",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4156,7 +4320,7 @@
       "developer": "希 陈",
       "type": "内购限免",
       "deal": "内购限时免费",
-      "iapName": "极简天气-永久会员 $0.00 / 极简天气年度专业版 $3.99 / 极简天气月度专业版 $0.99 / 极简天气去广告 $0.99 / 极简天气季度专业版 $2.99 / 极简天气动态图标主题 $0.99 / 极简天气可爱天气图标 $0.99",
+      "iapName": "极简天气-永久会员 ¥0.00 / 极简天气年度专业版 ¥28.00 / 极简天气去广告 ¥3.00 / 极简天气动态图标主题 ¥1.00 / 极简天气可爱天气图标 ¥1.00 / 极简天气月度专业版 ¥6.00 / 极简天气季度专业版 ¥18.00",
       "iapPrice": "",
       "originalPrice": "",
       "price": "免费",
@@ -4183,7 +4347,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b9/77/29/b977290f-d03d-913d-3816-01c17b661834/c2bac56d-7eab-4024-bfe9-2a652cc2971d__U77e9_U5f62_2.png/392x696bb.png",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d7/87/de/d787de4e-1b44-a7c4-f3c7-4d2ed7ec6d08/82b0ee64-aa2a-4c9c-9430-b10779c7dd3c_iPhone71.png/392x696bb.png",
         "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3d/ce/d4/3dced4d7-d8a1-a9c2-ce07-ad31d61ad264/5e029b43-f3cd-4e4d-8939-14278903fbf3_iPhone_11_Pro_Max.png/392x696bb.png"
-      ]
+      ],
+      "minOS": "16.0",
+      "version": "2.2.14",
+      "updatedDate": "2026-12-08",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4220,7 +4388,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3b/3b/1a/3b3b1ac9-d2bd-2b7a-b1f4-1351082f7c7c/Frame_80.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3a/04/d0/3a04d080-2cfe-94dc-883a-3db75e1fc804/Frame_81.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/41/e0/2d/41e02d88-91ab-62ad-b142-c09e4e69c5f6/Frame_92.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "16.0",
+      "version": "1.4",
+      "updatedDate": "2026-12-21",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4258,7 +4430,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e5/5e/18/e55e1855-7618-122e-273c-97f58124cf0d/pr_source.jpg/320x180bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5c/49/c2/5c49c2b5-720b-e9c2-4b79-2d8a08f5ab2b/pr_source.jpg/320x180bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/52/e0/c3/52e0c397-b100-702d-10e5-6fb6b897c57f/pr_source.jpg/320x180bb.jpg"
-      ]
+      ],
+      "minOS": "16.0",
+      "version": "1.6",
+      "updatedDate": "2026-10-20",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4269,7 +4445,7 @@
       "developer": "Smash Game Studios LLP",
       "type": "内购限免",
       "deal": "内购限时免费",
-      "iapName": "Lifetime Access $69.99 / Monthly Subscription $4.99 / Yearly Subscription $49.99",
+      "iapName": "Lifetime Access ¥498.00 / Monthly Subscription ¥38.00 / Yearly Subscription ¥328.00",
       "iapPrice": "",
       "originalPrice": "",
       "price": "免费",
@@ -4296,7 +4472,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c0/ce/15/c0ce155e-3ef6-2ff3-a02f-a3aa1d99d379/Apple_iPhone_16_Pro_Max_Screenshot_1.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3e/17/0d/3e170d64-35f9-36b5-27f9-55d946083f49/Apple_iPhone_16_Pro_Max_Screenshot_2.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/85/36/47/85364765-fbfe-7ac1-7e2a-ac7b917400ef/Apple_iPhone_16_Pro_Max_Screenshot_3.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "18.0",
+      "version": "1.1",
+      "updatedDate": "2026-12-07",
+      "ageRating": "12+"
     },
     {
       "platform": "ios",
@@ -4333,7 +4513,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/86/1e/ab/861eabc7-63c5-2674-e4d4-ebeda2372310/01-plan-around-dinner.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ca/07/08/ca0708c6-7924-ff89-904d-1d51f40277b5/02-know-when-to-start.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fe/4b/4e/fe4b4e23-320e-d0ea-b84f-c87e86dd40fd/03-watch-the-serving-window.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "17.0",
+      "version": "1.1",
+      "updatedDate": "2026-12-12",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4344,7 +4528,7 @@
       "developer": "羽 唐",
       "type": "内购限免",
       "deal": "内购限时免费",
-      "iapName": "Habit member $9.99 / GoalHabit member $0.00",
+      "iapName": "GoalHabit会员 ¥0.00 / Habit会员 ¥78.00",
       "iapPrice": "",
       "originalPrice": "",
       "price": "免费",
@@ -4371,7 +4555,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/92/4d/4b/924d4b58-a909-b86e-5997-166fccd9e5bf/01-Meet.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/55/af/bb/55afbb13-4be1-fac1-6a2b-2436add96098/02-Growth.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/46/be/2c/46be2c57-cf41-ee7c-2467-fb3f9cb77a1b/03-Year.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "17.0",
+      "version": "1.1.0",
+      "updatedDate": "2026-12-22",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4382,7 +4570,7 @@
       "developer": "晓峰 左",
       "type": "内购限免",
       "deal": "内购限时免费",
-      "iapName": "Lifetime Membership",
+      "iapName": "永久会员",
       "iapPrice": "",
       "originalPrice": "",
       "price": "免费",
@@ -4409,7 +4597,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ef/37/18/ef371824-a8c5-2b21-aaa8-9e423e7d27e2/mw02_Group_32.jpeg/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a0/77/7c/a0777c17-dc72-9692-658e-6df6a95cd222/mw03_Group_33.jpeg/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/96/01/38/960138d9-f2d5-3124-c933-dfeceb73e5fd/mw04_Group_34.jpeg/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "13.0",
+      "version": "1.5.0",
+      "updatedDate": "2026-08-23",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4447,7 +4639,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/89/9c/14/899c1490-ec54-abda-a5df-d1a1e1029874/74e4e48e-13f7-4cd5-ae88-ba73c649d1df_SIiiSC4.png/392x696bb.png",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fc/7e/f3/fc7ef3d3-9f6a-f864-b60d-931d94b5a333/2dcb5b4e-aeb5-431a-b6d6-a2a7fe377f4c_SIiiSC5.png/392x696bb.png",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/87/a8/f3/87a8f376-3041-e984-c518-2120ec5e4ea1/3029a253-ad6e-4c7c-89be-17d369798808_SIiiSC6.png/392x696bb.png"
-      ]
+      ],
+      "minOS": "16.0",
+      "version": "3.5.0",
+      "updatedDate": "2026-09-25",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4485,7 +4681,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2c/c0/aa/2cc0aa16-608f-3c0f-8793-4e8040fe1f01/screenshot-1.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/ba/2f/51/ba2f5146-b195-e5da-f93a-c3bb523a1820/screenshot-2.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/64/aa/60/64aa6041-7e07-aedb-7715-414e49d0415a/screenshot-3.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "17.0",
+      "version": "2.0.0",
+      "updatedDate": "2026-12-21",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4523,7 +4723,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/86/5b/d1/865bd1d5-99cc-c742-97f5-f4de1faeb9e8/mzl.gvgkhqpe.png/392x696bb.png",
         "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/0f/57/92/0f5792f5-4de8-1573-5cb4-56288581eef5/mzl.jbdanasd.png/392x696bb.png",
         "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/db/08/25/db0825c5-eb16-e02e-7947-a2d026d21fce/mzl.rvzzvibn.png/392x696bb.png"
-      ]
+      ],
+      "minOS": "18.0",
+      "version": "26.3",
+      "updatedDate": "2026-02-17",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4562,7 +4766,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e6/ef/d8/e6efd827-9252-2b4f-f1f1-709983bed7d5/05-dictation-and-editing.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/22/3c/10/223c10c6-d89c-289a-3685-760608cce886/07-appearance-settings.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/28/7c/87/287c8783-d727-61a0-b02b-cb86b89e6b68/08-feature-overview.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "17.0",
+      "version": "2.2.3",
+      "updatedDate": "2026-11-22",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4599,7 +4807,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d0/0c/40/d00c40c1-e7a6-7c13-09c4-1772ebb5961e/01_start_and_scan_2880x1800-20260518182013.png/800x500bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d5/3f/ba/d53fbaaf-2fcc-3320-10ae-e95c9178a98f/02_share_and_manage_2880x1800-20260518182020.png/800x500bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/04/5f/58/045f58af-6641-85a6-87c8-be63edabbb7a/03_http_api_and_security_2880x1800-20260518182024.png/800x500bb.jpg"
-      ]
+      ],
+      "minOS": "10.15",
+      "version": "1.0.2",
+      "updatedDate": "2026-05-18",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4610,13 +4822,13 @@
       "developer": "Keito Cedric Gerber",
       "type": "内购限免",
       "deal": "内购限时免费",
-      "iapName": "",
-      "iapPrice": "",
+      "iapName": "Coche Premium",
+      "iapPrice": "¥38.00",
       "originalPrice": "",
       "price": "免费",
       "freeUntil": "",
       "rating": "暂无评分",
-      "iapCount": 0,
+      "iapCount": 1,
       "languages": 1,
       "size": "38.7 MB",
       "description": "Coche 是一款极简的待办清单和每日计划工具，里面藏着一个小游戏：你完成的每一项任务，都是小小攀登者 Pip 向梦想迈出的一步。无需账号，没有广告，所有数据都留在你的设备上，离线也能用。 专为容易分心的人设计：一份清晰的清单、温和的提醒、帮你开始的计时器，还有一个让每项完成的任务都充满成就感的小小攀登者。 像游戏一样的待办清单 每完成一项任务，Pip 的攀登就多一级台阶。沿途结识可爱的朋友，跟随从草地到星空的故事，解锁新造型。喜欢简洁…",
@@ -4637,7 +4849,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f1/d6/92/f1d69271-3373-9a38-a180-09c75027b46a/zh-Hans_iphone_01.jpg/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/63/9e/d5/639ed5dd-df0d-0da3-8969-9eabc444d608/zh-Hans_iphone_02.jpg/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f8/fc/38/f8fc3830-240b-b545-a7cd-a584c5903cc0/zh-Hans_iphone_03.jpg/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "15.0",
+      "version": "1.39.1",
+      "updatedDate": "2026-12-21",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4648,13 +4864,13 @@
       "developer": "Midnytt Origin Pty Ltd",
       "type": "兑换链接",
       "deal": "点链接直接兑换，先到先得",
-      "iapName": "",
+      "iapName": "Recall Premium Lifetime ¥148.00 / Recall Premium Yearly ¥139.00 / Recall Premium Monthly ¥17.80",
       "iapPrice": "",
       "originalPrice": "",
       "price": "免费",
       "freeUntil": "",
       "rating": "暂无评分",
-      "iapCount": 0,
+      "iapCount": 3,
       "languages": 4,
       "size": "21.2 MB",
       "description": "记忆助手 - 让对话更精彩",
@@ -4676,7 +4892,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/b6/4b/19/b64b19cc-4517-2ccc-2c52-7d54f56be6e3/Slice_1.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/93/cb/97/93cb9766-7a22-cbb1-cf3d-cd14304aa530/Slice_2.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f3/03/b3/f303b3aa-d631-18a2-0d43-7395380aec37/Slice_3.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "26.0",
+      "version": "1.3.5",
+      "updatedDate": "2026-12-21",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4714,7 +4934,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b2/09/57/b209575b-0efd-1535-ebf6-93f7fa78b59a/iphone-01-story.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/bb/99/f6/bb99f680-467e-6bfb-a6b9-633037cb2185/iphone-02-margins.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/82/ef/4b/82ef4bad-9059-5b52-2ab8-91ec18fc3b56/iphone-03-exif.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "16.0",
+      "version": "1.0.1",
+      "updatedDate": "2026-12-17",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4752,7 +4976,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c4/48/98/c4489835-c1c1-dab3-cdec-c266f2898a19/iphone_01_library.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/04/80/04/048004ac-2aaf-50ed-6c95-cf20b6fcfe44/iphone_02_viewer.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/e8/41/67/e8416790-2aec-7010-a397-4c3dce542ad9/iphone_03_layers.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "16.0",
+      "version": "1.0.1",
+      "updatedDate": "2026-12-20",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4789,7 +5017,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/63/fb/40/63fb40a7-c7a8-a9d6-661f-a1420c24799c/iphone-01-today.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e0/a6/92/e0a692cd-f776-3642-3aa7-bf3060b88b16/iphone-02-record.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/cf/54/29/cf542959-2986-21fb-7d26-cfa4de12d7ee/iphone-03-weekly.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "18.0",
+      "version": "1.0",
+      "updatedDate": "2026-11-10",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -4827,7 +5059,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/77/42/81/774281c6-5dfa-23bc-fe22-99fbde203add/01-welcome.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/1a/6a/44/1a6a446e-977a-4d45-b9b4-8a29fb150028/02-profile.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/66/7d/63/667d631e-9faa-a5d9-ebdb-fc7c31e1da36/03-plan.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "18.0",
+      "version": "1.0.1",
+      "updatedDate": "2026-12-19",
+      "ageRating": "4+"
     },
     {
       "platform": "github",
@@ -5025,7 +5261,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/53/87/cd/5387cd60-7440-8ae0-2993-7993ac1c76ac/APP_IPHONE_67-1.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/15/1c/eb/151ceb70-53cf-0ad1-69c4-1065bd5ea1f6/APP_IPHONE_67-2.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/dd/f1/fdddf196-3470-8e0f-80a8-a7182ac2c1cc/APP_IPHONE_67-3.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "26.0",
+      "version": "1.1",
+      "updatedDate": "2026-12-21",
+      "ageRating": "17+"
     },
     {
       "platform": "android",
@@ -5091,7 +5331,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9b/df/c6/9bdfc6ed-a30f-6e48-4fab-d916d61d803b/01-gps.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2f/48/04/2f4804f1-ed7e-e503-671f-85498b8ddbab/02-map.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0a/8c/52/0a8c529b-4774-d737-966d-c14978214cc2/03-track-detail.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "17.0",
+      "version": "4.3.0",
+      "updatedDate": "2026-11-30",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -5128,7 +5372,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f3/d6/9c/f3d69c88-c37f-bb86-e6a3-a52f7b8dd8f0/01-Survival-1320x2868.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/40/c1/6b/40c16ba0-e922-9b7e-7673-0e4b2e3652c1/02-Learn-1320x2868.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fe/50/cb/fe50cba4-ffb2-4187-c5b5-cf2215659bb7/03-Takeover-1320x2868.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "18.0",
+      "version": "2.1",
+      "updatedDate": "2026-12-19",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -5139,7 +5387,7 @@
       "developer": "Wuhan Yitesi Technology Co., Ltd",
       "type": "内购限免",
       "deal": "内购限时免费",
-      "iapName": "Pro Lifetime $0.00 / Monthly subscription $1.99 / Weekly subscription $0.99 / Annual Subscription $19.99 / Quarterly subscription $5.99",
+      "iapName": "Pro 永久专业版 ¥0.00 / 周卡 ¥3.00 / 月卡 ¥15.00 / 季卡 ¥38.00 / 年卡 ¥148.00",
       "iapPrice": "",
       "originalPrice": "",
       "price": "免费",
@@ -5167,7 +5415,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/10/af/6e/10af6e9b-b0bb-c2bc-f814-ab4c4baea1bb/0f53f08e-c08c-449d-84ef-b71f6195542b_App1.png/406x228bb.png",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/cb/a4/b0/cba4b0a8-c1ca-ff8e-adb2-2a9cc5969303/63636aab-a9d7-42fa-9654-d135e49222c6_App2.png/406x228bb.png",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d3/b5/86/d3b58680-6751-0ae5-97aa-5e454427ebe3/b413c5a4-8efb-4d22-8c66-e083941f12a0_App3.png/406x228bb.png"
-      ]
+      ],
+      "minOS": "15.6",
+      "version": "2.1.3",
+      "updatedDate": "2026-12-20",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -5178,7 +5430,7 @@
       "developer": "Wuhan Yitesi Technology Co., Ltd",
       "type": "内购限免",
       "deal": "内购限时免费",
-      "iapName": "Professional Edition $0.00 / 年度订阅 $19.99 / 按月订阅 $1.99 / 季度订阅 $4.99",
+      "iapName": "专业版 ¥0.00 / 年度订阅 ¥148.00 / 按月订阅 ¥15.00 / 季度订阅 ¥38.00",
       "iapPrice": "",
       "originalPrice": "",
       "price": "免费",
@@ -5206,7 +5458,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/41/f7/9c/41f79c59-5b4a-7d09-f8a1-5d9c86fc77c3/01-home.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/ec/28/fdec288a-21bb-2a1e-e227-27222a2bf53f/02-templates.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7f/1b/1e/7f1b1e86-228e-b8c0-c6ae-e2c228b44cd9/03-editor.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "18.0",
+      "version": "1.5.6",
+      "updatedDate": "2026-12-20",
+      "ageRating": "4+"
     },
     {
       "platform": "game",
@@ -5272,7 +5528,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/36/15/fe/3615fe1c-86e8-c835-1a6e-1604310cb3c0/01.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f5/aa/b3/f5aab32e-7b17-95cf-3d26-15cb1b219353/02.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/82/3f/f0/823ff0c4-f543-1f84-baee-f0f53d521e66/03.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "16.0",
+      "version": "1.2.7",
+      "updatedDate": "2026-12-08",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -5310,7 +5570,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ff/25/0f/ff250ff2-dee8-2a1b-6c02-d52209ace352/panorama-a-2026-12-en-US-1.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/de/03/3f/de033f02-73c2-5a50-ec26-07cc8055f6c3/panorama-a-2026-12-en-US-2.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/46/45/4d/46454dca-2c07-be43-9560-be4b75b8840a/panorama-a-2026-12-en-US-3.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "26.0",
+      "version": "1.2.8",
+      "updatedDate": "2026-12-09",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -5348,7 +5612,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e2/89/f1/e289f193-99fd-dad5-014c-7e815b7fa050/01.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a9/f7/af/a9f7afb6-640b-fcf6-c69d-11d997402953/02.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e4/38/1d/e4381d88-0d3d-c2f1-e776-a0d587fa235d/03.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "18.0",
+      "version": "1.0",
+      "updatedDate": "2026-12-17",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -5359,13 +5627,13 @@
       "developer": "Postmeta Games Limited",
       "type": "内购限免",
       "deal": "内购限时免费",
-      "iapName": "",
+      "iapName": "Passenger Flow Pack $0.99 / Epic Bundle $3.99 / Starter Pack $0.99 / Emerald Bundle $0.00 / Ruby Bundle $0.99 / Sapphire Bundle $0.99",
       "iapPrice": "",
       "originalPrice": "",
       "price": "免费",
       "freeUntil": "",
       "rating": "4.7（109）",
-      "iapCount": 0,
+      "iapCount": 6,
       "languages": 8,
       "size": "312.2 MB",
       "description": "火车谷 II - 火车大亨益智游戏，只免「客流捆绑包」Passenger Flow",
@@ -5385,7 +5653,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource112/v4/34/63/2c/34632ce6-317e-1e9c-75c5-0a7b2fd75443/15251759-7dd9-48e9-baeb-c03bdacb638f_1_EN.jpg/406x228bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource122/v4/9b/a1/b2/9ba1b204-338a-2040-8484-b80e1c9b2f6f/e083353c-055c-4eca-be49-c90c0d82a7a7_2_EN.jpg/406x228bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource112/v4/3b/e3/05/3be305fc-87eb-0e4b-e043-9529cc0766e9/36eae886-0ec8-4b05-8479-2165324df505_3_EN.jpg/406x228bb.jpg"
-      ]
+      ],
+      "minOS": "13.0",
+      "version": "1.1.0.6",
+      "updatedDate": "2025-06-07",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -5396,7 +5668,7 @@
       "developer": "小虎 周",
       "type": "内购限免",
       "deal": "内购限时免费",
-      "iapName": "Lifetime Premium Member $0.00 / Monthly $3.99 / Annual $39.99",
+      "iapName": "终身高级会员 ¥0.00 / 连续包月 ¥28.00 / 连续包年 ¥298.00",
       "iapPrice": "",
       "originalPrice": "",
       "price": "免费",
@@ -5423,7 +5695,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/04/19/02/04190270-9c70-f96d-3221-29a80da1f85b/PromptDirector_Studio_iPhone.001.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/48/52/58/485258ba-a937-8f82-7f0f-1f92a820d10b/PromptDirector_Studio_iPhone.002.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/14/e6/f0/14e6f077-8d77-5211-56b7-ce9c92301c05/PromptDirector_Studio_iPhone.003.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "26.0",
+      "version": "1.0",
+      "updatedDate": "2026-12-14",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -5434,7 +5710,7 @@
       "developer": "NEURALFUL AI LTD",
       "type": "内购限免",
       "deal": "内购限时免费",
-      "iapName": "Lifetime Lite $0.00 / lifetime $24.99 / Weekly $3.99 / 50 Credits $2.99 / Yearly plan $24.00 / Monthly $3.99 / Pro Yearly Offer $12.00 / 500 Credits $19.99 / 200 Credits $9.99 / 1000 Credits $34.99",
+      "iapName": "Lifetime Lite ¥0.00 / lifetime ¥66.00 / Weekly ¥16.80 / Yearly plan ¥168.00 / Pro Yearly Offer ¥88.00 / 500 Credits ¥48.80 / 200 Credits ¥34.00 / 50 Credits ¥8.50 / 1000 Credits ¥80.00 / Monthly ¥16.80",
       "iapPrice": "",
       "originalPrice": "",
       "price": "免费",
@@ -5461,7 +5737,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/43/7e/fd437ed5-8e85-f611-6503-40e3967e3eb8/03-upscale.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3c/c9/c1/3cc9c1c6-819b-9268-3c58-4bb8d5dc2077/07-video.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/12/fa/57/12fa57c1-d20e-e8b7-bc71-1e5ca740ca05/01-unblur.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "15.0",
+      "version": "7.6.2",
+      "updatedDate": "2026-12-15",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -5498,7 +5778,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/76/15/a6/7615a6e6-091b-78e1-fe17-448fe61d8e1e/iphone-1.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/36/a8/30/36a830a5-0671-febe-3222-aacc68653820/iphone-2.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/86/7d/05/867d0599-82a8-a0c0-9a88-03cd4e8c8cd2/iphone-3.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "18.0",
+      "version": "1.1.1",
+      "updatedDate": "2026-12-21",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -5509,7 +5793,7 @@
       "developer": "FAEM SOFTWARE YAZILIM BILISIM SANAYI VE TICARET LIMITED SIRKETI",
       "type": "内购限免",
       "deal": "内购限时免费",
-      "iapName": "Quick Print $3.99 / Print Documents & Photos $17.99",
+      "iapName": "Print Documents & Photos ¥128.00 / Quick Print ¥28.00",
       "iapPrice": "",
       "originalPrice": "",
       "price": "免费",
@@ -5536,7 +5820,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/3d/45/ec/3d45ec69-d1ce-051a-6367-7bb718d28eed/01.jpg/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/08/40/1e/08401e18-7775-86df-b698-d16c0af825eb/02.jpg/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/29/51/f3/2951f31c-21ce-70a6-ab97-1815048601e1/06.jpg/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "26.2",
+      "version": "1.0",
+      "updatedDate": "2026-07-07",
+      "ageRating": "4+"
     },
     {
       "platform": "ios",
@@ -5574,7 +5862,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/c7/9a/55/c79a55fd-e1cd-5938-8f53-3bae659a7056/01-overview.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b3/89/da/b389daf5-33b2-92a6-13da-c9ccecdecb1e/02-goal-fire.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/bc/3f/e4/bc3fe429-84be-afa8-1489-a8fda57f24a6/03-history.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "18.6",
+      "version": "1.6",
+      "updatedDate": "2026-12-20",
+      "ageRating": "4+"
     },
     {
       "platform": "game",
@@ -5608,7 +5900,7 @@
       "developer": "HSIANG-HSUAN HSU",
       "type": "内购限免",
       "deal": "内购限时免费",
-      "iapName": "Contrail Plus $9.99 / Contrail Ultimate $24.99 / Upgrade to Ultimate $14.99 / Seat Upgrade $4.99 / Captain's Tip $49.99 / Huge Tip $29.99 / Big Tip $19.99 / Generous Tip $14.99 / Kind Tip $2.99 / Small Tip $0.99",
+      "iapName": "Contrail Plus ¥68.00 / Upgrade to Ultimate ¥98.00 / Contrail Ultimate ¥168.00 / Seat Upgrade ¥38.00 / Captain's Tip ¥328.00 / Huge Tip ¥198.00 / Big Tip ¥148.00 / Generous Tip ¥98.00 / Kind Tip ¥22.00 / Small Tip ¥8.00",
       "iapPrice": "",
       "originalPrice": "",
       "price": "免费",
@@ -5635,7 +5927,11 @@
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/90/ab/64/90ab642e-fb16-6d9e-d43c-ea7d17bb3613/1-cover.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/66/25/cc/6625ccb4-f286-a085-4ee9-48d44abc5488/2-board.png/320x480bb.jpg",
         "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/dc/c0/ec/dcc0ec55-f23e-4a24-2301-cdfd15e59ace/3-alerts.png/320x480bb.jpg"
-      ]
+      ],
+      "minOS": "17.0",
+      "version": "1.3",
+      "updatedDate": "2026-12-16",
+      "ageRating": "4+"
     }
   ],
   "contact": {
