@@ -1,7 +1,7 @@
 {
   "title": "每日限免",
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22 11:01",
+  "updatedAt": "2026-12-22 14:24",
   "boards": [
     {
       "id": "ios",
@@ -75,8 +75,272 @@
   "days": [
     {
       "date": "2026-12-22",
-      "updatedAt": "2026-12-22 11:01",
+      "updatedAt": "2026-12-22 14:24",
       "apps": [
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "Fleecy: Bible Screen Time Lock",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8c/56/24/8c562448-cff0-be77-77a0-ec31b3ae6282/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
+          "category": "Reference",
+          "developer": "艳梅 陈",
+          "type": "内购限免",
+          "deal": "内购限时免费",
+          "iapName": "Fleecy Pro Lifetime $0.00 / Fleecy Pro Monthly $6.99 / Fleecy Pro Yearly $39.99",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "暂无评分",
+          "iapCount": 3,
+          "languages": 4,
+          "size": "43.7 MB",
+          "description": "读圣经应用锁",
+          "claimUrl": "https://apps.apple.com/app/id6846018524",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f3/1b/38/f31b38cb-bceb-2cd7-119b-b21e013fa34d/01_verse_before_scroll.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/34/48/fb/3448fb5b-8cb0-5879-7392-2487e637a676/02_15min_relock.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/06/99/70/0699706f-0032-9a6d-64d7-22e99356967b/03_home_widgets.png/320x480bb.jpg"
+          ]
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "打工人闹钟，节假日闹钟，调休闹钟，大小周轮休，排班提醒",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a3/e6/70/a3e67037-24f4-a4b5-038c-a4b8a85876e2/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+          "category": "Utilities",
+          "developer": "小旋 王",
+          "type": "内购限免",
+          "deal": "内购限时免费",
+          "iapName": "解锁完整版",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "4.0（1）",
+          "iapCount": 1,
+          "languages": 2,
+          "size": "37.1 MB",
+          "description": "■专为上班族打造，从此告别手动调闹钟。 支持法定工作日、单休、轮休、大小周、4天3班，按月等多种闹钟模式，智能跳过节假日，适配调休补班。 支持自定义日历、循环排班、手动排班，满足护士，外卖小哥等非固定上班模式等打工人的需…",
+          "claimUrl": "https://apps.apple.com/app/id6759696093",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/80/99/0c/80990c8f-bc9f-839c-eb80-6bb8c37a7573/canvas-1.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/cd/c6/e8/cdc6e828-e939-4682-0d7a-a589406bc9f8/canvas-6.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d0/9e/14/d09e14cc-b489-c762-4e20-7676bec2d468/canvas-1.png/320x480bb.jpg"
+          ]
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "Daylumen-健康数据洞察日记",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/be/75/3d/be753def-20aa-ab3f-e754-4d12b0396810/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
+          "category": "Health & Fitness",
+          "developer": "江 吴",
+          "type": "内购限免",
+          "deal": "内购限时免费",
+          "iapName": "Daylumen Full (Launch Half) $7.49 / Daylumen Full (Lifetime) $0.00",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "5.0（2）",
+          "iapCount": 2,
+          "languages": 34,
+          "size": "39.1 MB",
+          "description": "Daylumen 把睡眠、步数、活动和心情这些健康数据，变成对今天的一句诚实解读，不把你的生活打成分数。选一项你近期在意的事，就能根据你自己最近的数据，得到一个判断：先保住、值得试试，还是可以先放下。 看见每日节奏 不用…",
+          "claimUrl": "https://apps.apple.com/app/id6774512749",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9b/41/df/9b41df61-3040-1022-5d19-556b6f4c25b9/01_promo.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/59/84/9e/59849ebe-62e9-b51f-7b7f-dab9f03215bb/02_promo.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/53/3a/45/533a4502-0fb3-a9db-eb9f-7918d60de512/03_promo.png/320x480bb.jpg"
+          ]
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "修图调色·电影胶片滤镜: Cinetune",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f5/7d/e5/f57de584-1e99-8668-8e90-d015335ba96e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+          "category": "Photo & Video",
+          "developer": "udictio LLC",
+          "type": "兑换链接",
+          "deal": "点链接直接兑换，先到先得",
+          "iapName": "Cinetune Premium Lifetime $89.99 / Cinetune Premium Yearly $29.99 / Cinetune Premium Monthly $3.99",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "4.9（14）",
+          "iapCount": 3,
+          "languages": 44,
+          "size": "110.2 MB",
+          "description": "让你的照片，拥有电影的色彩。 选一张照片，点一款滤镜，它就换上你爱的那部电影的颜色：沙漠史诗里橙色的风沙，未来都市里霓虹色的雨，童话酒店里柔和的粉色。一共 232 款滤镜，来自电影、剧集、真实胶片和游戏。 都有哪些 •…",
+          "claimUrl": "https://apps.apple.com/redeem?id=6739714423&code=GIVEAWAY",
+          "redeemCode": "GIVEAWAY",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/52/c9/8d/52c98d6e-c21c-0deb-c165-4c59338aa7ec/01_hero.jpg/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/89/85/85/89858599-b0f4-bc58-2679-22759bd35f84/02_before_after.jpg/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1f/ec/9d/1fec9d46-682e-c18e-3fb5-2dd59b8d28df/03_movies.jpg/320x480bb.jpg"
+          ]
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "极简天气-清新纯净的天气应用",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/08/c8/60/08c860fa-9659-ff1c-dba4-9e0ca09ad3f4/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+          "category": "Weather",
+          "developer": "希 陈",
+          "type": "内购限免",
+          "deal": "内购限时免费",
+          "iapName": "极简天气-永久会员 $0.00 / 极简天气年度专业版 $3.99 / 极简天气月度专业版 $0.99 / 极简天气去广告 $0.99 / 极简天气季度专业版 $2.99 / 极简天气动态图标主题 $0.99 / 极简天气可爱天气图标 $0.99",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "4.2（38）",
+          "iapCount": 7,
+          "languages": 8,
+          "size": "23.0 MB",
+          "description": "极简天气，体积小于13M的精准天气App。 极简天气，简洁的不像实力派，简洁不简单，还您纯净的使用体验。 极简天气，不过是天气App该有的样子。 忘记所有眼花缭乱使用困难的天气App。 『极简天气』灵感: 1、大部分天气…",
+          "claimUrl": "https://apps.apple.com/app/id1508729793",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b9/77/29/b977290f-d03d-913d-3816-01c17b661834/c2bac56d-7eab-4024-bfe9-2a652cc2971d__U77e9_U5f62_2.png/392x696bb.png",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d7/87/de/d787de4e-1b44-a7c4-f3c7-4d2ed7ec6d08/82b0ee64-aa2a-4c9c-9430-b10779c7dd3c_iPhone71.png/392x696bb.png",
+            "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3d/ce/d4/3dced4d7-d8a1-a9c2-ce07-ad31d61ad264/5e029b43-f3cd-4e4d-8939-14278903fbf3_iPhone_11_Pro_Max.png/392x696bb.png"
+          ]
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "AI Calorie Counter - Calery",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a7/2c/20/a72c20c3-2d8c-07a2-c794-5d0c50c1bf37/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+          "category": "Health & Fitness",
+          "developer": "Jay Lakhani",
+          "type": "内购限免",
+          "deal": "内购限时免费",
+          "iapName": "Lifetime Pro Access $29.99 / Yearly Pro Access $19.99 / Monthly Pro Access $9.99 / Weekly Pro Access $4.99",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "5.0（4）",
+          "iapCount": 4,
+          "languages": 17,
+          "size": "32.8 MB",
+          "description": "卡路里追踪器",
+          "claimUrl": "https://apps.apple.com/redeem?id=6789642091&code=ABNKAB",
+          "redeemCode": "ABNKAB",
+          "sample": false,
+          "regions": [
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3b/3b/1a/3b3b1ac9-d2bd-2b7a-b1f4-1351082f7c7c/Frame_80.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3a/04/d0/3a04d080-2cfe-94dc-883a-3db75e1fc804/Frame_81.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/41/e0/2d/41e02d88-91ab-62ad-b142-c09e4e69c5f6/Frame_92.png/320x480bb.jpg"
+          ]
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "DateLens：时间戳相机",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c8/17/bc/c817bce5-c9da-bbd0-7ca6-f20595103a67/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+          "category": "Photo & Video",
+          "developer": "Huafang Zhang",
+          "type": "本体限免",
+          "deal": "本体限时免费",
+          "iapName": "",
+          "iapPrice": "",
+          "originalPrice": "付费应用",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "暂无评分",
+          "iapCount": 0,
+          "languages": 40,
+          "size": "6.0 MB",
+          "description": "为您的照片和视频添加重要信息，让每一个画面更有意义。 DateLens 是一款简单易用的时间水印相机，可直接在照片和视频中添加日期、时间、GPS 坐标、地址和自定义文字。 拍摄时即可实时预览水印效果，自由调整水印样式，也…",
+          "claimUrl": "https://apps.apple.com/app/id963373273",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e5/5e/18/e55e1855-7618-122e-273c-97f58124cf0d/pr_source.jpg/320x180bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5c/49/c2/5c49c2b5-720b-e9c2-4b79-2d8a08f5ab2b/pr_source.jpg/320x180bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/52/e0/c3/52e0c397-b100-702d-10e5-6fb6b897c57f/pr_source.jpg/320x180bb.jpg"
+          ]
+        },
         {
           "platform": "ios",
           "source": "App Store",
@@ -3721,6 +3985,270 @@
     }
   ],
   "apps": [
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "Fleecy: Bible Screen Time Lock",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/8c/56/24/8c562448-cff0-be77-77a0-ec31b3ae6282/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
+      "category": "Reference",
+      "developer": "艳梅 陈",
+      "type": "内购限免",
+      "deal": "内购限时免费",
+      "iapName": "Fleecy Pro Lifetime $0.00 / Fleecy Pro Monthly $6.99 / Fleecy Pro Yearly $39.99",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "暂无评分",
+      "iapCount": 3,
+      "languages": 4,
+      "size": "43.7 MB",
+      "description": "读圣经应用锁",
+      "claimUrl": "https://apps.apple.com/app/id6846018524",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f3/1b/38/f31b38cb-bceb-2cd7-119b-b21e013fa34d/01_verse_before_scroll.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/34/48/fb/3448fb5b-8cb0-5879-7392-2487e637a676/02_15min_relock.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/06/99/70/0699706f-0032-9a6d-64d7-22e99356967b/03_home_widgets.png/320x480bb.jpg"
+      ]
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "打工人闹钟，节假日闹钟，调休闹钟，大小周轮休，排班提醒",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a3/e6/70/a3e67037-24f4-a4b5-038c-a4b8a85876e2/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+      "category": "Utilities",
+      "developer": "小旋 王",
+      "type": "内购限免",
+      "deal": "内购限时免费",
+      "iapName": "解锁完整版",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "4.0（1）",
+      "iapCount": 1,
+      "languages": 2,
+      "size": "37.1 MB",
+      "description": "■专为上班族打造，从此告别手动调闹钟。 支持法定工作日、单休、轮休、大小周、4天3班，按月等多种闹钟模式，智能跳过节假日，适配调休补班。 支持自定义日历、循环排班、手动排班，满足护士，外卖小哥等非固定上班模式等打工人的需…",
+      "claimUrl": "https://apps.apple.com/app/id6759696093",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/80/99/0c/80990c8f-bc9f-839c-eb80-6bb8c37a7573/canvas-1.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/cd/c6/e8/cdc6e828-e939-4682-0d7a-a589406bc9f8/canvas-6.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/d0/9e/14/d09e14cc-b489-c762-4e20-7676bec2d468/canvas-1.png/320x480bb.jpg"
+      ]
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "Daylumen-健康数据洞察日记",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/be/75/3d/be753def-20aa-ab3f-e754-4d12b0396810/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
+      "category": "Health & Fitness",
+      "developer": "江 吴",
+      "type": "内购限免",
+      "deal": "内购限时免费",
+      "iapName": "Daylumen Full (Launch Half) $7.49 / Daylumen Full (Lifetime) $0.00",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "5.0（2）",
+      "iapCount": 2,
+      "languages": 34,
+      "size": "39.1 MB",
+      "description": "Daylumen 把睡眠、步数、活动和心情这些健康数据，变成对今天的一句诚实解读，不把你的生活打成分数。选一项你近期在意的事，就能根据你自己最近的数据，得到一个判断：先保住、值得试试，还是可以先放下。 看见每日节奏 不用…",
+      "claimUrl": "https://apps.apple.com/app/id6774512749",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9b/41/df/9b41df61-3040-1022-5d19-556b6f4c25b9/01_promo.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/59/84/9e/59849ebe-62e9-b51f-7b7f-dab9f03215bb/02_promo.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/53/3a/45/533a4502-0fb3-a9db-eb9f-7918d60de512/03_promo.png/320x480bb.jpg"
+      ]
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "修图调色·电影胶片滤镜: Cinetune",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f5/7d/e5/f57de584-1e99-8668-8e90-d015335ba96e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+      "category": "Photo & Video",
+      "developer": "udictio LLC",
+      "type": "兑换链接",
+      "deal": "点链接直接兑换，先到先得",
+      "iapName": "Cinetune Premium Lifetime $89.99 / Cinetune Premium Yearly $29.99 / Cinetune Premium Monthly $3.99",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "4.9（14）",
+      "iapCount": 3,
+      "languages": 44,
+      "size": "110.2 MB",
+      "description": "让你的照片，拥有电影的色彩。 选一张照片，点一款滤镜，它就换上你爱的那部电影的颜色：沙漠史诗里橙色的风沙，未来都市里霓虹色的雨，童话酒店里柔和的粉色。一共 232 款滤镜，来自电影、剧集、真实胶片和游戏。 都有哪些 •…",
+      "claimUrl": "https://apps.apple.com/redeem?id=6739714423&code=GIVEAWAY",
+      "redeemCode": "GIVEAWAY",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/52/c9/8d/52c98d6e-c21c-0deb-c165-4c59338aa7ec/01_hero.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/89/85/85/89858599-b0f4-bc58-2679-22759bd35f84/02_before_after.jpg/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/1f/ec/9d/1fec9d46-682e-c18e-3fb5-2dd59b8d28df/03_movies.jpg/320x480bb.jpg"
+      ]
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "极简天气-清新纯净的天气应用",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/08/c8/60/08c860fa-9659-ff1c-dba4-9e0ca09ad3f4/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+      "category": "Weather",
+      "developer": "希 陈",
+      "type": "内购限免",
+      "deal": "内购限时免费",
+      "iapName": "极简天气-永久会员 $0.00 / 极简天气年度专业版 $3.99 / 极简天气月度专业版 $0.99 / 极简天气去广告 $0.99 / 极简天气季度专业版 $2.99 / 极简天气动态图标主题 $0.99 / 极简天气可爱天气图标 $0.99",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "4.2（38）",
+      "iapCount": 7,
+      "languages": 8,
+      "size": "23.0 MB",
+      "description": "极简天气，体积小于13M的精准天气App。 极简天气，简洁的不像实力派，简洁不简单，还您纯净的使用体验。 极简天气，不过是天气App该有的样子。 忘记所有眼花缭乱使用困难的天气App。 『极简天气』灵感: 1、大部分天气…",
+      "claimUrl": "https://apps.apple.com/app/id1508729793",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b9/77/29/b977290f-d03d-913d-3816-01c17b661834/c2bac56d-7eab-4024-bfe9-2a652cc2971d__U77e9_U5f62_2.png/392x696bb.png",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d7/87/de/d787de4e-1b44-a7c4-f3c7-4d2ed7ec6d08/82b0ee64-aa2a-4c9c-9430-b10779c7dd3c_iPhone71.png/392x696bb.png",
+        "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/3d/ce/d4/3dced4d7-d8a1-a9c2-ce07-ad31d61ad264/5e029b43-f3cd-4e4d-8939-14278903fbf3_iPhone_11_Pro_Max.png/392x696bb.png"
+      ]
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "AI Calorie Counter - Calery",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a7/2c/20/a72c20c3-2d8c-07a2-c794-5d0c50c1bf37/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+      "category": "Health & Fitness",
+      "developer": "Jay Lakhani",
+      "type": "内购限免",
+      "deal": "内购限时免费",
+      "iapName": "Lifetime Pro Access $29.99 / Yearly Pro Access $19.99 / Monthly Pro Access $9.99 / Weekly Pro Access $4.99",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "5.0（4）",
+      "iapCount": 4,
+      "languages": 17,
+      "size": "32.8 MB",
+      "description": "卡路里追踪器",
+      "claimUrl": "https://apps.apple.com/redeem?id=6789642091&code=ABNKAB",
+      "redeemCode": "ABNKAB",
+      "sample": false,
+      "regions": [
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3b/3b/1a/3b3b1ac9-d2bd-2b7a-b1f4-1351082f7c7c/Frame_80.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3a/04/d0/3a04d080-2cfe-94dc-883a-3db75e1fc804/Frame_81.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/41/e0/2d/41e02d88-91ab-62ad-b142-c09e4e69c5f6/Frame_92.png/320x480bb.jpg"
+      ]
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "DateLens：时间戳相机",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c8/17/bc/c817bce5-c9da-bbd0-7ca6-f20595103a67/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+      "category": "Photo & Video",
+      "developer": "Huafang Zhang",
+      "type": "本体限免",
+      "deal": "本体限时免费",
+      "iapName": "",
+      "iapPrice": "",
+      "originalPrice": "付费应用",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "暂无评分",
+      "iapCount": 0,
+      "languages": 40,
+      "size": "6.0 MB",
+      "description": "为您的照片和视频添加重要信息，让每一个画面更有意义。 DateLens 是一款简单易用的时间水印相机，可直接在照片和视频中添加日期、时间、GPS 坐标、地址和自定义文字。 拍摄时即可实时预览水印效果，自由调整水印样式，也…",
+      "claimUrl": "https://apps.apple.com/app/id963373273",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e5/5e/18/e55e1855-7618-122e-273c-97f58124cf0d/pr_source.jpg/320x180bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5c/49/c2/5c49c2b5-720b-e9c2-4b79-2d8a08f5ab2b/pr_source.jpg/320x180bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/52/e0/c3/52e0c397-b100-702d-10e5-6fb6b897c57f/pr_source.jpg/320x180bb.jpg"
+      ]
+    },
     {
       "platform": "ios",
       "source": "App Store",
