@@ -149,14 +149,15 @@ details.fold>summary{list-style:none;cursor:pointer}details.fold>summary::-webki
 button,input,select,textarea{font:inherit;color:inherit}
 .drawer{font-size:15px}.drawer a.row,.drawer button.row{font-size:15px;line-height:1.4;align-items:center}
 .drawer h2{font-size:18px}
-@media(max-width:560px){body{font-size:15px}.brand-name{font-size:22px}.hero h1{font-size:30px}.day-head h2{font-size:20px}}@media(min-width:1024px){.story{width:calc(50% - 14px);display:inline-flex;vertical-align:top;margin-right:24px}.story:nth-of-type(even){margin-right:0}}</style>
+@media(max-width:560px){body{font-size:15px}.brand-name{font-size:22px}.hero h1{font-size:30px}.day-head h2{font-size:20px}}@media(min-width:1024px){.story{width:calc(50% - 14px);display:inline-flex;vertical-align:top;margin-right:24px}.story:nth-of-type(even){margin-right:0}}.skl{padding:26px 0}.skl div{background:var(--surface-2);border-radius:8px;margin-bottom:14px;animation:sklp 1.2s ease-in-out infinite alternate}.skl .a{height:18px;width:38%}.skl .b{height:64px}.skl .c{height:44px}.skl .d{height:76px}@keyframes sklp{from{opacity:.45}to{opacity:1}}
+</style>
 </head>
 <body>
 <header class="masthead">
   <div class="brand"><div class="seal">限免</div><div><div class="brand-name">每日限免</div><div class="brand-sub">DAILY FREE PICKS · 公众号 MiniiOS</div></div></div>
   <button class="nav-btn" id="drawerBtn" aria-label="版面目录">☰</button>
 </header>
-<main class="page" id="app"><div class="empty">正在排版今日刊…</div></main>
+<main class="page" id="app"><div class="skl" aria-label="正在排版今日刊"><div class="a"></div><div class="b"></div><div class="c"></div><div class="d"></div><div class="d"></div><div class="d"></div></div></main>
 <div class="mask" id="mask"></div>
 <aside class="drawer" id="drawer" aria-label="版面目录"></aside>
 <section class="detail" id="detail" aria-label="详情"></section>
@@ -232,7 +233,7 @@ function render(){computeRepeats();var app=document.getElementById('app');var ds
  q.addEventListener('compositionstart',function(){composing=true});
  q.addEventListener('compositionend',function(){composing=false;doSearch()});
  q.addEventListener('input',function(e){if(composing||e.isComposing)return;doSearch()});
- function doSearch(){query=q.value.trim();var pos=q.selectionStart;render();var nq=document.getElementById('q');nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}}}
+ function doSearch(){query=q.value.trim();if(query)loadArchives();var pos=q.selectionStart;render();var nq=document.getElementById('q');nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}}}
 function bindList(){var wb=document.getElementById('wheelBtn');if(wb)wb.onclick=openWheel;document.querySelectorAll('[data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');render();window.scrollTo({top:0,behavior:'smooth'})}});
  document.querySelectorAll('[data-idx]').forEach(function(el){el.onclick=function(){openDetail(allApps()[+el.getAttribute('data-idx')])}});
  document.querySelectorAll('[data-code]').forEach(function(el){el.onclick=function(ev){ev.stopPropagation();copyCode(el.getAttribute('data-code'),el)}})}
@@ -271,12 +272,32 @@ function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={a
  +[['内购限免','应用免费下载，里面的付费项目（会员、解锁功能等）限时免费，按详情页说明在应用内领取。'],['本体限免','应用本身原价收费，限时免费下载，下载后永久拥有。'],['TestFlight','苹果官方内测平台，点链接加入后用 TestFlight 应用安装测试版，名额有限、可能已满，以打开页面为准。']].map(function(g){return '<div class="gloss"><b>'+g[0]+'</b>　'+g[1]+'</div>'}).join('');
  document.querySelectorAll('#drawer [data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');toggleDrawer(false);render();window.scrollTo(0,0)}})}
 function toggleDrawer(open){document.getElementById('drawer').classList.toggle('open',open);document.getElementById('mask').classList.toggle('open',open)}
-document.getElementById('drawerBtn').onclick=function(){toggleDrawer(true)};
+document.getElementById('drawerBtn').onclick=function(){toggleDrawer(true);loadArchives()};
 document.getElementById('mask').onclick=function(){toggleDrawer(false)};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDetail();toggleDrawer(false)}});
-fetch('data.json?t='+Date.now()).then(function(r){return r.json()}).then(function(d){DATA=d;render();renderDrawer()}).catch(function(){document.getElementById('app').innerHTML='<div class="empty">今日刊排版失败，请刷新重试。</div>'});
+var CACHE_BUCKET=Math.floor(Date.now()/300000);
+var archivesLoaded=false,archivesLoading=false;
+function loadArchives(done){
+ if(archivesLoaded){if(done)done();return}
+ var list=(DATA&&DATA.archives)||[];
+ if(!list.length){archivesLoaded=true;if(done)done();return}
+ if(archivesLoading)return;
+ archivesLoading=true;
+ Promise.all(list.map(function(a){return fetch(a.file+'?t='+CACHE_BUCKET).then(function(r){return r.json()}).catch(function(){return{days:[]}})}))
+ .then(function(parts){
+  var seen={};(DATA.days||[]).forEach(function(d){seen[d.date]=1});
+  parts.forEach(function(part){(part.days||[]).forEach(function(d){if(!seen[d.date]){DATA.days.push(d);seen[d.date]=1}})});
+  archivesLoaded=true;archivesLoading=false;
+  var q=document.getElementById('q');var hadFocus=q&&document.activeElement===q;var pos=hadFocus?q.selectionStart:0;
+  render();renderDrawer();
+  if(hadFocus){var nq=document.getElementById('q');if(nq){nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}}}
+  if(done)done();
+ });
+}
+fetch('data.json?t='+CACHE_BUCKET).then(function(r){return r.json()}).then(function(d){DATA=d;render();renderDrawer()}).catch(function(){document.getElementById('app').innerHTML='<div class="empty">今日刊排版失败，请刷新重试。</div>'});
 
 function openWheel(){
+ if(!archivesLoaded&&(DATA.archives||[]).length){loadArchives(openWheel);return}
  var ds=days();if(!ds.length)return;
  var cur=(selDate||ds[0].date).split('-').map(Number);
  var years=[...new Set(ds.map(function(d){return +d.date.slice(0,4)}))];
