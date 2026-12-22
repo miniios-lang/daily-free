@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+"""新增采集渠道：GamerPower 游戏 / r/AppHookup Telegram 镜像 / LootScraper 备份。
+
+用法: python3 channels_collect.py [gamerpower|apphookup|lootscraper|all] [--dry-run]
+
+规则（与现有渠道一致）:
+  - 只认官方直链并核实免费状态；loot/beta/demo/限量码/评论领取/推广跳转一律跳过。
+  - 兑换链接核实本体价，非 0 跳过；内购限免须在内购清单里核实到 0 元项。
+  - 国区中文名/简介优先（collect.from_appstore）；全日期去重；单源单轮上限 5 条。
+  - 防限流走 collect.fetch（间隔 1-3 秒随机、429 退避不硬重试）。
+AppAgg（噪声大、筛选在账号体系）与 r/eFreebies（定位弱相关）低优先级，本脚本不实施。
+"""
+import datetime, html, json, re, sys
+from pathlib import Path
+from urllib.parse import urlparse
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+from zoneinfo import ZoneInfo
+
+import collect as C
+
+TZ = ZoneInfo("Asia/Shanghai")
+HERE = Path(__file__).parent
+LIMIT = 5
+GP_API = "https://www.gamerpower.com/api/giveaways?type=game"
+TG_URL = "https://t.me/s/r_apphookup"
+LOOT_FEEDS = ["https://feed.eikowagenknecht.com/lootscraper_apple_game.xml",
+              "https://feed.eikowagenknecht.com/lootscraper_google_game.xml"]
+
+
+def load_data():
+    return json.loads((HERE / "data.json").read_text(encoding="utf-8"))
+
+
+def seen_keys(data):
+    """全日期去重键: claimUrl 归一化 + App ID + 游戏名小写。"""
+    urls, ids, names = set(), set(), set()
+    for day in data.get("days", []):
+        for a in day.get("apps", []):
+            u = (a.get("claimUrl") or "").split("?")[0].rstrip("/").lower()
+            if u:
+                urls.add(u)
+            m = re.search(r"(?:/id|id=)(\d{6,})", a.get("claimUrl") or "")
+            if m:
+                ids.add(m.group(1))
+            if a.get("platform") == "game" and a.get("name"):
+                names.add(a["name"].strip().lower())
+    return urls, ids, names
+
+
+def save(data, fresh, now):
+    day_date = now.strftime("%Y-%m-%d")
+    day = next((d for d in data.get("days", []) if d["date"] == day_date), None)
+    if day is None:
+        day = {"date": day_date, "updatedAt": "", "apps": []}
+        data.setdefault("days", []).append(day)
+    day["apps"] = fresh + day["apps"]
+    day["updatedAt"] = now.strftime("%Y-%m-%d %H:%M")
+    data["days"].sort(key=lambda d: d["date"], reverse=True)
+    latest = data["days"][0]
+    data["date"], data["updatedAt"], data["apps"] = \
+        latest["date"], latest["updatedAt"], latest["apps"]
+    (HERE / "data.json").write_text(
+        json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"已写入 data.json：{day_date} 新增 {len(fresh)} 条，共 {len(day['apps'])} 条")
+
+
+class _NoRedir(HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def resolve(url):
+    """解析跳转拿官方直链（不跟随，只读 Location），失败返回空。"""
+    C._pace()
+    try:
+        r = build_opener(_NoRedir).open(Request(url, headers=C.UA), timeout=20)
+        return r.headers.get("Location") or url
+    except Exception as ex:
+        loc = ex.headers.get("Location") if getattr(ex, "headers", None) else None
+        return loc or ""
+
+
+# ---------- 1. GamerPower 游戏 ----------
+GP_PLATFORMS = (("Epic Games Store", "Epic"), ("Steam", "Steam"),
+                ("GOG", "GOG"), ("Itch.io", "itch.io"), ("itchio", "itch.io"))
+GP_HOSTS = ("store.epicgames.com", "store.steampowered.com", "gog.com", "itch.io")
+GP_SKIP = re.compile(r"\b(loot|beta|demo|key giveaway|keys|dlc pack|skin|in-game)\b", re.I)
+
+
+def gamerpower(data, now):
+    urls, ids, names = seen_keys(data)
+    try:
+        items = C.fetch_json(GP_API)
+    except Exception as ex:
+        print(f"[告警] GamerPower API 失败: {ex}，本轮退出")
+        return []
+    print(f"GamerPower 返回 {len(items)} 个 game giveaway")
+    fresh = []
+    for x in items:
+        if len(fresh) >= LIMIT:
+            break
+        title = re.sub(r"\s*\([^)]*\)\s*Giveaway\s*$", "", x.get("title", "")).strip()
+        plats = x.get("platforms") or ""
+        source = next((s for k, s in GP_PLATFORMS if k.lower() in plats.lower()), "")
+        if not source:
+            print(f"跳过 [平台不在 Epic/Steam/GOG/itch: {plats}] {title}"); continue
+        if x.get("status") != "Active" or GP_SKIP.search(x.get("title", "")):
+            print(f"跳过 [非Active/loot/beta/限量码] {title}"); continue
+        end = (x.get("end_date") or "").strip()
+        if not end or end.upper() == "N/A":
+            print(f"跳过 [无截止日，疑长期免费] {title}"); continue
+        try:
+            end_d = datetime.datetime.strptime(end[:19], "%Y-%m-%d %H:%M:%S").date()
+        except ValueError:
+            print(f"跳过 [截止日解析失败 {end}] {title}"); continue
+        if end_d < now.date():
+            print(f"跳过 [已截止 {end_d}] {title}"); continue
+        if title.lower() in names:
+            print(f"跳过 [已收录] {title}"); continue
+        link = resolve(x.get("open_giveaway_url") or "")
+        host = urlparse(link).netloc.lower()
+        if not link or not any(host == h or host.endswith("." + h) for h in GP_HOSTS):
+            print(f"跳过 [非官方直链 {link}] {title}"); continue
+        if link.split("?")[0].rstrip("/").lower() in urls:
+            print(f"跳过 [链接已收录] {title}"); continue
+        if "epicgames.com" in host and "/p/" not in urlparse(link).path:
+            print(f"跳过 [Epic 通用页非商品直链 {link}] {title}"); continue
+        # 核实：Epic 查官方免费接口、Steam 查 appdetails 现价，其余抓官方页确认可达
+        if source == "Steam":
+            e = C.collect(link, "game", "本体限免")
+            if e.get("price") not in ("免费", "$0.00", "0"):
+                print(f"跳过 [Steam 现价非0: {e.get('price')}] {title}"); continue
+        elif source == "Epic":
+            e = C.collect(link, "game", "本体限免")
+            slug = urlparse(link).path.rstrip("/").split("/")[-1]
+            until, orig, _t, _i = C.epic_free_until(slug)
+            if not until:
+                print(f"跳过 [Epic 官方免费接口未核实到] {title}"); continue
+            e["freeUntil"] = until
+            if orig:
+                e["originalPrice"] = orig
+        else:
+            e = C.blank()
+            try:
+                page = C.fetch(link)
+            except Exception as ex:
+                print(f"跳过 [官方页不可达 {ex}] {title}"); continue
+            e.update(platform="game", source=source, type="本体限免", claimUrl=link,
+                     category="游戏", name=title,
+                     icon=C.og(page, "image") or x.get("thumbnail", ""),
+                     description=C.trunc(C.og(page, "description") or x.get("description", "")),
+                     deal=f"{source} 限时免费领取（以商店页为准）")
+        e["name"] = e.get("name") or title
+        e["source"] = source
+        e["platform"] = "game"
+        e["type"] = "本体限免"
+        e["price"] = "免费"
+        if x.get("worth") and x["worth"] not in ("N/A", "$0.00"):
+            e["originalPrice"] = e.get("originalPrice") or x["worth"]
+        e["freeUntil"] = e.get("freeUntil") or end_d.isoformat()
+        if not e.get("icon"):
+            e["icon"] = x.get("thumbnail", "")
+        if not e.get("description"):
+            e["description"] = C.trunc(x.get("description", ""))
+        e["deal"] = f"{source} 限时免费领取入库" + \
+            (f"，原价 {e['originalPrice']}" if e.get("originalPrice") else "")
+        fresh.append(e)
+        names.add(title.lower())
+        print(f"新增 [game/{source}] {e['name']} 原价{e.get('originalPrice') or '?'} 截止{e['freeUntil']}")
+    return fresh
+
+
+# ---------- 2. r/AppHookup Telegram 镜像 ----------
+AH_SKIP = re.compile(r"(\d+\s*codes?|promies|comment|dm me|giveaway|raffle|"
+                     r"lifetime deal|price goes up|launch price)", re.I)
+AH_FREE = re.compile(r"(→|->|to)\s*free\b|\bfree\b.*\blifetime\b|\blifetime\b.*\bfree\b", re.I)
+
+
+def apphookup(data, now):
+    urls, ids, names = seen_keys(data)
+    try:
+        page = C.fetch(TG_URL)
+    except Exception as ex:
+        print(f"[告警] Telegram 镜像抓取失败: {ex}，本轮退出")
+        return []
+    blocks = re.findall(
+        r'tgme_widget_message_text[^>]*>(.*?)</div>.*?'
+        r'tgme_widget_message_date[^>]*>.*?<time datetime="([^"]+)"', page, re.S)
+    print(f"AppHookup 镜像解析到 {len(blocks)} 条消息")
+    fresh = []
+    for seg, dt in reversed(blocks):  # 新帖优先
+        if len(fresh) >= LIMIT:
+            break
+        text = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", seg))).strip()
+        try:
+            when = datetime.datetime.fromisoformat(dt.replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if (now - when.astimezone(TZ)).days > 21:  # 镜像转发延迟可达两周以上，价格现查兜底
+            continue
+        if "[ios]" not in text.lower() or not AH_FREE.search(text):
+            continue
+        if AH_SKIP.search(text):
+            print(f"跳过 [限量码/评论领取/推广] {text[:70]}"); continue
+        links = re.findall(r'href="([^"]+)"', seg)
+        link = next((html.unescape(l) for l in links if "apps.apple.com" in l), "")
+        if not link:
+            print(f"跳过 [无 App Store 官方链接] {text[:70]}"); continue
+        m = re.search(r"(?:/id|id=)(\d{6,})", link)
+        if not m:
+            continue
+        app_id = m.group(1)
+        if app_id in ids:
+            print(f"跳过 [已收录 id{app_id}] {text[:60]}"); continue
+        is_iap = bool(re.search(r"\bIAP\b|in-app|lifetime|premium|pro\b|unlock", text, re.I))
+        orig_m = re.search(r"\$([\d.]+)", text)
+        orig = f"${orig_m.group(1)}" if orig_m else ""
+        # 兑换链接：核实本体价，非 0 跳过
+        if "/redeem" in link:
+            us = C.lookup_one(app_id, "us")
+            cn = C.lookup_one(app_id, "cn")
+            prices = [i.get("price") for i in (us, cn) if i]
+            if not prices or any((p or 0) != 0 for p in prices):
+                print(f"跳过 [兑换链接本体价非0] {text[:60]}"); continue
+            e = C.collect(link, "ios", "兑换链接")
+        elif is_iap:
+            e = C.collect(link.split("?")[0], "ios", "内购限免")
+            iap = e.get("iapName") or ""
+            if not re.search(r"[\$¥]0(\.00)?\b", iap) and e.get("type") != "本体限免":
+                print(f"跳过 [内购清单未核实到0元项: {iap[:60]}] {e.get('name')}"); continue
+        else:
+            us = C.lookup_one(app_id, "us")
+            if not us or (us.get("price") or 0) != 0:
+                print(f"跳过 [本体现价非0] {text[:60]}"); continue
+            e = C.collect(link.split("?")[0], "ios", "本体限免")
+        if not e.get("name") or e["name"].startswith("（抓取失败"):
+            print(f"跳过 [采集失败] {text[:60]}"); continue
+        if orig:
+            e["originalPrice"] = orig
+        if e.get("type") == "内购限免":
+            e["deal"] = f"终身内购限免" + (f"，原价 {orig}" if orig else "")
+        elif e.get("type") == "本体限免":
+            e["deal"] = f"本体限时免费" + (f"，原价 {orig}" if orig else "")
+        fresh.append(e)
+        ids.add(app_id)
+        print(f"新增 [ios/{e.get('type')}] {e['name']} 原价{orig or '?'}")
+    return fresh
+
+
+# ---------- 3. LootScraper 备份（Apple/Google 移动游戏） ----------
+def lootscraper(data, now):
+    urls, ids, names = seen_keys(data)
+    fresh = []
+    for feed in LOOT_FEEDS:
+        try:
+            xml = C.fetch(feed)
+        except Exception as ex:
+            print(f"[告警] LootScraper feed 失败 {feed}: {ex}")
+            continue
+        entries = re.findall(r"<entry>(.*?)</entry>", xml, re.S)
+        print(f"LootScraper {feed.rsplit('_',1)[-1]} 解析到 {len(entries)} 条")
+        for seg in entries:
+            if len(fresh) >= LIMIT:
+                break
+            pub = re.search(r"<published>([^<]+)</published>", seg)
+            try:
+                when = datetime.datetime.fromisoformat(
+                    pub.group(1).replace("Z", "+00:00")) if pub else None
+            except ValueError:
+                when = None
+            if not when or (now - when.astimezone(TZ)).days > 3:
+                continue  # 只采近3天，旧 feed 条目不冒充今日限免
+            title_m = re.search(r"<title>(.*?)</title>", seg, re.S)
+            title = html.unescape(title_m.group(1)).strip() if title_m else ""
+            name = re.sub(r"^.*?\s-\s", "", title)
+            link_m = re.search(r'<link href="([^"]+)"\s*/>', seg)
+            link = html.unescape(link_m.group(1)) if link_m else ""
+            # Apple: 从图标 URL 或链接抠 App ID，Lookup 核实价0
+            id_m = re.search(r"/apps/(\d{6,})_", seg) or re.search(r"(?:/id|id=)(\d{6,})", link)
+            pkg_m = re.search(r"play\.google\.com/store/apps/details\?id=([\w.]+)", link)
+            if id_m and "apple" in feed:
+                app_id = id_m.group(1)
+                if app_id in ids:
+                    print(f"跳过 [已收录] {name}"); continue
+                us = C.lookup_one(app_id, "us")
+                if not us or (us.get("price") or 0) != 0:
+                    print(f"跳过 [现价非0] {name}"); continue
+                e = C.collect(f"https://apps.apple.com/app/id{app_id}", "ios", "本体限免")
+                e["platform"] = "game"
+                e["category"] = "游戏"
+            elif pkg_m and "google" in feed:
+                if link.split("?")[0].lower() in urls:
+                    continue
+                e = C.collect(link, "android", "本体限免")
+                if e.get("price") not in ("免费", "$0.00"):
+                    print(f"跳过 [Play 现价非0] {name}"); continue
+                e["platform"] = "game"
+                e["category"] = "游戏"
+            else:
+                print(f"跳过 [无官方链接/AppID] {title[:60]}"); continue
+            if not e.get("name"):
+                continue
+            fresh.append(e)
+            print(f"新增 [game/LootScraper] {e['name']}")
+    return fresh
+
+
+SOURCES = {"gamerpower": gamerpower, "apphookup": apphookup,
+           "lootscraper": lootscraper}
+
+
+def main():
+    dry = "--dry-run" in sys.argv
+    which = next((a for a in sys.argv[1:] if a in SOURCES or a == "all"), "all")
+    now = datetime.datetime.now(TZ)
+    data = load_data()
+    fresh = []
+    for name in (SOURCES if which == "all" else [which]):
+        print(f"== {name} ==")
+        try:
+            got = SOURCES[name](data, now)
+        except Exception as ex:
+            print(f"[告警] {name} 异常: {ex}，跳过本源")
+            got = []
+        # 跨源去重（同轮）
+        seen_now = {(e.get("claimUrl") or "").split("?")[0].lower() for e in fresh}
+        for e in got:
+            if (e.get("claimUrl") or "").split("?")[0].lower() not in seen_now:
+                fresh.append(e)
+    if dry:
+        print(json.dumps(fresh, ensure_ascii=False, indent=2))
+        print(f"dry-run：将新增 {len(fresh)} 条，未写文件")
+        return
+    if not fresh:
+        print("无可新增条目，不改文件")
+        return
+    save(data, fresh, now)
+
+
+if __name__ == "__main__":
+    main()
