@@ -1,7 +1,7 @@
 {
   "title": "每日限免",
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22 08:41",
+  "updatedAt": "2026-12-22 08:47",
   "boards": [
     {
       "id": "ios",
@@ -75,7 +75,7 @@
   "days": [
     {
       "date": "2026-12-22",
-      "updatedAt": "2026-12-22 08:41",
+      "updatedAt": "2026-12-22 08:47",
       "apps": [
         {
           "platform": "ios",
@@ -620,44 +620,6 @@
           "claimUrl": "https://store.epicgames.com/p/demonic-mahjong-b2778d",
           "redeemCode": "",
           "sample": false
-        },
-        {
-          "platform": "ios",
-          "source": "App Store",
-          "name": "AI Rizz & Dating Coach: Z",
-          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/01/c4/04/01c4047e-4597-2502-d1f2-a30b39fd616e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
-          "category": "Lifestyle",
-          "developer": "Elvis Antwi Boateng Osei",
-          "type": "兑换链接",
-          "deal": "点链接直接兑换，先到先得",
-          "iapName": "Lifetime $59.99 / Z+ Yearly $29.99 / Z+ Monthly $6.99 / Z+ Weekly $2.99",
-          "iapPrice": "",
-          "originalPrice": "",
-          "price": "免费",
-          "freeUntil": "",
-          "rating": "4.3（7）",
-          "iapCount": 4,
-          "languages": 14,
-          "size": "58.8 MB",
-          "description": "You got “haha maybe” back. Do you suggest a day, play it cool or leave it there? Z is an AI rizz and dating co…",
-          "claimUrl": "https://apps.apple.com/redeem?id=6759488698&code=RIZZAI",
-          "redeemCode": "RIZZAI",
-          "sample": false,
-          "regions": [
-            "国区",
-            "美区"
-          ],
-          "devices": [
-            "iPhone",
-            "iPad"
-          ],
-          "priceCN": "",
-          "subtitle": "",
-          "screenshots": [
-            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0e/85/0b/0e850bb7-518e-c7a0-b115-a08b032c1dc1/01-rizz.png/320x480bb.jpg",
-            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2a/c2/9d/2ac29d21-5f28-3d42-e7fb-812282a64965/02-replies.png/320x480bb.jpg",
-            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c0/9e/c1/c09ec159-4c40-4c8e-5757-9b269d66a032/03-check.png/320x480bb.jpg"
-          ]
         },
         {
           "platform": "ios",
@@ -3510,44 +3472,6 @@
       "claimUrl": "https://store.epicgames.com/p/demonic-mahjong-b2778d",
       "redeemCode": "",
       "sample": false
-    },
-    {
-      "platform": "ios",
-      "source": "App Store",
-      "name": "AI Rizz & Dating Coach: Z",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/01/c4/04/01c4047e-4597-2502-d1f2-a30b39fd616e/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
-      "category": "Lifestyle",
-      "developer": "Elvis Antwi Boateng Osei",
-      "type": "兑换链接",
-      "deal": "点链接直接兑换，先到先得",
-      "iapName": "Lifetime $59.99 / Z+ Yearly $29.99 / Z+ Monthly $6.99 / Z+ Weekly $2.99",
-      "iapPrice": "",
-      "originalPrice": "",
-      "price": "免费",
-      "freeUntil": "",
-      "rating": "4.3（7）",
-      "iapCount": 4,
-      "languages": 14,
-      "size": "58.8 MB",
-      "description": "You got “haha maybe” back. Do you suggest a day, play it cool or leave it there? Z is an AI rizz and dating co…",
-      "claimUrl": "https://apps.apple.com/redeem?id=6759488698&code=RIZZAI",
-      "redeemCode": "RIZZAI",
-      "sample": false,
-      "regions": [
-        "国区",
-        "美区"
-      ],
-      "devices": [
-        "iPhone",
-        "iPad"
-      ],
-      "priceCN": "",
-      "subtitle": "",
-      "screenshots": [
-        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/0e/85/0b/0e850bb7-518e-c7a0-b115-a08b032c1dc1/01-rizz.png/320x480bb.jpg",
-        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2a/c2/9d/2ac29d21-5f28-3d42-e7fb-812282a64965/02-replies.png/320x480bb.jpg",
-        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/c0/9e/c1/c09ec159-4c40-4c8e-5757-9b269d66a032/03-check.png/320x480bb.jpg"
-      ]
     },
     {
       "platform": "ios",
