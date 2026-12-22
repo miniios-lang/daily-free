@@ -207,7 +207,8 @@ def from_appstore(url, board, typ, desc_hint=""):
         if fp and fp not in ("免费", "Free", "¥0.00", "CN¥0.00"):
             e["priceCN"] = fp
     if info:
-        e["name"] = info.get("trackName", "")
+        # 名称优先国区（中文名；国区名仍是英文说明开发者未本地化，保留不硬翻），无国区用美区名
+        e["name"] = (infos.get("cn") or {}).get("trackName") or info.get("trackName", "")
         e["icon"] = info.get("artworkUrl100", "")
         e["category"] = info.get("primaryGenreName", "")
         e["developer"] = info.get("sellerName", "")
@@ -215,7 +216,7 @@ def from_appstore(url, board, typ, desc_hint=""):
         e["languages"] = len(info.get("languageCodesISO2A") or [])
         cnt = info.get("userRatingCount") or 0
         e["rating"] = f"{info.get('averageUserRating',0):.1f}（{cnt}）" if cnt else "暂无评分"
-        # 简介优先国区中文，其次外部传入的中文说明（如 oodata 帖子标题），最后才用美区英文
+        # 简介优先国区中文，其次帖子中文说明（美区独占应用靠它），最后才用英文简介
         cn_desc = (infos.get("cn") or {}).get("description", "")
         if has_cjk(cn_desc):
             e["description"] = trunc(cn_desc)
