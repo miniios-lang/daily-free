@@ -147,7 +147,7 @@ def _json_str(raw):
     try: return json.loads('"' + raw + '"')
     except Exception: return raw
 def parse_iap_json(page):
-    """内嵌 JSON 抠内购清单（参考 Omni Extractor），国区页为中文名+人民币价。"""
+    """内嵌 JSON 抠内购清单（参考 Omni Extractor），页面带 ?l=zh-Hans-CN 取中文内购名。"""
     if "leadingText" not in page: return []
     block_re = re.compile(r'"title"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"summary"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"items"\s*:\s*\[([\s\S]{0,8000}?)\]')
     pair_re = re.compile(r'"leadingText"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"trailingText"\s*:\s*"((?:[^"\\]|\\.)*)"')
@@ -177,17 +177,17 @@ def check_appstore(app):
         page = fetch(f"https://apps.apple.com/{region}/app/id{app_id}?l=zh-Hans-CN")
         items = parse_iap_json(page)
         if not items:
-            i = page.find("In-App Purchases")
+            i = next((page.find(h) for h in ("In-App Purchases", "App 内购买项目", "App 内购买", "应用内购买") if page.find(h) >= 0), -1)
             if i < 0:
                 return
             seg = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page[i:i + 6000])))
             seg = seg.split("Learn More")[0].replace("In-App Purchases Yes", "").strip()
-            items = [(n.strip(), p) for n, p in re.findall(r"(.+?)\s+([\$¥][\d.]+)(?=\s|$)", seg) if n.strip()]
+            items = [(n.strip(), p) for n, p in re.findall(r"(.+?)\s+((?:US\$|[\$¥])[\d.]+)(?=\s|$)", seg) if n.strip()]
         if not items:
             return
         # 内购限免常是应用内领取、商店页仍显示原价，商店价 >0 不能证明活动结束，
         # 不自动改价；任一内购项为 0 能证明正在免费（多内购也可判断）。
-        if any(p in ("$0.00", "$0", "¥0.00", "¥0", "免费") for _, p in items) and app.get("price") != "免费":
+        if any(p in ("$0.00", "$0", "US$0.00", "US$0", "¥0.00", "¥0", "免费") for _, p in items) and app.get("price") != "免费":
             set_field(app, "price", "免费", "App Store 内购免费中")
 
 
