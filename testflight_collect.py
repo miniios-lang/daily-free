@@ -23,6 +23,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).parent))
 import collect as C
+import common
 
 TZ = ZoneInfo("Asia/Shanghai")
 HERE = Path(__file__).parent
@@ -107,8 +108,7 @@ def discover():
 
 def main():
     dry = "--dry-run" in sys.argv
-    data_path = HERE / "data.json"
-    data = json.loads(data_path.read_text(encoding="utf-8"))
+    data = common.load_data()
     seen = set()
     for day in data.get("days", []):
         for a in day.get("apps", []):
@@ -171,10 +171,7 @@ def main():
     day["updatedAt"] = now.strftime("%Y-%m-%d %H:%M")
     data["days"].sort(key=lambda d: d["date"], reverse=True)
     latest = data["days"][0]
-    data["date"], data["updatedAt"], data["apps"] = (
-        latest["date"], latest["updatedAt"], latest["apps"])
-    data_path.write_text(json.dumps(data, ensure_ascii=False, indent=2),
-                         encoding="utf-8")
+    common.save_data(data)
     print(f"已写入：{day_date} 新增 {len(fresh)} 条，今日刊共 {len(day['apps'])} 条",
           file=sys.stderr)
 
