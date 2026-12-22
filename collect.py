@@ -363,17 +363,36 @@ def from_appstore(url, board, typ, desc_hint=""):
         e["originalPrice"] = e["originalPrice"] or e["priceCN"] or "付费应用"
     return e
 
-def from_play(url, board, typ):
+def play_price(page):
+    """Play 详情页现价(美元): schema.org offers/itemprop price; 查不到返回 None。"""
+    m = re.search(r'itemprop="price"\s+content="\$?([\d.]+)"', page)
+    if not m:
+        m = re.search(r'"offers":\[\{"@type":"Offer","price":"([\d.]+)"', page)
+    try:
+        return float(m.group(1)) if m else None
+    except ValueError:
+        return None
+
+def from_play(url, board, typ, desc_hint=""):
     e = blank(); e.update(platform="android", source="Google Play",
                            type=typ or "本体限免", claimUrl=url,
                            deal="Google Play 限时免费（以商店显示为准）")
     try:
-        page = fetch(url)
+        page = fetch(url + ("&" if "?" in url else "?") + "hl=en&gl=US")
         e["name"] = re.sub(r"\s*-\s*Apps on Google Play.*$", "", og(page, "title") or page_title(page))
         e["icon"] = og(page, "image")
         e["description"] = trunc(og(page, "description"))
-        m = re.search(r'"\$(\d+\.\d{2})"', page)
-        if m: e["originalPrice"] = f"${m.group(1)}"
+        if has_cjk(desc_hint) and not has_cjk(e["description"]):
+            e["description"] = trunc(desc_hint)
+        price = play_price(page)
+        if price:
+            e["price"] = f"${price:.2f}"
+            e["originalPrice"] = e["price"]
+            e["deal"] = f"Google Play 现价 {e['price']}，当前非免费（以商店显示为准）"
+        m = re.search(r"([\d.]+) star", page)
+        if m: e["rating"] = m.group(1)
+        m = re.search(r'"([\d.]+[KMB]\+)"', page)
+        if m: e["subtitle"] = f"{m.group(1)} 下载"
         e["freeUntil"] = extract_deadline(page)
     except Exception as ex:
         e["name"] = f"（抓取失败 {ex}）"
@@ -508,7 +527,7 @@ def from_web(url, board, typ, source_hint=""):
 def collect(url, board=None, typ=None, source_hint="", desc_hint=""):
     host = urlparse(url).netloc.lower()
     if "apps.apple.com" in host: return from_appstore(url, board, typ, desc_hint)
-    if "play.google.com" in host: return from_play(url, board, typ)
+    if "play.google.com" in host: return from_play(url, board, typ, desc_hint)
     if "store.steampowered.com" in host: return from_steam(url, board, typ, desc_hint)
     if "store.epicgames.com" in host: return from_epic(url, board, typ, desc_hint)
     if "testflight.apple.com" in host: return from_testflight(url, board, typ)
