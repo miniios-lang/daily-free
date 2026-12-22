@@ -32,6 +32,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import collect as C
+import common
 
 TZ = ZoneInfo("Asia/Shanghai")
 HERE = Path(__file__).parent
@@ -282,8 +283,7 @@ def main():
     now = datetime.datetime.now(TZ)
     day_date = target or now.strftime("%Y-%m-%d")
 
-    data_path = HERE / "data.json"
-    data = json.loads(data_path.read_text(encoding="utf-8"))
+    data = common.load_data()
     day = next((d for d in data.get("days", []) if d["date"] == day_date), None)
     existing_urls = {a.get("claimUrl") for a in (day or {}).get("apps", [])}
     existing_ids = {(app_id_of(a.get("claimUrl")) or a.get("claimUrl")) for a in (day or {}).get("apps", [])} - {""}
@@ -400,8 +400,7 @@ def main():
     day["updatedAt"] = now.strftime("%Y-%m-%d %H:%M")
     data["days"].sort(key=lambda d: d["date"], reverse=True)
     latest = data["days"][0]
-    data["date"], data["updatedAt"], data["apps"] = latest["date"], latest["updatedAt"], latest["apps"]
-    data_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    common.save_data(data)
     print(f"已写入 data.json：{day_date} 新增 {len(fresh)} 条，共 {len(day['apps'])} 条")
 
 
