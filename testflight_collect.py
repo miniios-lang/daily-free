@@ -14,6 +14,7 @@ import html
 import json
 import re
 import sys
+import random
 import time
 from pathlib import Path
 from urllib.parse import quote, unquote
@@ -88,7 +89,10 @@ def discover():
                 print(f"[{engine}] {query} -> {len(found)} 个链接", file=sys.stderr)
             except Exception as ex:
                 print(f"[{engine}] {query} 失败: {ex}", file=sys.stderr)
-            time.sleep(1)
+                if "429" in str(ex) or "403" in str(ex):
+                    print(f"[{engine}] 被限流, 本轮停止该引擎不再连发", file=sys.stderr)
+                    break
+            time.sleep(random.uniform(2, 4))  # 搜索引擎节流, 避免限流
         if codes:
             return codes, engine
         print(f"[{engine}] 本轮无结果（成功请求 {ok}/{len(QUERIES)}），降级下一引擎",
