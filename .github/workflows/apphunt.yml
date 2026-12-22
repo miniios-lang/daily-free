@@ -1,0 +1,34 @@
+name: AppHunt 限免采集
+
+on:
+  schedule:
+    # 每天北京时间 08:27（UTC 00:27）；GitHub 定时常丢轮次，主要靠 cron-job.org 外部触发
+    - cron: "27 0 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apphunt-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 采集 AppHunt 本体限免
+        run: TZ=Asia/Shanghai python3 apphunt_collect.py
+      - name: 有新增才提交
+        run: |
+          if git diff --quiet -- data.json; then
+            echo "无新增，不提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -m "采集 AppHunt 限免更新 $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
+          git push
