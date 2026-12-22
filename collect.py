@@ -129,7 +129,7 @@ def page_title(page):
 def blank():
     return dict(platform="", source="", name="", icon="", category="", developer="",
                 type="", deal="", iapName="", iapPrice="", originalPrice="", price="免费", freeUntil="",
-                rating="", iapCount=0, languages=0, size="", description="",
+                rating="", ratingCn="", ratingUs="", iapCount=0, languages=0, size="", description="",
                 claimUrl="", redeemCode="", sample=False,
                 regions=[], devices=[], priceCN="", subtitle="", screenshots=[],
                 minOS="", version="", updatedDate="", ageRating="")
@@ -302,6 +302,11 @@ def from_appstore(url, board, typ, desc_hint=""):
         e["ageRating"] = info.get("contentAdvisoryRating") or info.get("trackContentRating") or (infos.get("cn") or {}).get("contentAdvisoryRating","")
         cnt = info.get("userRatingCount") or 0
         e["rating"] = f"{info.get('averageUserRating',0):.1f}（{cnt}）" if cnt else "暂无评分"
+        # 国区/美区评分分开存，头条按评分数量优先、国区优先
+        for _cc, _key in (("cn", "ratingCn"), ("us", "ratingUs")):
+            _i = infos.get(_cc) or {}
+            _c = _i.get("userRatingCount") or 0
+            e[_key] = f"{_i.get('averageUserRating',0):.1f}（{_c}）" if _c else ""
         # 简介优先国区中文，其次帖子中文说明（美区独占应用靠它），最后才用英文简介
         cn_desc = (infos.get("cn") or {}).get("description", "")
         if has_cjk(cn_desc):
