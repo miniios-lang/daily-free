@@ -525,7 +525,7 @@ function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={a
  document.getElementById('drawer').innerHTML='<h2>版面目录 <small>累计</small></h2>'
  +BOARDS.map(function(b){return '<button class="row" data-board="'+b[0]+'"><span>'+b[1]+'</span><span class="mono">'+counts[b[0]]+'</span></button>'}).join('')
  +'<h2>关注我们</h2>'
- +'<img class="qr" src="wechat.jpg" alt="微信搜一搜 MiniiOS">'
+ +'<img class="qr" src="wechat.jpg?v=2" alt="微信搜一搜 MiniiOS">'
  +(c.groupUrl?'<a class="row" href="'+esc(c.groupUrl)+'" target="_blank" rel="noopener"><span>交流群</span><span>›</span></a>':'')
  +'<h2>名词解释</h2>'
  +[['内购限免','应用免费下载，里面的付费项目（会员、解锁功能等）限时免费，按详情页说明在应用内领取。'],['本体限免','应用本身原价收费，限时免费下载，下载后永久拥有。'],['TestFlight','苹果官方内测平台，点链接加入后用 TestFlight 应用安装测试版，名额有限、可能已满，以打开页面为准。']].map(function(g){return '<div class="gloss"><b>'+g[0]+'</b>　'+g[1]+'</div>'}).join('');
