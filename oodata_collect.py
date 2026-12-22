@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """oodata 每日限免自动采集：抓 https://apps.oodata.net/rss.xml 当天新帖，
-提取官方 App Store / 兑换 / Epic / Steam 游戏链接合并进 data.json 当天批次。
+提取官方 App Store / 兑换 / Epic / Steam 游戏 / Google Play 链接合并进 data.json 当天批次。
 
 跳过规则:
   - 吐槽帖: 没有官方应用/兑换链接 (只有开发者页、纯文字吐槽等)
   - 汇总帖: 标题含汇总/合集/清单/回顾等, 或一篇含 4 个以上不同应用
-  - 推广链接: 只认 apps.apple.com 应用/兑换与 Epic/Steam 游戏链接, kee.so/t.me/promies.net
+  - 推广链接: 只认 apps.apple.com 应用/兑换、Epic/Steam 游戏与 play.google.com 官方链接, kee.so/t.me/promies.net
     等第三方跳转与推广域名一律不采
   - 兑换链接: 核实应用本体价格 (iTunes Lookup 国区/美区), 价格不是 0 的跳过不收
 类型判定: 标题 #内购限免/#IAP -> 内购限免; #本体限免/#LTF -> 本体限免;
@@ -32,6 +32,7 @@ APP_RE = re.compile(r"^https://apps\.apple\.com/(?:[a-z]{2}/)?app/(?:[^/]+/)?id(
 REDEEM_RE = re.compile(r"^https://apps\.apple\.com/redeem/?\?id=(\d+)&code=([A-Za-z0-9]+)")
 EPIC_RE = re.compile(r"^https://store\.epicgames\.com/(?:[a-z]{2}-[A-Z]{2}/)?p/([a-z0-9][a-z0-9-]*)")
 STEAM_RE = re.compile(r"^https://store\.steampowered\.com/app/(\d+)")
+PLAY_RE = re.compile(r"^https://play\.google\.com/store/apps/details\?id=([A-Za-z0-9._]+)")
 
 
 def fetch_posts():
@@ -78,7 +79,7 @@ def extract_hints(body):
 
 def classify(post):
     """返回 (条目链接列表[(url,类型)], 跳过原因或None)"""
-    apps, redeems, games = {}, {}, {}
+    apps, redeems, games, plays = {}, {}, {}, {}
     for u in post["links"]:
         m = EPIC_RE.match(u)
         if m:
@@ -88,6 +89,10 @@ def classify(post):
         if m:
             games["steam:" + m.group(1)] = f"https://store.steampowered.com/app/{m.group(1)}"
             continue
+        m = PLAY_RE.match(u)
+        if m:
+            plays[m.group(1)] = f"https://play.google.com/store/apps/details?id={m.group(1)}"
+            continue
         m = REDEEM_RE.match(u)
         if m:
             redeems[m.group(1)] = f"https://apps.apple.com/redeem?id={m.group(1)}&code={m.group(2)}"
@@ -96,9 +101,9 @@ def classify(post):
         if m:
             apps[m.group(1)] = f"https://apps.apple.com/app/id{m.group(1)}"
     ids = list(dict.fromkeys(list(apps) + list(redeems)))
-    if not ids and not games:
+    if not ids and not games and not plays:
         return [], "无官方应用/兑换链接（吐槽或推广帖）"
-    if any(w in post["title"] for w in SUMMARY_WORDS) or len(ids) + len(games) >= 4:
+    if any(w in post["title"] for w in SUMMARY_WORDS) or len(ids) + len(games) + len(plays) >= 4:
         return [], "汇总帖"
     if "内购限免" in post["title"] or "#IAP" in post["title"]:
         typ = "内购限免"
@@ -114,6 +119,8 @@ def classify(post):
             out.append((apps[app_id], typ or "内购限免", "ios"))
     for url in games.values():
         out.append((url, "本体限免", "game"))
+    for url in plays.values():
+        out.append((url, typ or "本体限免", "android"))
     return out, None
 
 
@@ -191,14 +198,23 @@ def main():
                 print(f"跳过 [兑换链接本体价格非0: {label}] {url}")
                 continue
         hint = p.get("hints", {}).get(url) or p.get("hints", {}).get("id:" + app_id_of(url), "")
+        if not hint and board == "android":
+            pkg = url.rsplit("id=", 1)[-1]
+            hint = next((v for k, v in p.get("hints", {}).items() if pkg in k), "")
         e = C.collect(url, board, typ if typ != "兑换链接" else None, desc_hint=hint)
         if "redeem" in url:  # 兑换链接统一来源 App Store，类型按帖子标注
             e["source"] = "App Store"
             e["type"] = typ
             e["deal"] = "内购限时免费" if typ == "内购限免" else "点链接直接兑换，先到先得"
-        if not e.get("name"):
+        if not e.get("name") or e["name"].startswith("（抓取失败"):
             print(f"跳过 [核实不到应用信息] {url}")
             continue
+        if board == "android":
+            if e.get("price") != "免费":
+                print(f"跳过 [Play 现价非0: {e.get('price')}] {url}")
+                continue
+            if "海外" not in e.get("description", ""):
+                e["description"] = (e["description"] + " 需海外 Google Play 账号领取。").strip()
         fresh.append(e)
         print(f"新增 [{e['platform']}/{e['type']}] {e['name']} <- {url}")
 
