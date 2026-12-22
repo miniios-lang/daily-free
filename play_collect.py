@@ -19,6 +19,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import collect as C
+import common
 
 TZ = ZoneInfo("Asia/Shanghai")
 HERE = Path(__file__).parent
@@ -108,8 +109,7 @@ def main():
     now = datetime.datetime.now(TZ)
     day_date = target_date or now.strftime("%Y-%m-%d")
 
-    data_path = HERE / "data.json"
-    data = json.loads(data_path.read_text(encoding="utf-8"))
+    data = common.load_data()
     seen = set()
     for day in data.get("days", []):
         for a in day.get("apps", []):
@@ -191,10 +191,7 @@ def main():
     day["updatedAt"] = now.strftime("%Y-%m-%d %H:%M")
     data["days"].sort(key=lambda x: x["date"], reverse=True)
     latest = data["days"][0]
-    data["date"], data["updatedAt"], data["apps"] = \
-        latest["date"], latest["updatedAt"], latest["apps"]
-    data_path.write_text(json.dumps(data, ensure_ascii=False, indent=2),
-                         encoding="utf-8")
+    common.save_data(data)
     print(f"已写入 data.json：{day_date} 新增 {len(fresh)} 条，共 {len(day['apps'])} 条")
 
 
