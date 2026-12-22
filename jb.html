@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>越狱进展 · 每日限免</title>
+<meta name="description" content="iOS 越狱工具发布、漏洞进展与签名窗口，只收一手与可信来源。">
+<link rel="icon" href="icon.png">
+<style>
+:root{--bg:#fff;--ink:#0a0a0a;--muted:#6b6b6b;--hair:#e3e3e3;--red:#e30613;--surface:#f6f6f6}
+html[data-theme="dark"]{--bg:#0a0a0a;--ink:#f5f5f5;--muted:#9a9a9a;--hair:#2a2a2a;--red:#ff2b1d;--surface:#161616}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+.wrap{max-width:880px;margin:0 auto;padding:18px 20px 60px}
+a{color:inherit;text-decoration:none}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--hair);font-size:12px;font-weight:700;letter-spacing:.14em}
+.topbar .sq{display:inline-block;width:10px;height:10px;background:var(--red);margin-right:10px;vertical-align:-1px}
+.nav-btn{background:none;border:1px solid var(--hair);color:var(--ink);min-width:38px;height:32px;font-size:15px;cursor:pointer}
+.mast{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:28px 0 20px;border-bottom:4px solid var(--ink);flex-wrap:wrap}
+.mast h1{font-size:clamp(44px,11vw,84px);font-weight:800;letter-spacing:-.02em;line-height:1}
+.mast h1 .dot{color:var(--red)}
+.mast-sub{color:var(--muted);margin-top:12px;font-size:14px}
+.mast-meta{text-align:right;font-size:12px;color:var(--muted);white-space:nowrap}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:34px 0 16px}
+.sec-head .no{color:var(--red);font-weight:800;font-size:13px}
+.sec-head h2{font-size:20px;font-weight:800}
+.sec-head .rule{flex:1;border-top:2px solid var(--ink);transform:translateY(-4px)}
+.status-grid{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink)}
+.status-cell{padding:16px;border-right:1px solid var(--hair)}
+.status-cell:last-child{border-right:none}
+.status-cell .k{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted)}
+.status-cell .v{font-size:15px;font-weight:700;margin-top:8px;line-height:1.5}
+@media(max-width:640px){.status-grid{grid-template-columns:1fr}.status-cell{border-right:none;border-bottom:1px solid var(--hair)}.status-cell:last-child{border-bottom:none}}
+.win{padding:14px 0;border-bottom:1px solid var(--hair)}
+.win-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.win-name{font-weight:800;font-size:16px}
+.win-days{font-weight:800;font-size:22px}
+.win-days.hot{color:var(--red)}
+.win-days small{font-size:12px;color:var(--muted);font-weight:500}
+.win-meta{color:var(--muted);font-size:12px;margin-top:4px}
+.bar{height:6px;background:var(--surface);margin-top:10px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.bar i.hot{background:var(--red)}
+.filters{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--ink);margin-top:34px}
+.filters button{flex:1;background:none;border:none;border-right:1px solid var(--hair);color:var(--ink);padding:12px 2px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;position:relative;font-family:inherit}
+.filters button:last-child{border-right:none}
+.filters button .n{color:var(--muted);font-weight:500;font-size:11px;margin-left:4px}
+.filters button.on{color:var(--red)}
+.filters button.on::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--red)}
+.month{display:flex;align-items:center;gap:12px;margin:28px 0 4px}
+.month .sq{width:10px;height:10px;background:var(--red)}
+.month h3{font-size:15px;font-weight:800}
+.month .rule{flex:1;border-top:1px solid var(--hair)}
+.month .c{color:var(--muted);font-size:12px}
+.item{display:grid;grid-template-columns:76px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--hair)}
+.item .date{font-size:12px;color:var(--muted);font-weight:700;padding-top:3px;white-space:nowrap}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:7px}
+.tag{font-size:11px;font-weight:700;padding:2px 7px;border:1px solid var(--ink)}
+.tag.cred-一手{background:var(--ink);color:var(--bg)}
+.tag.cred-媒体{border-color:var(--muted);color:var(--muted)}
+.tag.cred-传闻{border-color:var(--red);color:var(--red)}
+.tag.cat{border-color:transparent;padding-left:0}
+.item h4{font-size:16px;font-weight:800;line-height:1.4}
+.item h4 a:hover{color:var(--red)}
+.item .sum{color:var(--muted);font-size:13px;line-height:1.6;margin-top:5px}
+.item .src{color:var(--muted);font-size:11px;margin-top:7px;letter-spacing:.04em}
+.empty{padding:44px 0;text-align:center;color:var(--muted)}
+.empty b{color:var(--ink);font-size:20px;display:block;margin-bottom:8px}
+footer{margin-top:48px;border-top:4px solid var(--ink);padding-top:18px;font-size:13px;line-height:1.9}
+footer .warn{font-weight:800}
+footer .fine{color:var(--muted);font-size:12px}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.rise{animation:rise .5s both;animation-delay:var(--d,0ms)}
+@media(max-width:480px){.filters button{font-size:12px}.filters button .n{display:block;margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="topbar"><a href="./"><span class="sq"></span>← 每日限免</a><button class="nav-btn" id="themeBtn" aria-label="深色反白切换">◐</button></div>
+<section class="mast"><div><h1>越狱进展<span class="dot">.</span></h1><p class="mast-sub">工具发布 · 漏洞进展 · 签名窗口，只收一手与可信来源</p></div><div class="mast-meta" id="updTime"></div></section>
+</header>
+<main id="app"><div class="empty"><b>加载中.</b></div></main>
+<footer>
+<p class="warn">只认一手来源的工具下载，陌生 IPA 一律别装。</p>
+<p class="fine">新闻标题保留英文原文，摘要为编辑整理 · 以来源页面为准 · 传闻条目未经证实，勿据此升级或降级</p>
+</footer>
+</div>
+<script>
+var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+var themeBtn=document.getElementById('themeBtn');
+function applyTheme(t){if(t)document.documentElement.setAttribute('data-theme',t);else document.documentElement.removeAttribute('data-theme')}
+var saved=null;try{saved=localStorage.getItem('jb-theme')}catch(e){}
+if(saved)applyTheme(saved);else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)applyTheme('dark');
+themeBtn.onclick=function(){var dark=document.documentElement.getAttribute('data-theme')==='dark';applyTheme(dark?'':'dark');try{localStorage.setItem('jb-theme',dark?'light':'dark')}catch(e){}};
+var CATS=['全部','工具发布','漏洞进展','签名窗口','传闻待证'];
+var curCat='全部',DATA=null;
+function daysLeft(deadline){var now=new Date();var bj=new Date(now.getTime()+(now.getTimezoneOffset()+480)*60000);var end=new Date(deadline.replace(' ','T')+':00');return Math.floor((end-bj)/86400000)}
+function render(){
+ var d=DATA;if(!d)return;
+ document.getElementById('updTime').textContent='更新于 '+(d.updatedAt||'');
+ var html='<section class="rise"><div class="sec-head"><span class="no">01</span><h2>当前状态</h2><span class="rule"></span></div><div class="status-grid">'
+  +(d.status||[]).map(function(s){return '<div class="status-cell"><div class="k">'+esc(s.k)+'</div><div class="v">'+esc(s.v)+'</div></div>'}).join('')+'</div></section>';
+ html+='<section class="rise" style="--d:80ms"><div class="sec-head"><span class="no">02</span><h2>窗口倒计时</h2><span class="rule"></span></div>'
+  +(d.windows||[]).map(function(w){var left=daysLeft(w.deadline);var total=Math.max(1,Math.round((new Date(w.deadline.replace(' ','T'))-new Date(w.start))/86400000));var pct=Math.min(100,Math.max(0,Math.round((1-left/total)*100)));var hot=left<=45;
+   return '<div class="win"><div class="win-top"><span class="win-name">'+esc(w.name)+'</span><span class="win-days'+(hot?' hot':'')+'">'+(left>0?left+' <small>天</small>':'已截止')+'</span></div><div class="win-meta">截止 '+esc(w.deadline)+'（北京时间）</div><div class="bar"><i class="'+(hot?'hot':'')+'" style="width:'+pct+'%"></i></div></div>'}).join('')+'</section>';
+ var counts={};CATS.forEach(function(c){counts[c]=c==='全部'?d.items.length:d.items.filter(function(i){return i.cat===c}).length});
+ html+='<nav class="filters" aria-label="分类筛选">'+CATS.map(function(c){return '<button type="button" data-cat="'+c+'" class="'+(c===curCat?'on':'')+'">'+c+'<span class="n">'+counts[c]+'</span></button>'}).join('')+'</nav>';
+ html+='<section><div class="sec-head"><span class="no">03</span><h2>进展时间线</h2><span class="rule"></span></div>';
+ var list=d.items.filter(function(i){return curCat==='全部'||i.cat===curCat});
+ if(!list.length)html+='<div class="empty"><b>暂无条目.</b><p>这个分类还没有记录，有新进展会自动出现在这里。</p></div>';
+ var lastMonth='';
+ list.forEach(function(i,idx){
+  var month=i.date.slice(0,7);
+  if(month!==lastMonth){lastMonth=month;var mc=list.filter(function(x){return x.date.slice(0,7)===month}).length;
+   html+='<div class="month"><span class="sq"></span><h3>'+month.slice(0,4)+'年'+parseInt(month.slice(5),10)+'月</h3><span class="rule"></span><span class="c">'+mc+' 条</span></div>'}
+  html+='<article class="item'+(REDUCED?'':' rise')+'" style="--d:'+Math.min(idx*40,400)+'ms"><div class="date">'+esc(i.date.slice(5).replace('-','/'))+'</div><div>'
+   +'<div class="tags"><span class="tag cat">'+esc(i.cat)+'</span><span class="tag cred-'+esc(i.cred)+'">'+esc(i.cred)+'</span></div>'
+   +'<h4><a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.title)+'</a></h4>'
+   +(i.summary?'<p class="sum">'+esc(i.summary)+'</p>':'')
+   +'<div class="src">'+esc(i.source)+'</div></div></article>'});
+ html+='</section>';
+ document.getElementById('app').innerHTML=html;
+ document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){curCat=b.getAttribute('data-cat');render()}});
+}
+var bucket=Math.floor(Date.now()/300000);
+fetch('jb.json?v='+bucket).then(function(r){return r.json()}).then(function(d){DATA=d;render()}).catch(function(){document.getElementById('app').innerHTML='<div class="empty"><b>加载失败.</b><p>刷新页面再试。</p></div>'});
+</script>
+</body>
+</html>
