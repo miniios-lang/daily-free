@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """oodata 每日限免自动采集：抓 https://apps.oodata.net/rss.xml 当天新帖，
-提取官方 App Store / 兑换链接合并进 data.json 当天批次。
+提取官方 App Store / 兑换 / Epic / Steam 游戏链接合并进 data.json 当天批次。
 
 跳过规则:
   - 吐槽帖: 没有官方应用/兑换链接 (只有开发者页、纯文字吐槽等)
   - 汇总帖: 标题含汇总/合集/清单/回顾等, 或一篇含 4 个以上不同应用
-  - 推广链接: 只认 apps.apple.com 的应用与兑换链接, kee.so/t.me/promies.net
+  - 推广链接: 只认 apps.apple.com 应用/兑换与 Epic/Steam 游戏链接, kee.so/t.me/promies.net
     等第三方跳转与推广域名一律不采
 类型判定: 标题 #内购限免/#IAP -> 内购限免; #本体限免/#LTF -> 本体限免;
   带兑换链接 -> 兑换链接 (同时标内购的按内购限免收, 领取链接用兑换链接)。
@@ -29,6 +29,8 @@ SUMMARY_WORDS = ("汇总", "合集", "清单", "回顾", "往日", "昨日限免
 
 APP_RE = re.compile(r"^https://apps\.apple\.com/(?:[a-z]{2}/)?app/(?:[^/]+/)?id(\d+)")
 REDEEM_RE = re.compile(r"^https://apps\.apple\.com/redeem/?\?id=(\d+)&code=([A-Za-z0-9]+)")
+EPIC_RE = re.compile(r"^https://store\.epicgames\.com/(?:[a-z]{2}-[A-Z]{2}/)?p/([a-z0-9][a-z0-9-]*)")
+STEAM_RE = re.compile(r"^https://store\.steampowered\.com/app/(\d+)")
 
 
 def fetch_posts():
@@ -47,8 +49,16 @@ def fetch_posts():
 
 def classify(post):
     """返回 (条目链接列表[(url,类型)], 跳过原因或None)"""
-    apps, redeems = {}, {}
+    apps, redeems, games = {}, {}, {}
     for u in post["links"]:
+        m = EPIC_RE.match(u)
+        if m:
+            games["epic:" + m.group(1)] = f"https://store.epicgames.com/p/{m.group(1)}"
+            continue
+        m = STEAM_RE.match(u)
+        if m:
+            games["steam:" + m.group(1)] = f"https://store.steampowered.com/app/{m.group(1)}"
+            continue
         m = REDEEM_RE.match(u)
         if m:
             redeems[m.group(1)] = f"https://apps.apple.com/redeem?id={m.group(1)}&code={m.group(2)}"
@@ -57,9 +67,9 @@ def classify(post):
         if m:
             apps[m.group(1)] = f"https://apps.apple.com/app/id{m.group(1)}"
     ids = list(dict.fromkeys(list(apps) + list(redeems)))
-    if not ids:
+    if not ids and not games:
         return [], "无官方应用/兑换链接（吐槽或推广帖）"
-    if any(w in post["title"] for w in SUMMARY_WORDS) or len(ids) >= 4:
+    if any(w in post["title"] for w in SUMMARY_WORDS) or len(ids) + len(games) >= 4:
         return [], "汇总帖"
     if "内购限免" in post["title"] or "#IAP" in post["title"]:
         typ = "内购限免"
@@ -70,14 +80,16 @@ def classify(post):
     out = []
     for app_id in ids:
         if app_id in redeems:
-            out.append((redeems[app_id], typ or "兑换链接"))
+            out.append((redeems[app_id], typ or "兑换链接", "ios"))
         else:
-            out.append((apps[app_id], typ or "内购限免"))
+            out.append((apps[app_id], typ or "内购限免", "ios"))
+    for url in games.values():
+        out.append((url, "本体限免", "game"))
     return out, None
 
 
 def app_id_of(url):
-    m = re.search(r"id[=/](\d{6,})", url or "")
+    m = re.search(r"(?:/id|id=)(\d{6,})", url or "")
     return m.group(1) if m else ""
 
 
@@ -93,7 +105,7 @@ def main():
     data = json.loads(data_path.read_text(encoding="utf-8"))
     day = next((d for d in data.get("days", []) if d["date"] == day_date), None)
     existing_urls = {a.get("claimUrl") for a in (day or {}).get("apps", [])}
-    existing_ids = {app_id_of(a.get("claimUrl")) for a in (day or {}).get("apps", [])} - {""}
+    existing_ids = {(app_id_of(a.get("claimUrl")) or a.get("claimUrl")) for a in (day or {}).get("apps", [])} - {""}
 
     posts = fetch_posts()
     todo, seen_ids = [], set()
@@ -104,21 +116,21 @@ def main():
         if skip:
             print(f"跳过 [{skip}] {p['pub']:%H:%M} {p['title'][:60]}")
             continue
-        for url, typ in entries:
-            aid = app_id_of(url)
+        for url, typ, board in entries:
+            aid = app_id_of(url) or url
             if url in existing_urls or aid in existing_ids or aid in seen_ids:
                 print(f"跳过 [已收录] {url}")
                 continue
             seen_ids.add(aid)
-            todo.append((url, typ, p))
+            todo.append((url, typ, board, p))
 
     if not todo:
         print(f"{day_date} 无新增，不改文件")
         return
 
     fresh = []
-    for url, typ, p in todo:
-        e = C.collect(url, "ios", typ if typ != "兑换链接" else None)
+    for url, typ, board, p in todo:
+        e = C.collect(url, board, typ if typ != "兑换链接" else None)
         if "redeem" in url:  # 兑换链接统一来源 App Store，类型按帖子标注
             e["source"] = "App Store"
             e["type"] = typ
