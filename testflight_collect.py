@@ -2,9 +2,13 @@
 """TestFlight 内测链接定时采集：搜索引擎检索 site:testflight.apple.com/join。
 
 优先 Google，抓不到（被限流/拦截/无结果）自动降级 Bing、DuckDuckGo，
-多个查询词轮换扩大覆盖。每个 join 链接逐个打开核实：打不开、已满员、
-已关闭的跳过；与 data.json 全部日期按 join code 去重；单次最多新增 10 条；
-无新增不改文件。只采中文应用（应用名或 join 页简介含中文）。条目 price 写「内测」，不写「可加入」（名额非实时监测）。
+多个查询词轮换扩大覆盖。每个 join 链接逐个打开核实：打不开、已结束/过期、
+无应用名的跳过；满员/暂不接受也收录，状态写 betaStatus 供页面打标签
+（已满员/暂不接受）。与 data.json 全部日期按 join code 去重；单次最多新增
+10 条；无新增不改文件。中文应用（应用名或 join 页简介含中文）直接收；
+纯英文应用须热门才收：正式版 App Store 评分数量 >=1000 或 GitHub 同名
+仓库 star >=1000（名称相似度校验防同名误判），证据写进 deal。
+条目 price 统一写「内测」，名额状态以 betaStatus 标签展示。
 
 用法: python3 testflight_collect.py [--dry-run]
 """
@@ -31,6 +35,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
                     "(KHTML, like Gecko) Chrome/120.0 Safari/537.36",
       "Accept-Language": "en-US,en;q=0.9"}
 MAX_NEW = 10
+MAX_POPULAR_CHECKS = 12  # 单轮热门核实上限, 防 App Store/GitHub 查询连发限流
 QUERIES = [
     "site:testflight.apple.com/join",
     '"testflight.apple.com/join"',
@@ -120,6 +125,7 @@ def main():
     print(f"检索完成：引擎={engine}，共发现 {len(codes)} 个 join 链接", file=sys.stderr)
 
     fresh, skipped = [], []
+    popular_checks = 0
     for code in sorted(codes):
         if code in seen:
             skipped.append((code, "往期已收录"))
@@ -130,24 +136,35 @@ def main():
         except Exception as ex:
             skipped.append((code, f"打不开 {ex}"))
             continue
-        title = C.page_title(page)
-        m = re.search(r"Join the (.+?) beta", title)
-        if not m:
+        e = C.testflight_entry(url, page)
+        if not e.get("name"):
             skipped.append((code, "页面无应用名（可能已关闭）"))
             continue
-        e = C.from_testflight(url, None, None)
-        if e.get("price") == "名额已满":
-            skipped.append((code, f"{e['name']} 名额已满"))
+        # 名额不限: 满员/暂不接受也收 (betaStatus 标签展示), 已结束/过期跳过
+        if e.get("betaStatus") in ("expired", "ended"):
+            skipped.append((code, f"{e['name']} 测试已结束/过期"))
             continue
-        # 只采中文应用：应用名或 join 页简介含中文才收（简介取 og:description，
-        # 不用 collect.py 生成的通用中文模板文案判断）
+        # 中文应用直接收; 纯英文须热门 (App Store 评分量/GitHub star 达门槛) 才收
+        # 简介取 og:description, 不用 collect.py 生成的通用中文模板文案判断
         intro = C.og(page, "description")
-        if not CJK_RE.search(e.get("name") or "") and not CJK_RE.search(intro):
-            skipped.append((code, f"{e['name']} 非中文应用，跳过"))
-            continue
-        e["price"] = "内测"  # 名额非实时监测，不写「可加入」
+        if re.match(r"^(适用于|Available for)\b", intro):
+            intro = ""  # 界面文案不是应用简介, 不能据此判中文应用
+        is_chinese = bool(CJK_RE.search(e.get("name") or "") or CJK_RE.search(intro))
+        evidence = None
+        if not is_chinese:
+            if popular_checks >= MAX_POPULAR_CHECKS:
+                skipped.append((code, f"{e['name']} 非中文且本轮热门核实已达上限"))
+                continue
+            popular_checks += 1
+            evidence = C.testflight_popularity(e["name"])
+            if not evidence:
+                skipped.append((code, f"{e['name']} 非中文且未达热门门槛，跳过"))
+                continue
+            e["deal"] = f"TestFlight 公开内测 · {evidence}"
         fresh.append(e)
-        print(f"[新增] {e['name']} <- {url}", file=sys.stderr)
+        print(f"[新增] {e['name']} 状态={e.get('betaStatus')}"
+              + (f" 热门证据={evidence}" if evidence else "")
+              + f" <- {url}", file=sys.stderr)
         if len(fresh) >= MAX_NEW:
             print(f"达到单次上限 {MAX_NEW} 条，其余下次再采", file=sys.stderr)
             break
