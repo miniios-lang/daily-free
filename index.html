@@ -141,6 +141,7 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 }
 /* 列表 */
 .stories{border-top:2px solid var(--line)}
+.group-head{display:flex;align-items:baseline;gap:10px;margin:26px 0 0;padding-bottom:8px}.group-head:first-of-type{margin-top:6px}.group-head .sq{width:9px;height:9px;background:var(--red);flex:0 0 auto;align-self:center}.group-head h3{white-space:nowrap;font-size:17px;font-weight:800;letter-spacing:-.01em}.group-head .rule{flex:1;border-top:1px solid var(--hair)}.group-head .gcount{white-space:nowrap;font-size:12px;font-weight:700;color:var(--muted)}
 @media(min-width:860px){.stories{display:grid;grid-template-columns:1fr 1fr}.stories .story:nth-child(odd){border-right:1px solid var(--hair);padding-right:28px}.stories .story:nth-child(even){padding-left:28px}}
 .story{display:grid;grid-template-columns:34px 52px minmax(0,1fr) auto 22px;gap:14px;align-items:center;padding:14px 2px;min-height:76px;border-bottom:1px solid var(--hair);cursor:pointer;text-align:left;width:100%}
 .story:hover{background:var(--cell-hover)}
@@ -402,7 +403,14 @@ function render(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}computeR
   if(!list.length&&!heroShown)return;any=true;var dd=new Date(d.date+'T00:00:00');
   var head='<div class="sec-head"><span class="no">02</span><h2>'+(d.date===latest.date?'今日刊':'往期')+' · '+esc(d.date.slice(5).replace('-','月'))+'日</h2><span class="rule"></span><span class="count">'+(isNaN(dd)?'':week[dd.getDay()])+' · '+(list.length+(heroShown?heroSlides.length:0))+' 条</span></div>';
   var startNum=heroShown?heroSlides.length+1:1;
-  var body='<div class="stories">'+list.map(function(i,k){return storyHtml(i,items.indexOf(i),startNum+k)}).join('')+'</div>';
+  var grouped=board==='all'&&!query&&!selDate;
+  var body='';
+  if(grouped){var num=startNum;BOARDS.slice(1).forEach(function(b){var gl=list.filter(function(i){return i.app.platform===b[0]});if(!gl.length)return;
+    body+='<div class="group-head"><span class="sq"></span><h3>'+b[1]+'</h3><span class="rule"></span><span class="gcount">'+gl.length+' 条</span></div>'
+    +'<div class="stories">'+gl.map(function(i){return storyHtml(i,items.indexOf(i),num++)}).join('')+'</div>'});
+   var rest=list.filter(function(i){return !BOARDS.slice(1).some(function(b){return b[0]===i.app.platform})});
+   if(rest.length)body+='<div class="group-head"><span class="sq"></span><h3>其他</h3><span class="rule"></span><span class="gcount">'+rest.length+' 条</span></div><div class="stories">'+rest.map(function(i){return storyHtml(i,items.indexOf(i),num++)}).join('')+'</div>'}
+  else body='<div class="stories">'+list.map(function(i,k){return storyHtml(i,items.indexOf(i),startNum+k)}).join('')+'</div>';
   html+=head+body});
 
  if(!any)html+='<div class="empty"><b>今日暂无.</b><p>本频道今日暂无，明天再来看看。</p><button class="btn ghost" style="margin-top:18px" data-board="all">看全部</button></div>';
