@@ -1,7 +1,7 @@
 {
   "title": "每日限免",
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22 14:24",
+  "updatedAt": "2026-12-22 14:32",
   "boards": [
     {
       "id": "ios",
@@ -75,7 +75,7 @@
   "days": [
     {
       "date": "2026-12-22",
-      "updatedAt": "2026-12-22 14:24",
+      "updatedAt": "2026-12-22 14:32",
       "apps": [
         {
           "platform": "ios",
@@ -967,7 +967,8 @@
           ],
           "priceCN": "",
           "subtitle": "",
-          "screenshots": []
+          "screenshots": [],
+          "betaStatus": "active"
         },
         {
           "platform": "testflight",
@@ -999,7 +1000,8 @@
           ],
           "priceCN": "",
           "subtitle": "",
-          "screenshots": []
+          "screenshots": [],
+          "betaStatus": "active"
         },
         {
           "platform": "testflight",
@@ -1031,7 +1033,8 @@
           ],
           "priceCN": "",
           "subtitle": "",
-          "screenshots": []
+          "screenshots": [],
+          "betaStatus": "active"
         },
         {
           "platform": "web",
@@ -1719,7 +1722,7 @@
     },
     {
       "date": "2026-12-21",
-      "updatedAt": "2026-12-22 11:20",
+      "updatedAt": "2026-12-22 14:32",
       "apps": [
         {
           "platform": "ios",
@@ -2592,7 +2595,8 @@
           "description": "Hey Momo is a personal assistant that lives in chat: it plans, looks things up, keeps track of what matters to you and helps with everyday tasks. TestFlight 内测，点链接在 TestFlight 里接受邀请安装，名额以打开页面为准。",
           "claimUrl": "https://testflight.apple.com/join/xRjxcgH8",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "betaStatus": "active"
         },
         {
           "platform": "testflight",
@@ -2615,7 +2619,8 @@
           "description": "该App为基于Discourse社区的定制化版本，拥有比较完备的社区浏览、互动功能。可以浏览帖子、登录社区、点赞、发表主题、发表回复等。 TestFlight 内测，点链接在 TestFlight 里接受邀请安装，名额以打开页面为准。",
           "claimUrl": "https://testflight.apple.com/join/UH7yJbK4",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "betaStatus": "active"
         },
         {
           "platform": "testflight",
@@ -2638,7 +2643,8 @@
           "description": "test版本测试用播放器 TestFlight 内测，点链接在 TestFlight 里接受邀请安装，名额以打开页面为准。",
           "claimUrl": "https://testflight.apple.com/join/Ja7CeNWp",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "betaStatus": "active"
         },
         {
           "platform": "testflight",
@@ -2661,7 +2667,8 @@
           "description": "test版本测试用播放器 TestFlight 内测，点链接在 TestFlight 里接受邀请安装，名额以打开页面为准。",
           "claimUrl": "https://testflight.apple.com/join/2GUR6yXe",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "betaStatus": "active"
         },
         {
           "platform": "testflight",
@@ -2684,7 +2691,8 @@
           "description": "test版本测试用播放器 TestFlight 内测，点链接在 TestFlight 里接受邀请安装，名额以打开页面为准。",
           "claimUrl": "https://testflight.apple.com/join/arzJ6aRe",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "betaStatus": "active"
         },
         {
           "platform": "ios",
@@ -3024,7 +3032,8 @@
           "description": "AI 智能体与大模型客户端。TestFlight 内测，点链接在 TestFlight 里接受邀请安装，名额以打开页面为准。",
           "claimUrl": "https://testflight.apple.com/join/ssMB7GSx",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "betaStatus": "full"
         },
         {
           "platform": "web",
@@ -3079,7 +3088,7 @@
     },
     {
       "date": "2026-12-20",
-      "updatedAt": "2026-12-22 11:20",
+      "updatedAt": "2026-12-22 14:32",
       "apps": [
         {
           "platform": "ios",
@@ -3956,7 +3965,8 @@
           "description": "TestFlight 内测，点链接在 TestFlight 里接受邀请安装，名额有限。",
           "claimUrl": "https://testflight.apple.com/join/RMTt4UfQ",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "betaStatus": "full"
         },
         {
           "platform": "testflight",
@@ -3979,7 +3989,8 @@
           "description": "TestFlight 内测，点链接在 TestFlight 里接受邀请安装，名额有限。",
           "claimUrl": "https://testflight.apple.com/join/E1sFWF24",
           "redeemCode": "",
-          "sample": false
+          "sample": false,
+          "betaStatus": "ended"
         }
       ]
     }
@@ -4875,7 +4886,8 @@
       ],
       "priceCN": "",
       "subtitle": "",
-      "screenshots": []
+      "screenshots": [],
+      "betaStatus": "active"
     },
     {
       "platform": "testflight",
@@ -4907,7 +4919,8 @@
       ],
       "priceCN": "",
       "subtitle": "",
-      "screenshots": []
+      "screenshots": [],
+      "betaStatus": "active"
     },
     {
       "platform": "testflight",
@@ -4939,7 +4952,8 @@
       ],
       "priceCN": "",
       "subtitle": "",
-      "screenshots": []
+      "screenshots": [],
+      "betaStatus": "active"
     },
     {
       "platform": "web",
