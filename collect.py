@@ -28,7 +28,8 @@ links.txt 格式（和群主平时发的格式一致，标注可省略）:
 没写板块标题时按域名自动判断；App Store 链接没写类型时默认「内购限免」，
 macOS 应用（仅 Mac）自动归 macOS 板块。抓不到的字段留空，人工补。
 """
-import json, re, sys, html, datetime
+import json, re, sys, html, datetime, random, time
+from urllib.error import HTTPError
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlparse, parse_qs
@@ -37,7 +38,20 @@ from zoneinfo import ZoneInfo
 TZ = ZoneInfo("Asia/Shanghai")
 
 HERE = Path(__file__).parent
-UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15"}
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 "
+      "(KHTML, like Gecko) Version/17.4 Safari/605.1.15",
+      "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+      "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"}
+
+# ---- 防限流: 全局请求节流 + 退避重试 ----
+_last_req = [0.0]
+def _pace():
+    """相邻请求随机间隔 1-3 秒, 避免短时间连发被识别为爬虫。"""
+    wait = _last_req[0] + random.uniform(1.0, 3.0) - time.time()
+    if wait > 0:
+        print(f"[节流] 等待 {wait:.1f}s", file=sys.stderr)
+        time.sleep(wait)
+    _last_req[0] = time.time()
 
 BOARD_HEADERS = {
     "ios限免": "ios", "ios": "ios", "macos": "ios", "android限免": "android",
@@ -54,10 +68,50 @@ LABEL_MAP = {  # 标注 -> (板块或None, 类型或None, 来源或None)
     "epic": ("game", "本体限免", "Epic"), "steam": ("game", "本体限免", "Steam"),
 }
 
-def fetch(url, timeout=20):
-    req = Request(url, headers=UA)
-    with urlopen(req, timeout=timeout) as r:
-        return r.read().decode("utf-8", "ignore")
+def fetch(url, timeout=20, headers=None):
+    """带节流与退避重试的抓取: 429/5xx 最多重试 2 次, 尊重 Retry-After(上限60s)。"""
+    last = None
+    for attempt in range(3):
+        _pace()
+        try:
+            req = Request(url, headers={**UA, **(headers or {})})
+            with urlopen(req, timeout=timeout) as r:
+                return r.read().decode("utf-8", "ignore")
+        except HTTPError as ex:
+            last = ex
+            if ex.code not in (429, 500, 502, 503, 504) or attempt == 2:
+                raise
+            ra = ex.headers.get("Retry-After") if ex.headers else None
+            delay = min(float(ra), 60) if (ra or "").isdigit() else (5 * (2 ** attempt) + random.uniform(0, 3))
+            print(f"[退避] {url[:60]} HTTP {ex.code}, {delay:.0f}s 后重试({attempt+1}/2)", file=sys.stderr)
+            time.sleep(delay)
+        except Exception as ex:
+            last = ex
+            if attempt == 2:
+                raise
+            time.sleep(3 * (2 ** attempt) + random.uniform(0, 2))
+    raise last
+
+# iTunes Lookup 缓存与批量查询: 多个 id 一次请求查完, 减少请求数
+LOOKUP_CACHE = {}
+def lookup_many(app_ids, country):
+    """批量查询并填充缓存; 已缓存的跳过。返回 {id: info}。"""
+    todo = [i for i in dict.fromkeys(app_ids) if (i, country) not in LOOKUP_CACHE]
+    for i in range(0, len(todo), 50):
+        chunk = todo[i:i+50]
+        try:
+            res = fetch_json(f"https://itunes.apple.com/lookup?id={','.join(chunk)}&country={country}")
+            got = {str(r.get("trackId")): r for r in res.get("results", [])}
+        except Exception:
+            got = {}
+        for aid in chunk:
+            LOOKUP_CACHE[(aid, country)] = got.get(aid)
+    return {i: LOOKUP_CACHE.get((i, country)) for i in app_ids}
+
+def lookup_one(app_id, country):
+    if (app_id, country) not in LOOKUP_CACHE:
+        lookup_many([app_id], country)
+    return LOOKUP_CACHE.get((app_id, country))
 
 def fetch_json(url):
     return json.loads(fetch(url))
@@ -193,12 +247,9 @@ def from_appstore(url, board, typ, desc_hint=""):
     infos = {}
     if app_id:
         for country in ("us", "cn"):
-            try:
-                res = fetch_json(f"https://itunes.apple.com/lookup?id={app_id}&country={country}")
-                if res.get("results"):
-                    infos[country] = res["results"][0]
-            except Exception:
-                pass
+            r = lookup_one(app_id, country)
+            if r:
+                infos[country] = r
         info = infos.get("us") or infos.get("cn") or {}
         if "cn" in infos: e["regions"].append("国区")
         if "us" in infos: e["regions"].append("美区")
