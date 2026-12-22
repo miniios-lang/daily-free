@@ -36,6 +36,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          shopt -s nullglob
           git add data.json data-*.json
           git commit -m "采集渠道更新 $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
           pushed=0
