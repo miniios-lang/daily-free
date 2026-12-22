@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
 """oodata 每日限免自动采集：抓 https://apps.oodata.net/rss.xml 当天新帖，
-提取官方 App Store / 兑换 / Epic / Steam 游戏 / Google Play 链接合并进 data.json 当天批次。
+提取官方 App Store / 兑换 / Epic / Steam 游戏 / Google Play / TestFlight /
+GitHub 仓库链接合并进 data.json 当天批次。
 
 跳过规则:
   - 吐槽帖: 没有官方应用/兑换链接 (只有开发者页、纯文字吐槽等)
   - 汇总帖: 标题含汇总/合集/清单/回顾等, 或一篇含 4 个以上不同应用
-  - 推广链接: 只认 apps.apple.com 应用/兑换、Epic/Steam 游戏与 play.google.com 官方链接, kee.so/t.me/promies.net
+  - 推广链接: 只认 apps.apple.com 应用/兑换、Epic/Steam 游戏、play.google.com、
+    testflight.apple.com/join、github.com 仓库官方链接, kee.so/t.me/promies.net
     等第三方跳转与推广域名一律不采
+  - TestFlight: 核实 join 页应用名与名额状态, 满员/不接受/过期/结束跳过, 按 join code 全日期去重
+    (oodata 为中文源, 不受自动检索的中文过滤限制)
+  - GitHub: 只取仓库根 (issues/releases 等子路径归一到仓库), 查 star/语言/许可证,
+    按仓库全名全日期去重, 已归档或查不到的跳过
+  - Steam: 核实现价免费且有原价 (限时免费), 长期免费/现价非 0 跳过, 按 app id 全日期去重
+  - 上述三类单轮各上限 5 条
   - 兑换链接: 核实应用本体价格 (iTunes Lookup 国区/美区), 价格不是 0 的跳过不收
 类型判定: 标题 #内购限免/#IAP -> 内购限免; #本体限免/#LTF -> 本体限免;
   带兑换链接 -> 兑换链接 (同时标内购的按内购限免收, 领取链接用兑换链接)。
@@ -33,6 +41,14 @@ REDEEM_RE = re.compile(r"^https://apps\.apple\.com/redeem/?\?id=(\d+)&code=([A-Z
 EPIC_RE = re.compile(r"^https://store\.epicgames\.com/(?:[a-z]{2}-[A-Z]{2}/)?p/([a-z0-9][a-z0-9-]*)")
 STEAM_RE = re.compile(r"^https://store\.steampowered\.com/app/(\d+)")
 PLAY_RE = re.compile(r"^https://play\.google\.com/store/apps/details\?id=([A-Za-z0-9._]+)")
+TF_RE = re.compile(r"^https://testflight\.apple\.com/join/([A-Za-z0-9]{6,})")
+GH_RE = re.compile(r"^https://(?:www\.)?github\.com/([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)/([A-Za-z0-9._-]+?)(?:\.git)?(?:[/?#].*)?$")
+# github.com 一级路径保留字, 不是仓库 owner
+GH_RESERVED = {"settings", "marketplace", "explore", "topics", "trending", "search",
+               "login", "signup", "features", "pricing", "about", "orgs", "users",
+               "sponsors", "notifications", "pulls", "issues", "codespaces", "apps",
+               "collections", "events", "gists", "new", "organizations", "site"}
+MAX_NEW_EACH = 5  # TestFlight/GitHub/Steam 单轮各上限
 
 
 def fetch_posts():
@@ -79,7 +95,7 @@ def extract_hints(body):
 
 def classify(post):
     """返回 (条目链接列表[(url,类型)], 跳过原因或None)"""
-    apps, redeems, games, plays = {}, {}, {}, {}
+    apps, redeems, games, plays, betas, repos = {}, {}, {}, {}, {}, {}
     for u in post["links"]:
         m = EPIC_RE.match(u)
         if m:
@@ -88,6 +104,15 @@ def classify(post):
         m = STEAM_RE.match(u)
         if m:
             games["steam:" + m.group(1)] = f"https://store.steampowered.com/app/{m.group(1)}"
+            continue
+        m = TF_RE.match(u)
+        if m:
+            betas[m.group(1)] = f"https://testflight.apple.com/join/{m.group(1)}"
+            continue
+        m = GH_RE.match(u)
+        if m and m.group(1).lower() not in GH_RESERVED and m.group(2) not in (".", ".."):
+            repos[f"{m.group(1)}/{m.group(2)}".lower()] = \
+                f"https://github.com/{m.group(1)}/{m.group(2)}"
             continue
         m = PLAY_RE.match(u)
         if m:
@@ -101,9 +126,10 @@ def classify(post):
         if m:
             apps[m.group(1)] = f"https://apps.apple.com/app/id{m.group(1)}"
     ids = list(dict.fromkeys(list(apps) + list(redeems)))
-    if not ids and not games and not plays:
+    if not ids and not games and not plays and not betas and not repos:
         return [], "无官方应用/兑换链接（吐槽或推广帖）"
-    if any(w in post["title"] for w in SUMMARY_WORDS) or len(ids) + len(games) + len(plays) >= 4:
+    if any(w in post["title"] for w in SUMMARY_WORDS) or \
+            len(ids) + len(games) + len(plays) + len(betas) + len(repos) >= 4:
         return [], "汇总帖"
     if "内购限免" in post["title"] or "#IAP" in post["title"]:
         typ = "内购限免"
@@ -121,6 +147,10 @@ def classify(post):
         out.append((url, "本体限免", "game"))
     for url in plays.values():
         out.append((url, typ or "本体限免", "android"))
+    for url in betas.values():
+        out.append((url, "内测", "testflight"))
+    for url in repos.values():
+        out.append((url, "开源推荐", "github"))
     return out, None
 
 
@@ -145,6 +175,100 @@ def app_id_of(url):
     return m.group(1) if m else ""
 
 
+def key_of(url):
+    """去重键: TestFlight join code / GitHub 仓库全名 / Steam app id /
+    Epic slug / Play 包名 / App Store id, 其余用链接本身。"""
+    u = url or ""
+    m = TF_RE.match(u)
+    if m: return "tf:" + m.group(1)
+    m = GH_RE.match(u)
+    if m: return "gh:" + f"{m.group(1)}/{m.group(2)}".lower()
+    m = STEAM_RE.match(u)
+    if m: return "steam:" + m.group(1)
+    m = EPIC_RE.match(u)
+    if m: return "epic:" + m.group(1)
+    m = PLAY_RE.match(u)
+    if m: return "play:" + m.group(1)
+    return app_id_of(u) or u
+
+
+# TestFlight 名额状态文案 (与 monitor.py 同口径)
+TF_PATTERNS = [
+    ("not-accepting", re.compile(r"This beta isn'?t accepting any new testers right now"
+                                 r"|版本目前不接受任何新测试员|此测试目前不接受新测试员"
+                                 r"|Beta\s*版目前不接受", re.I)),
+    ("full", re.compile(r"This beta is full|(?:此|该)?(?:Beta\s*)?(?:版本的?)?测试(?:员|人员)?已满", re.I)),
+    ("expired", re.compile(r"this beta has expired|beta\s*已过期|测试已过期", re.I)),
+    ("ended", re.compile(r"this beta has ended|beta\s*已结束|测试已结束", re.I)),
+]
+
+
+def collect_testflight(url, hint):
+    """核实 join 页: 返回条目或 (None, 跳过原因)。只收可加入的。"""
+    try:
+        page = C.fetch(url)
+    except Exception as ex:
+        return None, f"join 页打不开 {ex}"
+    title = C.page_title(page)
+    m = (re.search(r"Join the (.+?) beta", title)
+         or re.search(r"加入 Beta 版[“\"](.+?)[”\"]", title))
+    if not m:
+        return None, "join 页无应用名（可能已关闭）"
+    for status, pat in TF_PATTERNS:
+        if pat.search(page):
+            return None, f"{m.group(1)} 名额状态 {status}"
+    e = C.blank()
+    e.update(platform="testflight", source="TestFlight", type="内测", price="内测",
+             claimUrl=url, deal="TestFlight 公开内测", name=m.group(1),
+             betaStatus="active")
+    icon = re.search(r"app-icon[^>]*background-image:\s*url\((https://[^)]+)\)", page)
+    if icon:
+        e["icon"] = icon.group(1)
+    intro = C.og(page, "description")
+    if C.has_cjk(hint):
+        e["description"] = C.trunc(hint)
+    elif intro and not re.match(r"^(适用于|Available for)\b", intro):
+        e["description"] = C.trunc(intro)
+    else:
+        e["description"] = "TestFlight 内测，点链接在 TestFlight 里接受邀请即可安装，名额有限、满了就进不去。"
+    return e, None
+
+
+def collect_github(url, hint):
+    """查 GitHub API 核实仓库: 返回条目或 (None, 跳过原因)。"""
+    m = GH_RE.match(url)
+    owner, repo = m.group(1), m.group(2)
+    try:
+        d = C.fetch_json(f"https://api.github.com/repos/{owner}/{repo}")
+    except Exception as ex:
+        return None, f"GitHub API 查不到仓库 {ex}"
+    if d.get("archived"):
+        return None, f"{owner}/{repo} 已归档"
+    e = C.blank()
+    lic = (d.get("license") or {}).get("spdx_id") or ""
+    e.update(platform="github", source="GitHub", type="开源推荐", price="开源免费",
+             claimUrl=f"https://github.com/{d.get('full_name') or owner + '/' + repo}",
+             name=d.get("name") or repo, developer=(d.get("owner") or {}).get("login") or owner,
+             icon=f"https://github.com/{owner}.png",
+             rating=f"★ {d.get('stargazers_count', 0):,}",
+             category=d.get("language") or "开源项目",
+             deal=f"{lic} 开源" if lic and lic != "NOASSERTION" else "开源项目",
+             description=C.trunc(d.get("description") or ""))
+    if C.has_cjk(hint) and not C.has_cjk(e["description"]):
+        e["description"] = C.trunc(hint)
+    return e, None
+
+
+def find_hint(post, url):
+    hints = post.get("hints", {})
+    hint = hints.get(url) or hints.get("id:" + app_id_of(url), "")
+    if hint:
+        return hint
+    # 帖内链接带子路径/参数时与归一链接互通说明
+    return next((v for k, v in hints.items()
+                 if k.startswith(url) or url.startswith(k.split("?")[0])), "")
+
+
 def main():
     dry = "--dry-run" in sys.argv
     target = None
@@ -158,6 +282,12 @@ def main():
     day = next((d for d in data.get("days", []) if d["date"] == day_date), None)
     existing_urls = {a.get("claimUrl") for a in (day or {}).get("apps", [])}
     existing_ids = {(app_id_of(a.get("claimUrl")) or a.get("claimUrl")) for a in (day or {}).get("apps", [])} - {""}
+    # TestFlight/GitHub/Steam 按 join code/仓库全名/app id 与全部日期去重,
+    # 避免往期已收录的内测/仓库/游戏换天重复入刊 (应用限免仍只查当天, 保留再次限免)
+    existing_keys = {key_of(a.get("claimUrl")) for d in data.get("days", [])
+                     for a in d.get("apps", [])}
+    existing_keys = {k for k in existing_keys
+                     if k.startswith(("tf:", "gh:", "steam:"))}
 
     posts = fetch_posts()
     todo, seen_ids = [], set()
@@ -169,8 +299,9 @@ def main():
             print(f"跳过 [{skip}] {p['pub']:%H:%M} {p['title'][:60]}")
             continue
         for url, typ, board in entries:
-            aid = app_id_of(url) or url
-            if url in existing_urls or aid in existing_ids or aid in seen_ids:
+            aid = key_of(url)
+            if url in existing_urls or aid in existing_ids or aid in seen_ids \
+                    or aid in existing_keys:
                 print(f"跳过 [已收录] {url}")
                 continue
             seen_ids.add(aid)
@@ -187,7 +318,12 @@ def main():
         print(f"批量 Lookup {len(ids)} 个应用（国区+美区共 2 次请求）")
 
     fresh = []
+    capped = {"testflight": 0, "github": 0, "steam": 0}
     for url, typ, board, p in todo:
+        cap_key = board if board in capped else ("steam" if STEAM_RE.match(url) else None)
+        if cap_key and capped[cap_key] >= MAX_NEW_EACH:
+            print(f"跳过 [单轮上限 {MAX_NEW_EACH} 条，下轮再采] {url}")
+            continue
         if "redeem" in url:
             aid = app_id_of(url)
             if aid in SKIP_APP_IDS:
@@ -197,11 +333,19 @@ def main():
             if price:
                 print(f"跳过 [兑换链接本体价格非0: {label}] {url}")
                 continue
-        hint = p.get("hints", {}).get(url) or p.get("hints", {}).get("id:" + app_id_of(url), "")
-        if not hint and board == "android":
-            pkg = url.rsplit("id=", 1)[-1]
-            hint = next((v for k, v in p.get("hints", {}).items() if pkg in k), "")
-        e = C.collect(url, board, typ if typ != "兑换链接" else None, desc_hint=hint)
+        hint = find_hint(p, url)
+        if board == "testflight":
+            e, why = collect_testflight(url, hint)
+            if e is None:
+                print(f"跳过 [TestFlight {why}] {url}")
+                continue
+        elif board == "github":
+            e, why = collect_github(url, hint)
+            if e is None:
+                print(f"跳过 [GitHub {why}] {url}")
+                continue
+        else:
+            e = C.collect(url, board, typ if typ != "兑换链接" else None, desc_hint=hint)
         if "redeem" in url:  # 兑换链接统一来源 App Store，类型按帖子标注
             e["source"] = "App Store"
             e["type"] = typ
@@ -215,6 +359,15 @@ def main():
                 continue
             if "海外" not in e.get("description", ""):
                 e["description"] = (e["description"] + " 需海外 Google Play 账号领取。").strip()
+        if STEAM_RE.match(url):
+            # 只收限时免费: 现价 0 且有原价; 长期免费游戏无原价, 现价非 0 的折扣也不收
+            if e.get("price") != "免费" or not e.get("originalPrice"):
+                print(f"跳过 [Steam 非限时免费: 现价 {e.get('price')} 原价 {e.get('originalPrice') or '无'}] {url}")
+                continue
+            if C.has_cjk(hint) and not C.has_cjk(e.get("description", "")):
+                e["description"] = C.trunc(hint)
+        if cap_key:
+            capped[cap_key] += 1
         fresh.append(e)
         print(f"新增 [{e['platform']}/{e['type']}] {e['name']} <- {url}")
 
