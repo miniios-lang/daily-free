@@ -241,7 +241,7 @@ function copyCode(code,btn){function done(){toast('兑换码 '+code+' 已复制'
 function openDetail(item){if(!item)return;var a=item.app;var d=document.getElementById('detail');var cta=document.getElementById('detailCta');
  var facts=[['价格',a.platform==='testflight'?betaLabel(a):(a.price||'免费')],['类型',a.type||'—'],['来源',a.source==='兑换链接'?'App Store':(a.source||'—')],['截止',a.freeUntil||'—'],['刊期',item.date]];
  if(a.platform==='testflight')facts.push(['名额',a.betaStatus==='active'?'可加入（以打开页面为准）':betaLabel(a)]);
- if(a.rating)facts.push(['评分',a.rating]);if(a.size)facts.push(['大小',a.size]);
+ if(a.rating)facts.push(['评分',a.rating]);if(a.size)facts.push(['大小',a.size]);if(a.minOS)facts.push(['系统',/mac/i.test((a.devices||[]).join(' '))&&!/iPhone|iPad/.test((a.devices||[]).join(' '))?'macOS '+a.minOS:'iOS '+a.minOS+' 起']);if(a.version)facts.push(['版本',a.version]);if(a.updatedDate)facts.push(['更新',a.updatedDate]);if(a.ageRating)facts.push(['年龄',a.ageRating]);
  d.innerHTML='<div class="detail-bar"><button class="nav-btn" id="backBtn" aria-label="返回">←</button><b>每日限免 · 详情</b></div><div class="detail-in">'
   +'<span class="kicker">'+esc((BOARDS.filter(function(b){return b[0]===a.platform})[0]||['','限免'])[1])+'</span><h1>'+esc(a.name)+'</h1>'
   +(a.subtitle?'<p class="hero-deck">'+esc(a.subtitle)+'</p>':'')
