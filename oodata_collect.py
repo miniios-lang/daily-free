@@ -14,7 +14,10 @@ GitHub 仓库链接合并进 data.json 当天批次。
   - GitHub: 只取仓库根 (issues/releases 等子路径归一到仓库), 查 star/语言/许可证,
     按仓库全名全日期去重, 已归档或查不到的跳过
   - Steam: 核实现价免费且有原价 (限时免费), 长期免费/现价非 0 跳过, 按 app id 全日期去重
-  - 上述三类单轮各上限 5 条
+  - Epic: 认 /p/、/bundles/、/product/ 商品链接 (含语言前缀), 按 slug 全日期去重;
+    查官方免费活动接口核实免费与截止, 核实不到的跳过 (商品页/GraphQL 对机房 IP 403,
+    DLC 等不在免费活动接口内的条目无法核实, 不收)
+  - 上述四类单轮各上限 5 条
   - 兑换链接: 核实应用本体价格 (iTunes Lookup 国区/美区), 价格不是 0 的跳过不收
 类型判定: 标题 #内购限免/#IAP -> 内购限免; #本体限免/#LTF -> 本体限免;
   带兑换链接 -> 兑换链接 (同时标内购的按内购限免收, 领取链接用兑换链接)。
@@ -38,7 +41,8 @@ SUMMARY_WORDS = ("汇总", "合集", "清单", "回顾", "往日", "昨日限免
 
 APP_RE = re.compile(r"^https://apps\.apple\.com/(?:[a-z]{2}/)?app/(?:[^/]+/)?id(\d+)")
 REDEEM_RE = re.compile(r"^https://apps\.apple\.com/redeem/?\?id=(\d+)&code=([A-Za-z0-9]+)")
-EPIC_RE = re.compile(r"^https://store\.epicgames\.com/(?:[a-z]{2}-[A-Z]{2}/)?p/([a-z0-9][a-z0-9-]*)")
+EPIC_RE = re.compile(r"^https://store\.epicgames\.com/(?:[a-z]{2}(?:-[A-Za-z]{2,4})?/)?"
+                     r"(p|bundles|product)/([A-Za-z0-9][A-Za-z0-9-]*)")
 STEAM_RE = re.compile(r"^https://store\.steampowered\.com/app/(\d+)")
 PLAY_RE = re.compile(r"^https://play\.google\.com/store/apps/details\?id=([A-Za-z0-9._]+)")
 TF_RE = re.compile(r"^https://testflight\.apple\.com/join/([A-Za-z0-9]{6,})")
@@ -48,7 +52,7 @@ GH_RESERVED = {"settings", "marketplace", "explore", "topics", "trending", "sear
                "login", "signup", "features", "pricing", "about", "orgs", "users",
                "sponsors", "notifications", "pulls", "issues", "codespaces", "apps",
                "collections", "events", "gists", "new", "organizations", "site"}
-MAX_NEW_EACH = 5  # TestFlight/GitHub/Steam 单轮各上限
+MAX_NEW_EACH = 5  # TestFlight/GitHub/Steam/Epic 单轮各上限
 
 
 def fetch_posts():
@@ -99,7 +103,8 @@ def classify(post):
     for u in post["links"]:
         m = EPIC_RE.match(u)
         if m:
-            games["epic:" + m.group(1)] = f"https://store.epicgames.com/p/{m.group(1)}"
+            slug = m.group(2).lower()
+            games["epic:" + slug] = f"https://store.epicgames.com/{m.group(1)}/{slug}"
             continue
         m = STEAM_RE.match(u)
         if m:
@@ -186,7 +191,7 @@ def key_of(url):
     m = STEAM_RE.match(u)
     if m: return "steam:" + m.group(1)
     m = EPIC_RE.match(u)
-    if m: return "epic:" + m.group(1)
+    if m: return "epic:" + m.group(2).lower()
     m = PLAY_RE.match(u)
     if m: return "play:" + m.group(1)
     return app_id_of(u) or u
@@ -287,7 +292,7 @@ def main():
     existing_keys = {key_of(a.get("claimUrl")) for d in data.get("days", [])
                      for a in d.get("apps", [])}
     existing_keys = {k for k in existing_keys
-                     if k.startswith(("tf:", "gh:", "steam:"))}
+                     if k.startswith(("tf:", "gh:", "steam:", "epic:"))}
 
     posts = fetch_posts()
     todo, seen_ids = [], set()
@@ -318,9 +323,10 @@ def main():
         print(f"批量 Lookup {len(ids)} 个应用（国区+美区共 2 次请求）")
 
     fresh = []
-    capped = {"testflight": 0, "github": 0, "steam": 0}
+    capped = {"testflight": 0, "github": 0, "steam": 0, "epic": 0}
     for url, typ, board, p in todo:
-        cap_key = board if board in capped else ("steam" if STEAM_RE.match(url) else None)
+        cap_key = board if board in capped else \
+            ("steam" if STEAM_RE.match(url) else "epic" if EPIC_RE.match(url) else None)
         if cap_key and capped[cap_key] >= MAX_NEW_EACH:
             print(f"跳过 [单轮上限 {MAX_NEW_EACH} 条，下轮再采] {url}")
             continue
@@ -363,6 +369,14 @@ def main():
             # 只收限时免费: 现价 0 且有原价; 长期免费游戏无原价, 现价非 0 的折扣也不收
             if e.get("price") != "免费" or not e.get("originalPrice"):
                 print(f"跳过 [Steam 非限时免费: 现价 {e.get('price')} 原价 {e.get('originalPrice') or '无'}] {url}")
+                continue
+            if C.has_cjk(hint) and not C.has_cjk(e.get("description", "")):
+                e["description"] = C.trunc(hint)
+        if EPIC_RE.match(url):
+            # 只收官方免费活动接口核实到的免费游戏 (from_epic 已填截止日);
+            # 核实不到可能是付费/折扣/DLC, 不冒充本体限免
+            if not e.get("freeUntil"):
+                print(f"跳过 [Epic 免费活动接口未核实到] {url}")
                 continue
             if C.has_cjk(hint) and not C.has_cjk(e.get("description", "")):
                 e["description"] = C.trunc(hint)
