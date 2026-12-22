@@ -1,0 +1,41 @@
+name: 新增渠道采集
+
+on:
+  schedule:
+    # GitHub 定时常丢轮次，主要靠 cron-job.org 外部触发带 inputs 区分来源
+    - cron: "47 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      source:
+        description: 采集来源
+        required: false
+        default: all
+        type: choice
+        options: [all, gamerpower, apphookup, lootscraper]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: channels-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 采集新增渠道
+        run: TZ=Asia/Shanghai python3 channels_collect.py "${{ inputs.source || 'all' }}"
+      - name: 有新增才提交
+        run: |
+          if git diff --quiet -- data.json; then
+            echo "无新增，不提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git commit -m "采集渠道更新 $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
+          git push
