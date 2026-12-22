@@ -1,0 +1,40 @@
+name: 越狱进展采集
+
+on:
+  schedule:
+    # 每 3 小时一轮做冗余（GitHub 定时常丢轮次，cron-job.org 外部触发为主）
+    - cron: "23 */3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-free-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 采集越狱进展
+        run: TZ=Asia/Shanghai python3 jb_collect.py
+      - name: 有新增才提交
+        run: |
+          if git diff --quiet -- jb.json; then
+            echo "无新增，不提交"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add jb.json
+          git commit -m "越狱进展更新 $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
+          pushed=0
+          for i in 1 2 3; do
+            if git pull --rebase && git push; then pushed=1; break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 5
+          done
+          [ "$pushed" = 1 ]
