@@ -2,7 +2,7 @@
 """每日限免状态监控：由 GitHub Actions 定时运行（无 VPS 也能跑）。
 
 检查 data.json 里所有条目的实时状态，变了就改卡片：
-- TestFlight 价格位统一「内测」（名额非实时监测，不写可加入/名额已满）
+- TestFlight 打开 join 页判名额状态（满员/不接受/过期/结束写 betaStatus，价格位仍统一「内测」，不写可加入）
 - Steam 现价（非免费如实标价）、折扣截止日
 - Epic 当前免费游戏截止日，并把新免费游戏自动加进当天那一批
 - App Store 内购是否仍 $0.00、本体是否仍免费
@@ -17,6 +17,7 @@ import sys
 import random
 import time
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
@@ -30,13 +31,13 @@ CHANGES = []
 _last_fetch = [0.0]
 
 
-def fetch(url, timeout=25):
-    # 防限流：相邻请求随机间隔 0.4-1.0 秒，不连发
-    wait = random.uniform(0.4, 1.0) - (time.time() - _last_fetch[0])
+def fetch(url, timeout=25, headers=None, min_gap=(0.4, 1.0)):
+    # 防限流：相邻请求随机间隔，不连发
+    wait = random.uniform(*min_gap) - (time.time() - _last_fetch[0])
     if _last_fetch[0] and wait > 0:
         time.sleep(wait)
     _last_fetch[0] = time.time()
-    with urlopen(Request(url, headers=UA), timeout=timeout) as r:
+    with urlopen(Request(url, headers=headers or UA), timeout=timeout) as r:
         return r.read().decode("utf-8", "ignore")
 
 
@@ -54,10 +55,44 @@ def set_field(app, key, value, why):
 
 # ---------- 各平台状态检查 ----------
 
+# TestFlight 名额状态：方法参考 Omni Extractor —— 直接抓 join 页 HTML，
+# 用页面文案正则判断，无需登录、无需 app id / beta group id，只要 join code。
+# 价格位仍统一「内测」，不写「可加入」；状态写 betaStatus 供页面打标签。
+_TF_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+                  "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+}
+_TF_PATTERNS = [
+    ("not-accepting", re.compile(r"This beta isn'?t accepting any new testers right now"
+                                 r"|版本目前不接受任何新测试员|此测试目前不接受新测试员"
+                                 r"|Beta\s*版目前不接受", re.I)),
+    ("full", re.compile(r"This beta is full|(?:此|该)?(?:Beta\s*)?(?:版本的?)?测试(?:员|人员)?已满", re.I)),
+    ("expired", re.compile(r"this beta has expired|beta\s*已过期|测试已过期", re.I)),
+    ("ended", re.compile(r"this beta has ended|beta\s*已结束|测试已结束", re.I)),
+]
+
+
+def testflight_status(url):
+    """抓 join 页判状态：active/full/not-accepting/expired/ended/unknown。"""
+    try:
+        page = fetch(url.split("?")[0], headers=_TF_HEADERS, min_gap=(1.0, 2.5))
+    except HTTPError as ex:
+        if ex.code == 404:
+            return "ended"  # join 页已不存在，测试已结束/被移除
+        return "unknown"  # 429/403 等限流不硬重试，本轮跳过
+    for status, pat in _TF_PATTERNS:
+        if pat.search(page):
+            return status
+    return "active" if "TestFlight" in page else "unknown"
+
+
 def check_testflight(app):
-    # 名额不是实时监测，价格位统一「内测」，不写可加入/名额已满，
-    # 也不必每小时打开每个 join 页（减少请求、防限流）
     set_field(app, "price", "内测", "TestFlight 价格位统一内测")
+    status = testflight_status(app["claimUrl"])
+    if status != "unknown":
+        set_field(app, "betaStatus", status, "TestFlight join 页名额状态")
 
 
 def check_steam(app):
