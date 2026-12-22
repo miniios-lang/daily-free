@@ -1,7 +1,7 @@
 {
   "title": "每日限免",
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22 14:53",
+  "updatedAt": "2026-12-22 14:54",
   "boards": [
     {
       "id": "ios",
@@ -116,7 +116,9 @@
           "minOS": "18.0",
           "version": "1.0",
           "updatedDate": "2026-12-18",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": ""
         },
         {
           "platform": "ios",
@@ -158,7 +160,9 @@
           "minOS": "26",
           "version": "4.7",
           "updatedDate": "2026-12-16",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "4.6（87）",
+          "ratingUs": "4.0（1）"
         },
         {
           "platform": "ios",
@@ -200,7 +204,9 @@
           "minOS": "17.0",
           "version": "1.17.4",
           "updatedDate": "2026-12-12",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "5.0（4）",
+          "ratingUs": "5.0（2）"
         },
         {
           "platform": "ios",
@@ -242,7 +248,9 @@
           "minOS": "26.0",
           "version": "1.0.3",
           "updatedDate": "2026-12-18",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "4.1（8）",
+          "ratingUs": "4.9（14）"
         },
         {
           "platform": "ios",
@@ -284,7 +292,9 @@
           "minOS": "16.0",
           "version": "2.2.14",
           "updatedDate": "2026-12-08",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "4.5（1455）",
+          "ratingUs": "4.2（38）"
         },
         {
           "platform": "ios",
@@ -325,7 +335,9 @@
           "minOS": "16.0",
           "version": "1.4",
           "updatedDate": "2026-12-21",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": "5.0（4）"
         },
         {
           "platform": "ios",
@@ -367,7 +379,9 @@
           "minOS": "16.0",
           "version": "1.6",
           "updatedDate": "2026-10-20",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "5.0（1）",
+          "ratingUs": ""
         },
         {
           "platform": "ios",
@@ -409,7 +423,9 @@
           "minOS": "18.0",
           "version": "1.1",
           "updatedDate": "2026-12-07",
-          "ageRating": "12+"
+          "ageRating": "12+",
+          "ratingCn": "",
+          "ratingUs": ""
         },
         {
           "platform": "ios",
@@ -450,7 +466,9 @@
           "minOS": "17.0",
           "version": "1.1",
           "updatedDate": "2026-12-12",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": ""
         },
         {
           "platform": "ios",
@@ -492,7 +510,9 @@
           "minOS": "17.0",
           "version": "1.1.0",
           "updatedDate": "2026-12-22",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "5.0（3）",
+          "ratingUs": ""
         },
         {
           "platform": "ios",
@@ -534,7 +554,9 @@
           "minOS": "13.0",
           "version": "1.5.0",
           "updatedDate": "2026-08-23",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "5.0（1）",
+          "ratingUs": ""
         },
         {
           "platform": "ios",
@@ -576,7 +598,9 @@
           "minOS": "16.0",
           "version": "3.5.0",
           "updatedDate": "2026-09-25",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "4.4（7）",
+          "ratingUs": "4.8（13）"
         },
         {
           "platform": "ios",
@@ -618,7 +642,9 @@
           "minOS": "17.0",
           "version": "2.0.0",
           "updatedDate": "2026-12-21",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": ""
         },
         {
           "platform": "ios",
@@ -660,7 +686,9 @@
           "minOS": "18.0",
           "version": "26.3",
           "updatedDate": "2026-02-17",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "4.8（46485）",
+          "ratingUs": "4.7（576）"
         },
         {
           "platform": "ios",
@@ -703,7 +731,9 @@
           "minOS": "17.0",
           "version": "2.2.3",
           "updatedDate": "2026-11-22",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": ""
         },
         {
           "platform": "ios",
@@ -744,7 +774,9 @@
           "minOS": "10.15",
           "version": "1.0.2",
           "updatedDate": "2026-05-18",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": ""
         },
         {
           "platform": "ios",
@@ -786,7 +818,9 @@
           "minOS": "15.0",
           "version": "1.39.1",
           "updatedDate": "2026-12-21",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": ""
         },
         {
           "platform": "ios",
@@ -829,7 +863,9 @@
           "minOS": "26.0",
           "version": "1.3.5",
           "updatedDate": "2026-12-21",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": ""
         },
         {
           "platform": "ios",
@@ -871,7 +907,9 @@
           "minOS": "16.0",
           "version": "1.0.1",
           "updatedDate": "2026-12-17",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "5.0（2）",
+          "ratingUs": ""
         },
         {
           "platform": "ios",
@@ -913,7 +951,9 @@
           "minOS": "16.0",
           "version": "1.0.1",
           "updatedDate": "2026-12-20",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": ""
         },
         {
           "platform": "ios",
@@ -954,7 +994,9 @@
           "minOS": "18.0",
           "version": "1.0",
           "updatedDate": "2026-11-10",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": ""
         },
         {
           "platform": "ios",
@@ -996,7 +1038,9 @@
           "minOS": "18.0",
           "version": "1.0.1",
           "updatedDate": "2026-12-19",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": ""
         },
         {
           "platform": "github",
@@ -1198,7 +1242,9 @@
           "minOS": "26.0",
           "version": "1.1",
           "updatedDate": "2026-12-21",
-          "ageRating": "17+"
+          "ageRating": "17+",
+          "ratingCn": "",
+          "ratingUs": ""
         },
         {
           "platform": "android",
@@ -1268,7 +1314,9 @@
           "minOS": "17.0",
           "version": "4.3.0",
           "updatedDate": "2026-11-30",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "4.2（6）",
+          "ratingUs": "2.9（9）"
         },
         {
           "platform": "ios",
@@ -1309,7 +1357,9 @@
           "minOS": "18.0",
           "version": "2.1",
           "updatedDate": "2026-12-19",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": "5.0（2）"
         },
         {
           "platform": "ios",
@@ -1352,7 +1402,9 @@
           "minOS": "15.6",
           "version": "2.1.3",
           "updatedDate": "2026-12-20",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "5.0（1）",
+          "ratingUs": "5.0（1）"
         },
         {
           "platform": "ios",
@@ -1395,7 +1447,9 @@
           "minOS": "18.0",
           "version": "1.5.6",
           "updatedDate": "2026-12-20",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "3.4（11）",
+          "ratingUs": "2.7（3）"
         },
         {
           "platform": "game",
@@ -1465,7 +1519,9 @@
           "minOS": "16.0",
           "version": "1.2.7",
           "updatedDate": "2026-12-08",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "5.0（5）",
+          "ratingUs": "4.4（5）"
         },
         {
           "platform": "ios",
@@ -1507,7 +1563,9 @@
           "minOS": "26.0",
           "version": "1.2.8",
           "updatedDate": "2026-12-09",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "5.0（4）",
+          "ratingUs": "5.0（3）"
         },
         {
           "platform": "ios",
@@ -1549,7 +1607,9 @@
           "minOS": "18.0",
           "version": "1.0",
           "updatedDate": "2026-12-17",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": ""
         },
         {
           "platform": "ios",
@@ -1590,7 +1650,9 @@
           "minOS": "13.0",
           "version": "1.1.0.6",
           "updatedDate": "2025-06-07",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": "4.7（109）"
         },
         {
           "platform": "ios",
@@ -1632,7 +1694,9 @@
           "minOS": "26.0",
           "version": "1.0",
           "updatedDate": "2026-12-14",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": ""
         },
         {
           "platform": "ios",
@@ -1674,7 +1738,9 @@
           "minOS": "15.0",
           "version": "7.6.2",
           "updatedDate": "2026-12-15",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "4.8（45）",
+          "ratingUs": "4.5（59）"
         },
         {
           "platform": "ios",
@@ -1715,7 +1781,9 @@
           "minOS": "18.0",
           "version": "1.1.1",
           "updatedDate": "2026-12-21",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": "5.0（1）"
         },
         {
           "platform": "ios",
@@ -1757,7 +1825,9 @@
           "minOS": "26.2",
           "version": "1.0",
           "updatedDate": "2026-07-07",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": ""
         },
         {
           "platform": "ios",
@@ -1799,7 +1869,9 @@
           "minOS": "18.6",
           "version": "1.6",
           "updatedDate": "2026-12-20",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": ""
         },
         {
           "platform": "game",
@@ -1864,7 +1936,9 @@
           "minOS": "17.0",
           "version": "1.3",
           "updatedDate": "2026-12-16",
-          "ageRating": "4+"
+          "ageRating": "4+",
+          "ratingCn": "",
+          "ratingUs": "5.0（4）"
         }
       ]
     },
