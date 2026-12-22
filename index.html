@@ -187,6 +187,47 @@ footer{margin-top:64px;border-top:6px solid var(--line);padding-top:30px}
 .toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 22px;font-size:14px;font-weight:700;z-index:90;opacity:0;pointer-events:none;transition:.3s;max-width:88vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .fade{animation:fade .4s ease both}@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* 动效：克制的瑞士式入场与反馈 */
+body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+.story,.brief-cell,.ch,.claim-btn,.btn,.wheel-btn,.foot-cell,.nav-btn,.drawer .row{transition:background-color .22s ease,color .22s ease,border-color .22s ease,transform .18s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ruleGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes dotIn{0%{opacity:0;transform:translateY(-.35em)}60%{opacity:1;transform:translateY(.06em)}100%{opacity:1;transform:none}}
+.enter{animation:rise .55s cubic-bezier(.22,.8,.28,1) both}
+.enter.d1{animation-delay:.06s}.enter.d2{animation-delay:.12s}.enter.d3{animation-delay:.18s}
+.mast.enter h1 .dot{display:inline-block;animation:dotIn .6s .25s cubic-bezier(.22,.8,.28,1) both}
+.sec-head .rule{transform-origin:left}
+.enter .sec-head .rule,.sec-head.enter .rule{animation:ruleGrow .7s .15s cubic-bezier(.22,.8,.28,1) both}
+.story.rise{animation:rise .5s cubic-bezier(.22,.8,.28,1) both;animation-delay:var(--d,0ms)}
+.story img.icon,.story .icon-fallback,.hl-main img,.hl-main .icon-fallback{transition:transform .25s ease}
+.story:hover img.icon,.story:hover .icon-fallback{transform:scale(1.06)}
+.story .plus{transition:transform .25s ease,color .22s ease}
+.story:hover .plus{transform:rotate(90deg)}
+.story:active,.brief-cell:active,.foot-cell:active{transform:scale(.995)}
+.claim-btn .arr,.foot-cell .arr{transition:transform .25s ease}
+.claim-btn:hover .arr,.foot-cell:hover .arr{transform:translateX(5px)}
+.claim-btn:active,.btn:active,.wheel-btn:active{transform:scale(.98)}
+.brief-cell b{transition:transform .25s ease,color .22s ease}
+.brief-cell:hover b{transform:translateY(-2px)}
+.channels{position:relative}
+.ch{border-bottom-color:transparent!important}
+.ch-ink{position:absolute;bottom:-1px;height:3px;background:var(--red);transition:left .32s cubic-bezier(.22,.8,.28,1),width .32s cubic-bezier(.22,.8,.28,1);pointer-events:none}
+.search .sq{transition:transform .3s ease}
+.search:focus-within .sq{transform:rotate(45deg) scale(1.15)}
+.detail{transition:transform .38s cubic-bezier(.32,.72,.24,1),visibility .38s,background-color .35s ease}
+.detail.open .detail-in>*{animation:rise .45s cubic-bezier(.22,.8,.28,1) both}
+.detail.open .detail-in>*:nth-child(2){animation-delay:.05s}.detail.open .detail-in>*:nth-child(3){animation-delay:.1s}.detail.open .detail-in>*:nth-child(4){animation-delay:.15s}.detail.open .detail-in>*:nth-child(5){animation-delay:.2s}.detail.open .detail-in>*:nth-child(n+6){animation-delay:.25s}
+.detail-cta{display:flex;transform:translateY(110%);visibility:hidden;transition:transform .38s .08s cubic-bezier(.32,.72,.24,1),visibility .38s,background-color .35s ease}
+.detail-cta.show{transform:none;visibility:visible}
+.drawer.open .row,.drawer.open h2{animation:rise .4s cubic-bezier(.22,.8,.28,1) both}
+.drawer.open .row:nth-of-type(2){animation-delay:.04s}.drawer.open .row:nth-of-type(3){animation-delay:.08s}.drawer.open .row:nth-of-type(4){animation-delay:.12s}.drawer.open .row:nth-of-type(5){animation-delay:.16s}.drawer.open .row:nth-of-type(6){animation-delay:.2s}.drawer.open .row:nth-of-type(7){animation-delay:.24s}
+.wh-mask.on{animation:fade .25s ease both}
+.wh-card{animation:whUp .34s cubic-bezier(.32,.72,.24,1) both}
+@keyframes whUp{from{transform:translateY(48px);opacity:.4}to{transform:none;opacity:1}}
+.skl div{animation-delay:calc(var(--i,0)*.12s)}
+.nav-btn:active{transform:scale(.9)}
+@media(hover:none){.story:hover img.icon,.story:hover .icon-fallback{transform:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 /* 往期滚轮 */
 .wh-mask{position:fixed;inset:0;background:rgba(10,10,10,.5);display:none;align-items:flex-end;justify-content:center;z-index:90}
@@ -208,7 +249,7 @@ footer{margin-top:64px;border-top:6px solid var(--line);padding-top:30px}
   <span><span class="sq"></span>DAILY FREE PICKS</span>
   <span class="acts"><span class="upd" id="updTime"></span><button class="nav-btn" id="themeBtn" aria-label="深色反白切换">◐</button><button class="nav-btn" id="drawerBtn" aria-label="版面目录">☰</button></span>
 </div></header>
-<main class="page" id="app"><div class="skl" aria-label="正在排版今日刊"><div class="a"></div><div class="b"></div><div class="c"></div><div class="d"></div><div class="d"></div><div class="d"></div></div></main>
+<main class="page" id="app"><div class="skl" aria-label="正在排版今日刊"><div class="a" style="--i:0"></div><div class="b" style="--i:1"></div><div class="c" style="--i:2"></div><div class="d" style="--i:3"></div><div class="d" style="--i:4"></div><div class="d" style="--i:5"></div></div></main>
 <div class="mask" id="mask"></div>
 <aside class="drawer" id="drawer" aria-label="版面目录"></aside>
 <section class="detail" id="detail" aria-label="详情"></section>
@@ -216,6 +257,8 @@ footer{margin-top:64px;border-top:6px solid var(--line);padding-top:30px}
 <div class="toast" id="toast"></div>
 <script>
 var DATA=null, board='all', query='', selDate=null;
+var firstRender=true, animateList=true;
+var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var BOARDS=[['all','全部'],['ios','iOS'],['android','Android'],['game','游戏'],['testflight','TestFlight'],['github','GitHub'],['web','福利推荐']];
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
@@ -242,7 +285,7 @@ function match(a){if(board!=='all'&&a.platform!==board)return false;if(!query)re
 function ratingOf(a){var p=function(s){var m=/^([0-9.]+)（([0-9]+)）/.exec(s||'');return m?[parseFloat(m[1]),parseInt(m[2],10)]:[0,0]};var cn=p(a.ratingCn);if(cn[1]>0)return cn;var us=p(a.ratingUs);if(us[1]>0)return us;return p(a.rating)}
 function sortedApps(list){return list.slice().sort(function(x,y){var sx=status(x.app),sy=status(y.app);var w={tonight:0,'':1,ended:2};return w[sx]-w[sy]})}
 function storyHtml(item,idx,num){var a=item.app;var r=ratingOf(a);
- return '<article class="story fade'+(status(a)==='ended'?' ended':'')+'" data-idx="'+idx+'">'
+ return '<article class="story'+(animateList&&!REDUCED?' rise':'')+(status(a)==='ended'?' ended':'')+'" style="--d:'+Math.min(Math.max(num-1,0)*35,420)+'ms" data-idx="'+idx+'">'
  +'<span class="num">'+String(num).padStart(2,'0')+'</span>'
  +(a.icon?'<img class="icon" src="'+esc(a.icon)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;icon-fallback&quot;>'+esc((a.name||'?').slice(0,1))+'</span>\'">':'<span class="icon-fallback">'+esc((a.name||'?').slice(0,1))+'</span>')
  +'<div class="story-body"><h3 class="story-title">'+esc(a.name)+'</h3>'
@@ -259,7 +302,7 @@ function render(){computeRepeats();var app=document.getElementById('app');var ds
  var week=['周日','周一','周二','周三','周四','周五','周六'];
  var ld=new Date(latest.date+'T00:00:00');
  var updEl=document.getElementById('updTime');if(updEl)updEl.textContent=fmtUpdated(DATA.updatedAt||latest.updatedAt||'');
- var html='<section class="mast"><div><h1>每日限免<span class="dot">.</span></h1><p class="mast-sub">每天汇总 <strong>iOS / Android / 游戏 / TestFlight / GitHub</strong> 的限时免费与开源推荐，看到就先领，过期不候。</p></div>'
+ var html='<section class="mast'+(firstRender?' enter':'')+'"><div><h1>每日限免<span class="dot">.</span></h1><p class="mast-sub">每天汇总 <strong>iOS / Android / 游戏 / TestFlight / GitHub</strong> 的限时免费与开源推荐，看到就先领，过期不候。</p></div>'
   +'<div class="mast-meta"><div class="mast-date">'+esc(latest.date.slice(5).replace('-','.'))+' <small>'+esc(latest.date.slice(0,4))+' · '+(isNaN(ld)?'':week[ld.getDay()])+'</small></div>'
   +'<div class="mast-count">今日共 <b>'+latest.apps.length+'</b> 条</div>'
   +'<button class="wheel-btn" id="wheelBtn" type="button">往期日期 ▾</button></div></section>';
@@ -270,7 +313,7 @@ function render(){computeRepeats();var app=document.getElementById('app');var ds
   if(h.developer)meta.push(['开发者',esc(h.developer)]);
   meta.push(['优惠',priceHtml(h)]);
   if(h.freeUntil)meta.push(['截止',esc(h.freeUntil.replace(/-/g,'/'))]);
-  html+='<section class="hero fade" data-idx="'+items.indexOf(heroItem)+'"><div class="hl-grid">'
+  html+='<section class="hero'+(firstRender?' enter d1':'')+'" data-idx="'+items.indexOf(heroItem)+'"><div class="hl-grid">'
   +'<div><div class="hl-num">01</div><div class="hl-tag">'+(status(h)==='tonight'?'今晚截止':'今日头条')+'</div></div>'
   +'<div class="hl-main">'+(h.icon?'<img src="'+esc(h.icon)+'" alt="" onerror="this.outerHTML=\'<span class=&quot;icon-fallback&quot;>'+esc((h.name||'?').slice(0,1))+'</span>\'">':'<span class="icon-fallback">'+esc((h.name||'?').slice(0,1))+'</span>')
   +'<div><h1>'+esc(h.name)+'</h1><p class="hero-deck">'+esc(h.description||h.deal||'')+'</p><div class="story-meta" style="margin-top:12px">'+tagsHtml(h,heroItem)+'</div></div></div>'
@@ -280,10 +323,10 @@ function render(){computeRepeats();var app=document.getElementById('app');var ds
 
  var todayItems=items.filter(function(i){return i.date===latest.date});
  var tc={};BOARDS.slice(1).forEach(function(b){tc[b[0]]=todayItems.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
- html+='<section class="brief"><div class="sec-head"><span class="no">01</span><h2>今日速览</h2><span class="rule"></span><span class="hint">点按筛选</span></div><div class="brief-grid" style="--n:'+BOARDS.slice(1).filter(function(b){return tc[b[0]]>0}).length+'">'
+ html+='<section class="brief'+(firstRender?' enter d2':'')+'"><div class="sec-head"><span class="no">01</span><h2>今日速览</h2><span class="rule"></span><span class="hint">点按筛选</span></div><div class="brief-grid" style="--n:'+BOARDS.slice(1).filter(function(b){return tc[b[0]]>0}).length+'">'
   +BOARDS.slice(1).filter(function(b){return tc[b[0]]>0}).map(function(b){return '<div class="brief-cell'+(board===b[0]?' on':'')+'" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>'}).join('')
   +'</div></section>';
- html+='<div class="toolbar"><nav class="channels">'+BOARDS.filter(function(b){return b[0]==='all'||counts[b[0]]>0||board===b[0]}).map(function(b){return '<button class="ch'+(board===b[0]?' on':'')+'" data-board="'+b[0]+'">'+b[1]+'<small>'+counts[b[0]]+'</small></button>'}).join('')+'</nav>'
+ html+='<div class="toolbar'+(firstRender?' enter d3':'')+'"><nav class="channels">'+BOARDS.filter(function(b){return b[0]==='all'||counts[b[0]]>0||board===b[0]}).map(function(b){return '<button class="ch'+(board===b[0]?' on':'')+'" data-board="'+b[0]+'">'+b[1]+'<small>'+counts[b[0]]+'</small></button>'}).join('')+'<span class="ch-ink" id="chInk"></span></nav>'
   +'<label class="search"><span class="sq"></span><input id="q" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="搜索应用、分类…" value="'+esc(query)+'"></label></div>';
  var any=false;
  var showDs=query?ds:ds.filter(function(d){return d.date===(selDate||latest.date)});
@@ -302,12 +345,16 @@ function render(){computeRepeats();var app=document.getElementById('app');var ds
   +'<button class="foot-cell" id="footWx" type="button"><span><span class="k">公众号</span><span class="v">MiniiOS</span></span><span class="arr">→</span></button>'
   +(c.groupUrl?'<a class="foot-cell" href="'+esc(c.groupUrl)+'" target="_blank" rel="noopener"><span><span class="k">交流群</span><span class="v">iOS限免推送</span></span><span class="arr">→</span></a>':'')
   +'</div><div class="foot-note"><strong>限免不等人，看到就先领</strong><br>价格与名额以打开页面为准 · 往期点上方「往期日期」查看</div></footer>';
- app.innerHTML=html;bindList();
+ app.innerHTML=html;bindList();placeInk();if(firstRender){countUp();firstRender=false}
  var q=document.getElementById('q');var composing=false;
  q.addEventListener('compositionstart',function(){composing=true});
  q.addEventListener('compositionend',function(){composing=false;doSearch()});
  q.addEventListener('input',function(e){if(composing||e.isComposing)return;doSearch()});
- function doSearch(){query=q.value.trim();if(query)loadArchives();var pos=q.selectionStart;render();var nq=document.getElementById('q');nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}}}
+ function doSearch(){query=q.value.trim();if(query)loadArchives();var pos=q.selectionStart;animateList=false;render();animateList=true;var nq=document.getElementById('q');nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}}}
+
+function placeInk(){var ink=document.getElementById('chInk');if(!ink)return;var on=document.querySelector('.channels .ch.on');if(!on){ink.style.width='0';return}ink.style.left=on.offsetLeft+'px';ink.style.width=on.offsetWidth+'px'}
+window.addEventListener('resize',placeInk);
+function countUp(){if(REDUCED)return;document.querySelectorAll('.brief-cell b,.mast-count b').forEach(function(el){var target=parseInt(el.textContent,10);if(isNaN(target)||target<2)return;var t0=null;function step(ts){if(!t0)t0=ts;var k=Math.min((ts-t0)/650,1);el.textContent=Math.round(target*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);else el.textContent=target}requestAnimationFrame(step)})}
 function bindList(){var wb=document.getElementById('wheelBtn');if(wb)wb.onclick=openWheel;var fw=document.getElementById('footWx');if(fw)fw.onclick=function(){toggleDrawer(true);loadArchives()};document.querySelectorAll('[data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');render();window.scrollTo({top:0,behavior:'smooth'})}});
  document.querySelectorAll('[data-idx]').forEach(function(el){el.onclick=function(){openDetail(allApps()[+el.getAttribute('data-idx')])}});
  document.querySelectorAll('[data-code]').forEach(function(el){el.onclick=function(ev){ev.stopPropagation();copyCode(el.getAttribute('data-code'),el)}})}
@@ -363,7 +410,7 @@ function loadArchives(done){
   parts.forEach(function(part){(part.days||[]).forEach(function(d){if(!seen[d.date]){DATA.days.push(d);seen[d.date]=1}})});
   archivesLoaded=true;archivesLoading=false;
   var q=document.getElementById('q');var hadFocus=q&&document.activeElement===q;var pos=hadFocus?q.selectionStart:0;
-  render();renderDrawer();
+  animateList=false;render();animateList=true;renderDrawer();
   if(hadFocus){var nq=document.getElementById('q');if(nq){nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}}}
   if(done)done();
  });
