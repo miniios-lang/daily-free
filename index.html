@@ -403,7 +403,7 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
  var todayItems=items.filter(function(i){return i.date===latest.date});
  var tc={};BOARDS.slice(1).forEach(function(b){tc[b[0]]=todayItems.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
  var briefBoards=BOARDS.slice(1).filter(function(b){return tc[b[0]]>0||board===b[0]});
- html+='<section class="brief'+(firstRender?' enter d2':'')+'"><div class="sec-head"><span class="no">01</span><h2>今日速览</h2><span class="rule"></span><span class="hint">点按筛选</span></div><div class="brief-grid" style="--n:'+briefBoards.length+'">'
+ html+='<section class="brief'+(firstRender?' enter d2':'')+'"><div class="sec-head"><span class="no">01</span><h2>今日速览</h2><span class="rule"></span><span class="hint" id="nextCd" style="color:var(--red);font-weight:700"></span></div><div class="brief-grid" style="--n:'+briefBoards.length+'">'
   +briefBoards.map(function(b){return '<div class="brief-cell'+(board===b[0]?' on':'')+'" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>'}).join('')
   +'</div></section>';
  html+='<div class="toolbar'+(firstRender?' enter d3':'')+'">'
@@ -557,6 +557,16 @@ function loadArchives(done){
 }
 try{var savedTheme=localStorage.getItem('df-theme');if(savedTheme)document.documentElement.setAttribute('data-theme',savedTheme)}catch(e){}
 document.getElementById('themeBtn').onclick=function(){var cur=document.documentElement.getAttribute('data-theme');var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;var next=dark?'light':'dark';document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('df-theme',next)}catch(e){}};
+/* 下次更新倒计时：主采集每半小时 :07/:37（北京时间）触发，到点后延迟拉新数据 */
+var cdSlot=null;
+function bjNow(){var n=new Date();return new Date(n.getTime()+(n.getTimezoneOffset()+480)*60000)}
+function nextCollectSlot(){var bj=bjNow();var m=bj.getMinutes();var add=m<7?7-m:(m<37?37-m:67-m);var t=new Date(bj.getTime()+add*60000);t.setSeconds(0,0);return t}
+function tickCountdown(){var el=document.getElementById('nextCd');var slot=nextCollectSlot();var diff=slot-bjNow();
+ if(cdSlot&&slot.getTime()!==cdSlot){cdSlot=slot.getTime();setTimeout(refreshData,120000)}
+ if(!cdSlot)cdSlot=slot.getTime();
+ if(el){var mm=Math.floor(diff/60000),ss=Math.floor(diff%60000/1000);el.textContent='下次更新 '+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0')}}
+function refreshData(){fetch('data.json?t='+Math.floor(Date.now()/60000)).then(function(r){return r.json()}).then(function(d){if(!DATA||d.updatedAt!==DATA.updatedAt){DATA=d;archivesLoaded=false;render();renderDrawer()}}).catch(function(){})}
+setInterval(tickCountdown,1000);
 fetch('data.json?t='+CACHE_BUCKET).then(function(r){return r.json()}).then(function(d){DATA=d;render();renderDrawer()}).catch(function(){document.getElementById('app').innerHTML='<div class="empty"><b>今日刊没拉下来.</b><p>网络开小差了，刷新重试。</p><button class="btn" style="margin-top:18px" onclick="location.reload()">重试</button></div>'});
 
 function openWheel(){
