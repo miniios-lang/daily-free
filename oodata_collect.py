@@ -7,6 +7,7 @@
   - 汇总帖: 标题含汇总/合集/清单/回顾等, 或一篇含 4 个以上不同应用
   - 推广链接: 只认 apps.apple.com 应用/兑换与 Epic/Steam 游戏链接, kee.so/t.me/promies.net
     等第三方跳转与推广域名一律不采
+  - 兑换链接: 核实应用本体价格 (iTunes Lookup 国区/美区), 价格不是 0 的跳过不收
 类型判定: 标题 #内购限免/#IAP -> 内购限免; #本体限免/#LTF -> 本体限免;
   带兑换链接 -> 兑换链接 (同时标内购的按内购限免收, 领取链接用兑换链接)。
 去重: 与当天批次已有条目按 claimUrl 和应用 ID 去重; 无新增不改文件。
@@ -88,6 +89,26 @@ def classify(post):
     return out, None
 
 
+# 用户确认兑换价格非 0、本体价核实不到的条目, 不再收录
+SKIP_APP_IDS = {"6759488698"}  # AI Rizz & Dating Coach: Z
+
+
+def redeem_price(app_id):
+    """兑换链接应用本体价: 返回 (最高价, 显示价); 查不到返回 (None, "")"""
+    best, label = None, ""
+    for country in ("cn", "us"):
+        try:
+            res = C.fetch_json(f"https://itunes.apple.com/lookup?id={app_id}&country={country}")
+            if res.get("results"):
+                r = res["results"][0]
+                price = r.get("price") or 0
+                if best is None or price > best:
+                    best, label = price, r.get("formattedPrice", "")
+        except Exception:
+            pass
+    return best, label
+
+
 def app_id_of(url):
     m = re.search(r"(?:/id|id=)(\d{6,})", url or "")
     return m.group(1) if m else ""
@@ -130,6 +151,15 @@ def main():
 
     fresh = []
     for url, typ, board, p in todo:
+        if "redeem" in url:
+            aid = app_id_of(url)
+            if aid in SKIP_APP_IDS:
+                print(f"跳过 [兑换价格非0，用户确认不收] {url}")
+                continue
+            price, label = redeem_price(aid)
+            if price:
+                print(f"跳过 [兑换链接本体价格非0: {label}] {url}")
+                continue
         e = C.collect(url, board, typ if typ != "兑换链接" else None)
         if "redeem" in url:  # 兑换链接统一来源 App Store，类型按帖子标注
             e["source"] = "App Store"
