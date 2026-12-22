@@ -125,15 +125,11 @@ def redeem_price(app_id):
     """兑换链接应用本体价: 返回 (最高价, 显示价); 查不到返回 (None, "")"""
     best, label = None, ""
     for country in ("cn", "us"):
-        try:
-            res = C.fetch_json(f"https://itunes.apple.com/lookup?id={app_id}&country={country}")
-            if res.get("results"):
-                r = res["results"][0]
-                price = r.get("price") or 0
-                if best is None or price > best:
-                    best, label = price, r.get("formattedPrice", "")
-        except Exception:
-            pass
+        r = C.lookup_one(app_id, country)
+        if r:
+            price = r.get("price") or 0
+            if best is None or price > best:
+                best, label = price, r.get("formattedPrice", "")
     return best, label
 
 
@@ -174,8 +170,14 @@ def main():
             todo.append((url, typ, board, p))
 
     if not todo:
-        print(f"{day_date} 无新增，不改文件")
+        # 轻量路径: 本轮只发了 1 次 RSS 请求, 无新帖直接退出, 不逐个核实
+        print(f"{day_date} 无新增（仅 RSS 1 次请求），不改文件")
         return
+    # 批量预查全部待采应用的国区/美区信息: 2 次请求代替逐个 2N 次
+    ids = [app_id_of(u) for u, _, _, _ in todo if app_id_of(u)]
+    if ids:
+        C.lookup_many(ids, "cn"); C.lookup_many(ids, "us")
+        print(f"批量 Lookup {len(ids)} 个应用（国区+美区共 2 次请求）")
 
     fresh = []
     for url, typ, board, p in todo:
