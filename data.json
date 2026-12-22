@@ -1,7 +1,7 @@
 {
   "title": "每日限免",
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22 09:44",
+  "updatedAt": "2026-12-22 10:06",
   "boards": [
     {
       "id": "ios",
@@ -75,12 +75,12 @@
   "days": [
     {
       "date": "2026-12-22",
-      "updatedAt": "2026-12-22 09:44",
+      "updatedAt": "2026-12-22 10:06",
       "apps": [
         {
           "platform": "ios",
           "source": "App Store",
-          "name": "Hike, Sail, Fly: GPS Locator",
+          "name": "GPSLocator：跑步、徒步与航海",
           "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fa/55/cb/fa55cbc2-5d6c-8c2c-0ed0-4e1688a587d3/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
           "category": "Navigation",
           "developer": "Ioannis Pinakoulakis",
@@ -155,7 +155,7 @@
         {
           "platform": "ios",
           "source": "App Store",
-          "name": "EasyResume: ATS Resume Builder",
+          "name": "Easy resume简历助手",
           "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/4c/9a/c64c9a16-7da5-cbfd-e7ec-42b0268c07b2/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
           "category": "Productivity",
           "developer": "Wuhan Yitesi Technology Co., Ltd",
@@ -194,7 +194,7 @@
         {
           "platform": "ios",
           "source": "App Store",
-          "name": "EasySeal: PDF Stamp & Seal",
+          "name": "电子公章大师 - 电子印章生成器、PDF盖章与印章制作",
           "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b7/71/0e/b7710ece-a4cc-5ab7-969a-a7fcb8e20c5f/WarmSealIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
           "category": "Productivity",
           "developer": "Wuhan Yitesi Technology Co., Ltd",
@@ -261,7 +261,7 @@
         {
           "platform": "ios",
           "source": "App Store",
-          "name": "Dürer: AR Photo Drawing Trace",
+          "name": "Dürer: AR描图临摹画画",
           "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/00/c5/a900c565-4628-e5fb-22b5-0f613d7656c5/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
           "category": "Graphics & Design",
           "developer": "Kiducate Ltd.",
@@ -299,7 +299,7 @@
         {
           "platform": "ios",
           "source": "App Store",
-          "name": "Light Meter: Shutter Speed",
+          "name": "测光表: 胶片相机曝光",
           "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/15/36/a2/1536a22f-e981-b834-e78d-51af40dca40d/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
           "category": "Photo & Video",
           "developer": "Kiducate Ltd.",
@@ -412,7 +412,7 @@
         {
           "platform": "ios",
           "source": "App Store",
-          "name": "PromptDirector Studio",
+          "name": "提词导演 - 多机协作｜悬浮提词｜提示卡｜拍摄条次管理",
           "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/64/cd/f1/64cdf19a-47c8-23cf-1f61-f469aaf0371a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
           "category": "Photo & Video",
           "developer": "小虎 周",
@@ -525,7 +525,7 @@
         {
           "platform": "ios",
           "source": "App Store",
-          "name": "iPrinter - Wireless Printer",
+          "name": "iPrinter - 无线打印与PDF",
           "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a6/b8/1b/a6b81b40-a0e1-c73f-0aa6-cb0155ddf2ae/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
           "category": "Utilities",
           "developer": "FAEM SOFTWARE YAZILIM BILISIM SANAYI VE TICARET LIMITED SIRKETI",
@@ -2932,7 +2932,7 @@
     {
       "platform": "ios",
       "source": "App Store",
-      "name": "Hike, Sail, Fly: GPS Locator",
+      "name": "GPSLocator：跑步、徒步与航海",
       "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fa/55/cb/fa55cbc2-5d6c-8c2c-0ed0-4e1688a587d3/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
       "category": "Navigation",
       "developer": "Ioannis Pinakoulakis",
@@ -3007,7 +3007,7 @@
     {
       "platform": "ios",
       "source": "App Store",
-      "name": "EasyResume: ATS Resume Builder",
+      "name": "Easy resume简历助手",
       "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/4c/9a/c64c9a16-7da5-cbfd-e7ec-42b0268c07b2/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
       "category": "Productivity",
       "developer": "Wuhan Yitesi Technology Co., Ltd",
@@ -3046,7 +3046,7 @@
     {
       "platform": "ios",
       "source": "App Store",
-      "name": "EasySeal: PDF Stamp & Seal",
+      "name": "电子公章大师 - 电子印章生成器、PDF盖章与印章制作",
       "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b7/71/0e/b7710ece-a4cc-5ab7-969a-a7fcb8e20c5f/WarmSealIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
       "category": "Productivity",
       "developer": "Wuhan Yitesi Technology Co., Ltd",
@@ -3113,7 +3113,7 @@
     {
       "platform": "ios",
       "source": "App Store",
-      "name": "Dürer: AR Photo Drawing Trace",
+      "name": "Dürer: AR描图临摹画画",
       "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/00/c5/a900c565-4628-e5fb-22b5-0f613d7656c5/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
       "category": "Graphics & Design",
       "developer": "Kiducate Ltd.",
@@ -3151,7 +3151,7 @@
     {
       "platform": "ios",
       "source": "App Store",
-      "name": "Light Meter: Shutter Speed",
+      "name": "测光表: 胶片相机曝光",
       "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/15/36/a2/1536a22f-e981-b834-e78d-51af40dca40d/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
       "category": "Photo & Video",
       "developer": "Kiducate Ltd.",
@@ -3264,7 +3264,7 @@
     {
       "platform": "ios",
       "source": "App Store",
-      "name": "PromptDirector Studio",
+      "name": "提词导演 - 多机协作｜悬浮提词｜提示卡｜拍摄条次管理",
       "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/64/cd/f1/64cdf19a-47c8-23cf-1f61-f469aaf0371a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
       "category": "Photo & Video",
       "developer": "小虎 周",
@@ -3377,7 +3377,7 @@
     {
       "platform": "ios",
       "source": "App Store",
-      "name": "iPrinter - Wireless Printer",
+      "name": "iPrinter - 无线打印与PDF",
       "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a6/b8/1b/a6b81b40-a0e1-c73f-0aa6-cb0155ddf2ae/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
       "category": "Utilities",
       "developer": "FAEM SOFTWARE YAZILIM BILISIM SANAYI VE TICARET LIMITED SIRKETI",
