@@ -21,6 +21,8 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
+import common
+
 TZ = ZoneInfo("Asia/Shanghai")  # Actions 机器是 UTC，日期/更新时间按北京时间
 
 HERE = Path(__file__).parent
@@ -245,9 +247,24 @@ def add_new_epic(data, epic_free):
     day["apps"] = fresh + day["apps"]
 
 
+def _lookup_batch(app_ids, country):
+    """批量 Lookup：50 个 id 一次请求，返回 {id: price}。"""
+    out = {}
+    for i in range(0, len(app_ids), 50):
+        chunk = app_ids[i:i + 50]
+        try:
+            res = fetch_json("https://itunes.apple.com/lookup?id="
+                             + ",".join(chunk) + f"&country={country}")
+            for r in res.get("results", []):
+                out[str(r.get("trackId"))] = r.get("price")
+        except Exception:
+            pass
+    return out
+
+
 def snapshot_prices(data):
     """每天给出现过的 App Store 应用存一次美区/国区本体价，攒价格历史。
-    存 data.json 的 priceHistory，监控提交 data.json 时一并带上，不用改 workflow。"""
+    批量 Lookup：全部应用美区+国区共 2~4 次请求（旧版每应用 2 次）。"""
     today = datetime.datetime.now(TZ).date().isoformat()
     hist = data.setdefault("priceHistory", {})
     seen = {}
@@ -256,32 +273,31 @@ def snapshot_prices(data):
             m = re.search(r"apps\.apple\.com/.*id(\d{6,})", app.get("claimUrl") or "")
             if m:
                 seen[m.group(1)] = app.get("name", "")
-    added = 0
+    todo = []
     for app_id, name in seen.items():
         entry = hist.setdefault(app_id, {"name": name, "points": []})
         entry["name"] = name or entry.get("name", "")
         if entry["points"] and entry["points"][-1][0] == today:
             continue  # 今天已存过，每天一次足够
-        prices = []
-        for country in ("us", "cn"):
-            try:
-                res = fetch_json(f"https://itunes.apple.com/lookup?id={app_id}&country={country}")
-                info = (res.get("results") or [{}])[0]
-                prices.append(info.get("price") if info else None)
-            except Exception:
-                prices.append(None)
+        todo.append(app_id)
+    if not todo:
+        return
+    us = _lookup_batch(todo, "us")
+    cn = _lookup_batch(todo, "cn")
+    added = 0
+    for app_id in todo:
+        prices = [us.get(app_id), cn.get(app_id)]
         if prices == [None, None]:
             continue
+        entry = hist[app_id]
         entry["points"].append([today, prices[0], prices[1]])
         entry["points"] = entry["points"][-120:]
         added += 1
     if added:
         CHANGES.append(f"价格快照新增 {added} 个应用（{today}）")
 
-
 def main():
-    path = HERE / "data.json"
-    data = json.loads(path.read_text(encoding="utf-8"))
+    data = common.load_data()
     if not data.get("days"):
         data["days"] = [{"date": data["date"], "updatedAt": data.get("updatedAt", ""),
                          "apps": data.get("apps", [])}]
@@ -292,9 +308,22 @@ def main():
     except Exception as ex:
         print(f"Epic 接口失败: {ex}", file=sys.stderr)
         epic_free = {}
+    # 瘦身：今日+昨日未结束条目每小时查；往期只在每天 08 时那轮查一次。
+    now_dt = datetime.datetime.now(TZ)
+    recent_from = (now_dt.date() - datetime.timedelta(days=1)).isoformat()
+    today_s = now_dt.date().isoformat()
+    checked = 0
     for day in data["days"]:
+        if day["date"] < recent_from and now_dt.hour != 8:
+            continue
         for app in day["apps"]:
+            if (day["date"] >= recent_from and app.get("freeUntil")
+                    and app["freeUntil"] < today_s
+                    and app.get("platform") != "testflight"):
+                continue  # 已结束的不再每小时开页
+            checked += 1
             check_app(app, epic_free)
+    print(f"本轮检查 {checked} 条（往期{'含' if now_dt.hour == 8 else '跳过'}）")
     add_new_epic(data, epic_free)
     snapshot_prices(data)
     if not CHANGES:
@@ -306,8 +335,7 @@ def main():
             day["updatedAt"] = now
     data["days"].sort(key=lambda d: d["date"], reverse=True)
     latest = data["days"][0]
-    data["date"], data["updatedAt"], data["apps"] = latest["date"], latest["updatedAt"], latest["apps"]
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    common.save_data(data)
     print(f"已更新 {len(CHANGES)} 处:")
     for c in CHANGES:
         print(" -", c)
