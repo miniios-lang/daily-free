@@ -1,7 +1,7 @@
 {
   "title": "每日限免",
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22 10:34",
+  "updatedAt": "2026-12-22 10:35",
   "boards": [
     {
       "id": "ios",
@@ -75,7 +75,7 @@
   "days": [
     {
       "date": "2026-12-22",
-      "updatedAt": "2026-12-22 10:34",
+      "updatedAt": "2026-12-22 10:35",
       "apps": [
         {
           "platform": "github",
@@ -156,6 +156,38 @@
           "size": "",
           "description": "视频播放器内测版，支持 iOS 和 tvOS。点链接在 TestFlight 里接受邀请即可安装，名额有限、满了就进不去。",
           "claimUrl": "https://testflight.apple.com/join/vz6JAb1r",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [],
+          "devices": [
+            "iPhone",
+            "iPad",
+            "Apple TV"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": []
+        },
+        {
+          "platform": "testflight",
+          "source": "TestFlight",
+          "name": "Velum - 聚合媒体播放器",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/eb/25/d6/eb25d6cf-88af-970b-cf69-a302b07c3feb/AppIcon-0-0-1x_U007epad-0-1-sRGB-85-220.png/152x152ia-80.png",
+          "category": "",
+          "developer": "",
+          "type": "内测",
+          "deal": "TestFlight 公开内测",
+          "iapName": "",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "内测",
+          "freeUntil": "",
+          "rating": "",
+          "iapCount": 0,
+          "languages": 0,
+          "size": "",
+          "description": "聚合媒体播放器内测版，支持 iOS 和 tvOS。点链接在 TestFlight 里接受邀请即可安装，名额有限、满了就进不去。",
+          "claimUrl": "https://testflight.apple.com/join/vBfBu1PE",
           "redeemCode": "",
           "sample": false,
           "regions": [],
@@ -3199,6 +3231,38 @@
       "size": "",
       "description": "视频播放器内测版，支持 iOS 和 tvOS。点链接在 TestFlight 里接受邀请即可安装，名额有限、满了就进不去。",
       "claimUrl": "https://testflight.apple.com/join/vz6JAb1r",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [],
+      "devices": [
+        "iPhone",
+        "iPad",
+        "Apple TV"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": []
+    },
+    {
+      "platform": "testflight",
+      "source": "TestFlight",
+      "name": "Velum - 聚合媒体播放器",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/eb/25/d6/eb25d6cf-88af-970b-cf69-a302b07c3feb/AppIcon-0-0-1x_U007epad-0-1-sRGB-85-220.png/152x152ia-80.png",
+      "category": "",
+      "developer": "",
+      "type": "内测",
+      "deal": "TestFlight 公开内测",
+      "iapName": "",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "内测",
+      "freeUntil": "",
+      "rating": "",
+      "iapCount": 0,
+      "languages": 0,
+      "size": "",
+      "description": "聚合媒体播放器内测版，支持 iOS 和 tvOS。点链接在 TestFlight 里接受邀请即可安装，名额有限、满了就进不去。",
+      "claimUrl": "https://testflight.apple.com/join/vBfBu1PE",
       "redeemCode": "",
       "sample": false,
       "regions": [],
