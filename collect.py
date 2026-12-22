@@ -256,6 +256,15 @@ def parse_iap_json(page):
             if n or pr: items.append((n,pr))
         if items: return items
     return []
+def parse_app_ld(page):
+    """App Store 页 ld+json 的应用名/简介；带 ?l=zh-Hans-CN 时为简体中文地化版（开发者做了中文地化才有）。"""
+    m=re.search(r'id=software-application[^>]*>(.*?)</script>',page,re.S)
+    if not m: return "",""
+    try:
+        d=json.loads(m.group(1))
+        return (d.get("name") or "").strip(),(d.get("description") or "").strip()
+    except Exception:
+        return "",""
 def parse_iap_text(page):
     """旧版美区页面纯文本正则兜底。"""
     i=page.find("In-App Purchases")
@@ -276,6 +285,7 @@ def from_appstore(url, board, typ, desc_hint=""):
                  deal="点链接直接兑换，先到先得", redeemCode=code)
     info = {}
     infos = {}
+    cn_desc = ""
     if app_id:
         for country in ("us", "cn"):
             r = lookup_one(app_id, country)
@@ -340,7 +350,14 @@ def from_appstore(url, board, typ, desc_hint=""):
         # 国区有应用优先抓国区页内嵌 JSON（中文内购名+人民币价），失败/无国区降级美区页文本正则；只发一次页面请求
         region = "cn" if "cn" in infos else "us"
         try:
-            page = fetch(f"https://apps.apple.com/{region}/app/id{app_id}")
+            # 带 ?l=zh-Hans-CN 拿简体中文地化名/简介（美区独占但做了中文地化的应用也能拿到），复用同一次页面请求
+            page = fetch(f"https://apps.apple.com/{region}/app/id{app_id}?l=zh-Hans-CN")
+            page_name, page_desc = parse_app_ld(page)
+            # 优先级: CN Lookup 中文 > 带参数页面中文 > 帖子中文说明 > 英文
+            if has_cjk(page_name) and not has_cjk((infos.get("cn") or {}).get("trackName","")):
+                e["name"] = page_name
+            if has_cjk(page_desc) and not has_cjk(cn_desc):
+                e["description"] = trunc(page_desc)
             e["freeUntil"] = extract_deadline(page)
             items = parse_iap_json(page) or parse_iap_text(page)
             if items:
