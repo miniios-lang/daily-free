@@ -161,6 +161,22 @@ def epic_free_until(slug):
 
 # ---------- 各来源采集 ----------
 
+TIP_WORDS = ("tip", "donate", "donation", "support", "coffee", "juice",
+             "打赏", "赞助", "咖啡", "果汁", "请喝", "奶茶", "捐赠", "支持作者", "支持开发者")
+
+def iap_all_tips(iap_name):
+    """内购项目全部为打赏/赞助类时返回 True（应用实际免费）。"""
+    if not iap_name:
+        return False
+    items = [x.strip() for x in iap_name.split(" / ") if x.strip()]
+    if not items:
+        return False
+    for it in items:
+        name = re.sub(r"\s*\$[\d.]+$", "", it).strip().lower()
+        if not any(w in name for w in TIP_WORDS):
+            return False
+    return True
+
 def from_appstore(url, board, typ):
     e = blank(); e["claimUrl"] = url
     q = parse_qs(urlparse(url).query)
@@ -237,6 +253,11 @@ def from_appstore(url, board, typ):
                         e["iapName"] = " / ".join(f"{n} {pr}" for n, pr in items)
         except Exception:
             pass
+    if e["type"] == "内购限免" and iap_all_tips(e.get("iapName")):
+        # 内购全是打赏/赞助/咖啡果汁类：应用实际免费，按本体限免标
+        e["type"] = "本体限免"
+        e["deal"] = "免费应用，内购为自愿打赏"
+        e["iapPrice"] = ""
     if e["type"] == "内购限免" and not e["deal"]:
         e["deal"] = "内购限时免费"
     if e["type"] == "本体限免" and not e["deal"]:
