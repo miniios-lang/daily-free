@@ -1,7 +1,7 @@
 {
   "title": "每日限免",
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22 10:06",
+  "updatedAt": "2026-12-22 10:19",
   "boards": [
     {
       "id": "ios",
@@ -75,8 +75,73 @@
   "days": [
     {
       "date": "2026-12-22",
-      "updatedAt": "2026-12-22 10:06",
+      "updatedAt": "2026-12-22 10:19",
       "apps": [
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "Google Antigravity",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fd/d3/14/fdd31434-e5f3-08fa-eb59-f39ab460125c/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-0-0-85-220.png/100x100bb.jpg",
+          "category": "Developer Tools",
+          "developer": "Google LLC",
+          "type": "本体限免",
+          "deal": "免费应用",
+          "iapName": "",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "暂无评分",
+          "iapCount": 0,
+          "languages": 75,
+          "size": "106.7 MB",
+          "description": "Google Antigravity 移动端：在手机上跟踪智能体的进行中、等待中和置顶任务，随时查看各项目进度。仅美区。",
+          "claimUrl": "https://apps.apple.com/us/app/id6825611661",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/53/87/cd/5387cd60-7440-8ae0-2993-7993ac1c76ac/APP_IPHONE_67-1.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/15/1c/eb/151ceb70-53cf-0ad1-69c4-1065bd5ea1f6/APP_IPHONE_67-2.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/dd/f1/fdddf196-3470-8e0f-80a8-a7182ac2c1cc/APP_IPHONE_67-3.png/320x480bb.jpg"
+          ]
+        },
+        {
+          "platform": "android",
+          "source": "Google Play",
+          "name": "Google Antigravity",
+          "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphart0E9CjjK7fEos-9o2kTxGZL-NN1e1ptiQ4sEei1LLYSoLN_x8RLDcGCvd5-hgcN2z52lIGdYZTn6R55h5DG108UPUlgJ=s0-br30",
+          "category": "",
+          "developer": "Google LLC",
+          "type": "本体限免",
+          "deal": "免费应用",
+          "iapName": "",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "",
+          "iapCount": 0,
+          "languages": 0,
+          "size": "",
+          "description": "Google Antigravity 移动端：随时随地启动、指导和批准智能体的工作。",
+          "claimUrl": "https://play.google.com/store/apps/details?id=com.google.android.apps.antigravity",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [],
+          "devices": [],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": []
+        },
         {
           "platform": "ios",
           "source": "App Store",
@@ -2929,6 +2994,71 @@
     }
   ],
   "apps": [
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "Google Antigravity",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fd/d3/14/fdd31434-e5f3-08fa-eb59-f39ab460125c/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-0-0-85-220.png/100x100bb.jpg",
+      "category": "Developer Tools",
+      "developer": "Google LLC",
+      "type": "本体限免",
+      "deal": "免费应用",
+      "iapName": "",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "暂无评分",
+      "iapCount": 0,
+      "languages": 75,
+      "size": "106.7 MB",
+      "description": "Google Antigravity 移动端：在手机上跟踪智能体的进行中、等待中和置顶任务，随时查看各项目进度。仅美区。",
+      "claimUrl": "https://apps.apple.com/us/app/id6825611661",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/53/87/cd/5387cd60-7440-8ae0-2993-7993ac1c76ac/APP_IPHONE_67-1.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/15/1c/eb/151ceb70-53cf-0ad1-69c4-1065bd5ea1f6/APP_IPHONE_67-2.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/dd/f1/fdddf196-3470-8e0f-80a8-a7182ac2c1cc/APP_IPHONE_67-3.png/320x480bb.jpg"
+      ]
+    },
+    {
+      "platform": "android",
+      "source": "Google Play",
+      "name": "Google Antigravity",
+      "icon": "https://play-lh.googleusercontent.com/pcsb/AEecphart0E9CjjK7fEos-9o2kTxGZL-NN1e1ptiQ4sEei1LLYSoLN_x8RLDcGCvd5-hgcN2z52lIGdYZTn6R55h5DG108UPUlgJ=s0-br30",
+      "category": "",
+      "developer": "Google LLC",
+      "type": "本体限免",
+      "deal": "免费应用",
+      "iapName": "",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "",
+      "iapCount": 0,
+      "languages": 0,
+      "size": "",
+      "description": "Google Antigravity 移动端：随时随地启动、指导和批准智能体的工作。",
+      "claimUrl": "https://play.google.com/store/apps/details?id=com.google.android.apps.antigravity",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [],
+      "devices": [],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": []
+    },
     {
       "platform": "ios",
       "source": "App Store",
