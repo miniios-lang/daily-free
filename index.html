@@ -69,7 +69,6 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 .brief-cell.on b{color:var(--red)}
 .brief-cell.on span{color:var(--red)}
 .brief-cell.on span::before{background:var(--red)}
-@media(max-width:759px){.brief-cell.all{grid-column:span 3;min-height:64px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px}.brief-cell.all span{font-size:15px}}
 /* 筛选+搜索 */
 .toolbar{position:sticky;top:0;z-index:30;background:var(--bg);margin-top:34px;padding-top:6px;border-top:6px solid var(--line)}
 .search{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--line)}
@@ -389,8 +388,7 @@ function render(){if(heroTimer){clearInterval(heroTimer);heroTimer=null}computeR
  var todayItems=items.filter(function(i){return i.date===latest.date});
  var tc={};BOARDS.slice(1).forEach(function(b){tc[b[0]]=todayItems.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
  var briefBoards=BOARDS.slice(1).filter(function(b){return tc[b[0]]>0||board===b[0]});
- html+='<section class="brief'+(firstRender?' enter d2':'')+'"><div class="sec-head"><span class="no">01</span><h2>今日速览</h2><span class="rule"></span><span class="hint">点按筛选</span></div><div class="brief-grid" style="--n:'+(briefBoards.length+1)+'">'
-  +'<div class="brief-cell all'+(board==='all'?' on':'')+'" data-board="all"><b>'+todayItems.length+'</b><span>全部</span></div>'
+ html+='<section class="brief'+(firstRender?' enter d2':'')+'"><div class="sec-head"><span class="no">01</span><h2>今日速览</h2><span class="rule"></span><span class="hint">点按筛选</span></div><div class="brief-grid" style="--n:'+briefBoards.length+'">'
   +briefBoards.map(function(b){return '<div class="brief-cell'+(board===b[0]?' on':'')+'" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>'}).join('')
   +'</div></section>';
  html+='<div class="toolbar'+(firstRender?' enter d3':'')+'">'
