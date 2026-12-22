@@ -1,7 +1,7 @@
 {
   "title": "每日限免",
   "date": "2026-12-22",
-  "updatedAt": "2026-12-22 07:32",
+  "updatedAt": "2026-12-22 08:41",
   "boards": [
     {
       "id": "ios",
@@ -75,8 +75,416 @@
   "days": [
     {
       "date": "2026-12-22",
-      "updatedAt": "2026-12-22 07:32",
+      "updatedAt": "2026-12-22 08:41",
       "apps": [
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "Hike, Sail, Fly: GPS Locator",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fa/55/cb/fa55cbc2-5d6c-8c2c-0ed0-4e1688a587d3/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+          "category": "Navigation",
+          "developer": "Ioannis Pinakoulakis",
+          "type": "内购限免",
+          "deal": "内购限时免费",
+          "iapName": "GPS Locator Pro",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "2.9（9）",
+          "iapCount": 1,
+          "languages": 10,
+          "size": "3.0 MB",
+          "description": "Your data never leaves your phone. No ads. No subscriptions. No account. Real-time GPS tracking built for hike…",
+          "claimUrl": "https://apps.apple.com/app/id380800734",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9b/df/c6/9bdfc6ed-a30f-6e48-4fab-d916d61d803b/01-gps.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2f/48/04/2f4804f1-ed7e-e503-671f-85498b8ddbab/02-map.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0a/8c/52/0a8c529b-4774-d737-966d-c14978214cc2/03-track-detail.png/320x480bb.jpg"
+          ]
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "DotBot: Morse Code Trainer",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cf/b8/f3/cfb8f376-0492-c9c4-2e64-accfe6e6e883/AppIcon-0-0-1x_U007epad-0-1-sRGB-85-220.png/100x100bb.jpg",
+          "category": "Games",
+          "developer": "Paul Hutchinson",
+          "type": "内购限免",
+          "deal": "内购限时免费",
+          "iapName": "DotBop Pro",
+          "iapPrice": "$2.99",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "5.0（2）",
+          "iapCount": 1,
+          "languages": 1,
+          "size": "121.3 MB",
+          "description": "Learn Morse code, then stest yourself with timed and exciting games. Play natively on iPhone and iPad, with an…",
+          "claimUrl": "https://apps.apple.com/app/id6819235842",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f3/d6/9c/f3d69c88-c37f-bb86-e6a3-a52f7b8dd8f0/01-Survival-1320x2868.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/40/c1/6b/40c16ba0-e922-9b7e-7673-0e4b2e3652c1/02-Learn-1320x2868.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fe/50/cb/fe50cba4-ffb2-4187-c5b5-cf2215659bb7/03-Takeover-1320x2868.png/320x480bb.jpg"
+          ]
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "EasyResume: ATS Resume Builder",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/4c/9a/c64c9a16-7da5-cbfd-e7ec-42b0268c07b2/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+          "category": "Productivity",
+          "developer": "Wuhan Yitesi Technology Co., Ltd",
+          "type": "内购限免",
+          "deal": "内购限时免费",
+          "iapName": "Pro Lifetime $0.00 / Monthly subscription $1.99 / Weekly subscription $0.99 / Annual Subscription $19.99 / Quarterly subscription $5.99",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "5.0（1）",
+          "iapCount": 5,
+          "languages": 6,
+          "size": "54.1 MB",
+          "description": "Build a U.S. resume, check its formatting, and compare it with a job description—all locally on your device wi…",
+          "claimUrl": "https://apps.apple.com/app/id1517364362",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad",
+            "Mac"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/10/af/6e/10af6e9b-b0bb-c2bc-f814-ab4c4baea1bb/0f53f08e-c08c-449d-84ef-b71f6195542b_App1.png/406x228bb.png",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/cb/a4/b0/cba4b0a8-c1ca-ff8e-adb2-2a9cc5969303/63636aab-a9d7-42fa-9654-d135e49222c6_App2.png/406x228bb.png",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d3/b5/86/d3b58680-6751-0ae5-97aa-5e454427ebe3/b413c5a4-8efb-4d22-8c66-e083941f12a0_App3.png/406x228bb.png"
+          ]
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "EasySeal: PDF Stamp & Seal",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b7/71/0e/b7710ece-a4cc-5ab7-969a-a7fcb8e20c5f/WarmSealIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+          "category": "Productivity",
+          "developer": "Wuhan Yitesi Technology Co., Ltd",
+          "type": "内购限免",
+          "deal": "内购限时免费",
+          "iapName": "Professional Edition $0.00 / 年度订阅 $19.99 / 按月订阅 $1.99 / 季度订阅 $4.99",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "2.7（3）",
+          "iapCount": 4,
+          "languages": 7,
+          "size": "19.9 MB",
+          "description": "Design custom rubber stamps, dynamic date stamps, and corporate seals—then stamp PDFs and add handwritten sign…",
+          "claimUrl": "https://apps.apple.com/app/id1539241240",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad",
+            "Mac"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/41/f7/9c/41f79c59-5b4a-7d09-f8a1-5d9c86fc77c3/01-home.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/ec/28/fdec288a-21bb-2a1e-e227-27222a2bf53f/02-templates.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7f/1b/1e/7f1b1e86-228e-b8c0-c6ae-e2c228b44cd9/03-editor.png/320x480bb.jpg"
+          ]
+        },
+        {
+          "platform": "game",
+          "source": "Epic",
+          "name": "Train Sim World 7  Metrolink Holiday Train Pack",
+          "icon": "",
+          "category": "游戏",
+          "developer": "",
+          "type": "本体限免",
+          "deal": "Epic 限时免费领取入库",
+          "iapName": "",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "",
+          "iapCount": 0,
+          "languages": 0,
+          "size": "",
+          "description": "",
+          "claimUrl": "https://store.epicgames.com/p/train-sim-world-7--metrolink-holiday-train-pack",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [],
+          "devices": [],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": []
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "Dürer: AR Photo Drawing Trace",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/00/c5/a900c565-4628-e5fb-22b5-0f613d7656c5/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+          "category": "Graphics & Design",
+          "developer": "Kiducate Ltd.",
+          "type": "内购限免",
+          "deal": "内购限时免费",
+          "iapName": "Dürer Lifetime Unlock",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "4.4（5）",
+          "iapCount": 1,
+          "languages": 2,
+          "size": "50.4 MB",
+          "description": "Dürer turns your phone into a tracing tool for your own photos. Pick any picture from your camera roll, turn i…",
+          "claimUrl": "https://apps.apple.com/app/id6809166944",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/36/15/fe/3615fe1c-86e8-c835-1a6e-1604310cb3c0/01.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f5/aa/b3/f5aab32e-7b17-95cf-3d26-15cb1b219353/02.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/82/3f/f0/823ff0c4-f543-1f84-baee-f0f53d521e66/03.png/320x480bb.jpg"
+          ]
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "Light Meter: Shutter Speed",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/15/36/a2/1536a22f-e981-b834-e78d-51af40dca40d/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
+          "category": "Photo & Video",
+          "developer": "Kiducate Ltd.",
+          "type": "内购限免",
+          "deal": "内购限时免费",
+          "iapName": "Middlegray Pro",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "5.0（3）",
+          "iapCount": 1,
+          "languages": 8,
+          "size": "12.4 MB",
+          "description": "Middlegray is a light meter for film and digital cameras. Point your iPhone at the scene, and it gives you the…",
+          "claimUrl": "https://apps.apple.com/app/id6812008204",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ff/25/0f/ff250ff2-dee8-2a1b-6c02-d52209ace352/panorama-a-2026-12-en-US-1.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/de/03/3f/de033f02-73c2-5a50-ec26-07cc8055f6c3/panorama-a-2026-12-en-US-2.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/46/45/4d/46454dca-2c07-be43-9560-be4b75b8840a/panorama-a-2026-12-en-US-3.png/320x480bb.jpg"
+          ]
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "豆有数 - 拼豆图纸助手",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/d4/e8/65d4e839-cd07-3a52-7433-4568eaf69c2f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+          "category": "Graphics & Design",
+          "developer": "小旋 王",
+          "type": "内购限免",
+          "deal": "内购限时免费",
+          "iapName": "豆有数 Pro",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "暂无评分",
+          "iapCount": 1,
+          "languages": 1,
+          "size": "6.1 MB",
+          "description": "把相册里的小猫变成拼豆图纸，或者导入收藏的方格图。选好想拼的几张，豆有数会按色号合计用量，对照你手里的豆子，算出每种颜色还差几颗。 【照片转豆，自己决定拼多大】 选一张喜欢的照片，调整格数和用色上限。想做小挂件就少用几色…",
+          "claimUrl": "https://apps.apple.com/app/id6847540313",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e2/89/f1/e289f193-99fd-dad5-014c-7e815b7fa050/01.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a9/f7/af/a9f7afb6-640b-fcf6-c69d-11d997402953/02.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e4/38/1d/e4381d88-0d3d-c2f1-e776-a0d587fa235d/03.png/320x480bb.jpg"
+          ]
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "Train Valley II",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b4/bf/1b/b4bf1b34-179c-5df7-7f47-1efeb8911008/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+          "category": "Games",
+          "developer": "Postmeta Games Limited",
+          "type": "内购限免",
+          "deal": "内购限时免费",
+          "iapName": "",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "4.7（109）",
+          "iapCount": 0,
+          "languages": 8,
+          "size": "312.2 MB",
+          "description": "Train Valley 2 is a train tycoon puzzle game. Take your railroad company from the days of the Industrial Revol…",
+          "claimUrl": "https://apps.apple.com/app/id1621285774",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource112/v4/34/63/2c/34632ce6-317e-1e9c-75c5-0a7b2fd75443/15251759-7dd9-48e9-baeb-c03bdacb638f_1_EN.jpg/406x228bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource122/v4/9b/a1/b2/9ba1b204-338a-2040-8484-b80e1c9b2f6f/e083353c-055c-4eca-be49-c90c0d82a7a7_2_EN.jpg/406x228bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource112/v4/3b/e3/05/3be305fc-87eb-0e4b-e043-9529cc0766e9/36eae886-0ec8-4b05-8479-2165324df505_3_EN.jpg/406x228bb.jpg"
+          ]
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "PromptDirector Studio",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/64/cd/f1/64cdf19a-47c8-23cf-1f61-f469aaf0371a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+          "category": "Photo & Video",
+          "developer": "小虎 周",
+          "type": "内购限免",
+          "deal": "内购限时免费",
+          "iapName": "Lifetime Premium Member $0.00 / Monthly $3.99 / Annual $39.99",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "",
+          "rating": "暂无评分",
+          "iapCount": 3,
+          "languages": 2,
+          "size": "98.1 MB",
+          "description": "Most content‑creation tools only cover partial production stages and lack unified on‑set control. PromptDirect…",
+          "claimUrl": "https://apps.apple.com/app/id6835798489",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/04/19/02/04190270-9c70-f96d-3221-29a80da1f85b/PromptDirector_Studio_iPhone.001.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/48/52/58/485258ba-a937-8f82-7f0f-1f92a820d10b/PromptDirector_Studio_iPhone.002.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/14/e6/f0/14e6f077-8d77-5211-56b7-ce9c92301c05/PromptDirector_Studio_iPhone.003.png/320x480bb.jpg"
+          ]
+        },
+        {
+          "platform": "ios",
+          "source": "App Store",
+          "name": "AI Upscale: Enlarge Images",
+          "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/68/63/4e/68634e31-e270-c62d-4433-5504198e3f39/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+          "category": "Photo & Video",
+          "developer": "NEURALFUL AI LTD",
+          "type": "内购限免",
+          "deal": "内购限时免费",
+          "iapName": "Lifetime Lite $0.00 / lifetime $24.99 / Weekly $3.99 / 50 Credits $2.99 / Yearly plan $24.00 / Monthly $3.99 / Pro Yearly Offer $12.00 / 500 Credits $19.99 / 200 Credits $9.99 / 1000 Credits $34.99",
+          "iapPrice": "",
+          "originalPrice": "",
+          "price": "免费",
+          "freeUntil": "2026-12-22",
+          "rating": "4.5（59）",
+          "iapCount": 10,
+          "languages": 13,
+          "size": "41.2 MB",
+          "description": "AI Upscale makes your photos and videos sharper, clearer and bigger with AI. NEW: VIDEO UPSCALE • Upscale vide…",
+          "claimUrl": "https://apps.apple.com/app/id6478790242",
+          "redeemCode": "",
+          "sample": false,
+          "regions": [
+            "国区",
+            "美区"
+          ],
+          "devices": [
+            "iPhone",
+            "iPad"
+          ],
+          "priceCN": "",
+          "subtitle": "",
+          "screenshots": [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/43/7e/fd437ed5-8e85-f611-6503-40e3967e3eb8/03-upscale.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3c/c9/c1/3cc9c1c6-819b-9268-3c58-4bb8d5dc2077/07-video.png/320x480bb.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/12/fa/57/12fa57c1-d20e-e8b7-bc71-1e5ca740ca05/01-unblur.png/320x480bb.jpg"
+          ]
+        },
         {
           "platform": "ios",
           "source": "App Store",
@@ -2559,6 +2967,414 @@
     }
   ],
   "apps": [
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "Hike, Sail, Fly: GPS Locator",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fa/55/cb/fa55cbc2-5d6c-8c2c-0ed0-4e1688a587d3/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+      "category": "Navigation",
+      "developer": "Ioannis Pinakoulakis",
+      "type": "内购限免",
+      "deal": "内购限时免费",
+      "iapName": "GPS Locator Pro",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "2.9（9）",
+      "iapCount": 1,
+      "languages": 10,
+      "size": "3.0 MB",
+      "description": "Your data never leaves your phone. No ads. No subscriptions. No account. Real-time GPS tracking built for hike…",
+      "claimUrl": "https://apps.apple.com/app/id380800734",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/9b/df/c6/9bdfc6ed-a30f-6e48-4fab-d916d61d803b/01-gps.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/2f/48/04/2f4804f1-ed7e-e503-671f-85498b8ddbab/02-map.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/0a/8c/52/0a8c529b-4774-d737-966d-c14978214cc2/03-track-detail.png/320x480bb.jpg"
+      ]
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "DotBot: Morse Code Trainer",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cf/b8/f3/cfb8f376-0492-c9c4-2e64-accfe6e6e883/AppIcon-0-0-1x_U007epad-0-1-sRGB-85-220.png/100x100bb.jpg",
+      "category": "Games",
+      "developer": "Paul Hutchinson",
+      "type": "内购限免",
+      "deal": "内购限时免费",
+      "iapName": "DotBop Pro",
+      "iapPrice": "$2.99",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "5.0（2）",
+      "iapCount": 1,
+      "languages": 1,
+      "size": "121.3 MB",
+      "description": "Learn Morse code, then stest yourself with timed and exciting games. Play natively on iPhone and iPad, with an…",
+      "claimUrl": "https://apps.apple.com/app/id6819235842",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f3/d6/9c/f3d69c88-c37f-bb86-e6a3-a52f7b8dd8f0/01-Survival-1320x2868.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/40/c1/6b/40c16ba0-e922-9b7e-7673-0e4b2e3652c1/02-Learn-1320x2868.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/fe/50/cb/fe50cba4-ffb2-4187-c5b5-cf2215659bb7/03-Takeover-1320x2868.png/320x480bb.jpg"
+      ]
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "EasyResume: ATS Resume Builder",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/c6/4c/9a/c64c9a16-7da5-cbfd-e7ec-42b0268c07b2/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+      "category": "Productivity",
+      "developer": "Wuhan Yitesi Technology Co., Ltd",
+      "type": "内购限免",
+      "deal": "内购限时免费",
+      "iapName": "Pro Lifetime $0.00 / Monthly subscription $1.99 / Weekly subscription $0.99 / Annual Subscription $19.99 / Quarterly subscription $5.99",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "5.0（1）",
+      "iapCount": 5,
+      "languages": 6,
+      "size": "54.1 MB",
+      "description": "Build a U.S. resume, check its formatting, and compare it with a job description—all locally on your device wi…",
+      "claimUrl": "https://apps.apple.com/app/id1517364362",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad",
+        "Mac"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/10/af/6e/10af6e9b-b0bb-c2bc-f814-ab4c4baea1bb/0f53f08e-c08c-449d-84ef-b71f6195542b_App1.png/406x228bb.png",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/cb/a4/b0/cba4b0a8-c1ca-ff8e-adb2-2a9cc5969303/63636aab-a9d7-42fa-9654-d135e49222c6_App2.png/406x228bb.png",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d3/b5/86/d3b58680-6751-0ae5-97aa-5e454427ebe3/b413c5a4-8efb-4d22-8c66-e083941f12a0_App3.png/406x228bb.png"
+      ]
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "EasySeal: PDF Stamp & Seal",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/b7/71/0e/b7710ece-a4cc-5ab7-969a-a7fcb8e20c5f/WarmSealIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+      "category": "Productivity",
+      "developer": "Wuhan Yitesi Technology Co., Ltd",
+      "type": "内购限免",
+      "deal": "内购限时免费",
+      "iapName": "Professional Edition $0.00 / 年度订阅 $19.99 / 按月订阅 $1.99 / 季度订阅 $4.99",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "2.7（3）",
+      "iapCount": 4,
+      "languages": 7,
+      "size": "19.9 MB",
+      "description": "Design custom rubber stamps, dynamic date stamps, and corporate seals—then stamp PDFs and add handwritten sign…",
+      "claimUrl": "https://apps.apple.com/app/id1539241240",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad",
+        "Mac"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/41/f7/9c/41f79c59-5b4a-7d09-f8a1-5d9c86fc77c3/01-home.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/ec/28/fdec288a-21bb-2a1e-e227-27222a2bf53f/02-templates.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/7f/1b/1e/7f1b1e86-228e-b8c0-c6ae-e2c228b44cd9/03-editor.png/320x480bb.jpg"
+      ]
+    },
+    {
+      "platform": "game",
+      "source": "Epic",
+      "name": "Train Sim World 7  Metrolink Holiday Train Pack",
+      "icon": "",
+      "category": "游戏",
+      "developer": "",
+      "type": "本体限免",
+      "deal": "Epic 限时免费领取入库",
+      "iapName": "",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "",
+      "iapCount": 0,
+      "languages": 0,
+      "size": "",
+      "description": "",
+      "claimUrl": "https://store.epicgames.com/p/train-sim-world-7--metrolink-holiday-train-pack",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [],
+      "devices": [],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": []
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "Dürer: AR Photo Drawing Trace",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a9/00/c5/a900c565-4628-e5fb-22b5-0f613d7656c5/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+      "category": "Graphics & Design",
+      "developer": "Kiducate Ltd.",
+      "type": "内购限免",
+      "deal": "内购限时免费",
+      "iapName": "Dürer Lifetime Unlock",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "4.4（5）",
+      "iapCount": 1,
+      "languages": 2,
+      "size": "50.4 MB",
+      "description": "Dürer turns your phone into a tracing tool for your own photos. Pick any picture from your camera roll, turn i…",
+      "claimUrl": "https://apps.apple.com/app/id6809166944",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/36/15/fe/3615fe1c-86e8-c835-1a6e-1604310cb3c0/01.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f5/aa/b3/f5aab32e-7b17-95cf-3d26-15cb1b219353/02.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/82/3f/f0/823ff0c4-f543-1f84-baee-f0f53d521e66/03.png/320x480bb.jpg"
+      ]
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "Light Meter: Shutter Speed",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/15/36/a2/1536a22f-e981-b834-e78d-51af40dca40d/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
+      "category": "Photo & Video",
+      "developer": "Kiducate Ltd.",
+      "type": "内购限免",
+      "deal": "内购限时免费",
+      "iapName": "Middlegray Pro",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "5.0（3）",
+      "iapCount": 1,
+      "languages": 8,
+      "size": "12.4 MB",
+      "description": "Middlegray is a light meter for film and digital cameras. Point your iPhone at the scene, and it gives you the…",
+      "claimUrl": "https://apps.apple.com/app/id6812008204",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/ff/25/0f/ff250ff2-dee8-2a1b-6c02-d52209ace352/panorama-a-2026-12-en-US-1.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/de/03/3f/de033f02-73c2-5a50-ec26-07cc8055f6c3/panorama-a-2026-12-en-US-2.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/46/45/4d/46454dca-2c07-be43-9560-be4b75b8840a/panorama-a-2026-12-en-US-3.png/320x480bb.jpg"
+      ]
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "豆有数 - 拼豆图纸助手",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/65/d4/e8/65d4e839-cd07-3a52-7433-4568eaf69c2f/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+      "category": "Graphics & Design",
+      "developer": "小旋 王",
+      "type": "内购限免",
+      "deal": "内购限时免费",
+      "iapName": "豆有数 Pro",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "暂无评分",
+      "iapCount": 1,
+      "languages": 1,
+      "size": "6.1 MB",
+      "description": "把相册里的小猫变成拼豆图纸，或者导入收藏的方格图。选好想拼的几张，豆有数会按色号合计用量，对照你手里的豆子，算出每种颜色还差几颗。 【照片转豆，自己决定拼多大】 选一张喜欢的照片，调整格数和用色上限。想做小挂件就少用几色…",
+      "claimUrl": "https://apps.apple.com/app/id6847540313",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e2/89/f1/e289f193-99fd-dad5-014c-7e815b7fa050/01.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a9/f7/af/a9f7afb6-640b-fcf6-c69d-11d997402953/02.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e4/38/1d/e4381d88-0d3d-c2f1-e776-a0d587fa235d/03.png/320x480bb.jpg"
+      ]
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "Train Valley II",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b4/bf/1b/b4bf1b34-179c-5df7-7f47-1efeb8911008/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+      "category": "Games",
+      "developer": "Postmeta Games Limited",
+      "type": "内购限免",
+      "deal": "内购限时免费",
+      "iapName": "",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "4.7（109）",
+      "iapCount": 0,
+      "languages": 8,
+      "size": "312.2 MB",
+      "description": "Train Valley 2 is a train tycoon puzzle game. Take your railroad company from the days of the Industrial Revol…",
+      "claimUrl": "https://apps.apple.com/app/id1621285774",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource112/v4/34/63/2c/34632ce6-317e-1e9c-75c5-0a7b2fd75443/15251759-7dd9-48e9-baeb-c03bdacb638f_1_EN.jpg/406x228bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource122/v4/9b/a1/b2/9ba1b204-338a-2040-8484-b80e1c9b2f6f/e083353c-055c-4eca-be49-c90c0d82a7a7_2_EN.jpg/406x228bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource112/v4/3b/e3/05/3be305fc-87eb-0e4b-e043-9529cc0766e9/36eae886-0ec8-4b05-8479-2165324df505_3_EN.jpg/406x228bb.jpg"
+      ]
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "PromptDirector Studio",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/64/cd/f1/64cdf19a-47c8-23cf-1f61-f469aaf0371a/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+      "category": "Photo & Video",
+      "developer": "小虎 周",
+      "type": "内购限免",
+      "deal": "内购限时免费",
+      "iapName": "Lifetime Premium Member $0.00 / Monthly $3.99 / Annual $39.99",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "",
+      "rating": "暂无评分",
+      "iapCount": 3,
+      "languages": 2,
+      "size": "98.1 MB",
+      "description": "Most content‑creation tools only cover partial production stages and lack unified on‑set control. PromptDirect…",
+      "claimUrl": "https://apps.apple.com/app/id6835798489",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/04/19/02/04190270-9c70-f96d-3221-29a80da1f85b/PromptDirector_Studio_iPhone.001.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/48/52/58/485258ba-a937-8f82-7f0f-1f92a820d10b/PromptDirector_Studio_iPhone.002.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/14/e6/f0/14e6f077-8d77-5211-56b7-ce9c92301c05/PromptDirector_Studio_iPhone.003.png/320x480bb.jpg"
+      ]
+    },
+    {
+      "platform": "ios",
+      "source": "App Store",
+      "name": "AI Upscale: Enlarge Images",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/68/63/4e/68634e31-e270-c62d-4433-5504198e3f39/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+      "category": "Photo & Video",
+      "developer": "NEURALFUL AI LTD",
+      "type": "内购限免",
+      "deal": "内购限时免费",
+      "iapName": "Lifetime Lite $0.00 / lifetime $24.99 / Weekly $3.99 / 50 Credits $2.99 / Yearly plan $24.00 / Monthly $3.99 / Pro Yearly Offer $12.00 / 500 Credits $19.99 / 200 Credits $9.99 / 1000 Credits $34.99",
+      "iapPrice": "",
+      "originalPrice": "",
+      "price": "免费",
+      "freeUntil": "2026-12-22",
+      "rating": "4.5（59）",
+      "iapCount": 10,
+      "languages": 13,
+      "size": "41.2 MB",
+      "description": "AI Upscale makes your photos and videos sharper, clearer and bigger with AI. NEW: VIDEO UPSCALE • Upscale vide…",
+      "claimUrl": "https://apps.apple.com/app/id6478790242",
+      "redeemCode": "",
+      "sample": false,
+      "regions": [
+        "国区",
+        "美区"
+      ],
+      "devices": [
+        "iPhone",
+        "iPad"
+      ],
+      "priceCN": "",
+      "subtitle": "",
+      "screenshots": [
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/fd/43/7e/fd437ed5-8e85-f611-6503-40e3967e3eb8/03-upscale.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/3c/c9/c1/3cc9c1c6-819b-9268-3c58-4bb8d5dc2077/07-video.png/320x480bb.jpg",
+        "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/12/fa/57/12fa57c1-d20e-e8b7-bc71-1e5ca740ca05/01-unblur.png/320x480bb.jpg"
+      ]
+    },
     {
       "platform": "ios",
       "source": "App Store",
