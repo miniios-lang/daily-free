@@ -28,11 +28,11 @@ links.txt 格式（和群主平时发的格式一致，标注可省略）:
 没写板块标题时按域名自动判断；App Store 链接没写类型时默认「内购限免」，
 macOS 应用（仅 Mac）自动归 macOS 板块。抓不到的字段留空，人工补。
 """
-import json, re, sys, html, datetime, random, time
+import json, re, sys, html, datetime, random, time, difflib
 from urllib.error import HTTPError
 from pathlib import Path
 from urllib.request import Request, urlopen
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs, quote
 from zoneinfo import ZoneInfo
 
 import common
@@ -476,26 +476,137 @@ def from_epic(url, board, typ, desc_hint=""):
         e["description"] = trunc(desc_hint)
     return e
 
-def from_testflight(url, board, typ):
+# TestFlight 名额状态文案 (与 monitor.py 同口径)
+TF_STATUS_PATTERNS = [
+    ("not-accepting", re.compile(r"This beta isn'?t accepting any new testers right now"
+                                 r"|版本目前不接受任何新测试员|此测试目前不接受新测试员"
+                                 r"|Beta\s*版目前不接受", re.I)),
+    ("full", re.compile(r"This beta is full|(?:此|该)?(?:Beta\s*)?(?:版本的?)?测试(?:员|人员)?已满", re.I)),
+    ("expired", re.compile(r"this beta has expired|beta\s*已过期|测试已过期", re.I)),
+    ("ended", re.compile(r"this beta has ended|beta\s*已结束|测试已结束", re.I)),
+]
+
+def testflight_status(page):
+    """join 页名额状态: active/full/not-accepting/expired/ended。"""
+    for status, pat in TF_STATUS_PATTERNS:
+        if pat.search(page or ""):
+            return status
+    return "active"
+
+def testflight_name(page):
+    t = page_title(page)
+    m = (re.search(r"Join the (.+?) beta", t)
+         or re.search(r"加入 Beta 版[“\"](.+?)[”\"]", t))
+    return m.group(1).strip() if m else ""
+
+def testflight_entry(url, page=None):
+    """生成 TestFlight 条目: price 统一「内测」, 状态写 betaStatus 供页面打标签
+    (active 可加入 / full 已满员 / not-accepting 暂不接受 / expired|ended 已结束)。"""
     e = blank(); e.update(platform="testflight", source="TestFlight", type="内测",
-                           price="可加入", claimUrl=url, deal="TestFlight 公开内测")
-    try:
+                           price="内测", claimUrl=url, deal="TestFlight 公开内测")
+    if page is None:
         page = fetch(url)
-        t = page_title(page)
-        m = re.search(r"Join the (.+?) beta", t)
-        e["name"] = m.group(1) if m else t
-        # 名额状态：页面 beta-status 区写 "This beta is full" 表示已满，否则可加入
-        i = page.find("beta-status")
-        seg = page[i:i+2500] if i >= 0 else page
-        if "beta is full" in seg.lower() or "not accepting" in seg.lower():
-            e["price"] = "名额已满"
-        m = re.search(r"app-icon[^>]*background-image:\s*url\((https://[^)]+)\)", page)
-        if m:
-            e["icon"] = m.group(1)
-    except Exception:
-        pass
+    e["name"] = testflight_name(page)
+    e["betaStatus"] = testflight_status(page)
+    m = re.search(r"app-icon[^>]*background-image:\s*url\((https://[^)]+)\)", page)
+    if m:
+        e["icon"] = m.group(1)
     e["description"] = "TestFlight 内测，点链接在 TestFlight 里接受邀请即可安装，名额有限、满了就进不去。"
     return e
+
+def from_testflight(url, board, typ):
+    try:
+        return testflight_entry(url)
+    except Exception:
+        e = blank(); e.update(platform="testflight", source="TestFlight", type="内测",
+                               price="内测", claimUrl=url, deal="TestFlight 公开内测")
+        e["description"] = "TestFlight 内测，点链接在 TestFlight 里接受邀请即可安装，名额有限、满了就进不去。"
+        return e
+
+# ---- TestFlight 热门判定: 正式版 App Store 评分量 / GitHub star ----
+POPULAR_RATING_MIN = 1000   # App Store 评分数量门槛
+POPULAR_STAR_MIN = 1000     # GitHub star 门槛
+_POPULAR_CACHE = {}
+_GENERIC_CORES = {"test", "beta", "app", "ios", "music", "video", "photo", "photos",
+                  "player", "browser", "chat", "notes", "note", "clock", "weather",
+                  "calculator", "calendar", "reader", "editor", "manager", "tools"}
+
+def _core_name(name):
+    """取应用名主干: 去括号与 ' - 副标题' / ': 副标题' / '| 副标题'。"""
+    n = re.sub(r"[（(\[].*?[)）\]]", " ", name or "")
+    n = re.split(r"\s[-–—|]\s|[:：]", n)[0]
+    return re.sub(r"\s+", " ", n).strip()
+
+def _compact(s):
+    return re.sub(r"[^0-9a-z\u3400-\u9fff]+", "", (s or "").lower())
+
+def _tokens(name):
+    return [t for t in re.split(r"[^0-9a-z\u3400-\u9fff]+", _core_name(name).lower()) if t]
+
+def _name_similar(a, b, exact=False):
+    """名称校验防同名误判。
+
+    exact=True (GitHub 仓库名): 主干紧凑形必须完全一致 (chatlo != chatlog)。
+    否则 (App Store 正式版名): 紧凑形一致, 或一方词元是另一方前缀
+    (Telegram ~ Telegram Messenger), 或相似度 >=0.95。
+    """
+    ca, cb = _compact(_core_name(a)), _compact(_core_name(b))
+    if not ca or not cb:
+        return False
+    if ca == cb:
+        return True
+    if exact:
+        return False
+    ta, tb = _tokens(a), _tokens(b)
+    if ta and tb and (tb[:len(ta)] == ta or ta[:len(tb)] == tb):
+        return True
+    return difflib.SequenceMatcher(None, ca, cb).ratio() >= 0.95
+
+def testflight_popularity(name):
+    """查 TestFlight 应用是否热门, 返回证据字符串或 None。
+
+    正式版在 App Store (美区, 无果再查国区) 评分数量 >=1000, 或 GitHub
+    同名仓库 star >=1000, 且名称相似度校验通过, 才算热门。查不到按非热门。
+    请求走 fetch 节流; 同名结果进程内缓存。
+    """
+    core = _core_name(name)
+    key = _compact(core)
+    if key in _POPULAR_CACHE:
+        return _POPULAR_CACHE[key]
+    result = None
+    if len(key) >= 4 and key not in _GENERIC_CORES:
+        # 1) App Store 正式版评分数量
+        for country in ("US", "CN"):
+            try:
+                d = fetch_json("https://itunes.apple.com/search?term=" + quote(core)
+                               + f"&entity=software&limit=10&country={country}")
+            except Exception:
+                break
+            best = None
+            for r in d.get("results", []):
+                cnt = r.get("userRatingCount") or 0
+                if cnt >= POPULAR_RATING_MIN and _name_similar(name, r.get("trackName") or ""):
+                    if best is None or cnt > best[0]:
+                        best = (cnt, r.get("trackName") or core)
+            if best:
+                result = f"App Store 热门：{best[1]}（{country} 区评分 {best[0]:,}）"
+                break
+        # 2) GitHub 同名仓库 star (App Store 已证热门则不再查, 省请求)
+        if not result:
+            try:
+                d = fetch_json("https://api.github.com/search/repositories?q="
+                               + quote(core + " in:name") + "&sort=stars&order=desc&per_page=5")
+                for r in d.get("items", []):
+                    stars = r.get("stargazers_count") or 0
+                    if (stars >= POPULAR_STAR_MIN and not r.get("fork")
+                            and not r.get("archived")
+                            and _name_similar(name, r.get("name") or "", exact=True)):
+                        result = f"GitHub 热门：{r.get('full_name')}（★ {stars:,}）"
+                        break
+            except Exception:
+                pass
+    _POPULAR_CACHE[key] = result
+    return result
 
 def from_github(url, board, typ):
     e = blank(); e.update(platform="github", source="GitHub", type="开源推荐",
