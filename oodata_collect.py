@@ -44,8 +44,36 @@ def fetch_posts():
         pub = parsedate_to_datetime(it.findtext("pubDate")).astimezone(TZ)
         body = it.findtext("c:encoded", namespaces=NS) or it.findtext("description") or ""
         links = [html.unescape(u) for u in re.findall(r'href="([^"]+)"', html.unescape(body))]
-        posts.append(dict(title=title, link=link, pub=pub, links=links))
+        posts.append(dict(title=title, link=link, pub=pub, links=links,
+                          hints=extract_hints(body)))
     return posts
+
+
+def extract_hints(body):
+    """从帖子正文提取每个链接前的中文说明: {url: 中文说明}
+    正文格式: 应用名 中文说明 #标签 链接 应用名2 中文说明2 链接2 ..."""
+    text = re.sub(r"<[^>]+>", " ", html.unescape(body or ""))
+    text = re.sub(r"\s+", " ", text)
+    hints = {}
+    parts = re.split(r"(https?://\S+)", text)
+    for i in range(1, len(parts), 2):
+        url = parts[i].rstrip("）)。,，")
+        seg = parts[i - 1] if i >= 1 else ""
+        seg = seg.split("oO Links")[0]
+        seg = re.sub(r"#[A-Za-z\u4e00-\u9fff]+", " ", seg)
+        seg = re.sub(r"\[[^\]]*\]", " ", seg)
+        seg = seg.replace("Redeem 限量兑换", " ").replace("Auto-Unlock 自动解锁", " ")
+        seg = seg.split("...")[-1]  # 去掉站点标题前缀「限免应用 & ...」
+        m = re.search(r"[\u4e00-\u9fff].*$", seg)
+        if m:
+            hint = re.sub(r"\s+", " ", m.group(0)).strip(" -·：:")
+            if hint:
+                hints[url] = hint
+                # 同一应用的兑换/应用链接互通说明
+                aid = re.search(r"(?:/id|id=)(\d{6,})", url)
+                if aid:
+                    hints.setdefault("id:" + aid.group(1), hint)
+    return hints
 
 
 def classify(post):
@@ -160,7 +188,8 @@ def main():
             if price:
                 print(f"跳过 [兑换链接本体价格非0: {label}] {url}")
                 continue
-        e = C.collect(url, board, typ if typ != "兑换链接" else None)
+        hint = p.get("hints", {}).get(url) or p.get("hints", {}).get("id:" + app_id_of(url), "")
+        e = C.collect(url, board, typ if typ != "兑换链接" else None, desc_hint=hint)
         if "redeem" in url:  # 兑换链接统一来源 App Store，类型按帖子标注
             e["source"] = "App Store"
             e["type"] = typ
