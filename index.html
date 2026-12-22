@@ -276,6 +276,15 @@ body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .
 .wh-item.on{opacity:1;font-weight:800}
 .wh-actions{display:flex;gap:10px;margin-top:14px}.wh-actions button{flex:1;padding:13px;border:1.5px solid var(--line);background:transparent;color:inherit;cursor:pointer;font-weight:700}
 .wh-actions .ok{background:var(--red);color:var(--red-ink);border-color:var(--red)}
+/* 微信内跳转引导 */
+.wx-mask{position:fixed;inset:0;background:rgba(10,10,10,.55);display:none;align-items:flex-end;justify-content:center;z-index:95}
+.wx-mask.on{display:flex}.wx-card{position:relative;background:var(--bg);color:var(--ink);width:min(460px,100%);border-top:6px solid var(--red);padding:22px 18px calc(18px + env(safe-area-inset-bottom));animation:whUp .34s cubic-bezier(.32,.72,.24,1) both}
+.wx-arrow{position:fixed;top:46px;right:14px;font-size:44px;font-weight:900;color:#fff;line-height:1}
+.wx-card h2{font-size:21px;font-weight:900;letter-spacing:.02em;margin-bottom:10px}
+.wx-card p{font-size:15px;line-height:1.65;color:var(--muted)}
+.wx-card p b{color:var(--ink)}
+.wx-actions{display:flex;gap:10px;margin-top:18px}.wx-actions button{flex:1;padding:14px;border:1.5px solid var(--line);background:transparent;color:inherit;cursor:pointer;font-weight:800;font-size:15px}
+.wx-actions .ok{background:var(--red);color:var(--red-ink);border-color:var(--red)}
 /* 骨架 */
 .skl{padding:36px 0 80px}.skl div{background:var(--skeleton);margin-bottom:12px;animation:sklp 1.2s ease-in-out infinite alternate}.skl .a{height:14px;width:38%}.skl .b{height:64px;width:64%}.skl .c{height:44px}.skl .d{height:76px}@keyframes sklp{from{opacity:.45}to{opacity:1}}
 </style>
@@ -291,6 +300,7 @@ body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .
 <section class="detail" id="detail" aria-label="详情"></section>
 <div class="detail-cta" id="detailCta"></div>
 <div class="toast" id="toast"></div>
+<div class="wx-mask" id="wxMask" role="dialog" aria-modal="true" aria-label="微信内打开提示"><div class="wx-card"><span class="wx-arrow" aria-hidden="true">↗</span><h2>微信里打不开 App Store</h2><p>这是微信的限制，不是链接坏了。点右上角 <b>「···」</b> → <b>「在浏览器打开」</b>，回到页面再点领取；也可以复制链接，到 Safari 里粘贴打开。</p><div class="wx-actions"><button class="ok" id="wxCopy" type="button">复制领取链接</button><button id="wxClose" type="button">知道了</button></div></div></div>
 <script>
 var DATA=null, board='all', query='', selDate=null;
 var firstRender=true, animateList=true;
@@ -470,6 +480,26 @@ function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.c
 function copyCode(code,btn){function done(){toast('兑换码 '+code+' 已复制');if(btn){var o=btn.textContent;btn.textContent='已复制';setTimeout(function(){btn.textContent=o},1800)}}
  function fallback(){var ta=document.createElement('textarea');ta.value=code;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');done()}catch(e){toast('长按兑换码手动复制：'+code)}ta.remove()}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done).catch(fallback)}else fallback()}
+/* 微信内置浏览器拦截 App Store / TestFlight 跳转: 拦截领取点击, 引导去浏览器打开 */
+var IS_WX=/MicroMessenger/i.test(navigator.userAgent);
+var wxUrl='';
+function wxGuide(url){wxUrl=url;document.getElementById('wxMask').classList.add('on')}
+function wxHide(){document.getElementById('wxMask').classList.remove('on')}
+document.getElementById('wxClose').onclick=wxHide;
+document.getElementById('wxMask').addEventListener('click',function(e){if(e.target===this)wxHide()});
+document.getElementById('wxCopy').onclick=function(){var btn=this;
+ function done(){toast('领取链接已复制，去 Safari 粘贴打开');btn.textContent='已复制';setTimeout(function(){btn.textContent='复制领取链接'},1800)}
+ function fallback(){var ta=document.createElement('textarea');ta.value=wxUrl;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');done()}catch(e){toast('复制失败，长按链接手动复制')}ta.remove()}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(wxUrl).then(done).catch(fallback)}else fallback()};
+document.addEventListener('click',function(e){
+ if(!IS_WX)return;
+ var a=e.target&&e.target.closest?e.target.closest('a.claim-btn'):null;
+ if(!a)return;
+ var href=a.getAttribute('href')||'';
+ if(href.indexOf('apps.apple.com')>-1||href.indexOf('testflight.apple.com')>-1){
+  e.preventDefault();e.stopPropagation();wxGuide(href);
+ }
+},true);
 function fmtFact(label,v){v=String(v==null?'—':v);var m=v.match(/^(\d{4})-(\d{2})-(\d{2})$/);if(m)return m[1]+'/'+m[2]+'/'+m[3];if(label==='评分'){var r=v.match(/^([\d.]+)[（(](\d+)[）)]$/);if(r&&+r[2]>=10000)return r[1]+'（'+(+r[2]/10000).toFixed(1).replace(/\.0$/,'')+'万）'}return v}
 function openDetail(item){if(!item)return;var a=item.app;var d=document.getElementById('detail');var cta=document.getElementById('detailCta');
  var facts=[['价格',a.platform==='testflight'?betaLabel(a):(a.price||'免费')],['类型',a.type||'—'],['来源',a.source==='兑换链接'?'App Store':(a.source||'—')],['截止',a.freeUntil||'—'],['刊期',item.date]];
@@ -503,7 +533,7 @@ function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={a
 function toggleDrawer(open){document.getElementById('drawer').classList.toggle('open',open);document.getElementById('mask').classList.toggle('open',open)}
 document.getElementById('drawerBtn').onclick=function(){toggleDrawer(true);loadArchives()};
 document.getElementById('mask').onclick=function(){toggleDrawer(false)};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDetail();toggleDrawer(false)}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDetail();toggleDrawer(false);wxHide()}});
 var CACHE_BUCKET=Math.floor(Date.now()/300000);
 var archivesLoaded=false,archivesLoading=false;
 function loadArchives(done){
