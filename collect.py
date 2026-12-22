@@ -136,6 +136,13 @@ def blank():
                 regions=[], devices=[], priceCN="", subtitle="", screenshots=[],
                 minOS="", version="", updatedDate="", ageRating="")
 
+def appstore_zh_url(url):
+    """美区 App Store 跳转链接统一带简体中文参数, 打开即中文页面。
+    已有查询串(兑换链接)用 & 拼接, 已带参数不重复加。"""
+    if "apps.apple.com" not in (url or "") or "l=zh-Hans-CN" in url:
+        return url
+    return url + ("&" if "?" in url else "?") + "l=zh-Hans-CN"
+
 def fmt_size(n):
     n = int(n or 0)
     if n >= 1024**3: return f"{n/1024**3:.2f} GB"
@@ -380,6 +387,8 @@ def from_appstore(url, board, typ, desc_hint=""):
     if e["type"] == "本体限免" and not e["deal"]:
         e["deal"] = "本体限时免费"
         e["originalPrice"] = e["originalPrice"] or e["priceCN"] or "付费应用"
+    if "美区" in e["regions"] or "/us/" in url:
+        e["claimUrl"] = appstore_zh_url(e["claimUrl"])
     return e
 
 def play_price(page):
