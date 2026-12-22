@@ -2,7 +2,7 @@
 """每日限免状态监控：由 GitHub Actions 定时运行（无 VPS 也能跑）。
 
 检查 data.json 里所有条目的实时状态，变了就改卡片：
-- TestFlight 名额满/可加入
+- TestFlight 价格位统一「内测」（名额非实时监测，不写可加入/名额已满）
 - Steam 现价（非免费如实标价）、折扣截止日
 - Epic 当前免费游戏截止日，并把新免费游戏自动加进当天那一批
 - App Store 内购是否仍 $0.00、本体是否仍免费
@@ -14,6 +14,8 @@ import html
 import json
 import re
 import sys
+import random
+import time
 from pathlib import Path
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
@@ -25,7 +27,15 @@ UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit
 CHANGES = []
 
 
+_last_fetch = [0.0]
+
+
 def fetch(url, timeout=25):
+    # 防限流：相邻请求随机间隔 0.4-1.0 秒，不连发
+    wait = random.uniform(0.4, 1.0) - (time.time() - _last_fetch[0])
+    if _last_fetch[0] and wait > 0:
+        time.sleep(wait)
+    _last_fetch[0] = time.time()
     with urlopen(Request(url, headers=UA), timeout=timeout) as r:
         return r.read().decode("utf-8", "ignore")
 
@@ -45,11 +55,9 @@ def set_field(app, key, value, why):
 # ---------- 各平台状态检查 ----------
 
 def check_testflight(app):
-    page = fetch(app["claimUrl"])
-    i = page.find("beta-status")
-    seg = (page[i:i + 2500] if i >= 0 else page).lower()
-    full = "beta is full" in seg or "not accepting" in seg
-    set_field(app, "price", "名额已满" if full else "可加入", "TestFlight 名额状态")
+    # 名额不是实时监测，价格位统一「内测」，不写可加入/名额已满，
+    # 也不必每小时打开每个 join 页（减少请求、防限流）
+    set_field(app, "price", "内测", "TestFlight 价格位统一内测")
 
 
 def check_steam(app):
@@ -131,7 +139,7 @@ def check_play(app):
     page = fetch(app["claimUrl"])
     m = re.search(r"(?:sale|offer) ends in\s+(\d+)\s+days?", page, re.I)
     if m:
-        until = (datetime.date.today() + datetime.timedelta(days=int(m.group(1)))).isoformat()
+        until = (datetime.datetime.now(TZ).date() + datetime.timedelta(days=int(m.group(1)))).isoformat()
         set_field(app, "freeUntil", until, "Google Play 促销截止")
 
 
