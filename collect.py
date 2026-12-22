@@ -131,7 +131,8 @@ def blank():
                 type="", deal="", iapName="", iapPrice="", originalPrice="", price="免费", freeUntil="",
                 rating="", iapCount=0, languages=0, size="", description="",
                 claimUrl="", redeemCode="", sample=False,
-                regions=[], devices=[], priceCN="", subtitle="", screenshots=[])
+                regions=[], devices=[], priceCN="", subtitle="", screenshots=[],
+                minOS="", version="", updatedDate="", ageRating="")
 
 def fmt_size(n):
     n = int(n or 0)
@@ -229,10 +230,38 @@ def iap_all_tips(iap_name):
     if not items:
         return False
     for it in items:
-        name = re.sub(r"\s*\$[\d.]+$", "", it).strip().lower()
+        name = re.sub(r"\s*[\$¥][\d.]+$", "", it).strip().lower()
         if not any(w in name for w in TIP_WORDS):
             return False
     return True
+
+
+IAP_TITLE_RE = re.compile(r"(in[\s-]?app\s*purchase|app\s*[内內]购买|app\s*[內内]購買|應用程式內購買|應用內購買)", re.I)
+def _json_str(raw):
+    try: return json.loads('"' + raw + '"')
+    except Exception: return raw
+def parse_iap_json(page):
+    """从 App Store 页面内嵌 JSON（shoebox/hydration）抠内购清单，方法参考 Omni Extractor。
+    国区页得到中文内购名+人民币价。返回 [(name, price)]。"""
+    if "leadingText" not in page: return []
+    block_re = re.compile(r'"title"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"summary"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"items"\s*:\s*\[([\s\S]{0,8000}?)\]')
+    pair_re = re.compile(r'"leadingText"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"trailingText"\s*:\s*"((?:[^"\\]|\\.)*)"')
+    for m in block_re.finditer(page):
+        if not IAP_TITLE_RE.search(_json_str(m.group(1))): continue
+        items=[]
+        for q in pair_re.finditer(m.group(3)):
+            n=_json_str(q.group(1)).strip(); pr=_json_str(q.group(2)).strip()
+            if n or pr: items.append((n,pr))
+        if items: return items
+    return []
+def parse_iap_text(page):
+    """旧版美区页面纯文本正则兜底。"""
+    i=page.find("In-App Purchases")
+    if i<0: return []
+    seg=re.sub(r"<[^>]+>"," ",page[i:i+6000])
+    seg=html.unescape(re.sub(r"\s+"," ",seg))
+    seg=seg.split("Learn More")[0].replace("In-App Purchases Yes","").strip()
+    return [(n.strip(),pr) for n,pr in re.findall(r"(.+?)\s+([\$¥][\d.]+)(?=\s|$)",seg) if n.strip()]
 
 def from_appstore(url, board, typ, desc_hint=""):
     e = blank(); e["claimUrl"] = url
@@ -265,6 +294,12 @@ def from_appstore(url, board, typ, desc_hint=""):
         e["developer"] = info.get("sellerName", "")
         e["size"] = fmt_size(info.get("fileSizeBytes"))
         e["languages"] = len(info.get("languageCodesISO2A") or [])
+        # Lookup 补充字段（零额外请求）：最低系统/版本/更新日期/年龄分级
+        e["minOS"] = info.get("minimumOsVersion") or (infos.get("cn") or {}).get("minimumOsVersion","")
+        e["version"] = info.get("version") or (infos.get("cn") or {}).get("version","")
+        _upd = info.get("currentVersionReleaseDate") or (infos.get("cn") or {}).get("currentVersionReleaseDate","")
+        e["updatedDate"] = _upd[:10] if _upd else ""
+        e["ageRating"] = info.get("contentAdvisoryRating") or info.get("trackContentRating") or (infos.get("cn") or {}).get("contentAdvisoryRating","")
         cnt = info.get("userRatingCount") or 0
         e["rating"] = f"{info.get('averageUserRating',0):.1f}（{cnt}）" if cnt else "暂无评分"
         # 简介优先国区中文，其次帖子中文说明（美区独占应用靠它），最后才用英文简介
@@ -295,24 +330,20 @@ def from_appstore(url, board, typ, desc_hint=""):
         e["type"] = e["type"] or typ or "内购限免"
     # 采集 App Store 页面「In-App Purchases」内购项目名称与价格
     if app_id:
+        # 国区有应用优先抓国区页内嵌 JSON（中文内购名+人民币价），失败/无国区降级美区页文本正则；只发一次页面请求
+        region = "cn" if "cn" in infos else "us"
         try:
-            page = fetch(f"https://apps.apple.com/us/app/id{app_id}")
+            page = fetch(f"https://apps.apple.com/{region}/app/id{app_id}")
             e["freeUntil"] = extract_deadline(page)
-            i = page.find("In-App Purchases")
-            if i >= 0:
-                seg = re.sub(r"<[^>]+>", " ", page[i:i+6000])
-                seg = html.unescape(re.sub(r"\s+", " ", seg))
-                seg = seg.split("Learn More")[0].replace("In-App Purchases Yes", "").strip()
-                items = re.findall(r"(.+?)\s+(\$[\d.]+)(?=\s|$)", seg)
-                items = [(n.strip(), pr) for n, pr in items if n.strip()]
-                if items:
-                    e["iapCount"] = len(items)
-                    paid = [(n, pr) for n, pr in items if pr not in ("$0.00", "$0")]
-                    if len(items) == 1:
-                        e["iapName"] = items[0][0]
-                        e["iapPrice"] = paid[0][1] if paid else ""
-                    else:
-                        e["iapName"] = " / ".join(f"{n} {pr}" for n, pr in items)
+            items = parse_iap_json(page) or parse_iap_text(page)
+            if items:
+                e["iapCount"] = len(items)
+                paid = [(n, pr) for n, pr in items if pr not in ("$0.00", "$0", "¥0.00", "¥0", "免费")]
+                if len(items) == 1:
+                    e["iapName"] = items[0][0]
+                    e["iapPrice"] = paid[0][1] if paid else ""
+                else:
+                    e["iapName"] = " / ".join(f"{n} {pr}" for n, pr in items)
         except Exception:
             pass
     if e["type"] == "内购限免" and iap_all_tips(e.get("iapName")):
