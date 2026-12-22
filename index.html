@@ -298,6 +298,7 @@ var heroIdx=0, heroRaf=null, heroSuppressClick=false;
 var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var BOARDS=[['all','全部'],['ios','iOS'],['android','Android'],['game','游戏'],['testflight','TestFlight'],['github','GitHub'],['web','福利推荐']];
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function claimHref(a){var u=(a&&a.claimUrl)||'';if(u.indexOf('apps.apple.com')>-1&&u.indexOf('l=zh-Hans-CN')<0&&(((a.regions||[]).indexOf('美区')>-1)||u.indexOf('/us/')>-1))u+=(u.indexOf('?')>-1?'&':'?')+'l=zh-Hans-CN';return u}
 function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function days(){return (DATA.days||[]).slice().sort(function(a,b){return b.date<a.date?-1:1})}
 function allApps(){var out=[];days().forEach(function(d){(d.apps||[]).forEach(function(a){out.push({date:d.date,app:a})})});return out}
@@ -380,7 +381,7 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
    +'<div class="hl-main">'+(h.icon?'<img src="'+esc(h.icon)+'" alt="" onerror="this.outerHTML=\'<span class=&quot;icon-fallback&quot;>'+esc((h.name||'?').slice(0,1))+'</span>\'">':'<span class="icon-fallback">'+esc((h.name||'?').slice(0,1))+'</span>')
    +'<div><h1>'+esc(h.name)+'</h1><p class="hero-deck">'+esc(h.description||h.deal||'')+'</p><div class="story-meta" style="margin-top:12px">'+tagsHtml(h,sl.item)+'</div></div></div>'
    +'<div class="hl-side">'+meta.map(function(m){return '<div class="meta-row"><span class="k">'+m[0]+'</span><span class="v">'+m[1]+'</span></div>'}).join('')
-   +(h.claimUrl?'<a class="claim-btn" href="'+esc(h.claimUrl)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()"><span>'+claimLabel(h)+'</span><span class="arr">→</span></a>':'')
+   +(h.claimUrl?'<a class="claim-btn" href="'+esc(claimHref(h))+'" target="_blank" rel="noopener" onclick="event.stopPropagation()"><span>'+claimLabel(h)+'</span><span class="arr">→</span></a>':'')
    +'</div></div></article>'}).join('')
   +'</div></div>'
   +(heroSlides.length>1?'<div class="hl-controls"><button class="hl-arrow" id="hlPrev" type="button" aria-label="上一条头条">←</button>'
@@ -484,7 +485,7 @@ function openDetail(item){if(!item)return;var a=item.app;var d=document.getEleme
   +(a.developer?'<p style="color:var(--muted);margin-top:14px;font-size:13px">开发者：'+esc(a.developer)+'</p>':'')
   +'</div>';
  cta.innerHTML=''
-  +(a.claimUrl?'<a class="claim-btn" href="'+esc(a.claimUrl)+'" target="_blank" rel="noopener"><span>'+claimLabel(a)+'</span><span class="arr">→</span></a>':'');
+  +(a.claimUrl?'<a class="claim-btn" href="'+esc(claimHref(a))+'" target="_blank" rel="noopener"><span>'+claimLabel(a)+'</span><span class="arr">→</span></a>':'');
  d.classList.add('open');cta.classList.add('show');document.body.style.overflow='hidden';d.scrollTop=0;
  document.getElementById('backBtn').onclick=closeDetail;
  d.querySelectorAll('[data-code]').forEach(function(el){el.onclick=function(){copyCode(el.getAttribute('data-code'),el)}});
