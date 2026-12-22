@@ -244,7 +244,7 @@ def _json_str(raw):
     except Exception: return raw
 def parse_iap_json(page):
     """从 App Store 页面内嵌 JSON（shoebox/hydration）抠内购清单，方法参考 Omni Extractor。
-    国区页得到中文内购名+人民币价。返回 [(name, price)]。"""
+    页面带 ?l=zh-Hans-CN，内购名取简体中文地化版。返回 [(name, price)]。"""
     if "leadingText" not in page: return []
     block_re = re.compile(r'"title"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"summary"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"items"\s*:\s*\[([\s\S]{0,8000}?)\]')
     pair_re = re.compile(r'"leadingText"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"trailingText"\s*:\s*"((?:[^"\\]|\\.)*)"')
@@ -266,13 +266,17 @@ def parse_app_ld(page):
     except Exception:
         return "",""
 def parse_iap_text(page):
-    """旧版美区页面纯文本正则兜底。"""
-    i=page.find("In-App Purchases")
+    """页面纯文本正则兜底（?l=zh-Hans-CN 页标题为中文，一并认）。"""
+    i=-1
+    for head in ("In-App Purchases","App 内购买项目","App 内购买","应用内购买"):
+        i=page.find(head)
+        if i>=0: break
     if i<0: return []
     seg=re.sub(r"<[^>]+>"," ",page[i:i+6000])
     seg=html.unescape(re.sub(r"\s+"," ",seg))
-    seg=seg.split("Learn More")[0].replace("In-App Purchases Yes","").strip()
-    return [(n.strip(),pr) for n,pr in re.findall(r"(.+?)\s+([\$¥][\d.]+)(?=\s|$)",seg) if n.strip()]
+    seg=seg.split("Learn More")[0].split("了解更多")[0]
+    seg=seg.replace("In-App Purchases Yes","").replace("App 内购买项目","").strip()
+    return [(n.strip(),pr) for n,pr in re.findall(r"(.+?)\s+((?:US\$|[\$¥])[\d.]+)(?=\s|$)",seg) if n.strip()]
 
 def from_appstore(url, board, typ, desc_hint=""):
     e = blank(); e["claimUrl"] = url
@@ -285,7 +289,6 @@ def from_appstore(url, board, typ, desc_hint=""):
                  deal="点链接直接兑换，先到先得", redeemCode=code)
     info = {}
     infos = {}
-    cn_desc = ""
     if app_id:
         for country in ("us", "cn"):
             r = lookup_one(app_id, country)
@@ -299,8 +302,8 @@ def from_appstore(url, board, typ, desc_hint=""):
         if fp and fp not in ("免费", "Free", "¥0.00", "CN¥0.00"):
             e["priceCN"] = fp
     if info:
-        # 名称优先国区（中文名；国区名仍是英文说明开发者未本地化，保留不硬翻），无国区用美区名
-        e["name"] = (infos.get("cn") or {}).get("trackName") or info.get("trackName", "")
+        # 名称先用美区 Lookup 英文名占位，中文名以下方 ?l=zh-Hans-CN 页面为准（不用国区 Lookup 中文名）
+        e["name"] = (infos.get("us") or {}).get("trackName", "")
         e["icon"] = info.get("artworkUrl100", "")
         e["category"] = info.get("primaryGenreName", "")
         e["developer"] = info.get("sellerName", "")
@@ -319,14 +322,11 @@ def from_appstore(url, board, typ, desc_hint=""):
             _i = infos.get(_cc) or {}
             _c = _i.get("userRatingCount") or 0
             e[_key] = f"{_i.get('averageUserRating',0):.1f}（{_c}）" if _c else ""
-        # 简介优先国区中文，其次帖子中文说明（美区独占应用靠它），最后才用英文简介
-        cn_desc = (infos.get("cn") or {}).get("description", "")
-        if has_cjk(cn_desc):
-            e["description"] = trunc(cn_desc)
-        elif has_cjk(desc_hint):
+        # 简介先按帖子中文说明 > 英文占位，中文简介以下方 ?l=zh-Hans-CN 页面为准（不用国区 Lookup 简介）
+        if has_cjk(desc_hint):
             e["description"] = trunc(desc_hint)
         else:
-            e["description"] = trunc(info.get("description", ""))
+            e["description"] = trunc((infos.get("us") or {}).get("description", ""))
         devs = info.get("supportedDevices") or []
         for label, prefix in (("iPhone","iPhone"),("iPad","iPad"),("Apple Watch","AppleWatch"),
                               ("Apple TV","AppleTV"),("Mac","Mac")):
@@ -347,22 +347,22 @@ def from_appstore(url, board, typ, desc_hint=""):
         e["type"] = e["type"] or typ or "内购限免"
     # 采集 App Store 页面「In-App Purchases」内购项目名称与价格
     if app_id:
-        # 国区有应用优先抓国区页内嵌 JSON（中文内购名+人民币价），失败/无国区降级美区页文本正则；只发一次页面请求
+        # 国区有应用抓国区页（内购价为人民币）、无国区抓美区页；统一带 ?l=zh-Hans-CN，
+        # 名称/简介/内购名都以该页简体中文地化版为准，只发一次页面请求
         region = "cn" if "cn" in infos else "us"
         try:
-            # 带 ?l=zh-Hans-CN 拿简体中文地化名/简介（美区独占但做了中文地化的应用也能拿到），复用同一次页面请求
             page = fetch(f"https://apps.apple.com/{region}/app/id{app_id}?l=zh-Hans-CN")
             page_name, page_desc = parse_app_ld(page)
-            # 优先级: CN Lookup 中文 > 带参数页面中文 > 帖子中文说明 > 英文
-            if has_cjk(page_name) and not has_cjk((infos.get("cn") or {}).get("trackName","")):
+            # 优先级: ?l=zh-Hans-CN 页面中文 > 帖子中文说明 > 英文（国区 Lookup 只核实价格/评分等，不作中文来源）
+            if has_cjk(page_name):
                 e["name"] = page_name
-            if has_cjk(page_desc) and not has_cjk(cn_desc):
+            if has_cjk(page_desc):
                 e["description"] = trunc(page_desc)
             e["freeUntil"] = extract_deadline(page)
             items = parse_iap_json(page) or parse_iap_text(page)
             if items:
                 e["iapCount"] = len(items)
-                paid = [(n, pr) for n, pr in items if pr not in ("$0.00", "$0", "¥0.00", "¥0", "免费")]
+                paid = [(n, pr) for n, pr in items if pr not in ("$0.00", "$0", "US$0.00", "US$0", "¥0.00", "¥0", "免费")]
                 if len(items) == 1:
                     e["iapName"] = items[0][0]
                     e["iapPrice"] = paid[0][1] if paid else ""
