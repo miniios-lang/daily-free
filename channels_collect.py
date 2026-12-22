@@ -17,6 +17,7 @@ from urllib.request import Request, build_opener, HTTPRedirectHandler
 from zoneinfo import ZoneInfo
 
 import collect as C
+import common
 
 TZ = ZoneInfo("Asia/Shanghai")
 HERE = Path(__file__).parent
@@ -28,7 +29,7 @@ LOOT_FEEDS = ["https://feed.eikowagenknecht.com/lootscraper_apple_game.xml",
 
 
 def load_data():
-    return json.loads((HERE / "data.json").read_text(encoding="utf-8"))
+    return common.load_data()
 
 
 def seen_keys(data):
@@ -57,10 +58,7 @@ def save(data, fresh, now):
     day["updatedAt"] = now.strftime("%Y-%m-%d %H:%M")
     data["days"].sort(key=lambda d: d["date"], reverse=True)
     latest = data["days"][0]
-    data["date"], data["updatedAt"], data["apps"] = \
-        latest["date"], latest["updatedAt"], latest["apps"]
-    (HERE / "data.json").write_text(
-        json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    common.save_data(data)
     print(f"已写入 data.json：{day_date} 新增 {len(fresh)} 条，共 {len(day['apps'])} 条")
 
 
