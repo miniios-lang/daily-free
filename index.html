@@ -41,6 +41,10 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 .hero-foot img{width:56px;height:56px;border-radius:12px;object-fit:cover;border:1px solid var(--rule)}
 .price{font-family:var(--font-sans);font-size:22px;font-weight:800;color:var(--primary)}
 .price s{font-size:14px;color:var(--muted);font-weight:400;margin-left:6px}
+.price .beta-status{display:inline-block;font-size:16px;font-weight:800;white-space:nowrap;padding:2px 10px;border-radius:999px}
+.price .beta-status.join{background:var(--pine-soft);color:var(--pine)}
+.price .beta-status.off{background:var(--surface-2);color:var(--muted)}
+.price .beta-status.unknown{background:var(--primary-soft);color:var(--primary-dark)}
 .btn{display:inline-flex;align-items:center;gap:4px;background:var(--primary);color:#fff;font-weight:700;padding:10px 20px;border-radius:999px;white-space:nowrap}
 .btn:active{background:var(--primary-dark)}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule-strong)}
@@ -164,16 +168,15 @@ function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMont
 function days(){return (DATA.days||[]).slice().sort(function(a,b){return b.date<a.date?-1:1})}
 function allApps(){var out=[];days().forEach(function(d){(d.apps||[]).forEach(function(a){out.push({date:d.date,app:a})})});return out}
 function status(a){if(a.platform==='testflight'&&/^(full|not-accepting|expired|ended)$/.test(a.betaStatus||''))return'ended';if(!a.freeUntil)return'';var t=todayStr();if(a.freeUntil<t)return'ended';if(a.freeUntil===t)return'tonight';return''}
-function priceHtml(a){if(a.platform==='testflight')return'内测';var p=a.price||'免费';var orig=a.iapPrice||a.originalPrice||a.priceCN||'';return esc(p)+(orig&&orig!==p?'<s>'+esc(orig)+'</s>':'')}
+function betaLabel(a){return({active:'可加入',full:'已满员','not-accepting':'暂不接受',expired:'已结束',ended:'已结束'})[a.betaStatus]||'内测'}
+function priceHtml(a){if(a.platform==='testflight'){var cls=a.betaStatus==='active'?'join':(a.betaStatus?'off':'unknown');return'<span class="beta-status '+cls+'">'+betaLabel(a)+'</span>'}var p=a.price||'免费';var orig=a.iapPrice||a.originalPrice||a.priceCN||'';return esc(p)+(orig&&orig!==p?'<s>'+esc(orig)+'</s>':'')}
 var repeatKeys={};
 function appKey(a){return (a.claimUrl||a.name||'').toLowerCase()}
 function computeRepeats(){repeatKeys={};var seen={};days().slice().reverse().forEach(function(d){(d.apps||[]).forEach(function(a){var k=appKey(a);if(seen[k]&&seen[k]!==d.date)repeatKeys[k+'|'+d.date]=seen[k];else if(!seen[k])seen[k]=d.date})})}
 function tagsHtml(a,item){var t=[];var st=status(a);
  if(item&&repeatKeys[appKey(a)+'|'+item.date])t.push('<span class="tag hot">再次限免</span>');
  if(st==='tonight')t.push('<span class="tag hot">今晚截止</span>');
- if(a.platform==='testflight'&&a.betaStatus==='full')t.push('<span class="tag hot">名额已满</span>');
- else if(a.platform==='testflight'&&a.betaStatus==='not-accepting')t.push('<span class="tag hot">暂不接受新测试员</span>');
- else if(st==='ended')t.push('<span class="tag">已结束</span>');
+ if(st==='ended'&&a.platform!=='testflight')t.push('<span class="tag">已结束</span>');
  if(a.type)t.push('<span class="tag amber">'+esc(a.type)+'</span>');
  (a.regions||[]).forEach(function(r){t.push('<span class="tag blue">'+esc(r)+'</span>')});
  (a.devices||[]).forEach(function(r){t.push('<span class="tag green">'+esc(r)+'</span>')});
@@ -236,8 +239,8 @@ function copyCode(code,btn){function done(){toast('兑换码 '+code+' 已复制'
  function fallback(){var ta=document.createElement('textarea');ta.value=code;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');done()}catch(e){toast('长按兑换码手动复制：'+code)}ta.remove()}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done).catch(fallback)}else fallback()}
 function openDetail(item){if(!item)return;var a=item.app;var d=document.getElementById('detail');var cta=document.getElementById('detailCta');
- var facts=[['价格',a.platform==='testflight'?'内测':(a.price||'免费')],['类型',a.type||'—'],['来源',a.source==='兑换链接'?'App Store':(a.source||'—')],['截止',a.freeUntil||'—'],['刊期',item.date]];
- if(a.platform==='testflight')facts.push(['名额',({full:'已满', 'not-accepting':'暂不接受新测试员',expired:'已过期',ended:'已结束',active:'以打开页面为准'})[a.betaStatus]||'以打开页面为准']);
+ var facts=[['价格',a.platform==='testflight'?betaLabel(a):(a.price||'免费')],['类型',a.type||'—'],['来源',a.source==='兑换链接'?'App Store':(a.source||'—')],['截止',a.freeUntil||'—'],['刊期',item.date]];
+ if(a.platform==='testflight')facts.push(['名额',a.betaStatus==='active'?'可加入（以打开页面为准）':betaLabel(a)]);
  if(a.rating)facts.push(['评分',a.rating]);if(a.size)facts.push(['大小',a.size]);
  d.innerHTML='<div class="detail-bar"><button class="nav-btn" id="backBtn" aria-label="返回">←</button><b>每日限免 · 详情</b></div><div class="detail-in">'
   +'<span class="kicker">'+esc((BOARDS.filter(function(b){return b[0]===a.platform})[0]||['','限免'])[1])+'</span><h1>'+esc(a.name)+'</h1>'
