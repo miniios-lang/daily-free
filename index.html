@@ -222,6 +222,17 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 .drawer .gloss{font-size:13px;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--hair);line-height:1.7}
 .drawer .gloss b{color:var(--ink)}
 .drawer img.qr{width:100%;border:1px solid var(--hair);margin:8px 0}
+.drawer .board-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--hair);border-left:1px solid var(--hair)}
+.drawer .board-cell{display:flex;justify-content:space-between;align-items:baseline;padding:11px 12px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);font-weight:700;font-size:14px;text-align:left}
+.drawer .board-cell:hover{color:var(--red)}
+.drawer .board-cell .mono{color:var(--muted);font-size:12px}
+.drawer .follow{display:flex;gap:14px;align-items:stretch;margin-top:4px}
+.drawer .follow img.qr{width:118px;height:auto;align-self:flex-start;margin:0;flex:none}
+.drawer .follow-links{flex:1;display:flex;flex-direction:column;justify-content:center}
+.drawer .follow-links .row{padding:10px 2px}
+.drawer details.gloss-box{border-bottom:1px solid var(--hair)}
+.drawer details.gloss-box summary{padding:13px 2px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+.drawer details.gloss-box summary::-webkit-details-marker{display:none}
 /* 页脚 */
 footer{margin-top:64px;border-top:6px solid var(--line);padding-top:30px}
 .foot-grid{display:grid;border-top:1px solid var(--hair);border-left:1px solid var(--hair)}
@@ -610,18 +621,17 @@ function openDetail(item){if(!item)return;var a=item.app;var d=document.getEleme
 function closeDetail(){document.getElementById('detail').classList.remove('open');document.getElementById('detailCta').classList.remove('show');document.body.style.overflow=''}
 function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={all:items.length};BOARDS.slice(1).forEach(function(b){counts[b[0]]=items.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
  document.getElementById('drawer').innerHTML='<h2>版面目录 <small>累计</small></h2>'
- +BOARDS.map(function(b){return '<button class="row" data-board="'+b[0]+'"><span>'+b[1]+'</span><span class="mono">'+counts[b[0]]+'</span></button>'}).join('')
+ +'<div class="board-grid">'+BOARDS.map(function(b){return '<button class="board-cell" data-board="'+b[0]+'" type="button"><span>'+b[1]+'</span><span class="mono">'+counts[b[0]]+'</span></button>'}).join('')+'</div>'
  +'<a class="row" href="jb.html"><span>越狱进展</span><span>›</span></a>'
- +'<h2>往期档期</h2><div class="arch-list" id="archList">'
- +(function(){var ds=days();var wk=['周日','周一','周二','周三','周四','周五','周六'];return ds.map(function(day,i){var no=ds.length-i;var cur=(selDate||ds[0].date)===day.date;var dd=new Date(day.date+'T00:00:00');return '<button class="arch-row'+(cur?' cur':'')+'" data-arch="'+day.date+'" type="button"><span class="no">№ '+String(no).padStart(3,'0')+'</span><span class="dt">'+(+day.date.slice(5,7))+'月'+(+day.date.slice(8,10))+'日'+(isNaN(dd)?'':' · '+wk[dd.getDay()])+'</span><span class="ct">'+(i===0?'今日刊 ':'')+day.apps.length+' 条</span></button>'}).join('')})()+'</div>'
  +'<h2>关注我们</h2>'
- +'<img class="qr" src="wechat.jpg?v=2" alt="微信搜一搜 MiniiOS">'
+ +'<div class="follow"><img class="qr" src="wechat.jpg?v=2" alt="微信搜一搜 MiniiOS"><div class="follow-links">'
  +(c.groupUrl?'<a class="row" href="'+esc(c.groupUrl)+'" target="_blank" rel="noopener"><span>交流群</span><span>›</span></a>':'')
  +'<button class="row" id="alipayRow" type="button"><span>支付宝红包 · 每天领</span><span>›</span></button>'
- +'<div class="gloss">点一下自动复制口令，打开支付宝就会弹红包，每天可领一次，12 月 31 日前活动翻倍。</div>'
- +'<h2>名词解释</h2>'
- +[['内购限免','应用免费下载，里面的付费项目（会员、解锁功能等）限时免费，按详情页说明在应用内领取。'],['本体限免','应用本身原价收费，限时免费下载，下载后永久拥有。'],['TestFlight','苹果官方内测平台，点链接加入后用 TestFlight 应用安装测试版，名额有限、可能已满，以打开页面为准。']].map(function(g){return '<div class="gloss"><b>'+g[0]+'</b>　'+g[1]+'</div>'}).join('');
- document.querySelectorAll('#drawer [data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');toggleDrawer(false);render();window.scrollTo(0,0)}});var ab=document.getElementById('alipayRow');if(ab)ab.onclick=alipayClaim;var al=document.getElementById('archList');if(al){var updFade=function(){al.classList.toggle('at-end',al.scrollTop+al.clientHeight>=al.scrollHeight-4)};al.addEventListener('scroll',updFade,{passive:true});updFade()}document.querySelectorAll('#drawer [data-arch]').forEach(function(el){el.onclick=function(){var dt=el.getAttribute('data-arch');selDate=(dt===days()[0].date)?null:dt;toggleDrawer(false);render();window.scrollTo(0,0)}})}
+ +'<div class="gloss" style="border:0;padding:6px 2px">点一下复制口令，打开支付宝弹红包，12 月 31 日前翻倍。</div>'
+ +'</div></div>'
+ +'<details class="gloss-box"><summary><span>名词解释</span><span>›</span></summary>'
+ +[['内购限免','应用免费下载，里面的付费项目（会员、解锁功能等）限时免费，按详情页说明在应用内领取。'],['本体限免','应用本身原价收费，限时免费下载，下载后永久拥有。'],['TestFlight','苹果官方内测平台，点链接加入后用 TestFlight 应用安装测试版，名额有限、可能已满，以打开页面为准。']].map(function(g){return '<div class="gloss"><b>'+g[0]+'</b>　'+g[1]+'</div>'}).join('')+'</details>';
+ document.querySelectorAll('#drawer [data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');toggleDrawer(false);render();window.scrollTo(0,0)}});var ab=document.getElementById('alipayRow');if(ab)ab.onclick=alipayClaim;}
 function toggleDrawer(open){document.getElementById('drawer').classList.toggle('open',open);document.getElementById('mask').classList.toggle('open',open)}
 document.getElementById('drawerBtn').onclick=function(){toggleDrawer(true);loadArchives()};
 document.getElementById('mask').onclick=function(){toggleDrawer(false)};
