@@ -57,7 +57,7 @@ def set_field(app, key, value, why):
 
 # ---------- 各平台状态检查 ----------
 
-# TestFlight 名额状态：方法参考 Omni Extractor —— 直接抓 join 页 HTML，
+# TestFlight 名额状态：直接抓 join 页 HTML，
 # 用页面文案正则判断，无需登录、无需 app id / beta group id，只要 join code。
 # 价格位仍统一「内测」，不写「可加入」；状态写 betaStatus 供页面打标签。
 _TF_HEADERS = {
@@ -147,7 +147,7 @@ def _json_str(raw):
     try: return json.loads('"' + raw + '"')
     except Exception: return raw
 def parse_iap_json(page):
-    """内嵌 JSON 抠内购清单（参考 Omni Extractor），页面带 ?l=zh-Hans-CN 取中文内购名。"""
+    """内嵌 JSON 抠内购清单，页面带 ?l=zh-Hans-CN 取中文内购名。"""
     if "leadingText" not in page: return []
     block_re = re.compile(r'"title"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"summary"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"items"\s*:\s*\[([\s\S]{0,8000}?)\]')
     pair_re = re.compile(r'"leadingText"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"trailingText"\s*:\s*"((?:[^"\\]|\\.)*)"')
@@ -185,7 +185,7 @@ def check_appstore(app, recent=True):
             items = [(n.strip(), p) for n, p in re.findall(r"(.+?)\s+((?:US\$|[\$¥])[\d.]+)(?=\s|$)", seg) if n.strip()]
         if not items:
             return
-        # 内购监控（2026-12-23）：只查今日+昨日（recent），请求间隔 3–6 秒。
+        # 内购监控：只查今日+昨日（recent），请求间隔 3–6 秒。
         # 收录时记录为 $0 的内购项若全部恢复 >0 且页面再无 $0 项，判定活动结束标已恢复；
         # 收录时商店页就无 $0 项的（应用内领取型）无法从商店页判断，不自动改价防误判。
         zero = ("$0.00", "$0", "US$0.00", "US$0", "¥0.00", "¥0", "免费")
@@ -209,7 +209,7 @@ def check_play(app):
     if m:
         until = (datetime.datetime.now(TZ).date() + datetime.timedelta(days=int(m.group(1)))).isoformat()
         set_field(app, "freeUntil", until, "Google Play 促销截止")
-    # 现价监控（2026-12-23）：schema.org offers price，恢复付费写回价格位
+    # 现价监控：schema.org offers price，恢复付费写回价格位
     pm = re.search(r'itemprop="price"\s+content="\$?([\d.]+)"', page) or \
         re.search(r'"offers":\[\{"@type":"Offer","price":"([\d.]+)"', page)
     if pm:
