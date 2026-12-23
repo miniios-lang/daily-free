@@ -363,6 +363,18 @@ body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .
 .cmdk-it span{color:var(--muted);font-size:12px;white-space:nowrap}
 .cmdk-it.on span{color:var(--faint)}
 .cmdk-empty{padding:22px 16px;color:var(--muted);font-size:14px}
+/* 添加到主屏幕提醒 */
+.a2hs-mask{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(10,10,10,.28);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+.a2hs-mask.on{display:flex}
+.a2hs-card{background:var(--bg);color:var(--ink);border-top:3px solid var(--red);width:min(480px,100%);padding:24px 22px calc(20px + env(safe-area-inset-bottom));animation:sheetUp .45s cubic-bezier(.3,1.2,.4,1)}
+@keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.a2hs-card h3{font-size:21px;font-weight:800;margin:0 0 8px}
+.a2hs-card p{color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 16px}
+.a2hs-steps{display:flex;gap:10px;margin-bottom:18px}
+.a2hs-steps div{flex:1;border:1px solid var(--hair);padding:12px 10px;font-size:13px;line-height:1.6}
+.a2hs-steps b{display:block;color:var(--red);font-size:16px;margin-bottom:4px}
+.a2hs-ok{width:100%;background:var(--ink);color:var(--bg);border:0;padding:14px;font-size:15px;font-weight:700;cursor:pointer}
+.a2hs-never{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer}
 /* 主题切换：圆形扩散（View Transitions）+ ◐ 旋转 */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){z-index:1}
@@ -735,6 +747,38 @@ function openWheel(){
  mask.querySelector('#whToday').onclick=function(){selDate=null;mask.remove();render();window.scrollTo(0,0)};
  mask.querySelectorAll('[data-arch]').forEach(function(el){el.onclick=function(){var dt=el.getAttribute('data-arch');selDate=(dt===ds[0].date)?null:dt;mask.remove();render();window.scrollTo(0,0)}});
 }
+</script>
+<div class="a2hs-mask" id="a2hsMask" role="dialog" aria-label="添加到主屏幕">
+ <div class="a2hs-card">
+  <h3>添加到主屏幕</h3>
+  <p>把每日限免放到主屏幕，像 App 一样打开，每天瞄一眼更方便。</p>
+  <div class="a2hs-steps">
+   <div><b>1</b>点 Safari 底部「分享」按钮</div>
+   <div><b>2</b>下滑选「添加到主屏幕」</div>
+   <div><b>3</b>点右上角「添加」完成</div>
+  </div>
+  <button class="a2hs-ok" id="a2hsOk" type="button">知道了</button>
+  <button class="a2hs-never" id="a2hsNever" type="button">不再提醒</button>
+ </div>
+</div>
+<script>
+(function(){
+ var ua=navigator.userAgent;
+ var isIOS=/iPhone|iPad|iPod/i.test(ua);
+ var isSafari=isIOS&&/Safari/i.test(ua)&&!/CriOS|FxiOS|MicroMessenger|QQ|Weibo/i.test(ua);
+ var standalone=window.navigator.standalone||window.matchMedia('(display-mode: standalone)').matches;
+ if(!isSafari||standalone)return;
+ try{if(localStorage.getItem('df-a2hs-never'))return;
+ var last=+localStorage.getItem('df-a2hs-last')||0;
+ if(Date.now()-last<7*24*3600*1000)return;}catch(e){}
+ setTimeout(function(){
+  var mask=document.getElementById('a2hsMask');mask.classList.add('on');
+  try{localStorage.setItem('df-a2hs-last',String(Date.now()))}catch(e){}
+  document.getElementById('a2hsOk').onclick=function(){mask.classList.remove('on')};
+  document.getElementById('a2hsNever').onclick=function(){try{localStorage.setItem('df-a2hs-never','1')}catch(e){}mask.classList.remove('on')};
+  mask.addEventListener('click',function(e){if(e.target===mask)mask.classList.remove('on')});
+ },900);
+})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0fb33c0b184468b8989b987809a4a00"}'></script><!-- End Cloudflare Web Analytics --></body>
 </html>
