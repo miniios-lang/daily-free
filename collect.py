@@ -367,6 +367,10 @@ def from_appstore(url, board, typ, desc_hint=""):
                 e["description"] = trunc(page_desc)
             e["freeUntil"] = extract_deadline(page)
             items = parse_iap_json(page) or parse_iap_text(page)
+            if not items and typ is None and not code:
+                # 调用方没断言类型（手动发链接）且商店页查不到任何内购项：
+                # 应用本身免费、无内购，按本体限免标，不要默认内购限免
+                e["type"] = "本体限免"
             if items:
                 e["iapCount"] = len(items)
                 paid = [(n, pr) for n, pr in items if pr not in ("$0.00", "$0", "US$0.00", "US$0", "¥0.00", "¥0", "免费")]
