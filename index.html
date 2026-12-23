@@ -311,7 +311,17 @@ body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .
 .drawer .arch-row .ct{color:var(--muted);font-size:12px}
 .mast-geo{flex:none;line-height:0}
 .mast-geo{border:2px solid var(--line);padding:6px}.mast-geo svg{width:92px;height:92px;display:block}
-@media(max-width:759px){.mast-geo svg{width:64px;height:64px}}
+@media(max-width:759px){
+.mast{padding:20px 0 22px}.mast-sub{font-size:14px;margin-top:12px;line-height:1.65}
+.mast-meta{gap:12px 8px;margin-top:18px;align-items:center}
+.mast-geo{padding:4px}.mast-geo svg{width:44px;height:44px}
+.mast-date{font-size:36px}.mast-count{margin-left:auto;text-align:right}
+".mast-meta .wheel-btn{flex:1 1 30%;padding:9px 2px;text-align:center;white-space:nowrap}
+}
+@media(max-width:400px){
+.mast-geo svg{width:38px;height:38px}.mast-date{font-size:30px}.mast-count{font-size:12px}.mast-count b{font-size:16px}
+.mast-meta{gap:10px 6px}
+}
 .story{position:relative}
 .story.claimed{opacity:1;filter:none;outline:1.5px dashed var(--faint);outline-offset:-5px}
 .story.claimed .num,.story.claimed .icon,.story.claimed .icon-fallback,.story.claimed .story-body,.story.claimed .story-side,.story.claimed .plus{opacity:.45;filter:grayscale(1)}
