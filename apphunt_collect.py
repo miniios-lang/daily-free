@@ -89,6 +89,8 @@ def main():
             m = re.search(r"(?:/id|id=)(\d{6,})", a.get("claimUrl") or "")
             if m:
                 seen.add(m.group(1))
+            if a.get("appId"):
+                seen.add(str(a["appId"]))
 
     try:
         cands = candidates(today)
