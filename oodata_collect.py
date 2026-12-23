@@ -358,7 +358,7 @@ def main():
     data = common.load_data()
     day = next((d for d in data.get("days", []) if d["date"] == day_date), None)
     existing_urls = {a.get("claimUrl") for a in (day or {}).get("apps", [])}
-    existing_ids = {(app_id_of(a.get("claimUrl")) or a.get("claimUrl")) for a in (day or {}).get("apps", [])} - {""}
+    existing_ids = {(app_id_of(a.get("claimUrl")) or str(a.get("appId") or "") or a.get("claimUrl")) for a in (day or {}).get("apps", [])} - {""}
     # TestFlight/GitHub/Steam 按 join code/仓库全名/app id 与全部日期去重,
     # 避免往期已收录的内测/仓库/游戏换天重复入刊 (应用限免仍只查当天, 保留再次限免)
     existing_keys = {key_of(a.get("claimUrl")) for d in data.get("days", [])
