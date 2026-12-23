@@ -309,6 +309,9 @@ body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .
 .drawer .arch-row.cur{font-weight:800}.drawer .arch-row.cur .no{color:var(--red)}
 .drawer .arch-row .dt{flex:1;font-weight:700}
 .drawer .arch-row .ct{color:var(--muted);font-size:12px}
+.drawer .arch-list{max-height:129px;overflow-y:auto;scrollbar-width:none;-webkit-mask:linear-gradient(180deg,#000 78%,transparent 100%);mask:linear-gradient(180deg,#000 78%,transparent 100%)}
+.drawer .arch-list::-webkit-scrollbar{display:none}
+.drawer .arch-list.at-end{-webkit-mask:none;mask:none}
 .mast-geo{flex:none;line-height:0}
 .mast-geo{border:2px solid var(--line);padding:6px}.mast-geo svg{width:92px;height:92px;display:block}
 @media(max-width:759px){
@@ -607,8 +610,8 @@ function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={a
  document.getElementById('drawer').innerHTML='<h2>版面目录 <small>累计</small></h2>'
  +BOARDS.map(function(b){return '<button class="row" data-board="'+b[0]+'"><span>'+b[1]+'</span><span class="mono">'+counts[b[0]]+'</span></button>'}).join('')
  +'<a class="row" href="jb.html"><span>越狱进展</span><span>›</span></a>'
- +'<h2>往期档期</h2>'
- +(function(){var ds=days();var wk=['周日','周一','周二','周三','周四','周五','周六'];return ds.map(function(day,i){var no=ds.length-i;var cur=(selDate||ds[0].date)===day.date;var dd=new Date(day.date+'T00:00:00');return '<button class="arch-row'+(cur?' cur':'')+'" data-arch="'+day.date+'" type="button"><span class="no">№ '+String(no).padStart(3,'0')+'</span><span class="dt">'+(+day.date.slice(5,7))+'月'+(+day.date.slice(8,10))+'日'+(isNaN(dd)?'':' · '+wk[dd.getDay()])+'</span><span class="ct">'+(i===0?'今日刊 ':'')+day.apps.length+' 条</span></button>'}).join('')})()
+ +'<h2>往期档期</h2><div class="arch-list" id="archList">'
+ +(function(){var ds=days();var wk=['周日','周一','周二','周三','周四','周五','周六'];return ds.map(function(day,i){var no=ds.length-i;var cur=(selDate||ds[0].date)===day.date;var dd=new Date(day.date+'T00:00:00');return '<button class="arch-row'+(cur?' cur':'')+'" data-arch="'+day.date+'" type="button"><span class="no">№ '+String(no).padStart(3,'0')+'</span><span class="dt">'+(+day.date.slice(5,7))+'月'+(+day.date.slice(8,10))+'日'+(isNaN(dd)?'':' · '+wk[dd.getDay()])+'</span><span class="ct">'+(i===0?'今日刊 ':'')+day.apps.length+' 条</span></button>'}).join('')})()+'</div>'
  +'<h2>关注我们</h2>'
  +'<img class="qr" src="wechat.jpg?v=2" alt="微信搜一搜 MiniiOS">'
  +(c.groupUrl?'<a class="row" href="'+esc(c.groupUrl)+'" target="_blank" rel="noopener"><span>交流群</span><span>›</span></a>':'')
@@ -616,7 +619,7 @@ function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={a
  +'<div class="gloss">点一下自动复制口令，打开支付宝就会弹红包，每天可领一次，12 月 31 日前活动翻倍。</div>'
  +'<h2>名词解释</h2>'
  +[['内购限免','应用免费下载，里面的付费项目（会员、解锁功能等）限时免费，按详情页说明在应用内领取。'],['本体限免','应用本身原价收费，限时免费下载，下载后永久拥有。'],['TestFlight','苹果官方内测平台，点链接加入后用 TestFlight 应用安装测试版，名额有限、可能已满，以打开页面为准。']].map(function(g){return '<div class="gloss"><b>'+g[0]+'</b>　'+g[1]+'</div>'}).join('');
- document.querySelectorAll('#drawer [data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');toggleDrawer(false);render();window.scrollTo(0,0)}});var ab=document.getElementById('alipayRow');if(ab)ab.onclick=alipayClaim;document.querySelectorAll('#drawer [data-arch]').forEach(function(el){el.onclick=function(){var dt=el.getAttribute('data-arch');selDate=(dt===days()[0].date)?null:dt;toggleDrawer(false);render();window.scrollTo(0,0)}})}
+ document.querySelectorAll('#drawer [data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');toggleDrawer(false);render();window.scrollTo(0,0)}});var ab=document.getElementById('alipayRow');if(ab)ab.onclick=alipayClaim;var al=document.getElementById('archList');if(al){var updFade=function(){al.classList.toggle('at-end',al.scrollTop+al.clientHeight>=al.scrollHeight-4)};al.addEventListener('scroll',updFade,{passive:true});updFade()}document.querySelectorAll('#drawer [data-arch]').forEach(function(el){el.onclick=function(){var dt=el.getAttribute('data-arch');selDate=(dt===days()[0].date)?null:dt;toggleDrawer(false);render();window.scrollTo(0,0)}})}
 function toggleDrawer(open){document.getElementById('drawer').classList.toggle('open',open);document.getElementById('mask').classList.toggle('open',open)}
 document.getElementById('drawerBtn').onclick=function(){toggleDrawer(true);loadArchives()};
 document.getElementById('mask').onclick=function(){toggleDrawer(false)};
