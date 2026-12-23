@@ -638,7 +638,7 @@ function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={a
  +'<button class="row" id="alipayRow" type="button"><span>支付宝红包 · 每天领</span><span>›</span></button>'
  +'<div class="gloss" style="border:0">复制口令打开支付宝，12 月 31 日前翻倍。</div>'
  +'<details class="gloss-box"><summary><span>名词解释</span><span>›</span></summary>'
- +[['内购限免','应用免费下载，里面的付费项目（会员、解锁功能等）限时免费，按详情页说明在应用内领取。'],['本体限免','应用本身原价收费，限时免费下载，下载后永久拥有。'],['TestFlight','苹果官方内测平台，点链接加入后用 TestFlight 应用安装测试版，名额有限、可能已满，以打开页面为准。']].map(function(g){return '<div class="gloss"><b>'+g[0]+'</b>　'+g[1]+'</div>'}).join('')+'</details>';
+ +[['内购限免','应用免费下载，里面的付费项目（会员、解锁功能等）限时免费，按详情页说明在应用内领取。'],['本体限免','应用本身原价收费，限时免费下载，下载后永久拥有。'],['TestFlight','苹果官方内测平台，点链接加入后用 TestFlight 应用安装测试版，名额有限、可能已满，以打开页面为准。内测版内购不扣费（仅限走 Apple 支付 API 的内购，应用内第三方支付不在此列）。']].map(function(g){return '<div class="gloss"><b>'+g[0]+'</b>　'+g[1]+'</div>'}).join('')+'</details>';
  document.querySelectorAll('#drawer [data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');toggleDrawer(false);render();window.scrollTo(0,0)}});var ab=document.getElementById('alipayRow');if(ab)ab.onclick=alipayClaim;}
 var lastFocus=null;
 function trapTab(e,box){if(e.key!=='Tab')return;var f=box.querySelectorAll('button,a[href],input,summary,[tabindex]');f=[].filter.call(f,function(el){return el.offsetParent!==null});if(!f.length)return;var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
