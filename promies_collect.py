@@ -33,15 +33,17 @@ HERE = Path(__file__).parent
 LIMIT = 5
 LIST_URL = "https://www.promies.net/promotions"
 
-# 明确排除：订阅试用 / 折扣 / 礼包（先于接受规则判断）
+# 明确排除：订阅试用 / 限时免费期 / 折扣（先于接受规则判断）；
+# 礼包类 2026-12-23 用户放宽：只要现价 Free 就收
 EXCLUDE = re.compile(
-    r"(\d+\s*(months?|years?|weeks?|days?)\s+free|free\s+\d+\s*(months?|years?)"
-    r"|one\s+month\s+free|starter\s+pack|gift\s+pack|%\s*off|\btrial\b"
-    r"|\bsale\b|coins?\b)", re.I)
-# 只接受：免费终身版 / 免费完整版
+    r"((\d+|one|two|three|six|twelve)\s*(months?|years?|weeks?|days?)[^.]{0,20}?\bfree\b"
+    r"|free\s+(\d+|one|two|three|six|twelve)\s*(months?|years?)"
+    r"|%\s*off|\btrial\b|\bsale\b)", re.I)
+# 接受：免费终身版 / 免费完整版 / 免费礼包；文案没写清的（如节日活动）
+# 只要列表页现价 Free 且有原价对照也收（reject_reason 里兜底）
 ACCEPT = re.compile(
     r"(free\s+lifetime|lifetime[^.]{0,30}?\bfree\b|free\s+for\s+life"
-    r"|full\s+game[^.]{0,20}?\bfree\b|free\s+full\s+game)", re.I)
+    r"|full\s+game[^.]{0,20}?\bfree\b|free\s+full\s+game|\bpack\b)", re.I)
 
 
 def _text(seg):
@@ -93,8 +95,8 @@ def reject_reason(c):
     text = f"{c['name']} {c['desc']}"
     if EXCLUDE.search(text):
         return "订阅试用/折扣/礼包类"
-    if not ACCEPT.search(text):
-        return "文案未明确免费终身版/完整版"
+    if not ACCEPT.search(text) and not c["orig"]:
+        return "文案未明确免费且无原价对照"
     return ""
 
 
