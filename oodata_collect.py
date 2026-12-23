@@ -430,6 +430,8 @@ def main():
                 continue
         else:
             e = C.collect(url, board, typ if typ != "兑换链接" else None, desc_hint=hint)
+            if e.get("_skip"):
+                print(f"跳过 [{e['_skip']}] {e.get('name')} {url}"); continue
         if "redeem" in url:  # 兑换链接统一来源 App Store，类型按帖子标注
             e["source"] = "App Store"
             e["type"] = typ
