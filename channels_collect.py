@@ -43,6 +43,8 @@ def seen_keys(data):
             m = re.search(r"(?:/id|id=)(\d{6,})", a.get("claimUrl") or "")
             if m:
                 ids.add(m.group(1))
+            if a.get("appId"):
+                ids.add(str(a["appId"]))
             if a.get("platform") == "game" and a.get("name"):
                 names.add(a["name"].strip().lower())
     return urls, ids, names
