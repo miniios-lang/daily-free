@@ -298,6 +298,45 @@ body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .
 .wx-card p b{color:var(--ink)}
 .wx-actions{display:flex;gap:10px;margin-top:18px}.wx-actions button{flex:1;padding:14px;border:1.5px solid var(--line);background:transparent;color:inherit;cursor:pointer;font-weight:800;font-size:15px}
 .wx-actions .ok{background:var(--red);color:var(--red-ink);border-color:var(--red)}
+/* 借鉴组件：档期目录/进度线/命令面板/几何/剪报/状态形状 */
+.read-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:85;pointer-events:none}
+.read-prog i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+.detail-prog{position:sticky;top:0;height:3px;z-index:5;background:transparent}
+.detail-prog i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+.drawer .arch-row{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;padding:11px 2px;border-bottom:1px solid var(--hair);font-size:14px}
+.drawer .arch-row:hover{color:var(--red)}
+.drawer .arch-row .no{font-family:var(--font-mono);font-size:11px;color:var(--faint);width:52px;flex:none}
+.drawer .arch-row.cur{font-weight:800}.drawer .arch-row.cur .no{color:var(--red)}
+.drawer .arch-row .dt{flex:1;font-weight:700}
+.drawer .arch-row .ct{color:var(--muted);font-size:12px}
+.mast-geo{flex:none;line-height:0}
+.mast-geo{border:2px solid var(--line);padding:6px}.mast-geo svg{width:92px;height:92px;display:block}
+@media(max-width:759px){.mast-geo svg{width:64px;height:64px}}
+.story{position:relative}
+.story.claimed{opacity:1;filter:none;outline:1.5px dashed var(--faint);outline-offset:-5px}
+.story.claimed .num,.story.claimed .icon,.story.claimed .icon-fallback,.story.claimed .story-body,.story.claimed .story-side,.story.claimed .plus{opacity:.45;filter:grayscale(1)}
+.claim-stamp{position:absolute;right:34px;top:8px;border:2px solid var(--red);color:var(--red);font-size:11px;font-weight:900;letter-spacing:.14em;padding:2px 7px;transform:rotate(-8deg);pointer-events:none;background:var(--bg)}
+.sh{display:inline-block;vertical-align:-1px;margin-right:5px}
+.sh-dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.sh-ring{width:8px;height:8px;border-radius:50%;border:2px solid currentColor}
+.sh-tri{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid var(--red)}
+.sh-sq{width:8px;height:8px;background:var(--faint)}
+.cmdk-mask{position:fixed;inset:0;background:rgba(10,10,10,.5);display:none;z-index:96;padding:12vh 16px 16px}
+.cmdk-mask.on{display:block}
+.cmdk{max-width:560px;margin:0 auto;background:var(--bg);color:var(--ink);border:2px solid var(--line);box-shadow:8px 8px 0 var(--line)}
+.cmdk-q{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:2px solid var(--line)}
+.cmdk-q input{flex:1;border:0;background:none;outline:none;font:inherit;font-size:17px;font-weight:700;color:inherit;min-width:0}
+.cmdk-q kbd{border:1px solid var(--hair);padding:1px 6px;font-size:11px;color:var(--muted);font-family:var(--font-mono)}
+.cmdk-list{max-height:46vh;overflow-y:auto}
+.cmdk-it{display:flex;align-items:center;gap:11px;width:100%;text-align:left;padding:11px 16px;border-bottom:1px solid var(--hair);font-size:14px}
+.cmdk-it.on{background:var(--ink);color:var(--bg)}
+.cmdk-it .ic{width:30px;height:30px;object-fit:cover;border-radius:22%;flex:none;background:var(--skeleton)}
+.cmdk-it .icf{width:30px;height:30px;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-weight:800;flex:none}
+.cmdk-it.on .icf{background:var(--bg);color:var(--ink)}
+.cmdk-it b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmdk-it span{color:var(--muted);font-size:12px;white-space:nowrap}
+.cmdk-it.on span{color:var(--faint)}
+.cmdk-empty{padding:22px 16px;color:var(--muted);font-size:14px}
 /* 骨架 */
 .skl{padding:36px 0 80px}.skl div{background:var(--skeleton);margin-bottom:12px;animation:sklp 1.2s ease-in-out infinite alternate}.skl .a{height:14px;width:38%}.skl .b{height:64px;width:64%}.skl .c{height:44px}.skl .d{height:76px}@keyframes sklp{from{opacity:.45}to{opacity:1}}
 </style>
@@ -308,11 +347,11 @@ body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .
   <span class="acts"><span class="upd" id="updTime"></span><button class="nav-btn" id="themeBtn" aria-label="深色反白切换">◐</button><button class="nav-btn" id="drawerBtn" aria-label="版面目录">☰</button></span>
 </div></header>
 <main class="page" id="app"><div class="skl" aria-label="正在排版今日刊"><div class="a" style="--i:0"></div><div class="b" style="--i:1"></div><div class="c" style="--i:2"></div><div class="d" style="--i:3"></div><div class="d" style="--i:4"></div><div class="d" style="--i:5"></div></div></main>
-<div class="mask" id="mask"></div>
+<div class="read-prog" aria-hidden="true"><i id="readProg"></i></div><div class="mask" id="mask"></div>
 <aside class="drawer" id="drawer" aria-label="版面目录"></aside>
 <section class="detail" id="detail" aria-label="详情"></section>
 <div class="detail-cta" id="detailCta"></div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast"></div><div class="cmdk-mask" id="cmdkMask" role="dialog" aria-modal="true" aria-label="快速搜索"><div class="cmdk"><div class="cmdk-q"><span class="sq" style="width:10px;height:10px;background:var(--red);flex:none"></span><input id="cmdkInput" type="text" placeholder="搜索应用、分类…" autocomplete="off"><kbd>ESC</kbd></div><div class="cmdk-list" id="cmdkList"></div></div></div>
 <div class="wx-mask" id="wxMask" role="dialog" aria-modal="true" aria-label="微信内打开提示"><div class="wx-card"><span class="wx-arrow" aria-hidden="true">↗</span><h2>微信里打不开 App Store</h2><p>这是微信的限制，不是链接坏了。点右上角 <b>「···」</b> → <b>「在浏览器打开」</b>，回到页面再点领取；也可以复制链接，到 Safari 里粘贴打开。</p><div class="wx-actions"><button class="ok" id="wxCopy" type="button">复制领取链接</button><button id="wxClose" type="button">知道了</button></div></div></div>
 <script>
 var DATA=null, board='all', query='', selDate=null;
@@ -329,7 +368,7 @@ function status(a){if(a.platform==='testflight'&&/^(full|not-accepting|expired|e
 function betaLabel(a){return({active:'可加入',full:'已满员','not-accepting':'暂不接受',expired:'已结束',ended:'已结束'})[a.betaStatus]||'内测'}
 function isRestored(a){if(a.type!=='本体限免'&&a.type!=='内购限免')return false;if(a.price&&a.price!=='免费')return true;return (a.platform==='android'||a.platform==='game')&&!!(a.freeUntil&&a.freeUntil<todayStr())}
 function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function priceHtml(a){if(a.platform==='testflight'){var cls=a.betaStatus==='active'?'on':'off';return'<span class="status '+cls+'">'+betaLabel(a)+'</span>'}if(isRestored(a)){var np=(a.price&&a.price!=='免费')?'现价 '+a.price:(a.originalPrice?'现价 '+a.originalPrice:'活动已结束');return '<span class="free-strike">免费</span><span class="now-price">'+esc(np)+'</span>'};var p=a.price||'免费';var orig=a.iapPrice||a.originalPrice||a.priceCN||'';return esc(p)+(orig&&orig!==p?'<s>'+esc(orig)+'</s>':'')}
+function priceHtml(a){if(a.platform==='testflight'){var cls=a.betaStatus==='active'?'on':'off';return'<span class="status '+cls+'"><span class="sh '+(a.betaStatus==='active'?'sh-dot':'sh-ring')+'"></span>'+betaLabel(a)+'</span>'}if(isRestored(a)){var np=(a.price&&a.price!=='免费')?'现价 '+a.price:(a.originalPrice?'现价 '+a.originalPrice:'活动已结束');return '<span class="free-strike">免费</span><span class="now-price">'+esc(np)+'</span>'};var p=a.price||'免费';var orig=a.iapPrice||a.originalPrice||a.priceCN||'';return esc(p)+(orig&&orig!==p?'<s>'+esc(orig)+'</s>':'')}
 var repeatKeys={};
 function appKey(a){return (a.claimUrl||a.name||'').toLowerCase()}
 var claimedSet={};try{claimedSet=JSON.parse(localStorage.getItem('df-claimed')||'{}')}catch(e){}
@@ -341,7 +380,7 @@ var CAT_ZH={'Utilities':'工具','Photo & Video':'摄影与录像','Productivity
 function catZh(c){return CAT_ZH[c]||c||''}
 function tagsHtml(a,item){var t=[];var st=status(a);
  if(item&&repeatKeys[appKey(a)+'|'+item.date])t.push('<span class="hot">再次限免</span>');
- if(st==='tonight')t.push('<span class="hot">今晚截止</span>');
+ if(st==='tonight')t.push('<span class="hot"><span class="sh sh-tri"></span>今晚截止</span>');
  if(st==='ended'&&a.platform!=='testflight'&&!isRestored(a))t.push('<span>已结束</span>');
  if(a.type)t.push('<span class="type">'+esc(a.type)+'</span>');
  if(a.regions&&a.regions.length)t.push('<span class="tag-region">'+esc(a.regions.join('/'))+'</span>');
@@ -358,11 +397,11 @@ function storyHtml(item,idx,num){var a=item.app;var r=ratingOf(a);
  return '<article class="story'+(animateList&&!REDUCED?' rise':'')+(status(a)==='ended'?' ended':'')+(isClaimed(a)?' claimed':'')+'" style="--d:'+Math.min(Math.max(num-1,0)*35,420)+'ms" data-idx="'+idx+'">'
  +'<span class="num">'+String(num).padStart(2,'0')+'</span>'
  +(a.icon?'<img class="icon" src="'+esc(a.icon)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;icon-fallback&quot;>'+esc((a.name||'?').slice(0,1))+'</span>\'">':'<span class="icon-fallback">'+esc((a.name||'?').slice(0,1))+'</span>')
-  +'<div class="story-body"><h3 class="story-title">'+esc(a.name)+(isRestored(a)?'<span class="tag-restored">已恢复</span>':'')+'</h3>'
+  +'<div class="story-body"><h3 class="story-title">'+esc(a.name)+(isRestored(a)?'<span class="tag-restored"><span class="sh sh-sq"></span>已恢复</span>':'')+'</h3>'
  +'<div class="story-meta">'+tagsHtml(a,item)+'</div></div>'
  +'<div class="story-side"><span class="price">'+(isClaimed(a)?'已领取':priceHtml(a))+'</span>'
  +(r[1]>0?'<span class="rate"><span class="star">★</span> '+r[0].toFixed(1)+'（'+(r[1]>=10000?(r[1]/10000).toFixed(1)+'万':r[1]>=1000?(r[1]/1000).toFixed(1)+'k':r[1])+'）</span>':'')
- +'</div><span class="plus">+</span></article>'}
+ +'</div><span class="plus">+</span>'+(isClaimed(a)?'<span class="claim-stamp">已领取</span>':'')+'</article>'}
 function fmtUpdated(t){if(!t)return'';var d=new Date(String(t).replace(' ','T'));if(isNaN(d))return'更新于 '+t;var now=new Date();var hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');if(d.toDateString()===now.toDateString())return'今日 '+hm+' 更新';return (d.getMonth()+1)+'月'+d.getDate()+'日 '+hm+' 更新'}
 
 function starOf(a){var m=/★\s*([0-9,]+)/.exec((a.rating||'')+' '+(a.deal||''));return m?parseInt(m[1].replace(/,/g,''),10):0}
@@ -398,7 +437,7 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
  var ld=new Date(latest.date+'T00:00:00');
  var updEl=document.getElementById('updTime');if(updEl)updEl.textContent=fmtUpdated(DATA.updatedAt||latest.updatedAt||'');
  var html='<section class="mast'+(firstRender?' enter':'')+'"><div><h1>每日限免<span class="dot">.</span></h1><p class="mast-sub">每天汇总 <strong>iOS / Android / 游戏 / TestFlight / GitHub</strong> 的限时免费与开源推荐，看到就先领，过期不候。</p></div>'
-  +'<div class="mast-meta"><div class="mast-date">'+esc(latest.date.slice(5).replace('-','.'))+' <small>'+esc(latest.date.slice(0,4))+' · '+(isNaN(ld)?'':week[ld.getDay()])+'</small></div>'
+  +'<div class="mast-meta"><div class="mast-geo" aria-hidden="true"><svg viewBox="-6 -6 162 162"><path d="M150 150 L150 0 A150 150 0 0 0 0 150 Z" fill="var(--ink)"/><path d="M150 150 L150 55 A95 95 0 0 0 55 150 Z" fill="var(--bg)"/><path d="M150 150 L150 95 A55 55 0 0 0 95 150 Z" fill="var(--red)"/><path d="M150 150 L150 120 A30 30 0 0 0 120 150 Z" fill="var(--bg)"/><circle cx="150" cy="150" r="7" fill="var(--ink)"/></svg></div><div class="mast-date">'+esc(latest.date.slice(5).replace('-','.'))+' <small>'+esc(latest.date.slice(0,4))+' · '+(isNaN(ld)?'':week[ld.getDay()])+'</small></div>'
   +'<div class="mast-count">今日共 <b>'+latest.apps.length+'</b> 条</div>'
   +'<button class="wheel-btn" id="wheelBtn" type="button">往期日期 ▾</button> <a class="wheel-btn" href="jb.html" style="display:inline-block;text-decoration:none">越狱进展 ›</a></div></section>';
  if(carouselShown){
@@ -536,7 +575,7 @@ function openDetail(item){if(!item)return;var a=item.app;var d=document.getEleme
  var facts=[['价格',a.platform==='testflight'?betaLabel(a):(a.price||'免费')],['类型',a.type||'—'],['来源',a.source==='兑换链接'?'App Store':(a.source||'—')],['截止',a.freeUntil||'—'],['刊期',item.date]];
  if(a.platform==='testflight')facts.push(['名额',a.betaStatus==='active'?'可加入':betaLabel(a)]);
  if(a.rating)facts.push(['评分',a.rating]);if(a.size)facts.push(['大小',a.size]);if(a.minOS)facts.push(['系统',/mac/i.test((a.devices||[]).join(' '))&&!/iPhone|iPad/.test((a.devices||[]).join(' '))?'macOS '+a.minOS:'iOS '+a.minOS+' 起']);if(a.version)facts.push(['版本',a.version]);if(a.updatedDate)facts.push(['更新',a.updatedDate]);if(a.ageRating)facts.push(['年龄',a.ageRating]);
- d.innerHTML='<div class="detail-bar"><button class="nav-btn" id="backBtn" aria-label="返回">←</button><span class="sq"></span><b>每日限免 · 详情</b></div><div class="detail-in">'
+ d.innerHTML='<div class="detail-prog" aria-hidden="true"><i id="detailProg"></i></div><div class="detail-bar"><button class="nav-btn" id="backBtn" aria-label="返回">←</button><span class="sq"></span><b>每日限免 · 详情</b></div><div class="detail-in">'
   +'<span class="kicker">'+esc((BOARDS.filter(function(b){return b[0]===a.platform})[0]||['','限免'])[1])+'</span><h1>'+esc(a.name)+'</h1>'
   +(a.subtitle?'<p class="sub">'+esc(a.subtitle)+'</p>':'')
   +'<div class="story-meta" style="margin-top:10px">'+tagsHtml(a,item)+'</div>'
@@ -548,7 +587,7 @@ function openDetail(item){if(!item)return;var a=item.app;var d=document.getEleme
  cta.innerHTML=''
   +(a.claimUrl?'<a class="claim-btn'+(isRestored(a)&&!isClaimed(a)?' restored':'')+'" href="'+esc(claimHref(a))+'" target="_blank" rel="noopener"><span>'+(isClaimed(a)?'已领取 · 再次前往':claimLabel(a))+'</span><span class="arr">→</span></a>':'')
   +(isClaimed(a)?'<p class="claimed-note">这条已标记为已领取。<button id="unclaimBtn" type="button">取消标记</button></p>':'');
- d.classList.add('open');cta.classList.add('show');document.body.style.overflow='hidden';d.scrollTop=0;
+ d.classList.add('open');cta.classList.add('show');document.body.style.overflow='hidden';d.scrollTop=0;updProg();
  document.getElementById('backBtn').onclick=closeDetail;
  var ub=document.getElementById('unclaimBtn');if(ub)ub.onclick=function(){setClaimed(a,false);openDetail(item);animateList=false;render();animateList=true};
  d.querySelectorAll('[data-code]').forEach(function(el){el.onclick=function(){copyCode(el.getAttribute('data-code'),el)}});
@@ -558,6 +597,8 @@ function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={a
  document.getElementById('drawer').innerHTML='<h2>版面目录 <small>累计</small></h2>'
  +BOARDS.map(function(b){return '<button class="row" data-board="'+b[0]+'"><span>'+b[1]+'</span><span class="mono">'+counts[b[0]]+'</span></button>'}).join('')
  +'<a class="row" href="jb.html"><span>越狱进展</span><span>›</span></a>'
+ +'<h2>往期档期</h2>'
+ +(function(){var ds=days();var wk=['周日','周一','周二','周三','周四','周五','周六'];return ds.map(function(day,i){var no=ds.length-i;var cur=(selDate||ds[0].date)===day.date;var dd=new Date(day.date+'T00:00:00');return '<button class="arch-row'+(cur?' cur':'')+'" data-arch="'+day.date+'" type="button"><span class="no">№ '+String(no).padStart(3,'0')+'</span><span class="dt">'+(+day.date.slice(5,7))+'月'+(+day.date.slice(8,10))+'日'+(isNaN(dd)?'':' · '+wk[dd.getDay()])+'</span><span class="ct">'+(i===0?'今日刊 ':'')+day.apps.length+' 条</span></button>'}).join('')})()
  +'<h2>关注我们</h2>'
  +'<img class="qr" src="wechat.jpg?v=2" alt="微信搜一搜 MiniiOS">'
  +(c.groupUrl?'<a class="row" href="'+esc(c.groupUrl)+'" target="_blank" rel="noopener"><span>交流群</span><span>›</span></a>':'')
@@ -565,11 +606,42 @@ function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={a
  +'<div class="gloss">点一下自动复制口令，打开支付宝就会弹红包，每天可领一次，12 月 31 日前活动翻倍。</div>'
  +'<h2>名词解释</h2>'
  +[['内购限免','应用免费下载，里面的付费项目（会员、解锁功能等）限时免费，按详情页说明在应用内领取。'],['本体限免','应用本身原价收费，限时免费下载，下载后永久拥有。'],['TestFlight','苹果官方内测平台，点链接加入后用 TestFlight 应用安装测试版，名额有限、可能已满，以打开页面为准。']].map(function(g){return '<div class="gloss"><b>'+g[0]+'</b>　'+g[1]+'</div>'}).join('');
- document.querySelectorAll('#drawer [data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');toggleDrawer(false);render();window.scrollTo(0,0)}});var ab=document.getElementById('alipayRow');if(ab)ab.onclick=alipayClaim}
+ document.querySelectorAll('#drawer [data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');toggleDrawer(false);render();window.scrollTo(0,0)}});var ab=document.getElementById('alipayRow');if(ab)ab.onclick=alipayClaim;document.querySelectorAll('#drawer [data-arch]').forEach(function(el){el.onclick=function(){var dt=el.getAttribute('data-arch');selDate=(dt===days()[0].date)?null:dt;toggleDrawer(false);render();window.scrollTo(0,0)}})}
 function toggleDrawer(open){document.getElementById('drawer').classList.toggle('open',open);document.getElementById('mask').classList.toggle('open',open)}
 document.getElementById('drawerBtn').onclick=function(){toggleDrawer(true);loadArchives()};
 document.getElementById('mask').onclick=function(){toggleDrawer(false)};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDetail();toggleDrawer(false);wxHide()}});
+/* 阅读进度线 */
+function updProg(){var rp=document.getElementById('readProg');if(rp){var h=document.documentElement;var max=h.scrollHeight-innerHeight;rp.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')'}var dp=document.getElementById('detailProg');var d=document.getElementById('detail');if(dp&&d){var m2=d.scrollHeight-d.clientHeight;dp.style.transform='scaleX('+(m2>0?Math.min(1,d.scrollTop/m2):0)+')'}}
+addEventListener('scroll',updProg,{passive:true});
+document.getElementById('detail').addEventListener('scroll',updProg,{passive:true});
+/* ⌘K 命令面板 */
+var cmdkItems=[],cmdkIdx=0;
+function cmdkRender(){var q=document.getElementById('cmdkInput').value.trim().toLowerCase();var pool=allApps();
+ if(q)pool=pool.filter(function(i){var a=i.app;return (a.name+' '+(a.category||'')+' '+(a.type||'')+' '+(a.description||'')).toLowerCase().indexOf(q)>-1});
+ cmdkItems=pool.slice(0,12);if(cmdkIdx>=cmdkItems.length)cmdkIdx=Math.max(0,cmdkItems.length-1);
+ var list=document.getElementById('cmdkList');
+ if(!cmdkItems.length){list.innerHTML='<div class="cmdk-empty">没找到，换个词试试</div>';return}
+ list.innerHTML=cmdkItems.map(function(i,k){var a=i.app;var bl=(BOARDS.filter(function(b){return b[0]===a.platform})[0]||['','限免'])[1];
+  return '<button class="cmdk-it'+(k===cmdkIdx?' on':'')+'" data-k="'+k+'" type="button">'
+  +(a.icon?'<img class="ic" src="'+esc(a.icon)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;icf&quot;>'+esc((a.name||'?').slice(0,1))+'</span>\'">':'<span class="icf">'+esc((a.name||'?').slice(0,1))+'</span>')
+  +'<b>'+esc(a.name)+'</b><span>'+esc(a.type||'')+' · '+bl+' · '+i.date.slice(5)+'</span></button>'}).join('');
+ list.querySelectorAll('.cmdk-it').forEach(function(el){el.onclick=function(){cmdkPick(+el.getAttribute('data-k'))};el.onmousemove=function(){var k=+el.getAttribute('data-k');if(k!==cmdkIdx){cmdkIdx=k;cmdkRender()}}});
+ var on=list.querySelector('.cmdk-it.on');if(on)on.scrollIntoView({block:'nearest'});
+}
+function cmdkPick(k){var i=cmdkItems[k];if(!i)return;cmdkClose();openDetail(i)}
+function cmdkOpen(){loadArchives();document.getElementById('cmdkMask').classList.add('on');var inp=document.getElementById('cmdkInput');inp.value='';cmdkIdx=0;cmdkRender();setTimeout(function(){inp.focus()},30)}
+function cmdkClose(){document.getElementById('cmdkMask').classList.remove('on')}
+document.getElementById('cmdkMask').addEventListener('click',function(e){if(e.target===this)cmdkClose()});
+document.getElementById('cmdkInput').addEventListener('input',function(){cmdkIdx=0;cmdkRender()});
+document.addEventListener('keydown',function(e){
+ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.getElementById('cmdkMask').classList.contains('on')?cmdkClose():cmdkOpen();return}
+ if(!document.getElementById('cmdkMask').classList.contains('on'))return;
+ if(e.key==='Escape'){cmdkClose()}
+ else if(e.key==='ArrowDown'){e.preventDefault();cmdkIdx=Math.min(cmdkItems.length-1,cmdkIdx+1);cmdkRender()}
+ else if(e.key==='ArrowUp'){e.preventDefault();cmdkIdx=Math.max(0,cmdkIdx-1);cmdkRender()}
+ else if(e.key==='Enter'){e.preventDefault();cmdkPick(cmdkIdx)}
+});
 var CACHE_BUCKET=Math.floor(Date.now()/300000);
 var archivesLoaded=false,archivesLoading=false;
 function loadArchives(done){
