@@ -1,12 +1,10 @@
 # 每日限免
 
-给微信群做的限免页，省得每天在群里刷屏发链接。
+限免整理页，省得每天刷屏发链接。
 
 https://miniios.loc.cc
 
 iOS / Android / 游戏限免、TestFlight 内测、GitHub 开源，每天自动更新。往期的点「往期归档」。
-
-公众号 MiniiOS，群是「iOS限免推送」。
 
 ## 结构
 
