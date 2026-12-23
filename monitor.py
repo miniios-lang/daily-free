@@ -293,8 +293,9 @@ def snapshot_prices(data):
         entry["points"].append([today, prices[0], prices[1]])
         entry["points"] = entry["points"][-120:]
         added += 1
-    if added:
-        CHANGES.append(f"价格快照新增 {added} 个应用（{today}）")
+    # 价格快照是内部数据, 不算可见变化: 不单独触发提交, 随可见变化或
+    # 每天 08 时那轮一起落盘, 减少无意义构建
+    return added
 
 def main():
     data = common.load_data()
@@ -325,10 +326,12 @@ def main():
             check_app(app, epic_free)
     print(f"本轮检查 {checked} 条（往期{'含' if now_dt.hour == 8 else '跳过'}）")
     add_new_epic(data, epic_free)
-    snapshot_prices(data)
-    if not CHANGES:
-        print("状态无变化，不写文件")
+    snap_added = snapshot_prices(data) or 0
+    if not CHANGES and not (snap_added and now_dt.hour == 8):
+        print(f"无可见状态变化（价格快照 {snap_added} 个待落盘），不写文件")
         return
+    if snap_added:
+        print(f"价格快照新增 {snap_added} 个应用，随本轮一起落盘")
     now = datetime.datetime.now(TZ).strftime("%Y-%m-%d %H:%M")
     for day in data["days"]:  # 只更新真正变了的那几天的更新时间
         if before.get(day["date"]) != json.dumps(day["apps"], ensure_ascii=False, sort_keys=True):
