@@ -409,7 +409,7 @@ function storyHtml(item,idx,num){var a=item.app;var r=ratingOf(a);
  +(a.icon?'<img class="icon" src="'+esc(a.icon)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;icon-fallback&quot;>'+esc((a.name||'?').slice(0,1))+'</span>\'">':'<span class="icon-fallback">'+esc((a.name||'?').slice(0,1))+'</span>')
   +'<div class="story-body"><h3 class="story-title">'+esc(a.name)+(isRestored(a)?'<span class="tag-restored"><span class="sh sh-sq"></span>已恢复</span>':'')+'</h3>'
  +'<div class="story-meta">'+tagsHtml(a,item)+'</div></div>'
- +'<div class="story-side"><span class="price">'+(isClaimed(a)?'已领取':priceHtml(a))+'</span>'
+ +'<div class="story-side"><span class="price">'+(isClaimed(a)?'':priceHtml(a))+'</span>'
  +(r[1]>0?'<span class="rate"><span class="star">★</span> '+r[0].toFixed(1)+'（'+(r[1]>=10000?(r[1]/10000).toFixed(1)+'万':r[1]>=1000?(r[1]/1000).toFixed(1)+'k':r[1])+'）</span>':'')
  +'</div><span class="plus">+</span>'+(isClaimed(a)?'<span class="claim-stamp">已领取</span>':'')+'</article>'}
 function fmtUpdated(t){if(!t)return'';var d=new Date(String(t).replace(' ','T'));if(isNaN(d))return'更新于 '+t;var now=new Date();var hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');if(d.toDateString()===now.toDateString())return'今日 '+hm+' 更新';return (d.getMonth()+1)+'月'+d.getDate()+'日 '+hm+' 更新'}
