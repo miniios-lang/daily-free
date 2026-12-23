@@ -250,7 +250,7 @@ def _json_str(raw):
     try: return json.loads('"' + raw + '"')
     except Exception: return raw
 def parse_iap_json(page):
-    """从 App Store 页面内嵌 JSON（shoebox/hydration）抠内购清单，方法参考 Omni Extractor。
+    """从 App Store 页面内嵌 JSON（shoebox/hydration）抠内购清单。
     页面带 ?l=zh-Hans-CN，内购名取简体中文地化版。返回 [(name, price)]。"""
     if "leadingText" not in page: return []
     block_re = re.compile(r'"title"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"summary"\s*:\s*"((?:[^"\\]|\\.)*)"\s*,\s*"items"\s*:\s*\[([\s\S]{0,8000}?)\]')
