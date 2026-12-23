@@ -3,8 +3,9 @@
 逐个用 iTunes Lookup 核实美区现价为 0 才合并进 data.json 当天批次 iOS 板块。
 
 背景与规则:
-  - AppHunt 首页/兑换码页与 promies.net 都是限量兑换码、需站内登录领取，
-    剩余量与领取结果无法自动核实，且混有付费折扣码/订阅试用，一律不采。
+  - AppHunt 首页兑换码区 2026-12-23 起采：只收 Lifetime 终身版、剩余量>0、
+    本体价核实为 0 的，详情页 JSON 有 appId/codesLeft/到期日可核实；
+    订阅试用/礼包 Pack/折扣码不采（与 promies 同口径）。
   - deals 页是付费 App 本体限免清单（美区价格每日检查），SSR HTML +
     JSON-LD 结构化，条目含 App ID/评分/限免起始日/原价，可自动核实。
   - 只收限免起始日在最近 3 天内的条目，避免把长期免费的旧条目当今日限免；
@@ -73,6 +74,44 @@ def candidates(today):
     return out
 
 
+def redeem_candidates():
+    """首页兑换码 tile: [{slug,name,remain,total}]，只留 Lifetime 终身版。"""
+    page = C.fetch("https://apphunt.app/")
+    out, seen_slug = [], set()
+    for slug, seg in re.findall(r'<a class="tile" href="/app/([^"]+)">(.*?)</a>', page, re.S):
+        if slug in seen_slug or "Promo code" not in seg:
+            continue
+        chips = re.findall(r'class="offer-chip">([^<]+)<', seg)
+        if not any(c.strip() == "Lifetime" for c in chips):
+            continue
+        m = re.search(r'class="codes-left"><strong>([\d,]+)</strong> of ([\d,]+) codes left', seg)
+        if not m:
+            continue
+        seen_slug.add(slug)
+        name_m = re.search(r'class="app-name">([^<]+)<', seg)
+        out.append(dict(slug=slug,
+                        name=html.unescape(name_m.group(1)).strip() if name_m else slug,
+                        remain=int(m.group(1).replace(",", "")),
+                        total=int(m.group(2).replace(",", ""))))
+    return out
+
+
+def redeem_detail(slug):
+    """详情页内嵌 JSON: appId/codesLeft/total/到期日，核实不到返回 None。"""
+    page = C.fetch(f"https://apphunt.app/app/{slug}")
+    m = re.search(r'\\"appId\\":\\"(\d{6,})\\"', page)
+    if not m:
+        m = re.search(r'"appId":"(\d{6,})"', page)
+    if not m:
+        return None
+    left = re.search(r'\\"codesLeft\\":(\d+)', page) or re.search(r'"codesLeft":(\d+)', page)
+    exp = re.search(r'\\"expiresAt\\":\\"([0-9T:.-]+)Z\\"', page) or \
+        re.search(r'"expiresAt":"([0-9T:.-]+)Z"', page)
+    return dict(app_id=m.group(1),
+                remain=int(left.group(1)) if left else None,
+                expires=exp.group(1)[:10] if exp else "")
+
+
 def main():
     dry = "--dry-run" in sys.argv
     target_date = None
@@ -83,14 +122,19 @@ def main():
     day_date = target_date or now.strftime("%Y-%m-%d")
 
     data = common.load_data()
-    seen = set()
+    seen, seen_slug, today_by_app = set(), set(), {}
     for day in data.get("days", []):
         for a in day.get("apps", []):
-            m = re.search(r"(?:/id|id=)(\d{6,})", a.get("claimUrl") or "")
+            url = a.get("claimUrl") or ""
+            m = re.search(r"(?:/id|id=)(\d{6,})", url)
+            aid = m.group(1) if m else str(a.get("appId") or "")
+            if aid:
+                seen.add(aid)
+                if day["date"] == day_date and "apphunt.app" not in url:
+                    today_by_app[aid] = a
+            m = re.search(r"apphunt\.app/app/([^/?#]+)", url)
             if m:
-                seen.add(m.group(1))
-            if a.get("appId"):
-                seen.add(str(a["appId"]))
+                seen_slug.add(m.group(1))
 
     try:
         cands = candidates(today)
@@ -142,12 +186,72 @@ def main():
         print(f"新增 [ios/本体限免] {e['name']} 原价{e.get('originalPrice') or '?'} "
               f"起始{c['start']} 国区{'免费' if cn_free else '付费/无'}")
 
+    # ---- 兑换码区：Lifetime 终身版、剩余>0、本体价 0 才收/升级 ----
+    upgraded = 0
+    try:
+        rcands = redeem_candidates()
+    except Exception as ex:
+        print(f"[告警] AppHunt 兑换码区抓取失败: {ex}，跳过本区")
+        rcands = []
+    print(f"AppHunt 兑换码区 Lifetime 候选 {len(rcands)} 个")
+    checked = 0
+    for c in rcands:
+        if upgraded + sum(1 for e in fresh if e.get("type") == "兑换链接") >= LIMIT:
+            break
+        if c["slug"] in seen_slug or c["remain"] <= 0:
+            continue
+        if checked >= 8:
+            break
+        checked += 1
+        try:
+            det = redeem_detail(c["slug"])
+        except Exception as ex:
+            print(f"跳过 [详情抓取失败 {ex}] {c['name']}"); continue
+        if not det:
+            print(f"跳过 [详情无 appId] {c['name']}"); continue
+        remain = det["remain"] if det["remain"] is not None else c["remain"]
+        if remain <= 0:
+            print(f"跳过 [已领完] {c['name']}"); continue
+        aid = det["app_id"]
+        is_upgrade = aid in today_by_app
+        if aid in seen and not is_upgrade:
+            print(f"跳过 [往期已收录] {c['name']}"); continue
+        info = (C.lookup_many([aid], "us") or {}).get(aid)
+        if not info or (info.get("price") or 0) != 0:
+            print(f"跳过 [本体价非0/无] {c['name']}"); continue
+        promo_url = f"https://apphunt.app/app/{c['slug']}"
+        deal = (f"限量兑换码：终身版，点链接领码后在 App Store 兑换，"
+                f"先到先得（剩余 {remain}/{c['total']}）")
+        if is_upgrade:
+            e = today_by_app[aid]
+            if not dry:
+                e["type"] = "兑换链接"
+                e["claimUrl"] = promo_url
+                e["appId"] = aid
+                e["deal"] = deal
+                if det["expires"]:
+                    e["freeUntil"] = det["expires"]
+            upgraded += 1
+            print(f"{'将升级' if dry else '升级'} [ios/兑换链接] {e['name']} 剩余{remain}/{c['total']}")
+            continue
+        e = C.collect(f"https://apps.apple.com/app/id{aid}", "ios", "兑换链接")
+        if not e.get("name") or e["name"].startswith("（抓取失败"):
+            print(f"跳过 [采集失败] {c['name']}"); continue
+        e["type"] = "兑换链接"
+        e["claimUrl"] = promo_url
+        e["appId"] = aid
+        e["deal"] = deal
+        if det["expires"]:
+            e["freeUntil"] = det["expires"]
+        fresh.append(e)
+        print(f"新增 [ios/兑换链接] {e['name']} 剩余{remain}/{c['total']}")
+
     if dry:
         print(json.dumps(fresh, ensure_ascii=False, indent=2))
-        print(f"dry-run：将新增 {len(fresh)} 条，未写文件")
+        print(f"dry-run：将新增 {len(fresh)} 条、升级 {upgraded} 条，未写文件")
         return
-    if not fresh:
-        print("无可新增条目，不改文件")
+    if not fresh and not upgraded:
+        print("无可新增/升级条目，不改文件")
         return
     day = next((x for x in data.get("days", []) if x["date"] == day_date), None)
     if day is None:
@@ -158,7 +262,7 @@ def main():
     data["days"].sort(key=lambda x: x["date"], reverse=True)
     latest = data["days"][0]
     common.save_data(data)
-    print(f"已写入 data.json：{day_date} 新增 {len(fresh)} 条，共 {len(day['apps'])} 条")
+    print(f"已写入 data.json：{day_date} 新增 {len(fresh)} 条、升级 {upgraded} 条，共 {len(day['apps'])} 条")
 
 
 if __name__ == "__main__":
