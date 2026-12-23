@@ -70,8 +70,14 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 .brief-cell.on span{color:var(--red)}
 .brief-cell.on span::before{background:var(--red)}
 /* 筛选+搜索 */
-.toolbar{position:sticky;top:0;z-index:30;background:var(--bg);margin-top:34px;padding-top:6px;border-top:6px solid var(--line)}
-.search{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--line)}
+.story.claimed{opacity:.45;filter:grayscale(1)}
+.story.claimed .price{color:var(--muted)}
+.hide-claimed-btn{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:12px;font-weight:700;padding:0 12px;cursor:pointer;white-space:nowrap}
+.hide-claimed-btn.on{background:var(--ink);color:var(--bg)}
+.claimed-note{margin-top:12px;font-size:13px;color:var(--muted)}
+.claimed-note button{border:0;background:none;color:var(--red);font:inherit;font-weight:700;cursor:pointer;padding:0}
+.toolbar{display:flex;gap:10px;align-items:stretch;position:sticky;top:0;z-index:30;background:var(--bg);margin-top:34px;padding-top:6px;border-top:6px solid var(--line)}
+.search{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--line)}
 .search input{flex:1;border:0;background:none;outline:none;height:52px;min-width:0;font-size:17px;font-weight:700}
 .search input::placeholder{color:var(--faint);font-weight:500}
 .search .sq{width:10px;height:10px;background:var(--red);flex:0 0 auto}
@@ -317,6 +323,10 @@ function betaLabel(a){return({active:'可加入',full:'已满员','not-accepting
 function priceHtml(a){if(a.platform==='testflight'){var cls=a.betaStatus==='active'?'on':'off';return'<span class="status '+cls+'">'+betaLabel(a)+'</span>'}var p=a.price||'免费';var orig=a.iapPrice||a.originalPrice||a.priceCN||'';return esc(p)+(orig&&orig!==p?'<s>'+esc(orig)+'</s>':'')}
 var repeatKeys={};
 function appKey(a){return (a.claimUrl||a.name||'').toLowerCase()}
+var claimedSet={};try{claimedSet=JSON.parse(localStorage.getItem('df-claimed')||'{}')}catch(e){}
+var hideClaimed=false;try{hideClaimed=localStorage.getItem('df-hide-claimed')==='1'}catch(e){}
+function isClaimed(a){return !!claimedSet[appKey(a)]}
+function setClaimed(a,on){if(on)claimedSet[appKey(a)]=1;else delete claimedSet[appKey(a)];try{localStorage.setItem('df-claimed',JSON.stringify(claimedSet))}catch(e){}}
 function computeRepeats(){repeatKeys={};var seen={};days().slice().reverse().forEach(function(d){(d.apps||[]).forEach(function(a){var k=appKey(a);if(seen[k]&&seen[k]!==d.date)repeatKeys[k+'|'+d.date]=seen[k];else if(!seen[k])seen[k]=d.date})})}
 var CAT_ZH={'Utilities':'工具','Photo & Video':'摄影与录像','Productivity':'效率','Health & Fitness':'健康健美','Lifestyle':'生活','Games':'游戏','Education':'教育','Graphics & Design':'图形与设计','Reference':'参考','Finance':'财务','Developer Tools':'开发者工具','Travel':'旅行','Weather':'天气','Food & Drink':'美食佳饮','Music':'音乐','Navigation':'导航','Entertainment':'娱乐','Social Networking':'社交','Business':'商务','News':'新闻','Sports':'体育','Shopping':'购物','Books':'图书','Medical':'医疗','Kids':'儿童','Stickers':'贴纸','Magazines & Newspapers':'报刊杂志','Catalogs':'目录'};
 function catZh(c){return CAT_ZH[c]||c||''}
@@ -331,17 +341,17 @@ function tagsHtml(a,item){var t=[];var st=status(a);
  if(a.category)t.push('<span class="tag-cat">'+esc(catZh(a.category))+'</span>');
  return t.join('')}
 function claimLabel(a){if(a.platform==='testflight')return'前往加入内测';if(a.platform==='github')return'前往查看项目';if(a.platform==='web')return'官网下载';return'前往领取'}
-function match(a){if(board!=='all'&&a.platform!==board)return false;if(!query)return true;var q=query.toLowerCase();return (a.name+' '+(a.description||'')+' '+(a.category||'')+' '+(a.type||'')).toLowerCase().indexOf(q)>-1}
+function match(a){if(hideClaimed&&isClaimed(a))return false;if(board!=='all'&&a.platform!==board)return false;if(!query)return true;var q=query.toLowerCase();return (a.name+' '+(a.description||'')+' '+(a.category||'')+' '+(a.type||'')).toLowerCase().indexOf(q)>-1}
 function ratingOf(a){var p=function(s){var m=/^([0-9.]+)（([0-9]+)）/.exec(s||'');return m?[parseFloat(m[1]),parseInt(m[2],10)]:[0,0]};var cn=p(a.ratingCn);if(cn[1]>0)return cn;var us=p(a.ratingUs);if(us[1]>0)return us;return p(a.rating)}
 function sortHeat(a){if(a.platform==='github')return starOf(a);if(a.platform==='android')return Math.max(heatOf(a),downloadsOf(a)/1000);return heatOf(a)}
 function sortedApps(list){return list.map(function(i,k){return{i:i,k:k}}).sort(function(x,y){var a=x.i.app,b=y.i.app;var ea=status(a)==='ended'?1:0,eb=status(b)==='ended'?1:0;if(ea!==eb)return ea-eb;var ha=sortHeat(a),hb=sortHeat(b);if(hb!==ha)return hb-ha;var ta=status(a)==='tonight'?0:1,tb=status(b)==='tonight'?0:1;if(ta!==tb)return ta-tb;var bw={active:0,'not-accepting':1,full:2};var ba=bw[a.betaStatus]==null?1:bw[a.betaStatus],bb=bw[b.betaStatus]==null?1:bw[b.betaStatus];if(a.platform==='testflight'&&b.platform==='testflight'&&ba!==bb)return ba-bb;var ra=Math.max(ratingOf(a)[0],plainRating(a)),rb=Math.max(ratingOf(b)[0],plainRating(b));if(rb!==ra)return rb-ra;var da=downloadsOf(a),db=downloadsOf(b);if(db!==da)return db-da;var pa=priceNum(a),pb=priceNum(b);if(pb!==pa)return pb-pa;return x.k-y.k}).map(function(o){return o.i})}
 function storyHtml(item,idx,num){var a=item.app;var r=ratingOf(a);
- return '<article class="story'+(animateList&&!REDUCED?' rise':'')+(status(a)==='ended'?' ended':'')+'" style="--d:'+Math.min(Math.max(num-1,0)*35,420)+'ms" data-idx="'+idx+'">'
+ return '<article class="story'+(animateList&&!REDUCED?' rise':'')+(status(a)==='ended'?' ended':'')+(isClaimed(a)?' claimed':'')+'" style="--d:'+Math.min(Math.max(num-1,0)*35,420)+'ms" data-idx="'+idx+'">'
  +'<span class="num">'+String(num).padStart(2,'0')+'</span>'
  +(a.icon?'<img class="icon" src="'+esc(a.icon)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;icon-fallback&quot;>'+esc((a.name||'?').slice(0,1))+'</span>\'">':'<span class="icon-fallback">'+esc((a.name||'?').slice(0,1))+'</span>')
  +'<div class="story-body"><h3 class="story-title">'+esc(a.name)+'</h3>'
  +'<div class="story-meta">'+tagsHtml(a,item)+'</div></div>'
- +'<div class="story-side"><span class="price">'+priceHtml(a)+'</span>'
+ +'<div class="story-side"><span class="price">'+(isClaimed(a)?'已领取':priceHtml(a))+'</span>'
  +(r[1]>0?'<span class="rate"><span class="star">★</span> '+r[0].toFixed(1)+'（'+(r[1]>=10000?(r[1]/10000).toFixed(1)+'万':r[1]>=1000?(r[1]/1000).toFixed(1)+'k':r[1])+'）</span>':'')
  +'</div><span class="plus">+</span></article>'}
 function fmtUpdated(t){if(!t)return'';var d=new Date(String(t).replace(' ','T'));if(isNaN(d))return'更新于 '+t;var now=new Date();var hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');if(d.toDateString()===now.toDateString())return'今日 '+hm+' 更新';return (d.getMonth()+1)+'月'+d.getDate()+'日 '+hm+' 更新'}
@@ -407,7 +417,7 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
   +briefBoards.map(function(b){return '<div class="brief-cell'+(board===b[0]?' on':'')+'" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>'}).join('')
   +'</div></section>';
  html+='<div class="toolbar'+(firstRender?' enter d3':'')+'">'
-  +'<label class="search"><span class="sq"></span><input id="q" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="搜索应用、分类…" value="'+esc(query)+'"></label></div>';
+  +'<label class="search"><span class="sq"></span><input id="q" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="搜索应用、分类…" value="'+esc(query)+'"></label><button class="hide-claimed-btn'+(hideClaimed?' on':'')+'" id="hideClaimedBtn" type="button">隐藏已领取</button></div>';
  var any=false;
  var showDs=query?ds:ds.filter(function(d){return d.date===(selDate||latest.date)});
  showDs.forEach(function(d){var list=sortedApps(items.filter(function(i){return i.date===d.date&&match(i.app)}));
@@ -437,6 +447,7 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
  q.addEventListener('compositionstart',function(){composing=true});
  q.addEventListener('compositionend',function(){composing=false;doSearch()});
  q.addEventListener('input',function(e){if(composing||e.isComposing)return;doSearch()});
+ var hcb=document.getElementById('hideClaimedBtn');if(hcb)hcb.onclick=function(){hideClaimed=!hideClaimed;try{localStorage.setItem('df-hide-claimed',hideClaimed?'1':'0')}catch(e){}animateList=false;render();animateList=true};
  function doSearch(){query=q.value.trim();if(query)loadArchives();var pos=q.selectionStart;animateList=false;render();animateList=true;var nq=document.getElementById('q');nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}}}
 
 
@@ -493,6 +504,12 @@ document.getElementById('wxCopy').onclick=function(){var btn=this;
  function fallback(){var ta=document.createElement('textarea');ta.value=wxUrl;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');done()}catch(e){toast('复制失败，长按链接手动复制')}ta.remove()}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(wxUrl).then(done).catch(fallback)}else fallback()};
 document.addEventListener('click',function(e){
+ var a=e.target&&e.target.closest?e.target.closest('a.claim-btn'):null;
+ if(!a)return;
+ var href=a.getAttribute('href')||'';
+ var items=allApps();for(var i=0;i<items.length;i++){if(claimHref(items[i].app)===href){setClaimed(items[i].app,true);break}}
+});
+document.addEventListener('click',function(e){
  if(!IS_WX)return;
  var a=e.target&&e.target.closest?e.target.closest('a.claim-btn'):null;
  if(!a)return;
@@ -516,9 +533,11 @@ function openDetail(item){if(!item)return;var a=item.app;var d=document.getEleme
   +(a.developer?'<p style="color:var(--muted);margin-top:14px;font-size:13px">开发者：'+esc(a.developer)+'</p>':'')
   +'</div>';
  cta.innerHTML=''
-  +(a.claimUrl?'<a class="claim-btn" href="'+esc(claimHref(a))+'" target="_blank" rel="noopener"><span>'+claimLabel(a)+'</span><span class="arr">→</span></a>':'');
+  +(a.claimUrl?'<a class="claim-btn" href="'+esc(claimHref(a))+'" target="_blank" rel="noopener"><span>'+(isClaimed(a)?'已领取 · 再次前往':claimLabel(a))+'</span><span class="arr">→</span></a>':'')
+  +(isClaimed(a)?'<p class="claimed-note">这条已标记为已领取。<button id="unclaimBtn" type="button">取消标记</button></p>':'');
  d.classList.add('open');cta.classList.add('show');document.body.style.overflow='hidden';d.scrollTop=0;
  document.getElementById('backBtn').onclick=closeDetail;
+ var ub=document.getElementById('unclaimBtn');if(ub)ub.onclick=function(){setClaimed(a,false);openDetail(item);animateList=false;render();animateList=true};
  d.querySelectorAll('[data-code]').forEach(function(el){el.onclick=function(){copyCode(el.getAttribute('data-code'),el)}});
  cta.querySelectorAll('[data-code]').forEach(function(el){el.onclick=function(){copyCode(el.getAttribute('data-code'),el)}})}
 function closeDetail(){document.getElementById('detail').classList.remove('open');document.getElementById('detailCta').classList.remove('show');document.body.style.overflow=''}
