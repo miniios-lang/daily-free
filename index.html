@@ -339,7 +339,7 @@ function catZh(c){return CAT_ZH[c]||c||''}
 function tagsHtml(a,item){var t=[];var st=status(a);
  if(item&&repeatKeys[appKey(a)+'|'+item.date])t.push('<span class="hot">再次限免</span>');
  if(st==='tonight')t.push('<span class="hot">今晚截止</span>');
- if(st==='ended'&&a.platform!=='testflight')t.push('<span>已结束</span>');
+ if(st==='ended'&&a.platform!=='testflight'&&!isRestored(a))t.push('<span>已结束</span>');
  if(a.type)t.push('<span class="type">'+esc(a.type)+'</span>');
  if(a.regions&&a.regions.length)t.push('<span class="tag-region">'+esc(a.regions.join('/'))+'</span>');
  if(a.devices&&a.devices.length)t.push('<span class="tag-device">'+esc(a.devices.join('·'))+'</span>');
