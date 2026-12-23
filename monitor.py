@@ -158,7 +158,7 @@ def parse_iap_json(page):
         if items: return items
     return []
 
-def check_appstore(app):
+def check_appstore(app, recent=True):
     m = re.search(r"id(\d{6,})", app["claimUrl"])
     if not m or app.get("type") == "兑换链接":
         return
@@ -174,7 +174,7 @@ def check_appstore(app):
             set_field(app, "price", "免费", "App Store 本体免费中")
     elif app.get("type") == "内购限免":
         region = "cn" if "国区" in (app.get("regions") or []) else "us"
-        page = fetch(f"https://apps.apple.com/{region}/app/id{app_id}?l=zh-Hans-CN")
+        page = fetch(f"https://apps.apple.com/{region}/app/id{app_id}?l=zh-Hans-CN", min_gap=(3.0, 6.0))  # 内购页请求间隔拉长防限流
         items = parse_iap_json(page)
         if not items:
             i = next((page.find(h) for h in ("In-App Purchases", "App 内购买项目", "App 内购买", "应用内购买") if page.find(h) >= 0), -1)
@@ -185,10 +185,22 @@ def check_appstore(app):
             items = [(n.strip(), p) for n, p in re.findall(r"(.+?)\s+((?:US\$|[\$¥])[\d.]+)(?=\s|$)", seg) if n.strip()]
         if not items:
             return
-        # 内购限免常是应用内领取、商店页仍显示原价，商店价 >0 不能证明活动结束，
-        # 不自动改价；任一内购项为 0 能证明正在免费（多内购也可判断）。
-        if any(p in ("$0.00", "$0", "US$0.00", "US$0", "¥0.00", "¥0", "免费") for _, p in items) and app.get("price") != "免费":
-            set_field(app, "price", "免费", "App Store 内购免费中")
+        # 内购监控（2026-12-23）：只查今日+昨日（recent），请求间隔 3–6 秒。
+        # 收录时记录为 $0 的内购项若全部恢复 >0 且页面再无 $0 项，判定活动结束标已恢复；
+        # 收录时商店页就无 $0 项的（应用内领取型）无法从商店页判断，不自动改价防误判。
+        zero = ("$0.00", "$0", "US$0.00", "US$0", "¥0.00", "¥0", "免费")
+        if any(p in zero for _, p in items):
+            if app.get("price") != "免费":
+                set_field(app, "price", "免费", "App Store 内购免费中")
+        elif recent and app.get("price") == "免费":
+            recorded_zero = [seg.rsplit(" ", 1)[0].strip() for seg in (app.get("iapName") or "").split(" / ")
+                             if seg.strip().rsplit(" ", 1)[-1] in zero]
+            now = {n: p for n, p in items}
+            restored = [now[n] for n in recorded_zero if n in now]
+            if recorded_zero and len(restored) == len(recorded_zero):
+                price = restored[0]
+                if set_field(app, "price", price, "App Store 内购已恢复付费"):
+                    app["deal"] = f"内购已恢复 {price}，当前非免费"
 
 
 def check_play(app):
@@ -213,7 +225,7 @@ def check_play(app):
             set_field(app, "price", "免费", "Google Play 本体免费中")
 
 
-def check_app(app, epic_free):
+def check_app(app, epic_free, recent=True):
     url = app.get("claimUrl") or ""
     try:
         if "testflight.apple.com" in url:
@@ -221,7 +233,7 @@ def check_app(app, epic_free):
         elif "store.steampowered.com" in url:
             check_steam(app)
         elif "apps.apple.com" in url:
-            check_appstore(app)
+            check_appstore(app, recent=recent)
         elif "play.google.com" in url:
             check_play(app)
         elif "store.epicgames.com" in url:
@@ -337,7 +349,7 @@ def main():
                     and app.get("platform") != "testflight"):
                 continue  # 已结束的不再每小时开页
             checked += 1
-            check_app(app, epic_free)
+            check_app(app, epic_free, recent=day["date"] >= recent_from)
     print(f"本轮检查 {checked} 条（往期{'含' if now_dt.hour == 8 else '跳过'}）")
     add_new_epic(data, epic_free)
     snap_added = snapshot_prices(data) or 0
