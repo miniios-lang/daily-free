@@ -303,13 +303,13 @@ body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .
 .read-prog i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
 .detail-prog{position:sticky;top:0;height:3px;z-index:5;background:transparent}
 .detail-prog i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
-.arch-row{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;padding:11px 2px;border-bottom:1px solid var(--hair);font-size:14px}
+.arch-row{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;padding:11px 2px;scroll-snap-align:start;border-bottom:1px solid var(--hair);font-size:14px}
 .arch-row:hover{color:var(--red)}
 .arch-row .no{font-family:var(--font-mono);font-size:11px;color:var(--faint);width:52px;flex:none}
 .arch-row.cur{font-weight:800}.arch-row.cur .no{color:var(--red)}
 .arch-row .dt{flex:1;font-weight:700}
 .arch-row .ct{color:var(--muted);font-size:12px}
-.arch-list{max-height:129px;overflow-y:auto;scrollbar-width:none;-webkit-mask:linear-gradient(180deg,#000 78%,transparent 100%);mask:linear-gradient(180deg,#000 78%,transparent 100%)}
+.arch-list{max-height:129px;overflow-y:auto;scrollbar-width:none;scroll-snap-type:y proximity;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;-webkit-mask:linear-gradient(180deg,#000 78%,transparent 100%);mask:linear-gradient(180deg,#000 78%,transparent 100%)}
 .arch-list::-webkit-scrollbar{display:none}
 .arch-list.at-end{-webkit-mask:none;mask:none}
 .wh-card .arch-list{max-height:215px}
