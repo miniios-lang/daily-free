@@ -73,6 +73,8 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 .story.claimed{opacity:.45;filter:grayscale(1)}
 .story.claimed .price{color:var(--muted)}
 .free-strike{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--faint)}
+.now-price{display:block;font-size:12px;color:var(--faint);font-weight:500;margin-top:2px;text-decoration:none}
+.claim-btn.restored{background:var(--muted)}
 .tag-restored{display:inline-block;border:1px solid var(--faint);color:var(--muted);font-size:11px;font-weight:700;padding:1px 5px;margin-left:7px;vertical-align:2px;white-space:nowrap}
 .hide-claimed-btn{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:12px;font-weight:700;padding:0 12px;cursor:pointer;white-space:nowrap}
 .hide-claimed-btn.on{background:var(--ink);color:var(--bg)}
@@ -323,7 +325,7 @@ function allApps(){var out=[];days().forEach(function(d){(d.apps||[]).forEach(fu
 function status(a){if(a.platform==='testflight'&&/^(full|not-accepting|expired|ended)$/.test(a.betaStatus||''))return'ended';if(!a.freeUntil)return'';var t=todayStr();if(a.freeUntil<t)return'ended';if(a.freeUntil===t)return'tonight';return''}
 function betaLabel(a){return({active:'可加入',full:'已满员','not-accepting':'暂不接受',expired:'已结束',ended:'已结束'})[a.betaStatus]||'内测'}
 function isRestored(a){return (a.type==='本体限免'||a.type==='内购限免')&&a.price&&a.price!=='免费'}
-function priceHtml(a){if(a.platform==='testflight'){var cls=a.betaStatus==='active'?'on':'off';return'<span class="status '+cls+'">'+betaLabel(a)+'</span>'}if(isRestored(a))return '<span class="free-strike">免费</span><s>现价 '+esc(a.price)+'</s>';var p=a.price||'免费';var orig=a.iapPrice||a.originalPrice||a.priceCN||'';return esc(p)+(orig&&orig!==p?'<s>'+esc(orig)+'</s>':'')}
+function priceHtml(a){if(a.platform==='testflight'){var cls=a.betaStatus==='active'?'on':'off';return'<span class="status '+cls+'">'+betaLabel(a)+'</span>'}if(isRestored(a))return '<span class="free-strike">免费</span><span class="now-price">现价 '+esc(a.price)+'</span>';var p=a.price||'免费';var orig=a.iapPrice||a.originalPrice||a.priceCN||'';return esc(p)+(orig&&orig!==p?'<s>'+esc(orig)+'</s>':'')}
 var repeatKeys={};
 function appKey(a){return (a.claimUrl||a.name||'').toLowerCase()}
 var claimedSet={};try{claimedSet=JSON.parse(localStorage.getItem('df-claimed')||'{}')}catch(e){}
@@ -343,7 +345,7 @@ function tagsHtml(a,item){var t=[];var st=status(a);
  if(a.source&&a.source!=='App Store'&&a.source!=='兑换链接')t.push('<span class="tag-source">'+esc(a.source)+'</span>');
  if(a.category)t.push('<span class="tag-cat">'+esc(catZh(a.category))+'</span>');
  return t.join('')}
-function claimLabel(a){if(a.platform==='testflight')return'前往加入内测';if(a.platform==='github')return'前往查看项目';if(a.platform==='web')return'官网下载';return'前往领取'}
+function claimLabel(a){if(isRestored(a))return'已恢复原价 · 前往查看';if(a.platform==='testflight')return'前往加入内测';if(a.platform==='github')return'前往查看项目';if(a.platform==='web')return'官网下载';return'前往领取'}
 function match(a){if(hideClaimed&&isClaimed(a))return false;if(board!=='all'&&a.platform!==board)return false;if(!query)return true;var q=query.toLowerCase();return (a.name+' '+(a.description||'')+' '+(a.category||'')+' '+(a.type||'')).toLowerCase().indexOf(q)>-1}
 function ratingOf(a){var p=function(s){var m=/^([0-9.]+)（([0-9]+)）/.exec(s||'');return m?[parseFloat(m[1]),parseInt(m[2],10)]:[0,0]};var cn=p(a.ratingCn);if(cn[1]>0)return cn;var us=p(a.ratingUs);if(us[1]>0)return us;return p(a.rating)}
 function sortHeat(a){if(a.platform==='github')return starOf(a);if(a.platform==='android')return Math.max(heatOf(a),downloadsOf(a)/1000);return heatOf(a)}
@@ -405,7 +407,7 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
    +'<div class="hl-main">'+(h.icon?'<img src="'+esc(h.icon)+'" alt="" onerror="this.outerHTML=\'<span class=&quot;icon-fallback&quot;>'+esc((h.name||'?').slice(0,1))+'</span>\'">':'<span class="icon-fallback">'+esc((h.name||'?').slice(0,1))+'</span>')
    +'<div><h1>'+esc(h.name)+'</h1><p class="hero-deck">'+esc(h.description||h.deal||'')+'</p><div class="story-meta" style="margin-top:12px">'+tagsHtml(h,sl.item)+'</div></div></div>'
    +'<div class="hl-side">'+meta.map(function(m){return '<div class="meta-row"><span class="k">'+m[0]+'</span><span class="v">'+m[1]+'</span></div>'}).join('')
-   +(h.claimUrl?'<a class="claim-btn" href="'+esc(claimHref(h))+'" target="_blank" rel="noopener" onclick="event.stopPropagation()"><span>'+claimLabel(h)+'</span><span class="arr">→</span></a>':'')
+   +(h.claimUrl?'<a class="claim-btn'+(isRestored(h)?' restored':'')+'" href="'+esc(claimHref(h))+'" target="_blank" rel="noopener" onclick="event.stopPropagation()"><span>'+claimLabel(h)+'</span><span class="arr">→</span></a>':'')
    +'</div></div></article>'}).join('')
   +'</div></div>'
   +(heroSlides.length>1?'<div class="hl-controls"><button class="hl-arrow" id="hlPrev" type="button" aria-label="上一条头条">←</button>'
@@ -536,7 +538,7 @@ function openDetail(item){if(!item)return;var a=item.app;var d=document.getEleme
   +(a.developer?'<p style="color:var(--muted);margin-top:14px;font-size:13px">开发者：'+esc(a.developer)+'</p>':'')
   +'</div>';
  cta.innerHTML=''
-  +(a.claimUrl?'<a class="claim-btn" href="'+esc(claimHref(a))+'" target="_blank" rel="noopener"><span>'+(isClaimed(a)?'已领取 · 再次前往':claimLabel(a))+'</span><span class="arr">→</span></a>':'')
+  +(a.claimUrl?'<a class="claim-btn'+(isRestored(a)&&!isClaimed(a)?' restored':'')+'" href="'+esc(claimHref(a))+'" target="_blank" rel="noopener"><span>'+(isClaimed(a)?'已领取 · 再次前往':claimLabel(a))+'</span><span class="arr">→</span></a>':'')
   +(isClaimed(a)?'<p class="claimed-note">这条已标记为已领取。<button id="unclaimBtn" type="button">取消标记</button></p>':'');
  d.classList.add('open');cta.classList.add('show');document.body.style.overflow='hidden';d.scrollTop=0;
  document.getElementById('backBtn').onclick=closeDetail;
