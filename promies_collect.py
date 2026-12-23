@@ -122,10 +122,11 @@ def main():
             if m:
                 seen_uuid.add(m.group(1))
             m = re.search(r"(?:/id|id=)(\d{6,})", url)
-            if m:
-                seen_app.add(m.group(1))
-                if day["date"] == day_date:
-                    today_by_app[m.group(1)] = a
+            aid = m.group(1) if m else str(a.get("appId") or "")
+            if aid:
+                seen_app.add(aid)
+                if day["date"] == day_date and "promies.net" not in url:
+                    today_by_app[aid] = a
 
     try:
         cands = candidates()
@@ -168,6 +169,7 @@ def main():
             else:
                 e["type"] = "兑换链接"
                 e["claimUrl"] = promo_url
+                e["appId"] = c["app_id"]  # claimUrl 变 promies 后留 app id 防其他渠道重复收录
                 e["deal"] = deal_text(c)
                 if c["orig"]:
                     e["originalPrice"] = c["orig"]
@@ -180,6 +182,7 @@ def main():
             print(f"跳过 [采集失败] {c['name']}"); continue
         e["type"] = "兑换链接"
         e["claimUrl"] = promo_url
+        e["appId"] = c["app_id"]
         e["deal"] = deal_text(c)
         if c["orig"]:
             e["originalPrice"] = c["orig"]
