@@ -72,6 +72,8 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 /* 筛选+搜索 */
 .story.claimed{opacity:.45;filter:grayscale(1)}
 .story.claimed .price{color:var(--muted)}
+.free-strike{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px;color:var(--faint)}
+.tag-restored{display:inline-block;border:1px solid var(--faint);color:var(--muted);font-size:11px;font-weight:700;padding:1px 5px;margin-left:7px;vertical-align:2px;white-space:nowrap}
 .hide-claimed-btn{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:12px;font-weight:700;padding:0 12px;cursor:pointer;white-space:nowrap}
 .hide-claimed-btn.on{background:var(--ink);color:var(--bg)}
 .claimed-note{margin-top:12px;font-size:13px;color:var(--muted)}
@@ -320,7 +322,8 @@ function days(){return (DATA.days||[]).slice().sort(function(a,b){return b.date<
 function allApps(){var out=[];days().forEach(function(d){(d.apps||[]).forEach(function(a){out.push({date:d.date,app:a})})});return out}
 function status(a){if(a.platform==='testflight'&&/^(full|not-accepting|expired|ended)$/.test(a.betaStatus||''))return'ended';if(!a.freeUntil)return'';var t=todayStr();if(a.freeUntil<t)return'ended';if(a.freeUntil===t)return'tonight';return''}
 function betaLabel(a){return({active:'可加入',full:'已满员','not-accepting':'暂不接受',expired:'已结束',ended:'已结束'})[a.betaStatus]||'内测'}
-function priceHtml(a){if(a.platform==='testflight'){var cls=a.betaStatus==='active'?'on':'off';return'<span class="status '+cls+'">'+betaLabel(a)+'</span>'}var p=a.price||'免费';var orig=a.iapPrice||a.originalPrice||a.priceCN||'';return esc(p)+(orig&&orig!==p?'<s>'+esc(orig)+'</s>':'')}
+function isRestored(a){return (a.type==='本体限免'||a.type==='内购限免')&&a.price&&a.price!=='免费'}
+function priceHtml(a){if(a.platform==='testflight'){var cls=a.betaStatus==='active'?'on':'off';return'<span class="status '+cls+'">'+betaLabel(a)+'</span>'}if(isRestored(a))return '<span class="free-strike">免费</span><s>现价 '+esc(a.price)+'</s>';var p=a.price||'免费';var orig=a.iapPrice||a.originalPrice||a.priceCN||'';return esc(p)+(orig&&orig!==p?'<s>'+esc(orig)+'</s>':'')}
 var repeatKeys={};
 function appKey(a){return (a.claimUrl||a.name||'').toLowerCase()}
 var claimedSet={};try{claimedSet=JSON.parse(localStorage.getItem('df-claimed')||'{}')}catch(e){}
@@ -349,7 +352,7 @@ function storyHtml(item,idx,num){var a=item.app;var r=ratingOf(a);
  return '<article class="story'+(animateList&&!REDUCED?' rise':'')+(status(a)==='ended'?' ended':'')+(isClaimed(a)?' claimed':'')+'" style="--d:'+Math.min(Math.max(num-1,0)*35,420)+'ms" data-idx="'+idx+'">'
  +'<span class="num">'+String(num).padStart(2,'0')+'</span>'
  +(a.icon?'<img class="icon" src="'+esc(a.icon)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;icon-fallback&quot;>'+esc((a.name||'?').slice(0,1))+'</span>\'">':'<span class="icon-fallback">'+esc((a.name||'?').slice(0,1))+'</span>')
- +'<div class="story-body"><h3 class="story-title">'+esc(a.name)+'</h3>'
+  +'<div class="story-body"><h3 class="story-title">'+esc(a.name)+(isRestored(a)?'<span class="tag-restored">已恢复</span>':'')+'</h3>'
  +'<div class="story-meta">'+tagsHtml(a,item)+'</div></div>'
  +'<div class="story-side"><span class="price">'+(isClaimed(a)?'已领取':priceHtml(a))+'</span>'
  +(r[1]>0?'<span class="rate"><span class="star">★</span> '+r[0].toFixed(1)+'（'+(r[1]>=10000?(r[1]/10000).toFixed(1)+'万':r[1]>=1000?(r[1]/1000).toFixed(1)+'k':r[1])+'）</span>':'')
