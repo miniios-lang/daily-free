@@ -197,6 +197,20 @@ def check_play(app):
     if m:
         until = (datetime.datetime.now(TZ).date() + datetime.timedelta(days=int(m.group(1)))).isoformat()
         set_field(app, "freeUntil", until, "Google Play 促销截止")
+    # 现价监控（2026-12-23）：schema.org offers price，恢复付费写回价格位
+    pm = re.search(r'itemprop="price"\s+content="\$?([\d.]+)"', page) or \
+        re.search(r'"offers":\[\{"@type":"Offer","price":"([\d.]+)"', page)
+    if pm:
+        try:
+            val = float(pm.group(1))
+        except ValueError:
+            val = None
+        if val is not None and val > 0:
+            price = f"${val:.2f}"
+            if set_field(app, "price", price, "Google Play 本体已恢复付费"):
+                app["deal"] = f"本体已恢复 {price}，当前非免费"
+        elif val == 0 and app.get("price") != "免费":
+            set_field(app, "price", "免费", "Google Play 本体免费中")
 
 
 def check_app(app, epic_free):
