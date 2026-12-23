@@ -324,8 +324,9 @@ function days(){return (DATA.days||[]).slice().sort(function(a,b){return b.date<
 function allApps(){var out=[];days().forEach(function(d){(d.apps||[]).forEach(function(a){out.push({date:d.date,app:a})})});return out}
 function status(a){if(a.platform==='testflight'&&/^(full|not-accepting|expired|ended)$/.test(a.betaStatus||''))return'ended';if(!a.freeUntil)return'';var t=todayStr();if(a.freeUntil<t)return'ended';if(a.freeUntil===t)return'tonight';return''}
 function betaLabel(a){return({active:'可加入',full:'已满员','not-accepting':'暂不接受',expired:'已结束',ended:'已结束'})[a.betaStatus]||'内测'}
-function isRestored(a){return (a.type==='本体限免'||a.type==='内购限免')&&a.price&&a.price!=='免费'}
-function priceHtml(a){if(a.platform==='testflight'){var cls=a.betaStatus==='active'?'on':'off';return'<span class="status '+cls+'">'+betaLabel(a)+'</span>'}if(isRestored(a))return '<span class="free-strike">免费</span><span class="now-price">现价 '+esc(a.price)+'</span>';var p=a.price||'免费';var orig=a.iapPrice||a.originalPrice||a.priceCN||'';return esc(p)+(orig&&orig!==p?'<s>'+esc(orig)+'</s>':'')}
+function isRestored(a){if(a.type!=='本体限免'&&a.type!=='内购限免')return false;if(a.price&&a.price!=='免费')return true;return (a.platform==='android'||a.platform==='game')&&!!(a.freeUntil&&a.freeUntil<todayStr())}
+function todayStr(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function priceHtml(a){if(a.platform==='testflight'){var cls=a.betaStatus==='active'?'on':'off';return'<span class="status '+cls+'">'+betaLabel(a)+'</span>'}if(isRestored(a)){var np=(a.price&&a.price!=='免费')?'现价 '+a.price:(a.originalPrice?'现价 '+a.originalPrice:'活动已结束');return '<span class="free-strike">免费</span><span class="now-price">'+esc(np)+'</span>'};var p=a.price||'免费';var orig=a.iapPrice||a.originalPrice||a.priceCN||'';return esc(p)+(orig&&orig!==p?'<s>'+esc(orig)+'</s>':'')}
 var repeatKeys={};
 function appKey(a){return (a.claimUrl||a.name||'').toLowerCase()}
 var claimedSet={};try{claimedSet=JSON.parse(localStorage.getItem('df-claimed')||'{}')}catch(e){}
