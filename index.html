@@ -363,6 +363,13 @@ body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .
 .cmdk-it span{color:var(--muted);font-size:12px;white-space:nowrap}
 .cmdk-it.on span{color:var(--faint)}
 .cmdk-empty{padding:22px 16px;color:var(--muted);font-size:14px}
+/* 主题切换：圆形扩散（View Transitions）+ ◐ 旋转 */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:1}
+::view-transition-old(root){z-index:0}
+#themeBtn{transition:transform .55s cubic-bezier(.3,1.4,.4,1)}
+#themeBtn.spin{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){#themeBtn{transition:none}}
 /* 组件规范（借 Web Awesome 交互逻辑，零依赖手写）：焦点环/焦点陷阱 */
 :focus-visible{outline:2px solid var(--red);outline-offset:2px}
 button,a,input,summary{-webkit-tap-highlight-color:transparent}
@@ -691,7 +698,12 @@ function loadArchives(done){
  });
 }
 try{var savedTheme=localStorage.getItem('df-theme');if(savedTheme)document.documentElement.setAttribute('data-theme',savedTheme)}catch(e){}
-document.getElementById('themeBtn').onclick=function(){var cur=document.documentElement.getAttribute('data-theme');var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;var next=dark?'light':'dark';document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('df-theme',next)}catch(e){}};
+document.getElementById('themeBtn').onclick=function(){var btn=this;var cur=document.documentElement.getAttribute('data-theme');var dark=cur?cur==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;var next=dark?'light':'dark';btn.classList.toggle('spin');var apply=function(){document.documentElement.setAttribute('data-theme',next);try{localStorage.setItem('df-theme',next)}catch(e){}};
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduced&&document.startViewTransition){var r=btn.getBoundingClientRect();var x=r.left+r.width/2,y=r.top+r.height/2;var end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+var vt=document.startViewTransition(apply);
+vt.ready.then(function(){document.documentElement.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+end+'px at '+x+'px '+y+'px)']},{duration:620,easing:'cubic-bezier(.3,.7,.25,1)',pseudoElement:'::view-transition-new(root)'})}).catch(function(){});
+}else{apply()}};
 /* 下次更新倒计时：主采集每半小时 :07/:37（北京时间）触发，到点后延迟拉新数据 */
 var cdSlot=null;
 function bjNow(){var n=new Date();return new Date(n.getTime()+(n.getTimezoneOffset()+480)*60000)}
