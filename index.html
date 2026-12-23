@@ -497,12 +497,16 @@ function countUp(){if(REDUCED)return;document.querySelectorAll('.brief-cell b,.m
 function bindList(){var wb=document.getElementById('wheelBtn');if(wb)wb.onclick=openWheel;var fw=document.getElementById('footWx');if(fw)fw.onclick=function(){toggleDrawer(true);loadArchives()};document.querySelectorAll('[data-board]').forEach(function(el){el.onclick=function(){var nb=el.getAttribute('data-board');board=(nb===board&&nb!=='all')?'all':nb;render();window.scrollTo({top:0,behavior:'smooth'})}});
  document.querySelectorAll('[data-idx]').forEach(function(el){el.onclick=function(){openDetail(allApps()[+el.getAttribute('data-idx')])}});
  document.querySelectorAll('[data-code]').forEach(function(el){el.onclick=function(ev){ev.stopPropagation();copyCode(el.getAttribute('data-code'),el)}})}
-function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2200)}
+function toast(msg,ms){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},ms||2200)}
 function copyCode(code,btn){function done(){toast('兑换码 '+code+' 已复制');if(btn){var o=btn.textContent;btn.textContent='已复制';setTimeout(function(){btn.textContent=o},1800)}}
  function fallback(){var ta=document.createElement('textarea');ta.value=code;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand('copy');done()}catch(e){toast('长按兑换码手动复制：'+code)}ta.remove()}
  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done).catch(fallback)}else fallback()}
 /* 微信内置浏览器拦截 App Store / TestFlight 跳转: 拦截领取点击, 引导去浏览器打开 */
 var IS_WX=/MicroMessenger/i.test(navigator.userAgent);
+var ALIPAY_CODE='q:/eipEFk268f1 或複至此消息打开吱f u`寳，虹包绽魅力，天天等着你  P:/n CZ5889 $151';
+function alipayClaim(){function go(){if(IS_WX){toast('口令已复制，打开支付宝即可领取',3600)}else if(/iPhone|iPad|Android/i.test(navigator.userAgent)){toast('口令已复制，正在打开支付宝',2600);setTimeout(function(){location.href='alipays://platformapi/startapp?appId=20000001'},350)}else toast('口令已复制，用手机打开支付宝即可领取',3600)}
+ function fallback(){var ta=document.createElement('textarea');ta.value=ALIPAY_CODE;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();try{if(document.execCommand('copy'))go();else toast('复制失败，请稍后再试',3000)}catch(e){toast('复制失败，请稍后再试',3000)}ta.remove()}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ALIPAY_CODE).then(go).catch(fallback)}else fallback()}
 var wxUrl='';
 function wxGuide(url){wxUrl=url;document.getElementById('wxMask').classList.add('on')}
 function wxHide(){document.getElementById('wxMask').classList.remove('on')}
@@ -557,9 +561,11 @@ function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={a
  +'<h2>关注我们</h2>'
  +'<img class="qr" src="wechat.jpg?v=2" alt="微信搜一搜 MiniiOS">'
  +(c.groupUrl?'<a class="row" href="'+esc(c.groupUrl)+'" target="_blank" rel="noopener"><span>交流群</span><span>›</span></a>':'')
+ +'<button class="row" id="alipayRow" type="button"><span>支付宝红包 · 每天领</span><span>›</span></button>'
+ +'<div class="gloss">点一下自动复制口令，打开支付宝就会弹红包，每天可领一次，12 月 31 日前活动翻倍。</div>'
  +'<h2>名词解释</h2>'
  +[['内购限免','应用免费下载，里面的付费项目（会员、解锁功能等）限时免费，按详情页说明在应用内领取。'],['本体限免','应用本身原价收费，限时免费下载，下载后永久拥有。'],['TestFlight','苹果官方内测平台，点链接加入后用 TestFlight 应用安装测试版，名额有限、可能已满，以打开页面为准。']].map(function(g){return '<div class="gloss"><b>'+g[0]+'</b>　'+g[1]+'</div>'}).join('');
- document.querySelectorAll('#drawer [data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');toggleDrawer(false);render();window.scrollTo(0,0)}})}
+ document.querySelectorAll('#drawer [data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');toggleDrawer(false);render();window.scrollTo(0,0)}});var ab=document.getElementById('alipayRow');if(ab)ab.onclick=alipayClaim}
 function toggleDrawer(open){document.getElementById('drawer').classList.toggle('open',open);document.getElementById('mask').classList.toggle('open',open)}
 document.getElementById('drawerBtn').onclick=function(){toggleDrawer(true);loadArchives()};
 document.getElementById('mask').onclick=function(){toggleDrawer(false)};
