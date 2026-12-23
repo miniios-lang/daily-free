@@ -281,9 +281,12 @@ body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .
 .wh-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.wh-head b{font-size:18px;font-weight:800}
 .wh-cols{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;height:170px;overflow:hidden}
 .wh-cols:before{content:'';position:absolute;left:0;right:0;top:68px;height:34px;border-top:2px solid var(--line);border-bottom:2px solid var(--line);pointer-events:none}
-.wh-col{overflow-y:auto;scroll-snap-type:y mandatory;padding:68px 0;scrollbar-width:none}.wh-col::-webkit-scrollbar{display:none}
-.wh-item{height:34px;line-height:34px;text-align:center;scroll-snap-align:center;font-size:15px;opacity:.4;cursor:pointer}
-.wh-item.on{opacity:1;font-weight:800}
+.wh-col{position:relative;overflow:hidden;touch-action:none;cursor:grab;outline:none;-webkit-mask:linear-gradient(180deg,transparent 8%,rgba(0,0,0,.65) 32%,#000 42%,#000 58%,rgba(0,0,0,.65) 68%,transparent 92%);mask:linear-gradient(180deg,transparent 8%,rgba(0,0,0,.65) 32%,#000 42%,#000 58%,rgba(0,0,0,.65) 68%,transparent 92%)}
+.wh-col.is-drag{cursor:grabbing}
+.wh-col:focus-visible{box-shadow:inset 0 0 0 2px var(--red)}
+.wh-list{position:absolute;left:0;right:0;top:50%;margin-top:-17px;will-change:transform}
+.wh-item{height:34px;line-height:34px;text-align:center;font-size:15px;font-variant-numeric:tabular-nums;cursor:pointer}
+.wh-item.on{font-weight:800}
 .wh-actions{display:flex;gap:10px;margin-top:14px}.wh-actions button{flex:1;padding:13px;border:1.5px solid var(--line);background:transparent;color:inherit;cursor:pointer;font-weight:700}
 .wh-actions .ok{background:var(--red);color:var(--red-ink);border-color:var(--red)}
 /* 微信内跳转引导 */
@@ -605,16 +608,84 @@ function openWheel(){
  mask.innerHTML='<div class="wh-card"><div class="wh-head"><b>选择往期日期</b><span id="whRead"></span></div><div class="wh-cols"><div class="wh-col" id="whY"></div><div class="wh-col" id="whM"></div><div class="wh-col" id="whD"></div></div><div class="wh-actions"><button id="whToday" type="button">回到今日刊</button><button id="whCancel" type="button">取消</button><button class="ok" id="whOk" type="button">确定</button></div></div>';
  document.body.appendChild(mask);
  var sel={y:cur[0],m:cur[1],d:cur[2]};
- function fill(id,vals,unit,key){
-  var col=mask.querySelector(id);col.innerHTML=vals.map(function(v){return '<div class="wh-item'+(v===sel[key]?' on':'')+'" data-v="'+v+'">'+v+unit+'</div>'}).join('');
-  col.querySelectorAll('.wh-item').forEach(function(el){el.onclick=function(){sel[key]=+el.getAttribute('data-v');sync()}});
-  var on=col.querySelector('.on');if(on)col.scrollTop=on.offsetTop-68;
-  col.onscroll=function(){clearTimeout(col._t);col._t=setTimeout(function(){var idx=Math.round(col.scrollTop/34);var v=vals[Math.max(0,Math.min(vals.length-1,idx))];if(v!==sel[key]){sel[key]=v;sync()}},120)};
+ /* 滚轮物理参考 WeUI picker 思路：拖拽跟手、越界橡皮筋、松手惯性投射+弹簧吸附 */
+ var H=34,wheels={};
+ function makeWheel(id,vals,unit,key){
+  var col=mask.querySelector(id);
+  col.setAttribute('tabindex','0');col.setAttribute('role','spinbutton');
+  var list=document.createElement('div');list.className='wh-list';
+  list.innerHTML=vals.map(function(v,i){return '<div class="wh-item" data-i="'+i+'">'+v+unit+'</div>'}).join('');
+  col.innerHTML='';col.appendChild(list);
+  var idx=Math.max(0,vals.indexOf(sel[key]));
+  var w={col:col,list:list,nodes:[].slice.call(list.children),vals:vals,key:key,
+         hi:(vals.length-1)*H,idx:idx,pos:idx*H,goal:idx*H,vel:0,raf:0,last:0,drag:null};
+  wheels[key]=w;
+  function clamp(x){return Math.max(0,Math.min(w.hi,x))}
+  function paint(){
+   list.style.transform='translateY('+(-w.pos).toFixed(2)+'px)';
+   var i=Math.max(0,Math.min(vals.length-1,Math.round(w.pos/H)));
+   if(i!==w.idx){w.idx=i;sel[key]=vals[i];col.setAttribute('aria-valuetext',vals[i]+unit);onWheelChange(key)}
+   w.nodes.forEach(function(n,j){var d=Math.abs(j*H-w.pos)/H;n.classList.toggle('on',j===w.idx);n.style.opacity=d>=1.55?0:(1-Math.max(0,d-0.45)*0.55).toFixed(2)});
+  }
+  w.paint=paint;
+  function tick(t){
+   var dt=Math.min(0.032,(t-(w.last||t))/1000)||0.016;w.last=t;
+   var n=Math.ceil(dt/0.002),h=dt/n;
+   for(var k=0;k<n;k++){w.vel+=(-165*(w.pos-w.goal)-22*w.vel)*h;w.pos+=w.vel*h}
+   if(Math.abs(w.pos-w.goal)<0.05&&Math.abs(w.vel)<2){w.pos=w.goal;w.vel=0;w.raf=0;w.last=0}
+   else w.raf=requestAnimationFrame(tick);
+   paint();
+  }
+  function run(){if(REDUCED){w.pos=w.goal;w.vel=0;paint()}else if(!w.raf)w.raf=requestAnimationFrame(tick)}
+  w.run=run;
+  function snap(x){return Math.round(clamp(x)/H)*H}
+  col.addEventListener('pointerdown',function(e){
+   cancelAnimationFrame(w.raf);w.raf=0;w.last=0;
+   try{col.setPointerCapture(e.pointerId)}catch(err){}
+   col.classList.add('is-drag');
+   var item=e.target.closest?e.target.closest('.wh-item'):null;
+   w.drag={y:e.clientY,p:w.pos,moved:false,item:item,s:[[e.timeStamp,w.pos]]};
+  });
+  col.addEventListener('pointermove',function(e){
+   if(!w.drag)return;
+   var dy=e.clientY-w.drag.y;if(Math.abs(dy)>3)w.drag.moved=true;
+   var raw=w.drag.p-dy,c=clamp(raw);
+   w.pos=c+(raw-c)*0.3;paint();
+   w.drag.s.push([e.timeStamp,raw]);
+   while(w.drag.s.length>2&&e.timeStamp-w.drag.s[0][0]>80)w.drag.s.shift();
+  });
+  function end(e){
+   if(!w.drag)return;
+   var d=w.drag,ss=d.s,a=ss[0],b=ss[ss.length-1];w.drag=null;col.classList.remove('is-drag');
+   if(!d.moved&&d.item){w.goal=clamp(+d.item.getAttribute('data-i')*H);w.vel=0;run();return}
+   var v=(b[0]-a[0]>8&&e.timeStamp-b[0]<70)?(b[1]-a[1])/(b[0]-a[0])*1000:0;
+   v=Math.max(-2200,Math.min(2200,v));
+   w.vel=v;w.goal=snap(w.pos+v*0.2);run();
+  }
+  col.addEventListener('pointerup',end);
+  col.addEventListener('pointercancel',end);
+  col.addEventListener('keydown',function(e){
+   var d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(!d)return;
+   e.preventDefault();w.goal=snap(w.goal+d*H);w.vel=0;run();
+  });
+  paint();
+  return w;
+ }
+ function onWheelChange(key){
+  if(key==='y'||key==='m'){
+   if(months(sel.y).indexOf(sel.m)<0)sel.m=months(sel.y)[0];
+   if(dayList(sel.y,sel.m).indexOf(sel.d)<0)sel.d=dayList(sel.y,sel.m)[0];
+   if(key==='y')makeWheel('#whM',months(sel.y),'月','m');
+   makeWheel('#whD',dayList(sel.y,sel.m),'日','d');
+  }
+  mask.querySelector('#whRead').textContent=sel.y+'年'+sel.m+'月'+sel.d+'日';
  }
  function sync(){
   if(months(sel.y).indexOf(sel.m)<0)sel.m=months(sel.y)[0];
   if(dayList(sel.y,sel.m).indexOf(sel.d)<0)sel.d=dayList(sel.y,sel.m)[0];
-  fill('#whY',years,'年','y');fill('#whM',months(sel.y),'月','m');fill('#whD',dayList(sel.y,sel.m),'日','d');
+  makeWheel('#whY',years,'年','y');
+  makeWheel('#whM',months(sel.y),'月','m');
+  makeWheel('#whD',dayList(sel.y,sel.m),'日','d');
   mask.querySelector('#whRead').textContent=sel.y+'年'+sel.m+'月'+sel.d+'日';
  }
  sync();
