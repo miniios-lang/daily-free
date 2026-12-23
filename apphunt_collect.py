@@ -75,14 +75,16 @@ def candidates(today):
 
 
 def redeem_candidates():
-    """首页兑换码 tile: [{slug,name,remain,total}]，只留 Lifetime 终身版。"""
+    """首页兑换码 tile: [{slug,name,remain,total}]，留 Lifetime/Pack。"""
     page = C.fetch("https://apphunt.app/")
     out, seen_slug = [], set()
     for slug, seg in re.findall(r'<a class="tile" href="/app/([^"]+)">(.*?)</a>', page, re.S):
         if slug in seen_slug or "Promo code" not in seg:
             continue
-        chips = re.findall(r'class="offer-chip">([^<]+)<', seg)
-        if not any(c.strip() == "Lifetime" for c in chips):
+        chips = [c.strip() for c in re.findall(r'class="offer-chip">([^<]+)<', seg)]
+        # Lifetime 终身版 + Pack 礼包（2026-12-23 放宽，前提免费）；
+        # 1 year / 1 month 订阅试用不收
+        if not any(c in ("Lifetime", "Pack") for c in chips):
             continue
         m = re.search(r'class="codes-left"><strong>([\d,]+)</strong> of ([\d,]+) codes left', seg)
         if not m:
@@ -193,7 +195,7 @@ def main():
     except Exception as ex:
         print(f"[告警] AppHunt 兑换码区抓取失败: {ex}，跳过本区")
         rcands = []
-    print(f"AppHunt 兑换码区 Lifetime 候选 {len(rcands)} 个")
+    print(f"AppHunt 兑换码区 Lifetime/Pack 候选 {len(rcands)} 个")
     checked = 0
     for c in rcands:
         if upgraded + sum(1 for e in fresh if e.get("type") == "兑换链接") >= LIMIT:
