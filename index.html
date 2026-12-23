@@ -363,6 +363,9 @@ body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .
 .cmdk-it span{color:var(--muted);font-size:12px;white-space:nowrap}
 .cmdk-it.on span{color:var(--faint)}
 .cmdk-empty{padding:22px 16px;color:var(--muted);font-size:14px}
+/* 组件规范（借 Web Awesome 交互逻辑，零依赖手写）：焦点环/焦点陷阱 */
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+button,a,input,summary{-webkit-tap-highlight-color:transparent}
 /* 骨架 */
 .skl{padding:36px 0 80px}.skl div{background:var(--skeleton);margin-bottom:12px;animation:sklp 1.2s ease-in-out infinite alternate}.skl .a{height:14px;width:38%}.skl .b{height:64px;width:64%}.skl .c{height:44px}.skl .d{height:76px}@keyframes sklp{from{opacity:.45}to{opacity:1}}
 </style>
@@ -631,7 +634,10 @@ function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={a
  +'<details class="gloss-box"><summary><span>名词解释</span><span>›</span></summary>'
  +[['内购限免','应用免费下载，里面的付费项目（会员、解锁功能等）限时免费，按详情页说明在应用内领取。'],['本体限免','应用本身原价收费，限时免费下载，下载后永久拥有。'],['TestFlight','苹果官方内测平台，点链接加入后用 TestFlight 应用安装测试版，名额有限、可能已满，以打开页面为准。']].map(function(g){return '<div class="gloss"><b>'+g[0]+'</b>　'+g[1]+'</div>'}).join('')+'</details>';
  document.querySelectorAll('#drawer [data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');toggleDrawer(false);render();window.scrollTo(0,0)}});var ab=document.getElementById('alipayRow');if(ab)ab.onclick=alipayClaim;}
-function toggleDrawer(open){document.getElementById('drawer').classList.toggle('open',open);document.getElementById('mask').classList.toggle('open',open)}
+var lastFocus=null;
+function trapTab(e,box){if(e.key!=='Tab')return;var f=box.querySelectorAll('button,a[href],input,summary,[tabindex]');f=[].filter.call(f,function(el){return el.offsetParent!==null});if(!f.length)return;var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+function toggleDrawer(open){var d=document.getElementById('drawer');d.classList.toggle('open',open);document.getElementById('mask').classList.toggle('open',open);document.getElementById('drawerBtn').setAttribute('aria-expanded',open?'true':'false');if(open){lastFocus=document.activeElement;var f=d.querySelector('button,a[href]');if(f)setTimeout(function(){f.focus()},60)}else if(lastFocus&&lastFocus.focus){lastFocus.focus()}}
+document.getElementById('drawer').addEventListener('keydown',function(e){trapTab(e,this)});
 document.getElementById('drawerBtn').onclick=function(){toggleDrawer(true);loadArchives()};
 document.getElementById('mask').onclick=function(){toggleDrawer(false)};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDetail();toggleDrawer(false);wxHide()}});
@@ -709,7 +715,7 @@ function openWheel(){
   +ds.map(function(day,i){var no=ds.length-i;var cur=(selDate||ds[0].date)===day.date;var dd=new Date(day.date+'T00:00:00');
     return '<button class="arch-row'+(cur?' cur':'')+'" data-arch="'+day.date+'" type="button"><span class="no">№ '+String(no).padStart(3,'0')+'</span><span class="dt">'+day.date.slice(0,4)+'年'+(+day.date.slice(5,7))+'月'+(+day.date.slice(8,10))+'日'+(isNaN(dd)?'':' · '+wk[dd.getDay()])+'</span><span class="ct">'+(i===0?'今日刊 ':'')+day.apps.length+' 条</span></button>'}).join('')
   +'</div><div class="wh-actions"><button id="whToday" type="button">回到今日刊</button><button id="whCancel" type="button">关闭</button></div></div>';
- document.body.appendChild(mask);
+ document.body.appendChild(mask);mask.addEventListener('keydown',function(e){trapTab(e,mask)});var cf=mask.querySelector('.arch-row.cur')||mask.querySelector('.arch-row');if(cf)setTimeout(function(){cf.focus()},60);
  var al=mask.querySelector('#sheetArch');
  var updFade=function(){al.classList.toggle('at-end',al.scrollTop+al.clientHeight>=al.scrollHeight-4)};
  al.addEventListener('scroll',updFade,{passive:true});updFade();
