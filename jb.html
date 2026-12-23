@@ -128,5 +128,5 @@ function render(){
 var bucket=Math.floor(Date.now()/300000);
 fetch('jb.json?v='+bucket).then(function(r){return r.json()}).then(function(d){DATA=d;render()}).catch(function(){document.getElementById('app').innerHTML='<div class="empty"><b>加载失败.</b><p>刷新页面再试。</p></div>'});
 </script>
-</body>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0fb33c0b184468b8989b987809a4a00"}'></script><!-- End Cloudflare Web Analytics --></body>
 </html>
