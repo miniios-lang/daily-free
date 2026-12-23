@@ -386,6 +386,12 @@ def from_appstore(url, board, typ, desc_hint=""):
         e["type"] = "本体限免"
         e["deal"] = "免费应用，内购为自愿打赏"
         e["iapPrice"] = ""
+    if e["type"] == "内购限免" and (e.get("iapName") or e.get("iapPrice")):
+        # 内购清单里没有 ¥0/$0 项：商店页核实不到限免，不收。
+        # 打赏/咖啡/支持开发者类已在上面转本体限免，不受此规则影响。
+        blob = f"{e.get('iapName','')} {e.get('iapPrice','')}"
+        if not re.search(r"[\$¥]0(\.00)?(\s|/|$)|免费", blob):
+            e["_skip"] = "内购清单无0元项"
     if e["type"] == "内购限免" and not e["deal"]:
         e["deal"] = "内购限时免费"
     if e["type"] == "本体限免" and not e["deal"]:
@@ -714,6 +720,8 @@ def main():
             e = collect(url, board, typ, src)
         except Exception as ex:
             e = blank(); e.update(claimUrl=url, name=f"（抓取失败 {ex}）", platform=board or "web")
+        if e.get("_skip"):
+            print(f"[跳过 {e['_skip']}] {e['name']}  <- {url}", file=sys.stderr); continue
         entries.append(e)
         print(f"[{e['platform']}/{e['type']}] {e['name']}  <- {url}", file=sys.stderr)
     if dry:
