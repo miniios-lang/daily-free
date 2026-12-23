@@ -19,6 +19,9 @@ GitHub 仓库链接合并进 data.json 当天批次。
     查官方免费活动接口核实免费与截止, 核实不到的跳过 (商品页/GraphQL 对机房 IP 403,
     DLC 等不在免费活动接口内的条目无法核实, 不收)
   - 上述四类单轮各上限 5 条
+  - 官网福利: 帖内非商店外链 (路径/标题含 offer/promo/giveaway/优惠码等) 打开核实,
+    页面须同时有免费与优惠码/$0/原价对照, 合格进福利推荐 (platform=web), 单轮上限 3 条;
+    kee.so/t.me/promies/apphunt 等已知第三方域名与查 key/反馈群类链接不采
   - 兑换链接: 核实应用本体价格 (iTunes Lookup 国区/美区), 价格不是 0 的跳过不收
 类型判定: 标题 #内购限免/#IAP -> 内购限免; #本体限免/#LTF -> 本体限免;
   带兑换链接 -> 兑换链接 (同时标内购的按内购限免收, 领取链接用兑换链接)。
@@ -55,6 +58,14 @@ GH_RESERVED = {"settings", "marketplace", "explore", "topics", "trending", "sear
                "sponsors", "notifications", "pulls", "issues", "codespaces", "apps",
                "collections", "events", "gists", "new", "organizations", "site"}
 MAX_NEW_EACH = 5  # TestFlight/GitHub/Steam/Epic 单轮各上限
+MAX_NEW_WEB = 3   # 官网福利单轮上限
+# 已知第三方/跳转/商店域名: 不是官网福利, 不走 web 补漏
+WEB_SKIP_HOSTS = ("apps.apple.com", "testflight.apple.com", "github.com",
+                  "store.epicgames.com", "store.steampowered.com", "play.google.com",
+                  "kee.so", "t.me", "promies.net", "www.promies.net", "apphunt.app",
+                  "apps.oodata.net", "oodata.net", "x.com", "twitter.com",
+                  "cdn4.telesco.pe", "youtube.com", "www.youtube.com")
+WEB_HINT_RE = re.compile(r"offer|promo|giveaway|freebie|优惠码|兑换码|福利|免费领|限时免费", re.I)
 
 
 def fetch_posts():
@@ -101,7 +112,7 @@ def extract_hints(body):
 
 def classify(post):
     """返回 (条目链接列表[(url,类型)], 跳过原因或None)"""
-    apps, redeems, games, plays, betas, repos = {}, {}, {}, {}, {}, {}
+    apps, redeems, games, plays, betas, repos, webs = {}, {}, {}, {}, {}, {}, {}
     for u in post["links"]:
         m = EPIC_RE.match(u)
         if m:
@@ -132,8 +143,16 @@ def classify(post):
         m = APP_RE.match(u)
         if m:
             apps[m.group(1)] = f"https://apps.apple.com/app/id{m.group(1)}"
+            continue
+        # 官网福利候选: 非已知域名外链, 路径或标题带活动信号
+        hm = re.match(r"^https://([^/]+)(/[^?#]*)?", u)
+        if hm and hm.group(1).lower() not in WEB_SKIP_HOSTS:
+            path = hm.group(2) or "/"
+            if WEB_HINT_RE.search(path) or WEB_HINT_RE.search(post["title"]):
+                if not re.search(r"/(find|search|login|signup|support|feedback)", path, re.I):
+                    webs[u.split("#")[0]] = u.split("#")[0]
     ids = list(dict.fromkeys(list(apps) + list(redeems)))
-    if not ids and not games and not plays and not betas and not repos:
+    if not ids and not games and not plays and not betas and not repos and not webs:
         return [], "无官方应用/兑换链接（吐槽或推广帖）"
     if any(w in post["title"] for w in SUMMARY_WORDS) or \
             len(ids) + len(games) + len(plays) + len(betas) + len(repos) >= 4:
@@ -158,6 +177,8 @@ def classify(post):
         out.append((url, "内测", "testflight"))
     for url in repos.values():
         out.append((url, "开源推荐", "github"))
+    for url in webs.values():
+        out.append((url, "网页推荐", "web"))
     return out, None
 
 
@@ -196,6 +217,8 @@ def key_of(url):
     if m: return "epic:" + m.group(2).lower()
     m = PLAY_RE.match(u)
     if m: return "play:" + m.group(1)
+    if u.startswith("https://") and not app_id_of(u):
+        return "web:" + u.rstrip("/").lower()
     return app_id_of(u) or u
 
 
@@ -254,6 +277,66 @@ def collect_github(url, hint):
     return e, None
 
 
+def collect_web(url, hint, title):
+    """官网福利核实: 打开活动页, 须同时有免费信号与优惠码/$0/原价对照。
+    返回条目或 (None, 跳过原因)。"""
+    try:
+        page = C.fetch(url)
+    except Exception as ex:
+        return None, f"活动页打不开 {ex}"
+    text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ",
+                  re.sub(r"<script.*?</script>|<style.*?</style>", "", page, flags=re.S)))
+    text = html.unescape(text)
+    if not re.search(r"free|免费|\$0\.00|0\s*元", text, re.I):
+        return None, "活动页无免费信号"
+    code_m = re.search(r"(?:promo code|优惠码|兑换码|code)[:：\s]*([A-Z0-9]{4,20})", text, re.I) \
+        or re.search(r"(?:promo code|优惠码|兑换码)[:：\s]*([A-Z0-9]{4,20})", title, re.I)
+    orig_m = re.search(r"(?:instead of|原价|regularly|was)\s*\$?([0-9]+(?:\.[0-9]{2})?)", text, re.I)
+    if not code_m and "$0.00" not in text and not orig_m:
+        return None, "活动页无优惠码/$0/原价对照, 无法核实福利"
+    # 截止日: until 26 December 2026 / 2026-12-26 / 12月26日截止
+    free_until = ""
+    dm = re.search(r"until\s+(\d{1,2})\s+(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})", text, re.I)
+    if dm:
+        months = {m: i + 1 for i, m in enumerate(
+            ["January", "February", "March", "April", "May", "June", "July",
+             "August", "September", "October", "November", "December"])}
+        free_until = f"{dm.group(3)}-{months[dm.group(2).title()]:02d}-{int(dm.group(1)):02d}"
+    else:
+        dm = re.search(r"(20\d{2})[-/](\d{1,2})[-/](\d{1,2})", text)
+        if dm:
+            free_until = f"{dm.group(1)}-{int(dm.group(2)):02d}-{int(dm.group(3)):02d}"
+    # 名称: 帖子标题去标签/优惠码段, 兜底 og:title
+    name = re.split(r"Promo Code|优惠码|兑换码", title)[0]
+    name = re.sub(r"\[[^\]]*\]", " ", name)
+    name = re.sub(r"\s+", " ", name).strip(" -·：:")
+    if not name:
+        name = C.og(page, "title") or url
+    e = C.blank()
+    host = re.match(r"^https://([^/]+)", url).group(1)
+    deal = "官网限时免费"
+    if code_m:
+        deal = f"优惠码 {code_m.group(1).upper()} · 官网免费"
+    if orig_m:
+        deal += f"（原价 ${orig_m.group(1)}）"
+    desc = hint if C.has_cjk(hint) else ""
+    extra = []
+    if code_m:
+        extra.append(f"优惠码 {code_m.group(1).upper()}，结账时填入（或活动页已自动填好）")
+    if free_until:
+        extra.append(f"{free_until} 截止")
+    extra.append("领取以官网活动页为准")
+    description = (desc + "。" if desc else "") + "；".join(extra) + "。"
+    e.update(platform="web", source="官网", type="网页推荐", price="免费",
+             claimUrl=url, name=name[:60], deal=deal,
+             originalPrice=f"${orig_m.group(1)}" if orig_m else "",
+             freeUntil=free_until, description=C.trunc(description),
+             icon=f"https://{host}/favicon.ico", category="福利推荐")
+    if "mac" in (title + text[:500]).lower():
+        e["devices"] = ["Mac"]
+    return e, None
+
+
 def find_hint(post, url):
     hints = post.get("hints", {})
     hint = hints.get(url) or hints.get("id:" + app_id_of(url), "")
@@ -281,7 +364,7 @@ def main():
     existing_keys = {key_of(a.get("claimUrl")) for d in data.get("days", [])
                      for a in d.get("apps", [])}
     existing_keys = {k for k in existing_keys
-                     if k.startswith(("tf:", "gh:", "steam:", "epic:"))}
+                     if k.startswith(("tf:", "gh:", "steam:", "epic:", "web:"))}
 
     posts = fetch_posts()
     todo, seen_ids = [], set()
@@ -312,12 +395,13 @@ def main():
         print(f"批量 Lookup {len(ids)} 个应用（国区+美区共 2 次请求）")
 
     fresh = []
-    capped = {"testflight": 0, "github": 0, "steam": 0, "epic": 0}
+    capped = {"testflight": 0, "github": 0, "steam": 0, "epic": 0, "web": 0}
     for url, typ, board, p in todo:
         cap_key = board if board in capped else \
             ("steam" if STEAM_RE.match(url) else "epic" if EPIC_RE.match(url) else None)
-        if cap_key and capped[cap_key] >= MAX_NEW_EACH:
-            print(f"跳过 [单轮上限 {MAX_NEW_EACH} 条，下轮再采] {url}")
+        cap_max = MAX_NEW_WEB if cap_key == "web" else MAX_NEW_EACH
+        if cap_key and capped[cap_key] >= cap_max:
+            print(f"跳过 [单轮上限 {cap_max} 条，下轮再采] {url}")
             continue
         if "redeem" in url:
             aid = app_id_of(url)
@@ -333,6 +417,11 @@ def main():
             e, why = collect_testflight(url, hint)
             if e is None:
                 print(f"跳过 [TestFlight {why}] {url}")
+                continue
+        elif board == "web":
+            e, why = collect_web(url, hint, p["title"])
+            if e is None:
+                print(f"跳过 [官网福利 {why}] {url}")
                 continue
         elif board == "github":
             e, why = collect_github(url, hint)
