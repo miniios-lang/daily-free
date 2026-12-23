@@ -1,33 +1,22 @@
 # 每日限免
 
-自己用的限免整理站，每天把 iOS / Android / 游戏的限时免费、TestFlight 内测、GitHub 开源项目攒到一个页面里，群里发链接方便点。
+给微信群做的限免页，省得每天在群里刷屏发链接。
 
-在线地址：https://miniios.loc.cc
-越狱进展页：https://miniios.loc.cc/jb.html
+https://miniios.loc.cc
 
-公众号 MiniiOS，微信群「iOS限免推送」。
+iOS / Android / 游戏限免、TestFlight 内测、GitHub 开源，每天自动更新。往期的点「往期归档」。
 
-## 板块
+公众号 MiniiOS，群是「iOS限免推送」。
 
-iOS（本体限免 / 内购限免 / 兑换链接，macOS 应用也放这里，看设备标签）、Android、游戏、TestFlight、GitHub、福利推荐。当天没内容的板块不显示，往期的点页面上方「往期归档」翻。
+## 结构
 
-## 怎么跑的
+没啥复杂的，静态页 + Python 脚本，GitHub Pages 托管，Actions 定时跑采集。
 
-纯静态页 + 一堆采集脚本，挂在 GitHub Pages 上，没有服务器。
+- data.json 存每天的数据
+- 各种 *_collect.py 抓各个渠道
+- monitor.py 每小时检查价格和名额，恢复原价的自动划线
+- jb.html 是越狱进展，数据在 jb.json
 
-- `data.json` 按天分批，最新一批就是今日刊，往期自动归档
-- `*_collect.py` 各渠道采集：oodata、AppHunt、promies、GamerPower、Play、GitHub 热门、TestFlight 等，定时由 GitHub Actions 跑
-- `monitor.py` 每小时查一遍状态：本体/内购价格恢复了就划线，TestFlight 名额满没满，Steam/Epic 活动截止
-- `collect.py` 手动补录，丢链接进去解析合并
-- `jb_collect.py` 采集越狱工具发布和签名状态，生成 `jb.json`
+本地看：`python3 -m http.server 8000`
 
-采集都做了限速，别把人家站点薅秃了。
-
-## 本地预览
-
-```bash
-python3 -m http.server 8000
-# 打开 http://localhost:8000
-```
-
-价格、名额以打开页面为准，限免说没就没，看到先领。
+限免过期不候，看到先领，价格以商店页面为准。
