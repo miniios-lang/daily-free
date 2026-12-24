@@ -2,7 +2,7 @@
 """每日限免链接采集器：输入链接列表，自动抓取信息生成 data.json 条目。
 
 用法:
-  python3 collect.py links.txt            # 解析并合并进 data.json 当天那一批（按 claimUrl 去重更新，往期保留）
+  python3 collect.py links.txt            # 解析并合并进 data.json 当天那一批（近7天已收录的跳过，往期保留）
   python3 collect.py links.txt --date 2026-12-19  # 补录到指定日期那一批
   python3 collect.py links.txt --dry-run  # 只打印生成的条目，不写文件
   cat links.txt | python3 collect.py -    # 从标准输入读
@@ -714,37 +714,44 @@ def main():
         i = argv.index("--date"); target_date = argv[i + 1]; del argv[i:i + 2]
     args = [a for a in argv if a != "--dry-run"]
     text = sys.stdin.read() if not args or args[0] == "-" else Path(args[0]).read_text(encoding="utf-8")
+    day_date = target_date or datetime.datetime.now(TZ).strftime("%Y-%m-%d")
+    data = common.load_data()
     entries = []
+    batch_keys = set()
     for url, board, typ, src in parse_links(text):
+        dup = common.find_recent_dup(data, url, day_date)
+        if dup:
+            print(f"[跳过 近7天已收录 {dup[0]}] {dup[1].get('name','')}  <- {url}",
+                  file=sys.stderr); continue
         try:
             e = collect(url, board, typ, src)
         except Exception as ex:
             e = blank(); e.update(claimUrl=url, name=f"（抓取失败 {ex}）", platform=board or "web")
         if e.get("_skip"):
             print(f"[跳过 {e['_skip']}] {e['name']}  <- {url}", file=sys.stderr); continue
+        keys = common.dedup_keys(e.get("claimUrl"), e)
+        dup = common.find_recent_dup(data, e.get("claimUrl"), day_date, e)
+        if dup:
+            print(f"[跳过 近7天已收录 {dup[0]}] {e['name']}  <- {url}",
+                  file=sys.stderr); continue
+        if keys & batch_keys:
+            print(f"[跳过 本批重复] {e['name']}  <- {url}", file=sys.stderr); continue
+        batch_keys |= keys
         entries.append(e)
         print(f"[{e['platform']}/{e['type']}] {e['name']}  <- {url}", file=sys.stderr)
     if dry:
         print(json.dumps(entries, ensure_ascii=False, indent=2))
         return
-    data = common.load_data()
     now = datetime.datetime.now(TZ)
     # 按日期归档：每天一批，往期保留、跨日可访问（页面用 ?date=YYYY-MM-DD 直达）
     if not data.get("days"):
         data["days"] = [{"date": data["date"], "updatedAt": data.get("updatedAt", data["date"]),
                          "apps": data.get("apps", [])}]
-    day_date = target_date or now.strftime("%Y-%m-%d")
     day = next((d for d in data["days"] if d["date"] == day_date), None)
     if day is None:
         day = {"date": day_date, "updatedAt": "", "apps": []}
         data["days"].append(day)
-    by_url = {a.get("claimUrl"): a for a in day["apps"] if a.get("claimUrl")}
-    fresh = []
-    for e in entries:  # 同链接更新、没见过的新增（新条目按发送顺序排前面）
-        if e["claimUrl"] and e["claimUrl"] in by_url:
-            by_url[e["claimUrl"]].update({k: v for k, v in e.items() if v not in ("", 0, False)})
-        else:
-            fresh.append(e)
+    fresh = list(entries)  # 近7天重复已在采集前跳过，这里只新增
     day["apps"] = fresh + day["apps"]
     day["updatedAt"] = now.strftime("%Y-%m-%d %H:%M")
     data["days"].sort(key=lambda d: d["date"], reverse=True)
