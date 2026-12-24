@@ -248,11 +248,10 @@ def check_app(app, epic_free, recent=True):
 def add_new_epic(data, epic_free):
     """把 Epic 当前免费游戏里页面上还没有的，加进当天那一批。"""
     today = datetime.datetime.now(TZ).date().isoformat()
-    known = {a.get("claimUrl", "") for d in data["days"] for a in d["apps"]}
     fresh = []
     for slug, info in epic_free.items():
         url = f"https://store.epicgames.com/p/{slug}"
-        if any(slug in u for u in known):
+        if common.find_recent_dup(data, url, today):
             continue
         fresh.append({
             "platform": "game", "source": "Epic", "name": info["title"], "icon": info["icon"],
