@@ -6,7 +6,7 @@
   - 查询: created:>近7天 sort=stars, 取前 20
   - 过滤: fork、无描述、名称/描述含 awesome/interview/roadmap/tutorial/
     course/book 等纯列表教程词
-  - 去重: 与 data.json 全部日期已有 GitHub 条目按仓库全名去重
+  - 去重: 与 data.json 近7天已有 GitHub 条目按仓库全名去重
   - 单次上限 5 条, type 开源推荐; 无新增不改文件
 防限流: 只发 1 次搜索请求 (未授权 API 60 次/小时足够); 429 直接退出
   本轮不硬重试, 等明天班次。
@@ -74,6 +74,8 @@ def main():
     data = common.load_data()
     seen = set()
     for day in data.get("days", []):
+        if not common.in_dedup_window(day.get("date"), day_date):
+            continue
         for a in day.get("apps", []):
             m = re.match(r"https?://github\.com/([^/]+/[^/#?]+)",
                          a.get("claimUrl") or "")
