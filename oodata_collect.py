@@ -10,12 +10,12 @@ GitHub 仓库链接合并进 data.json 当天批次。
     testflight.apple.com/join、github.com 仓库官方链接, kee.so/t.me/promies.net
     等第三方跳转与推广域名一律不采
   - TestFlight: 核实 join 页应用名与名额状态, 满员/暂不接受也收 (betaStatus 标签展示),
-    已结束/过期/无应用名跳过, 按 join code 全日期去重
+    已结束/过期/无应用名跳过, 按 join code 近7天去重
     (oodata 为中文源, 不受自动检索的中文过滤限制)
   - GitHub: 只取仓库根 (issues/releases 等子路径归一到仓库), 查 star/语言/许可证,
-    按仓库全名全日期去重, 已归档或查不到的跳过
-  - Steam: 核实现价免费且有原价 (限时免费), 长期免费/现价非 0 跳过, 按 app id 全日期去重
-  - Epic: 认 /p/、/bundles/、/product/ 商品链接 (含语言前缀), 按 slug 全日期去重;
+    按仓库全名近7天去重, 已归档或查不到的跳过
+  - Steam: 核实现价免费且有原价 (限时免费), 长期免费/现价非 0 跳过, 按 app id 近7天去重
+  - Epic: 认 /p/、/bundles/、/product/ 商品链接 (含语言前缀), 按 slug 近7天去重;
     查官方免费活动接口核实免费与截止, 核实不到的跳过 (商品页/GraphQL 对机房 IP 403,
     DLC 等不在免费活动接口内的条目无法核实, 不收)
   - 上述四类单轮各上限 5 条
@@ -25,7 +25,7 @@ GitHub 仓库链接合并进 data.json 当天批次。
   - 兑换链接: 核实应用本体价格 (iTunes Lookup 国区/美区), 价格不是 0 的跳过不收
 类型判定: 标题 #内购限免/#IAP -> 内购限免; #本体限免/#LTF -> 本体限免;
   带兑换链接 -> 兑换链接 (同时标内购的按内购限免收, 领取链接用兑换链接)。
-去重: 与当天批次已有条目按 claimUrl 和应用 ID 去重; 无新增不改文件。
+去重: 与近7天已有条目按稳定键去重（兑换新码例外）; 无新增不改文件。
 
 用法: python3 oodata_collect.py [--dry-run] [--date YYYY-MM-DD]
 """
@@ -357,14 +357,8 @@ def main():
 
     data = common.load_data()
     day = next((d for d in data.get("days", []) if d["date"] == day_date), None)
-    existing_urls = {a.get("claimUrl") for a in (day or {}).get("apps", [])}
-    existing_ids = {(app_id_of(a.get("claimUrl")) or str(a.get("appId") or "") or a.get("claimUrl")) for a in (day or {}).get("apps", [])} - {""}
-    # TestFlight/GitHub/Steam 按 join code/仓库全名/app id 与全部日期去重,
-    # 避免往期已收录的内测/仓库/游戏换天重复入刊 (应用限免仍只查当天, 保留再次限免)
-    existing_keys = {key_of(a.get("claimUrl")) for d in data.get("days", [])
-                     for a in d.get("apps", [])}
-    existing_keys = {k for k in existing_keys
-                     if k.startswith(("tf:", "gh:", "steam:", "epic:", "web:"))}
+    # 全部板块统一去重口径：近 7 天（含今日）收录过就跳过，超 7 天才可再收；
+    # 兑换链接新码例外（见 common.find_recent_dup）
 
     posts = fetch_posts()
     todo, seen_ids = [], set()
@@ -377,9 +371,12 @@ def main():
             continue
         for url, typ, board in entries:
             aid = key_of(url)
-            if url in existing_urls or aid in existing_ids or aid in seen_ids \
-                    or aid in existing_keys:
-                print(f"跳过 [已收录] {url}")
+            if aid in seen_ids:
+                print(f"跳过 [本轮重复] {url}")
+                continue
+            dup = common.find_recent_dup(data, url, day_date)
+            if dup:
+                print(f"跳过 [近7天已收录 {dup[0]}] {url}")
                 continue
             seen_ids.add(aid)
             todo.append((url, typ, board, p))
