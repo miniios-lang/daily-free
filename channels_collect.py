@@ -6,7 +6,7 @@
 规则（与现有渠道一致）:
   - 只认官方直链并核实免费状态；loot/beta/demo/限量码/评论领取/推广跳转一律跳过。
   - 兑换链接核实本体价，非 0 跳过；内购限免须在内购清单里核实到 0 元项。
-  - 中文名/简介/内购走 ?l=zh-Hans-CN 页面（collect.from_appstore）；全日期去重；单源单轮上限 5 条。
+  - 中文名/简介/内购走 ?l=zh-Hans-CN 页面（collect.from_appstore）；近7天去重；单源单轮上限 5 条。
   - 防限流走 collect.fetch（间隔 1-3 秒随机、429 退避不硬重试）。
 AppAgg（噪声大、筛选在账号体系）与 r/eFreebies（定位弱相关）低优先级，本脚本不实施。
 """
@@ -32,10 +32,13 @@ def load_data():
     return common.load_data()
 
 
-def seen_keys(data):
-    """全日期去重键: claimUrl 归一化 + App ID + 游戏名小写。"""
+def seen_keys(data, now=None):
+    """近 7 天（含今日）去重键: claimUrl 归一化 + App ID + 游戏名小写。"""
+    ref = (now or datetime.datetime.now(TZ)).strftime("%Y-%m-%d")
     urls, ids, names = set(), set(), set()
     for day in data.get("days", []):
+        if not common.in_dedup_window(day.get("date"), ref):
+            continue
         for a in day.get("apps", []):
             u = (a.get("claimUrl") or "").split("?")[0].rstrip("/").lower()
             if u:
@@ -88,7 +91,7 @@ GP_SKIP = re.compile(r"\b(loot|beta|demo|key giveaway|keys|dlc pack|skin|in-game
 
 
 def gamerpower(data, now):
-    urls, ids, names = seen_keys(data)
+    urls, ids, names = seen_keys(data, now)
     try:
         items = C.fetch_json(GP_API)
     except Exception as ex:
@@ -177,7 +180,7 @@ AH_FREE = re.compile(r"(→|->|to)\s*free\b|\bfree\b.*\blifetime\b|\blifetime\b.
 
 
 def apphookup(data, now):
-    urls, ids, names = seen_keys(data)
+    urls, ids, names = seen_keys(data, now)
     try:
         page = C.fetch(TG_URL)
     except Exception as ex:
@@ -210,8 +213,9 @@ def apphookup(data, now):
         if not m:
             continue
         app_id = m.group(1)
-        if app_id in ids:
-            print(f"跳过 [已收录 id{app_id}] {text[:60]}"); continue
+        if app_id in ids and common.find_recent_dup(
+                data, link, now.strftime("%Y-%m-%d")):
+            print(f"跳过 [近7天已收录 id{app_id}] {text[:60]}"); continue
         is_iap = bool(re.search(r"\bIAP\b|in-app|lifetime|premium|pro\b|unlock", text, re.I))
         orig_m = re.search(r"\$([\d.]+)", text)
         orig = f"${orig_m.group(1)}" if orig_m else ""
@@ -249,7 +253,7 @@ def apphookup(data, now):
 
 # ---------- 3. LootScraper 备份（Apple/Google 移动游戏） ----------
 def lootscraper(data, now):
-    urls, ids, names = seen_keys(data)
+    urls, ids, names = seen_keys(data, now)
     fresh = []
     for feed in LOOT_FEEDS:
         try:
