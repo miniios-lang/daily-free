@@ -4,7 +4,7 @@
 优先 Google，抓不到（被限流/拦截/无结果）自动降级 Bing、DuckDuckGo，
 多个查询词轮换扩大覆盖。每个 join 链接逐个打开核实：打不开、已结束/过期、
 无应用名的跳过；满员/暂不接受也收录，状态写 betaStatus 供页面打标签
-（已满员/暂不接受）。与 data.json 全部日期按 join code 去重；单次最多新增
+（已满员/暂不接受）。与 data.json 近7天按 join code 去重；单次最多新增
 10 条；无新增不改文件。中文应用（应用名或 join 页简介含中文）直接收；
 纯英文应用须热门才收：正式版 App Store 评分数量 >=1000 或 GitHub 同名
 仓库 star >=1000（名称相似度校验防同名误判），证据写进 deal。
@@ -115,7 +115,10 @@ def main():
     dry = "--dry-run" in sys.argv
     data = common.load_data()
     seen = set()
+    ref = datetime.datetime.now(TZ).strftime("%Y-%m-%d")
     for day in data.get("days", []):
+        if not common.in_dedup_window(day.get("date"), ref):
+            continue
         for a in day.get("apps", []):
             m = CODE_RE.search(a.get("claimUrl") or "")
             if m:
@@ -128,7 +131,7 @@ def main():
     popular_checks = 0
     for code in sorted(codes):
         if code in seen:
-            skipped.append((code, "往期已收录"))
+            skipped.append((code, "近7天已收录"))
             continue
         url = f"https://testflight.apple.com/join/{code}"
         try:
