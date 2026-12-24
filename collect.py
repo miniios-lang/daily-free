@@ -228,8 +228,10 @@ def epic_free_until(slug):
 
 # ---------- 各来源采集 ----------
 
-TIP_WORDS = ("tip", "donate", "donation", "support", "coffee", "juice",
-             "打赏", "赞助", "咖啡", "果汁", "请喝", "奶茶", "捐赠", "支持作者", "支持开发者")
+TIP_WORDS = ("tip", "donate", "donation", "support", "coffee", "juice", "buy me",
+             "打赏", "赞助", "咖啡", "果汁", "请喝", "奶茶", "捐赠", "支持作者", "支持开发者",
+             "支持创作者", "投喂", "应援", "感谢支持", "加个蛋", "蛋饼")
+TIP_PATTERNS = (r"请.{0,6}吃", r"给.{0,6}加个", r"请.{0,6}喝")
 
 def iap_all_tips(iap_name):
     """内购项目全部为打赏/赞助类时返回 True（应用实际免费）。"""
@@ -240,7 +242,7 @@ def iap_all_tips(iap_name):
         return False
     for it in items:
         name = re.sub(r"\s*[\$¥][\d.]+$", "", it).strip().lower()
-        if not any(w in name for w in TIP_WORDS):
+        if not (any(w in name for w in TIP_WORDS) or any(re.search(p, name) for p in TIP_PATTERNS)):
             return False
     return True
 
