@@ -429,10 +429,10 @@ def main():
             e = C.collect(url, board, typ if typ != "兑换链接" else None, desc_hint=hint)
             if e.get("_skip"):
                 print(f"跳过 [{e['_skip']}] {e.get('name')} {url}"); continue
-        if "redeem" in url:  # 兑换链接统一来源 App Store，类型按帖子标注
+        if "redeem" in url:  # redeem 结构一律标兑换链接，不按帖子内购标注
             e["source"] = "App Store"
-            e["type"] = typ
-            e["deal"] = "内购限时免费" if typ == "内购限免" else "点链接直接兑换，先到先得"
+            e["type"] = "兑换链接"
+            e["deal"] = "点链接直接兑换，先到先得"
         if not e.get("name") or e["name"].startswith("（抓取失败"):
             print(f"跳过 [核实不到应用信息] {url}")
             continue
