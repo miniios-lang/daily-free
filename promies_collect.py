@@ -11,7 +11,7 @@
   - 本体价用 iTunes Lookup 核实美区现价为 0 才收（兑换的是内购终身版/完整版，
     本体付费的应用兑换码口径不成立）。
   - 去重键：promotion UUID（claimUrl 内）+ App Store id（其他渠道条目
-    claimUrl 内），与全部日期去重。若同一应用已在今日刊但被其他渠道按
+    claimUrl 内），与近7天去重。若同一应用已在今日刊但被其他渠道按
     内购限免收录（claimUrl 是普通 App 链接、领不到码），原地升级为
     兑换链接条目（改类型/说明/claimUrl），不重复新增。
   - 中文名/简介/内购走 collect.from_appstore 的 ?l=zh-Hans-CN 页面；
@@ -118,17 +118,18 @@ def main():
     data = common.load_data()
     seen_uuid, seen_app, today_by_app = set(), set(), {}
     for day in data.get("days", []):
+        recent = common.in_dedup_window(day.get("date"), day_date)
         for a in day.get("apps", []):
             url = a.get("claimUrl") or ""
             m = re.search(r"promies\.net/promotion/([0-9a-fA-F-]{36})", url)
-            if m:
+            if m and recent:
                 seen_uuid.add(m.group(1))
             m = re.search(r"(?:/id|id=)(\d{6,})", url)
             aid = m.group(1) if m else str(a.get("appId") or "")
-            if aid:
+            if aid and recent:
                 seen_app.add(aid)
-                if day["date"] == day_date and "promies.net" not in url:
-                    today_by_app[aid] = a
+            if aid and day["date"] == day_date and "promies.net" not in url:
+                today_by_app[aid] = a
 
     try:
         cands = candidates()
@@ -148,8 +149,11 @@ def main():
             print(f"跳过 [{reason}] {name}"); continue
         if c["uuid"] in seen_uuid:
             print(f"跳过 [已收录 promies 兑换] {name}"); continue
-        if c["app_id"] in seen_app and c["app_id"] not in today_by_app:
-            print(f"跳过 [往期已收录] {name}"); continue
+        # uuid 未见过=新兑换活动（新码），应用近7天收过也允许收；
+        # 今日刊已有普通条目走原地升级，不新增重复条目
+        if c["app_id"] in seen_app and c["app_id"] not in today_by_app \
+                and c["uuid"] in seen_uuid:
+            print(f"跳过 [近7天已收录] {name}"); continue
         pool.append((c, c["app_id"] in today_by_app))
 
     us = C.lookup_many([c["app_id"] for c, _ in pool], "us")
