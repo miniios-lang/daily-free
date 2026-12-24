@@ -9,7 +9,7 @@
   - deals 页是付费 App 本体限免清单（美区价格每日检查），SSR HTML +
     JSON-LD 结构化，条目含 App ID/评分/限免起始日/原价，可自动核实。
   - 只收限免起始日在最近 3 天内的条目，避免把长期免费的旧条目当今日限免；
-    折扣（非免费）条目不采；单日上限 5 条；按 App ID 与全部日期去重。
+    折扣（非免费）条目不采；单日上限 5 条；按 App ID 与近7天去重。
   - 中文名/简介/内购走 collect.from_appstore 的 ?l=zh-Hans-CN 页面；国区仍付费的标注美区限免。
 防限流: 请求走 collect.fetch（间隔 1-3 秒随机、429 退避）；先批量 Lookup
   核实价格，只对通过的候选逐个抓详情页，核实尝试上限 10 个。
@@ -126,16 +126,17 @@ def main():
     data = common.load_data()
     seen, seen_slug, today_by_app = set(), set(), {}
     for day in data.get("days", []):
+        recent = common.in_dedup_window(day.get("date"), day_date)
         for a in day.get("apps", []):
             url = a.get("claimUrl") or ""
             m = re.search(r"(?:/id|id=)(\d{6,})", url)
             aid = m.group(1) if m else str(a.get("appId") or "")
-            if aid:
+            if aid and recent:
                 seen.add(aid)
-                if day["date"] == day_date and "apphunt.app" not in url:
-                    today_by_app[aid] = a
+            if aid and day["date"] == day_date and "apphunt.app" not in url:
+                today_by_app[aid] = a
             m = re.search(r"apphunt\.app/app/([^/?#]+)", url)
-            if m:
+            if m and recent:
                 seen_slug.add(m.group(1))
 
     try:
@@ -216,8 +217,10 @@ def main():
             print(f"跳过 [已领完] {c['name']}"); continue
         aid = det["app_id"]
         is_upgrade = aid in today_by_app
-        if aid in seen and not is_upgrade:
-            print(f"跳过 [往期已收录] {c['name']}"); continue
+        # slug 未见过=新兑换活动（新码），即使应用近7天收过也允许收；
+        # 今日刊已有普通条目则走原地升级（is_upgrade）
+        if aid in seen and not is_upgrade and c["slug"] in seen_slug:
+            print(f"跳过 [近7天已收录] {c['name']}"); continue
         info = (C.lookup_many([aid], "us") or {}).get(aid)
         if not info or (info.get("price") or 0) != 0:
             print(f"跳过 [本体价非0/无] {c['name']}"); continue
