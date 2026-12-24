@@ -423,11 +423,12 @@ var claimedSet={};try{claimedSet=JSON.parse(localStorage.getItem('df-claimed')||
 var hideClaimed=false;try{hideClaimed=localStorage.getItem('df-hide-claimed')==='1'}catch(e){}
 function isClaimed(a){return !!claimedSet[appKey(a)]}
 function setClaimed(a,on){if(on)claimedSet[appKey(a)]=1;else delete claimedSet[appKey(a)];try{localStorage.setItem('df-claimed',JSON.stringify(claimedSet))}catch(e){}}
-function computeRepeats(){repeatKeys={};var seen={};days().slice().reverse().forEach(function(d){(d.apps||[]).forEach(function(a){var k=appKey(a);if(seen[k]&&seen[k]!==d.date)repeatKeys[k+'|'+d.date]=seen[k];else if(!seen[k])seen[k]=d.date})})}
+function repeatKey(a){var u=(a.claimUrl||'').toLowerCase();var m=u.match(/id(\d{6,})/)||u.match(/[?&]id=(\d{6,})/);if(m)return'app'+m[1];m=u.match(/testflight\.apple\.com\/join\/([a-z0-9]+)/);if(m)return'tf'+m[1];m=u.match(/github\.com\/([^/]+\/[^/?#]+)/);if(m)return'gh'+m[1];m=u.match(/store\.steampowered\.com\/app\/(\d+)/);if(m)return'steam'+m[1];m=u.match(/play\.google\.com\/store\/apps\/details\?id=([\w.]+)/);if(m)return'play'+m[1];return u.split('?')[0]||(a.name||'').toLowerCase()}
+function computeRepeats(){repeatKeys={};var seen={};days().slice().reverse().forEach(function(d){(d.apps||[]).forEach(function(a){var k=repeatKey(a);if(seen[k]&&seen[k]!==d.date)repeatKeys[k+'|'+d.date]=seen[k];else if(!seen[k])seen[k]=d.date})})}
 var CAT_ZH={'Utilities':'工具','Photo & Video':'摄影与录像','Productivity':'效率','Health & Fitness':'健康健美','Lifestyle':'生活','Games':'游戏','Education':'教育','Graphics & Design':'图形与设计','Reference':'参考','Finance':'财务','Developer Tools':'开发者工具','Travel':'旅行','Weather':'天气','Food & Drink':'美食佳饮','Music':'音乐','Navigation':'导航','Entertainment':'娱乐','Social Networking':'社交','Business':'商务','News':'新闻','Sports':'体育','Shopping':'购物','Books':'图书','Medical':'医疗','Kids':'儿童','Stickers':'贴纸','Magazines & Newspapers':'报刊杂志','Catalogs':'目录'};
 function catZh(c){return CAT_ZH[c]||c||''}
 function tagsHtml(a,item){var t=[];var st=status(a);
- if(item&&repeatKeys[appKey(a)+'|'+item.date])t.push('<span class="hot">再次限免</span>');
+ if(item&&repeatKeys[repeatKey(a)+'|'+item.date])t.push('<span class="hot">再次限免</span>');
  if(st==='tonight')t.push('<span class="hot"><span class="sh sh-tri"></span>今晚截止</span>');
  if(st==='ended'&&a.platform!=='testflight'&&!isRestored(a))t.push('<span>已结束</span>');
  if(a.type)t.push('<span class="type">'+esc(a.type)+'</span>');
