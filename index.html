@@ -437,7 +437,7 @@ function tagsHtml(a,item){var t=[];var st=status(a);
  if(a.source&&a.source!=='App Store'&&a.source!=='兑换链接')t.push('<span class="tag-source">'+esc(a.source)+'</span>');
  if(a.category)t.push('<span class="tag-cat">'+esc(catZh(a.category))+'</span>');
  return t.join('')}
-function claimLabel(a){if(isRestored(a))return'已恢复原价 · 前往查看';if(a.platform==='testflight')return'前往加入内测';if(a.platform==='github')return'前往查看项目';if(a.platform==='web')return'官网下载';return'前往领取'}
+function claimLabel(a){if(isRestored(a))return'已恢复原价 · 前往查看';if(a.platform==='testflight')return'前往加入内测';if(a.platform==='github')return'前往查看项目';if(a.platform==='web')return'前往官网';return'前往领取'}
 function match(a){if(hideClaimed&&isClaimed(a))return false;if(board!=='all'&&a.platform!==board)return false;if(!query)return true;var q=query.toLowerCase();return (a.name+' '+(a.description||'')+' '+(a.category||'')+' '+(a.type||'')).toLowerCase().indexOf(q)>-1}
 function ratingOf(a){var p=function(s){var m=/^([0-9.]+)（([0-9]+)）/.exec(s||'');return m?[parseFloat(m[1]),parseInt(m[2],10)]:[0,0]};var cn=p(a.ratingCn);if(cn[1]>0)return cn;var us=p(a.ratingUs);if(us[1]>0)return us;return p(a.rating)}
 function sortHeat(a){if(a.platform==='github')return starOf(a);if(a.platform==='android')return Math.max(heatOf(a),downloadsOf(a)/1000);return heatOf(a)}
