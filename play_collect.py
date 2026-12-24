@@ -5,7 +5,7 @@
 规则:
   - 只采本体限免 (-100%); 折扣与内购限免无法自动核实, 一律不采
   - 过滤: 评分 <4.0、安装量 <1 万、图标包/壁纸类低质应用
-  - 去重: 与 data.json 全部日期已有条目按包名去重; 单日上限 5 条
+  - 去重: 与 data.json 近7天已有条目按包名去重; 单日上限 5 条
   - 简介标注需海外 Google Play 账号; 原价/截止天数写入条目
 防限流: 请求走 collect.fetch (间隔 1-3 秒随机、429 退避); AppBrain 被
   Cloudflare 拦截 (403/429) 或解析不到时告警并降级 9to5Toys 每日 Play
@@ -112,6 +112,8 @@ def main():
     data = common.load_data()
     seen = set()
     for day in data.get("days", []):
+        if not common.in_dedup_window(day.get("date"), day_date):
+            continue
         for a in day.get("apps", []):
             m = re.search(r"play\.google\.com/store/apps/details\?id=([A-Za-z0-9._]+)",
                           a.get("claimUrl") or "")
