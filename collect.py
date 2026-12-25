@@ -233,15 +233,23 @@ TIP_WORDS = ("tip", "donate", "donation", "support", "coffee", "juice", "buy me"
              "支持创作者", "投喂", "应援", "感谢支持", "加个蛋", "蛋饼")
 TIP_PATTERNS = (r"请.{0,6}吃", r"给.{0,6}加个", r"请.{0,6}喝")
 
-def iap_all_tips(iap_name):
-    """内购项目全部为打赏/赞助类时返回 True（应用实际免费）。"""
-    if not iap_name:
+def is_zero_price(price):
+    """商店页内购价格字符串是否零元（¥0.00/US$0.00/CN¥0/免费 等写法都认）。"""
+    price = (price or "").strip()
+    if price in ("免费", "Free", "free"):
+        return True
+    m = re.search(r"([\d.]+)\s*$", price)
+    try:
+        return bool(m) and float(m.group(1)) == 0
+    except ValueError:
         return False
-    items = [x.strip() for x in iap_name.split(" / ") if x.strip()]
-    if not items:
+
+def iap_all_tips(items):
+    """内购清单原始数据 [(名称, 价格)] 全部为打赏/赞助类时返回 True（应用实际免费）。"""
+    names = [n.strip().lower() for n, _ in items if n.strip()]
+    if not names:
         return False
-    for it in items:
-        name = re.sub(r"\s*[\$¥][\d.]+$", "", it).strip().lower()
+    for name in names:
         if not (any(w in name for w in TIP_WORDS) or any(re.search(p, name) for p in TIP_PATTERNS)):
             return False
     return True
@@ -355,6 +363,7 @@ def from_appstore(url, board, typ, desc_hint=""):
         e["source"] = e["source"] or "App Store"
         e["type"] = e["type"] or typ or "内购限免"
     # 采集 App Store 页面「In-App Purchases」内购项目名称与价格
+    items = []
     if app_id:
         # 国区有应用抓国区页（内购价为人民币）、无国区抓美区页；统一带 ?l=zh-Hans-CN，
         # 名称/简介/内购名都以该页简体中文地化版为准，只发一次页面请求
@@ -375,25 +384,26 @@ def from_appstore(url, board, typ, desc_hint=""):
                 e["type"] = "本体限免"
             if items:
                 e["iapCount"] = len(items)
-                paid = [(n, pr) for n, pr in items if pr not in ("$0.00", "$0", "US$0.00", "US$0", "¥0.00", "¥0", "免费")]
-                if len(items) == 1:
-                    e["iapName"] = items[0][0]
-                    e["iapPrice"] = paid[0][1] if paid else ""
-                else:
-                    e["iapName"] = " / ".join(f"{n} {pr}" for n, pr in items)
+                # 单项/多项统一「名称 价格」逐项记录：零元项价格必须落盘，
+                # 否则监控无基线判定恢复（单项只记名字曾导致误跳+监控盲区）。
+                e["iapName"] = " / ".join(f"{n} {pr}" for n, pr in items)
+                e["_iapZero"] = [n for n, pr in items if is_zero_price(pr)]
+                if len(items) == 1 and not is_zero_price(items[0][1]):
+                    # 单项付费价作划线原价展示；零元不写 iapPrice，免页面显示「免费 ¥0.00」划线
+                    e["iapPrice"] = items[0][1]
         except Exception:
             pass
-    if e["type"] == "内购限免" and iap_all_tips(e.get("iapName")):
+    if e["type"] == "内购限免" and iap_all_tips(items):
         # 内购全是打赏/赞助/咖啡果汁类：应用实际免费，按本体限免标
         e["type"] = "本体限免"
         e["deal"] = "免费应用，内购为自愿打赏"
         e["iapPrice"] = ""
-    if e["type"] == "内购限免" and (e.get("iapName") or e.get("iapPrice")):
-        # 内购清单里没有 ¥0/$0 项：商店页核实不到限免，不收。
-        # 打赏/咖啡/支持开发者类已在上面转本体限免，不受此规则影响。
-        blob = f"{e.get('iapName','')} {e.get('iapPrice','')}"
-        if not re.search(r"[\$¥]0(\.00)?(\s|/|$)|免费", blob):
-            e["_skip"] = "内购清单无0元项"
+    if e["type"] == "内购限免" and items and not any(is_zero_price(pr) for _, pr in items):
+        # 按商店页解析出的内购清单原始数据判定（不用展示字符串反推）：
+        # 清单里没有零元项 = 商店页核实不到限免，不收。
+        # 打赏/咖啡/支持开发者类已在上面转本体限免，不受此规则影响；
+        # 清单为空（页面没抓到内购区）不误杀，维持原口径。
+        e["_skip"] = "内购清单无0元项"
     if e["type"] == "内购限免" and not e["deal"]:
         e["deal"] = "内购限时免费"
     if e["type"] == "本体限免" and not e["deal"]:
