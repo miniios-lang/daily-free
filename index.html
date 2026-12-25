@@ -447,7 +447,7 @@ button,a,input,summary{-webkit-tap-highlight-color:transparent}
 <div class="wx-mask" id="wxMask" role="dialog" aria-modal="true" aria-label="微信内打开提示"><div class="wx-card"><span class="wx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 18L18 6M9 6h9v9"/></svg></span><h2>微信里打不开 App Store</h2><p>这是微信的限制，不是链接坏了。点右上角 <b>「···」</b>，选 <b>「在浏览器打开」</b>，回到页面再点领取；也可以复制链接，到 Safari 里粘贴打开。</p><div class="wx-actions"><button class="ok" id="wxCopy" type="button">复制领取链接</button><button id="wxClose" type="button">知道了</button></div></div></div>
 <div class="ali-mask" id="aliMask" role="dialog" aria-modal="true" aria-label="支付宝红包二维码"><div class="ali-card"><h2>支付宝红包</h2><p>手机扫码，复制口令后打开支付宝即可领取</p><div class="ali-qr" id="aliQr"></div><div class="ali-actions"><button class="ok" id="aliCopy" type="button">复制口令</button><button id="aliClose" type="button">关闭</button></div></div></div>
 <script>
-var DATA=null, board='all', query='', selDate=null;
+var DATA=null, board='all', query='', selDate=null, cumulative=false;
 var firstRender=true, animateList=true, listFade=false;
 var heroIdx=0, heroRaf=null, heroSuppressClick=false;
 var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -559,7 +559,7 @@ function heroMeta(h,label){var meta=[];var hr=ratingOf(h);
 function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}computeRepeats();var app=document.getElementById('app');var ds=days();var latest=ds[0]||{date:'',apps:[]};
  var items=allApps();var dayItems=items.filter(function(i){return i.date===(selDate||latest.date)});var counts={all:dayItems.length};BOARDS.slice(1).forEach(function(b){counts[b[0]]=dayItems.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
  var heroSlides=pickHeroSlides(items,latest.date);
- var carouselShown=heroSlides.length>0&&board==='all'&&!query&&!selDate;
+ var carouselShown=heroSlides.length>0&&board==='all'&&!query&&!selDate&&!cumulative;
  var codes=items.filter(function(i){return i.app.redeemCode});
  var week=['周日','周一','周二','周三','周四','周五','周六'];
  var ld=new Date(latest.date+'T00:00:00');
@@ -590,19 +590,21 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
  var tc={};BOARDS.slice(1).forEach(function(b){tc[b[0]]=todayItems.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
  var briefBoards=BOARDS.slice(1);
  html+='<section class="brief'+(firstRender?' enter d2':'')+'"><div class="sec-head"><span class="no">01</span><h2>今日速览</h2><span class="rule"></span><span class="hint" id="nextCd" style="color:var(--red);font-weight:700"></span></div><div class="brief-grid" style="--n:'+briefBoards.length+'">'
-  +briefBoards.map(function(b){return tc[b[0]]>0?'<div class="brief-cell'+(board===b[0]?' on':'')+'" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>':'<div class="brief-cell is-empty"><b>0</b><span>'+b[1]+'</span></div>'}).join('')
+  +briefBoards.map(function(b){return tc[b[0]]>0?'<div class="brief-cell'+(!cumulative&&board===b[0]?' on':'')+'" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>':'<div class="brief-cell is-empty"><b>0</b><span>'+b[1]+'</span></div>'}).join('')
   +'</div></section>';
  html+='<div class="toolbar'+(firstRender?' enter d3':'')+'">'
   +'<label class="search"><span class="sq"></span><input id="q" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="搜索应用、分类…" value="'+esc(query)+'"></label><button class="hide-claimed-btn'+(hideClaimed?' on':'')+'" id="hideClaimedBtn" type="button">隐藏已领取</button></div>';
+ if(cumulative){var cumLabel=(BOARDS.filter(function(b){return b[0]===board})[0]||BOARDS[0])[1];var cumCount=items.filter(function(i){return match(i.app)}).length;
+  html+='<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0 4px"><span style="font-weight:800"><span style="color:var(--red)">累计视图</span> · '+esc(cumLabel)+' 共 '+cumCount+' 条</span><span style="color:var(--muted);font-size:13px">近 7 天 + 归档全部刊期</span><button class="wheel-btn" id="cumBack" type="button">返回今日刊</button></div>'}
  var any=false;
- var showDs=query?ds:ds.filter(function(d){return d.date===(selDate||latest.date)});
+ var showDs=(query||cumulative)?ds:ds.filter(function(d){return d.date===(selDate||latest.date)});
  showDs.forEach(function(d){var list=sortedApps(items.filter(function(i){return i.date===d.date&&match(i.app)}));
   var heroShown=carouselShown&&d.date===latest.date;
   if(heroShown)list=list.filter(function(i){return heroSlides.every(function(sl){return sl.item!==i})});
   if(!list.length&&!heroShown)return;any=true;var dd=new Date(d.date+'T00:00:00');
-  var head='<div class="sec-head"><span class="no">02</span><h2>'+(d.date===latest.date?'今日刊':'往期')+' · '+esc(d.date.slice(5).replace('-','月'))+'日</h2><span class="rule"></span><span class="count">'+(isNaN(dd)?'':week[dd.getDay()])+' · '+(list.length+(heroShown?heroSlides.length:0))+' 条</span></div>';
+  var head='<div class="sec-head"><span class="no">02</span><h2>'+(cumulative?'累计 · ':'')+(d.date===latest.date?'今日刊':'往期')+' · '+esc(d.date.slice(5).replace('-','月'))+'日</h2><span class="rule"></span><span class="count">'+(isNaN(dd)?'':week[dd.getDay()])+' · '+(list.length+(heroShown?heroSlides.length:0))+' 条</span></div>';
   var startNum=heroShown?heroSlides.length+1:1;
-  var grouped=board==='all'&&!query&&!selDate;
+  var grouped=board==='all'&&!query&&(!selDate||cumulative);
   var body='';
   if(grouped){var num=startNum;BOARDS.slice(1).forEach(function(b){var gl=list.filter(function(i){return i.app.platform===b[0]});if(!gl.length)return;
     body+='<div class="group-head"><span class="sq"></span><h3>'+b[1]+'</h3><span class="rule"></span><span class="gcount">'+gl.length+' 条</span></div>'
@@ -612,7 +614,7 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
   else body='<div class="stories">'+list.map(function(i,k){return storyHtml(i,items.indexOf(i),startNum+k)}).join('')+'</div>';
   html+=head+body});
 
- if(!any)html+='<div class="empty"><b>今日暂无.</b><p>本频道今日暂无，明天再来看看。</p><button class="btn ghost" style="margin-top:18px" data-board="all">看全部</button></div>';
+ if(!any)html+='<div class="empty"><b>'+(cumulative?'累计暂无.':'今日暂无.')+'</b><p>'+(cumulative?'该板块累计暂无条目。':'本频道今日暂无，明天再来看看。')+'</p><button class="btn ghost" style="margin-top:18px" data-board="all">看全部</button></div>';
  var c=DATA.contact||{};
  html+='<footer><div class="foot-grid">'
   +'<button class="foot-cell" id="footWx" type="button"><span><span class="k">公众号</span><span class="v">MiniiOS</span></span><span class="arr">→</span></button>'
@@ -661,7 +663,8 @@ function initCarousel(){var root=document.getElementById('heroCarousel');if(!roo
  document.onvisibilitychange=function(){if(document.hidden)stop();else play()};
  apply();play()}
 function countUp(){if(REDUCED)return;document.querySelectorAll('.brief-cell b,.mast-count b').forEach(function(el){var target=parseInt(el.textContent,10);if(isNaN(target)||target<2)return;var t0=null;function step(ts){if(!t0)t0=ts;var k=Math.min((ts-t0)/650,1);el.textContent=Math.round(target*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);else el.textContent=target}requestAnimationFrame(step)})}
-function bindList(){var wb=document.getElementById('wheelBtn');if(wb)wb.onclick=openWheel;var apb=document.getElementById('alipayBtn');if(apb)apb.onclick=alipayClaim;var fw=document.getElementById('footWx');if(fw)fw.onclick=function(){toggleDrawer(true);loadArchives()};document.querySelectorAll('[data-board]').forEach(function(el){el.onclick=function(){var nb=el.getAttribute('data-board');board=(nb===board&&nb!=='all')?'all':nb;render();window.scrollTo({top:0,behavior:'smooth'})}});
+function bindList(){var wb=document.getElementById('wheelBtn');if(wb)wb.onclick=openWheel;var apb=document.getElementById('alipayBtn');if(apb)apb.onclick=alipayClaim;var fw=document.getElementById('footWx');if(fw)fw.onclick=function(){toggleDrawer(true);loadArchives()};var cb=document.getElementById('cumBack');if(cb)cb.onclick=function(){cumulative=false;board='all';selDate=null;query='';render();window.scrollTo(0,0)};
+ document.querySelectorAll('#app [data-board]').forEach(function(el){el.onclick=function(){var nb=el.getAttribute('data-board');if(cumulative){cumulative=false;selDate=null;board=nb}else board=(nb===board&&nb!=='all')?'all':nb;render();window.scrollTo({top:0,behavior:'smooth'})}});
  document.querySelectorAll('[data-idx]').forEach(function(el){el.onclick=function(){openDetail(allApps()[+el.getAttribute('data-idx')])}});
  document.querySelectorAll('[data-code]').forEach(function(el){el.onclick=function(ev){ev.stopPropagation();copyCode(el.getAttribute('data-code'),el)}})}
 function toast(msg,ms){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},ms||2200)}
@@ -946,7 +949,7 @@ function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={a
  
  +'<details class="gloss-box"><summary><span>名词解释</span><span>›</span></summary>'
  +[['内购限免','应用免费下载，里面的付费项目（会员、解锁功能等）限时免费，按详情页说明在应用内领取。'],['本体限免','应用本身原价收费，限时免费下载，下载后永久拥有。'],['TestFlight','苹果官方内测平台，点链接加入后用 TestFlight 应用安装测试版，名额有限、可能已满，以打开页面为准。内测版内购不扣费（仅限走 Apple 支付 API 的内购，应用内第三方支付不在此列）。']].map(function(g){return '<div class="gloss"><b>'+g[0]+'</b>　'+g[1]+'</div>'}).join('')+'</details>';
- document.querySelectorAll('#drawer [data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');toggleDrawer(false);render();window.scrollTo(0,0)}});var ab=document.getElementById('alipayRow');if(ab)ab.onclick=alipayClaim;}
+ document.querySelectorAll('#drawer [data-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-board');cumulative=true;selDate=null;query='';toggleDrawer(false);loadArchives();render();window.scrollTo(0,0)}});var ab=document.getElementById('alipayRow');if(ab)ab.onclick=alipayClaim;}
 var lastFocus=null;
 function trapTab(e,box){if(e.key!=='Tab')return;var f=box.querySelectorAll('button,a[href],input,summary,[tabindex]');f=[].filter.call(f,function(el){return el.offsetParent!==null});if(!f.length)return;var first=f[0],last=f[f.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
 function toggleDrawer(open){if(open)lockScroll('drawer');else unlockScroll('drawer');var d=document.getElementById('drawer');d.classList.toggle('open',open);document.getElementById('mask').classList.toggle('open',open);document.getElementById('drawerBtn').setAttribute('aria-expanded',open?'true':'false');if(open){lastFocus=document.activeElement;var f=d.querySelector('button,a[href]');if(f)setTimeout(function(){f.focus()},60)}else if(lastFocus&&lastFocus.focus){lastFocus.focus()}}
@@ -1038,8 +1041,8 @@ function openWheel(){
  al.addEventListener('scroll',updFade,{passive:true});updFade();
  mask.onclick=function(e){if(e.target===mask){mask.remove();unlockScroll('wheel')}};
  mask.querySelector('#whCancel').onclick=function(){mask.remove();unlockScroll('wheel')};
- mask.querySelector('#whToday').onclick=function(){selDate=null;mask.remove();unlockScroll('wheel');render();window.scrollTo(0,0)};
- mask.querySelectorAll('[data-arch]').forEach(function(el){el.onclick=function(){var dt=el.getAttribute('data-arch');selDate=(dt===ds[0].date)?null:dt;mask.remove();unlockScroll('wheel');render();window.scrollTo(0,0)}});
+ mask.querySelector('#whToday').onclick=function(){selDate=null;cumulative=false;board='all';mask.remove();unlockScroll('wheel');render();window.scrollTo(0,0)};
+ mask.querySelectorAll('[data-arch]').forEach(function(el){el.onclick=function(){var dt=el.getAttribute('data-arch');selDate=(dt===ds[0].date)?null:dt;cumulative=false;mask.remove();unlockScroll('wheel');render();window.scrollTo(0,0)}});
 }
 </script>
 <div class="a2hs-mask" id="a2hsMask" role="dialog" aria-label="添加到主屏幕">
