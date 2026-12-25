@@ -1,7 +1,7 @@
 {
  "title": "每日限免",
  "date": "2026-12-25",
- "updatedAt": "2026-12-25 17:19",
+ "updatedAt": "2026-12-25 17:20",
  "boards": [
   {
    "id": "ios",
@@ -2721,6 +2721,38 @@
      "updatedDate": "2026-12-24",
      "ageRating": "4+",
      "_iapZero": []
+    },
+    {
+     "platform": "web",
+     "source": "官网",
+     "name": "DeepSeek 一周白嫖 10M Token",
+     "icon": "",
+     "category": "AI 工具",
+     "developer": "",
+     "type": "网页推荐",
+     "deal": "一周免费 10M Token",
+     "iapName": "",
+     "iapPrice": "",
+     "originalPrice": "",
+     "price": "免费",
+     "freeUntil": "",
+     "rating": "",
+     "ratingCn": "",
+     "ratingUs": "",
+     "iapCount": 0,
+     "languages": 0,
+     "size": "",
+     "description": "DeepSeek 一周白嫖 10M Token，点链接领取使用。",
+     "claimUrl": "https://dl.new/r/kukuegg",
+     "regions": [],
+     "devices": [],
+     "screenshots": [],
+     "appId": "",
+     "priceCN": "",
+     "minOS": "",
+     "version": "",
+     "updatedDate": "",
+     "ageRating": ""
     }
    ]
   },
