@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 
 import collect as C
 import common
+import welfare_collect
 
 TZ = ZoneInfo("Asia/Shanghai")
 HERE = Path(__file__).parent
@@ -311,7 +312,8 @@ def lootscraper(data, now):
 
 
 SOURCES = {"gamerpower": gamerpower, "apphookup": apphookup,
-           "lootscraper": lootscraper}
+           "lootscraper": lootscraper,
+           "welfare": welfare_collect.collect_welfare}
 
 
 def main():
