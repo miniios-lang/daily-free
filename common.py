@@ -10,6 +10,9 @@
 import datetime
 import json
 import re
+import time
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -44,7 +47,76 @@ def load_data():
     return data
 
 
+
+# ---------- 英文简介补中文一句话 ----------
+# 采集入库时 description 是英文(无中文)就翻一句中文存 descriptionCN, 页面优先显示中文。
+# 免费接口双路(Google GTX -> MyMemory), 无需 key; 失败保留英文, 下轮 save 自动重试补。
+# 每轮最多翻 15 条、间隔 1.5s、连败 3 次停手, 绝不拖垮采集。
+_CJK = re.compile(r"[\u4e00-\u9fff]")
+def _desc_needs_cn(app):
+    desc = (app.get("description") or "").strip()
+    return bool(desc) and not app.get("descriptionCN") and not _CJK.search(desc) \
+        and re.search(r"[A-Za-z]{3}", desc)
+
+def _one_sentence(text):
+    t = re.sub(r"https?://\S+", "", text or "")
+    t = re.sub(r"\s+", " ", t).strip().rstrip("…")
+    if len(t) > 160:
+        t = t[:160].rsplit(" ", 1)[0]
+    return t
+
+def _translate_cn(text):
+    q = urllib.parse.quote(text)
+    ua = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15"}
+    urls = [
+        f"https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=zh-CN&dt=t&q={q}",
+        f"https://api.mymemory.translated.net/get?q={q}&langpair=en|zh-CN",
+    ]
+    for i, url in enumerate(urls):
+        try:
+            req = urllib.request.Request(url, headers=ua)
+            with urllib.request.urlopen(req, timeout=8) as r:
+                data = json.loads(r.read().decode("utf-8", "ignore"))
+            out = ""
+            if i == 0 and isinstance(data, list) and data and data[0]:
+                out = "".join(seg[0] for seg in data[0] if seg and seg[0])
+            elif i == 1 and isinstance(data, dict):
+                out = (data.get("responseData") or {}).get("translatedText") or ""
+            out = re.sub(r"\s+", " ", out).strip()
+            if out and _CJK.search(out) and "QUERY LENGTH" not in out.upper() \
+                    and "INVALID" not in out.upper():
+                return out[:100].rstrip() + ("…" if len(out) > 100 else "")
+        except Exception:
+            continue
+    return ""
+
+def fill_description_cn(data, cap=15):
+    done = fails = 0
+    for day in data.get("days", []):
+        for app in day.get("apps", []):
+            if done >= cap or fails >= 3:
+                return done
+            if not _desc_needs_cn(app):
+                continue
+            src = _one_sentence(app.get("description"))
+            if not src:
+                continue
+            if done or fails:
+                time.sleep(1.5)
+            cn = _translate_cn(src)
+            if cn:
+                app["descriptionCN"] = cn
+                done += 1
+                fails = 0
+            else:
+                fails += 1
+    return done
+
 def save_data(data):
+    try:
+        fill_description_cn(data)
+    except Exception:
+        pass
     data.pop("apps", None)
     for day in data.get("days", []):
         for app in day.get("apps", []):
