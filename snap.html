@@ -46,13 +46,15 @@
   .shots{margin-top:14px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;
     -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
   .shots::-webkit-scrollbar{display:none}
-  .shots img{height:min(30dvh,260px);width:auto;flex:0 0 auto;border:1px solid var(--line);
+  .shots img{height:min(27dvh,260px);width:auto;flex:0 0 auto;border:1px solid var(--line);
     background:#f4f4f4;scroll-snap-align:start;object-fit:cover}
   .noshot{margin-top:14px;height:min(18dvh,140px);border:1px dashed var(--line);color:var(--grey);
     display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.1em}
-  .more{margin-top:12px;align-self:flex-start;background:none;border:0;border-bottom:2px solid var(--red);
-    font-size:14px;font-weight:700;padding:2px 0;cursor:pointer;color:var(--ink)}
-  .claim{margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+  .more{margin-top:4px;align-self:flex-start;background:none;border:0;border-bottom:2px solid var(--red);
+    font-size:14px;font-weight:700;min-height:44px;padding:10px 0;cursor:pointer;color:var(--ink);
+    display:flex;align-items:center;gap:6px}
+  .spacer{flex:1;min-height:0}
+  .claim{margin-top:24px;display:flex;align-items:center;justify-content:space-between;
     background:var(--red);color:#fff;font-size:18px;font-weight:800;letter-spacing:.06em;
     padding:18px 20px}
   .claim:active{opacity:.85}
@@ -120,6 +122,8 @@ function pageHtml(a,i,n){
     +"<h1>"+esc(a.name)+"</h1></div>";
   var b=brief(a); if(b)h+='<p class="sub">'+esc(b)+"</p>";
   if(meta.length)h+='<div class="meta">'+meta.map(function(m){return "<span>"+esc(m)+"</span>";}).join("")+"</div>";
+  if(a.description&&a.description.trim().length>b.length+10)
+    h+='<button class="more" data-more="'+i+'">展开简介<span>↓</span></button>';
   h+='<div class="grid">'
     +cell("价格",restored?a.price:(a.price||"免费"),!restored)
     +cell("类型",a.type)
@@ -135,8 +139,7 @@ function pageHtml(a,i,n){
   }else{
     h+='<div class="noshot">无截图</div>';
   }
-  if(a.description&&a.description.trim().length>brief(a).length+10)
-    h+='<button class="more" data-more="'+i+'">展开简介</button>';
+  h+='<div class="spacer"></div>';
   h+='<a class="claim'+(restored?" grey":"")+'" href="'+esc(claimHref(a.claimUrl))+'" target="_blank" rel="noopener"><span>'
     +(restored?"已恢复原价 · 前往查看":"前往领取")+'</span><span>→</span></a>';
   h+='<div class="hint">'+(i+1<n?"↑ 上下滑翻条 ↓":"已经是最后一条")+"</div>";
