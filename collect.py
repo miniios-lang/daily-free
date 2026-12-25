@@ -291,6 +291,38 @@ def parse_app_ld(page):
         return (d.get("name") or "").strip(),(d.get("description") or "").strip()
     except Exception:
         return "",""
+def parse_app_subtitle(page, app_id):
+    """App Store 页副标题（名称下开发者写的一句话介绍），?l=zh-Hans-CN 页为简体中文地化版。
+    优先按 lockup 的 adamId 精确匹配本应用（推荐区也有副标题，别抓错）；
+    兜底取页面第一个可见 subtitle（主应用区在推荐区之前）。"""
+    if app_id:
+        for m in re.finditer(r'"adamId"\s*:\s*"' + re.escape(str(app_id)) + r'"', page):
+            seg = page[m.start():m.start() + 800]
+            sm = re.search(r'"subtitle"\s*:\s*"((?:[^"\\]|\\.)*)"', seg)
+            if sm:
+                sub = _json_str(sm.group(1)).strip()
+                if sub and sub not in _GENRE_SUBTITLES:
+                    return sub
+                if sub:
+                    return ""
+    m = re.search(r'class="subtitle[^"]*"[^>]*>([^<]{1,80})', page)
+    sub = html.unescape(m.group(1)).strip() if m else ""
+    return "" if sub in _GENRE_SUBTITLES else sub
+
+# 应用没写副标题时商店页拿分类名顶替（如「体育」「效率」），这类不算副标题
+_GENRE_SUBTITLES = {
+    "体育", "休闲", "益智解谜", "效率", "音乐", "工具", "娱乐", "教育", "财务",
+    "健康健美", "生活", "购物", "社交", "摄影与录像", "图形与设计", "新闻", "天气",
+    "旅游", "美食佳饮", "图书", "参考", "商务", "医疗", "导航", "儿童", "贴纸",
+    "杂志与报刊", "游戏", "动作", "冒险", "街机", "桌面", "卡牌", "赌场", "家庭",
+    "竞速", "角色扮演", "模拟", "策略", "文字", "问答", "桌面游戏", "音乐游戏",
+    "Sports", "Casual", "Puzzle", "Productivity", "Music", "Utilities", "Entertainment",
+    "Education", "Finance", "Health & Fitness", "Lifestyle", "Shopping", "Social Networking",
+    "Photo & Video", "Graphics & Design", "News", "Weather", "Travel", "Food & Drink",
+    "Books", "Reference", "Business", "Medical", "Navigation", "Kids", "Games",
+    "Action", "Adventure", "Arcade", "Board", "Card", "Casino", "Family", "Racing",
+    "Role Playing", "Simulation", "Strategy", "Word", "Trivia",
+}
 def parse_iap_text(page):
     """页面纯文本正则兜底（?l=zh-Hans-CN 页标题为中文，一并认）。"""
     i=-1
@@ -387,6 +419,9 @@ def from_appstore(url, board, typ, desc_hint=""):
                 e["name"] = page_name
             if has_cjk(page_desc):
                 e["description"] = trunc(page_desc)
+            sub = parse_app_subtitle(page, app_id)
+            if sub:
+                e["subtitle"] = sub
             e["freeUntil"] = extract_deadline(page)
             items = parse_iap_json(page) or parse_iap_text(page)
             if page_ok and not items and not code and e["type"] == "内购限免":
