@@ -46,6 +46,10 @@ def load_data():
 
 def save_data(data):
     data.pop("apps", None)
+    for day in data.get("days", []):
+        for app in day.get("apps", []):
+            for key in [k for k in app if k.startswith("_")]:
+                app.pop(key, None)
     days = sorted(data.get("days", []), key=lambda d: d["date"], reverse=True)
     data["days"] = days
     if days:
