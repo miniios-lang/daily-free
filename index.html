@@ -219,7 +219,6 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 .dnoshot{margin-top:14px;height:min(18dvh,140px);border:1px dashed var(--hair);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.1em}
 .dspacer{flex:1;min-height:0}
 .dpage .claim-btn{margin-top:24px}
-.dhint{text-align:center;color:var(--faint);font-size:11px;margin-top:10px;letter-spacing:.2em}
 @media(min-width:700px){.dshots img{height:min(32dvh,300px)}}
 @media(max-height:700px){.dshots img{height:22dvh}.dpage h1{font-size:24px}.dnoshot{height:14dvh}}
 /* 长简介弹层 */
@@ -695,11 +694,10 @@ function detailPageHtml(item,i,n){var a=item.app;var brief=descOf(a);
  h+='<div class="dspacer"></div>';
  if(isClaimed(a))h+='<p class="claimed-note">这条已标记为已领取。<button type="button" data-unclaim="'+i+'">取消标记</button></p>';
  if(a.claimUrl)h+='<a class="claim-btn'+(isRestored(a)&&!isClaimed(a)?' restored':'')+'" data-claim="'+i+'" href="'+esc(claimHref(a))+'" target="_blank" rel="noopener"><span>'+(isClaimed(a)?'已领取 · 再次前往':claimLabel(a))+'</span><span class="arr">→</span></a>';
- h+='<div class="dhint">'+(n<2?'':i+1<n?'↑ 上下滑翻条 ↓':'已经是最后一条')+'</div>';
  if(isClaimed(a))h+='<span class="claim-stamp">已领取</span>';
  return h+'</section>'}
 function setDetailPos(i){if(i<0||i>=detailList.length)return;detailIdx=i;detailItem=detailList[i];
- var nav=document.getElementById('detailNav');if(nav)nav.textContent=(i+1)+' / '+detailList.length+' · 上下滑翻条';
+ var nav=document.getElementById('detailNav');if(nav)nav.textContent=(i+1)+' / '+detailList.length;
  var dp=document.getElementById('detailProg');if(dp)dp.style.transform='scaleX('+((i+1)/detailList.length)+')'}
 function openDesc(i){var item=detailList[i];if(!item)return;var a=item.app;
  document.getElementById('descTitle').textContent=a.name;
