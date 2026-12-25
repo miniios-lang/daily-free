@@ -373,12 +373,14 @@ def from_appstore(url, board, typ, desc_hint=""):
         e["type"] = e["type"] or typ or "内购限免"
     # 采集 App Store 页面「In-App Purchases」内购项目名称与价格
     items = []
+    page_ok = False
     if app_id:
         # 国区有应用抓国区页（内购价为人民币）、无国区抓美区页；统一带 ?l=zh-Hans-CN，
         # 名称/简介/内购名都以该页简体中文地化版为准，只发一次页面请求
         region = "cn" if "cn" in infos else "us"
         try:
             page = fetch(f"https://apps.apple.com/{region}/app/id{app_id}?l=zh-Hans-CN")
+            page_ok = True
             page_name, page_desc = parse_app_ld(page)
             # 优先级: ?l=zh-Hans-CN 页面中文 > 帖子中文说明 > 英文（国区 Lookup 只核实价格/评分等，不作中文来源）
             if has_cjk(page_name):
@@ -387,9 +389,11 @@ def from_appstore(url, board, typ, desc_hint=""):
                 e["description"] = trunc(page_desc)
             e["freeUntil"] = extract_deadline(page)
             items = parse_iap_json(page) or parse_iap_text(page)
-            if not items and typ is None and not code:
-                # 调用方没断言类型（手动发链接）且商店页查不到任何内购项：
-                # 应用本身免费、无内购，按本体限免标，不要默认内购限免
+            if page_ok and not items and not code and e["type"] == "内购限免":
+                # 商店页抓取成功但无内购清单 = 应用没有内购项目，
+                # 按本体限免标，不按渠道标题/默认口径标内购限免
+                # （2026-12-25 用户定性：无内购项目属于本体限免；
+                #   页面抓取失败 page_ok=False 时不走这里，维持原类型防误判）
                 e["type"] = "本体限免"
             if items:
                 e["iapCount"] = len(items)
@@ -411,7 +415,7 @@ def from_appstore(url, board, typ, desc_hint=""):
         # 按商店页解析出的内购清单原始数据判定（不用展示字符串反推）：
         # 清单里没有零元项 = 商店页核实不到限免，不收。
         # 打赏/咖啡/支持开发者类已在上面转本体限免，不受此规则影响；
-        # 清单为空（页面没抓到内购区）不误杀，维持原口径。
+        # 清单为空已在上面转本体限免（页面抓取成功时），不走这里。
         e["_skip"] = "内购清单无0元项"
     if e["type"] == "内购限免" and not e["deal"]:
         e["deal"] = "内购限时免费"
