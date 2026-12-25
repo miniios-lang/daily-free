@@ -158,6 +158,17 @@ def parse_iap_json(page):
         if items: return items
     return []
 
+def is_zero_price(price):
+    """内购价格字符串是否零元（¥0.00/US$0.00/CN¥0/免费 等写法都认）。"""
+    price = (price or "").strip()
+    if price in ("免费", "Free", "free"):
+        return True
+    m = re.search(r"([\d.]+)\s*$", price)
+    try:
+        return bool(m) and float(m.group(1)) == 0
+    except ValueError:
+        return False
+
 def check_appstore(app, recent=True):
     m = re.search(r"id(\d{6,})", app["claimUrl"])
     if not m or app.get("type") == "兑换链接":
@@ -188,13 +199,16 @@ def check_appstore(app, recent=True):
         # 内购监控：只查今日+昨日（recent），请求间隔 3–6 秒。
         # 收录时记录为 $0 的内购项若全部恢复 >0 且页面再无 $0 项，判定活动结束标已恢复；
         # 收录时商店页就无 $0 项的（应用内领取型）无法从商店页判断，不自动改价防误判。
-        zero = ("$0.00", "$0", "US$0.00", "US$0", "¥0.00", "¥0", "免费")
-        if any(p in zero for _, p in items):
+        if any(is_zero_price(p) for _, p in items):
             if app.get("price") != "免费":
                 set_field(app, "price", "免费", "App Store 内购免费中")
         elif recent and app.get("price") == "免费":
+            # 收录基线在 iapName 逐项「名称 价格」里（单项/多项同格式）；
+            # 旧存量单项可能只有名字、价格在 iapPrice，一并认。
             recorded_zero = [seg.rsplit(" ", 1)[0].strip() for seg in (app.get("iapName") or "").split(" / ")
-                             if seg.strip().rsplit(" ", 1)[-1] in zero]
+                             if seg.strip() and is_zero_price(seg.strip().rsplit(" ", 1)[-1])]
+            if not recorded_zero and app.get("iapCount") == 1 and is_zero_price(app.get("iapPrice")):
+                recorded_zero = [(app.get("iapName") or "").strip()]
             now = {n: p for n, p in items}
             restored = [now[n] for n in recorded_zero if n in now]
             if recorded_zero and len(restored) == len(recorded_zero):
