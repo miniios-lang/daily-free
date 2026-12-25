@@ -131,7 +131,7 @@ def page_title(page):
 def blank():
     return dict(platform="", source="", name="", icon="", category="", developer="",
                 type="", deal="", iapName="", iapPrice="", originalPrice="", price="免费", freeUntil="",
-                rating="", ratingCn="", ratingUs="", iapCount=0, languages=0, size="", description="",
+                rating="", ratingCn="", ratingUs="", iapCount=0, languages=0, size="", description="", descriptionCN="",
                 claimUrl="", redeemCode="", sample=False,
                 regions=[], devices=[], priceCN="", subtitle="", screenshots=[],
                 minOS="", version="", updatedDate="", ageRating="")
