@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""promies.net 限量兑换码采集：只采 iOS 免费终身版/完整版/无自动续费1年免费兑换，
+"""promies.net 限量兑换码采集：只采 iOS 免费终身版/完整版/礼包兑换，
 列表页显示剩余量与剩余时间，逐条核实后合并进 data.json 当天批次 iOS 板块。
 
 背景与规则:
   - promies 兑换页需点开领个人兑换链接再到 App Store 兑换，claimUrl 用
     promies 兑换页链接，类型标「兑换链接」，说明里写清限量与核实到的剩余量。
-  - 只收文案明确 Free Lifetime / Full Game Free 类（终身版/完整版免费），
-    以及 1 年免费且文案明确无自动续费（no auto-renewal / won't be charged
-    等）的；自动续费订阅试用、未写清是否自动续费的 1 year free、几个月
-    免费、折扣（% off、付费价）、Android 条目一律不收；剩余量为 0 跳过。
+  - 只收文案明确 Free Lifetime / Full Game Free / Pack 类（终身版/完整版/
+    礼包免费）；时长型免费（1 年/几个月/几周/几天，含 one free year、
+    1 year free 等写法，不管写没写无自动续费）、订阅试用、折扣
+    （% off、付费价）、Android 条目一律不收；剩余量为 0 跳过。
+    （2026-12-25 用户改口径：无自动续费的年费也不收，撤销当日早间放宽。）
   - 本体价用 iTunes Lookup 核实美区现价为 0 才收（兑换的是内购终身版/完整版，
     本体付费的应用兑换码口径不成立）。
   - 去重键：promotion UUID（claimUrl 内）+ App Store id（其他渠道条目
@@ -42,21 +43,13 @@ SHORT_FREE = re.compile(
     r"((\d+|one|two|three|six)\s*(free\s+)?(months?|weeks?|days?)\b[^.]{0,20}?\bfree\b"
     r"|\bfree\s+(\d+|one|two|three|six)\s*(months?|weeks?|days?)\b"
     r"|\b(months?|weeks?)\s+free\b)", re.I)
-# 1 年免费（含 one free year / 1 year free / free 1 year 等写法）
-ONE_YEAR_FREE = re.compile(
-    r"(\b(one|1|twelve|12)\s*(free\s+)?years?\b[^.]{0,20}?\bfree\b"
-    r"|\bfree\s+(one|1)\s+years?\b|\bone\s+free\s+years?\b|\byears?\s+free\b)", re.I)
-# 文案明确无自动续费才放行 1 年免费；没写清的不收
-NO_AUTO_RENEW = re.compile(
-    r"(no\s+auto[- ]?renew|without\s+automatic\s+renewal"
-    r"|nothing\s+renews|does\s+not\s+auto[- ]?renew"
-    r"|won'?t\s+be\s+charged|will\s+not\s+be\s+charged"
-    r"|nothing\s+(is\s+)?charged|no\s+automatic\s+renewal)", re.I)
-# 自动续费迹象（与无自动续费表述同时出现时以此为准排除）
-AUTO_RENEW = re.compile(
-    r"(auto[- ]?renewing|renews\s+automatically|automatic\s+renewal\s+subscription"
-    r"|then\s+[^.]{0,30}?(per\s+month|/month|monthly\s+subscription)"
-    r"|cancel\s+before\s+(it\s+)?renews|unless\s+cancel)", re.I)
+# 时长型免费（年）：one free year / 1 year free / free 1 year / a year free /
+# free for a year 等写法一律排除，不管写没写无自动续费（2026-12-25 口径）
+YEAR_FREE = re.compile(
+    r"(\b(\d+|one|two|three|six|twelve|a|an)\s*(free\s+)?years?\b[^.]{0,20}?\bfree\b"
+    r"|\bfree\s+(\d+|one|two|three|six|twelve|a|an)\s+years?\b"
+    r"|\b(one|a|an)\s+free\s+years?\b|\byears?\s+free\b"
+    r"|\bfree\s+for\s+(a|an|one|\d+)\s+years?\b)", re.I)
 # 接受：免费终身版 / 免费完整版 / 免费礼包；文案没写清的（如节日活动）
 # 只要列表页现价 Free 且有原价对照也收（reject_reason 里兜底）
 ACCEPT = re.compile(
@@ -115,10 +108,8 @@ def reject_reason(c):
         return "折扣/试用类"
     if SHORT_FREE.search(text):
         return "几个月免费的订阅试用"
-    if ONE_YEAR_FREE.search(text):
-        if AUTO_RENEW.search(text) or not NO_AUTO_RENEW.search(text):
-            return "1年免费但自动续费或未写清无自动续费"
-        return ""
+    if YEAR_FREE.search(text):
+        return "时长型免费（年费）不收，只收终身版/礼包"
     if not ACCEPT.search(text) and not c["orig"]:
         return "文案未明确免费且无原价对照"
     return ""
@@ -128,14 +119,6 @@ def deal_text(c):
     orig = c["orig"]
     if re.fullmatch(r"[\d.]+", orig or ""):
         orig = "$" + orig
-    if ONE_YEAR_FREE.search(c["desc"]):
-        mac = ("Mac only，iPhone/iPad 不能用；"
-               if re.search(r"mac\s+only|does not work on iPhone", c["desc"], re.I)
-               else "")
-        orig_txt = f"（原价 {orig}/年）" if orig else ""
-        return (f"限量兑换码：{mac}Pro 免费1年、无自动续费{orig_txt}，"
-                f"点链接领码后在 App Store 兑换，先到先得"
-                f"（剩余 {c['remain']}/{c['total']}）")
     kind = "完整版" if re.search(r"full\s+game", c["desc"], re.I) else "终身版"
     orig_txt = f"原价 {orig}，" if orig else ""
     return (f"限量兑换码：{kind}{orig_txt}点链接领码后在 App Store 兑换，"
