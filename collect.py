@@ -172,21 +172,30 @@ def _mkdate(y, m, d):
     return dt.isoformat()
 
 def extract_deadline(text):
-    """从网页文本里抓限免截止日：只认带明确标签的写法，避免把发布日期误当截止日。"""
+    """从网页文本里抓限免截止日：只认带明确标签的写法，避免把发布日期误当截止日。
+    解析出的截止日早于今天的直接丢弃（采集时已过期的截止日没有意义，多半是误抓）。"""
+    result = _extract_deadline(text)
+    if result and result < datetime.date.today().isoformat():
+        return ""
+    return result
+
+def _extract_deadline(text):
     if not text:
         return ""
     t = html.unescape(re.sub(r"<[^>]+>", " ", text))
     t = re.sub(r"\s+", " ", t)
     # 中文：截止/有效期至/活动至/免费至 2026年12月31日 或 12月31日；12月31日前免费/截止
-    m = re.search(r"(?:截止|有效期至|活动至|免费至|限免至|至)\s*(?:(\d{4})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日", t)
+    # 月/日数字加 (?<!\d)/(?!\d) 防年份被吞位（如「12月2026日」误读成 26 日）
+    m = re.search(r"(?:截止|有效期至|活动至|免费至|限免至|至)\s*(?:(?<!\d)(\d{4})(?!\d)\s*年\s*)?(?<!\d)(\d{1,2})(?!\d)\s*月\s*(?<!\d)(\d{1,2})(?!\d)\s*日", t)
     if m:
         return _mkdate(m.group(1) or datetime.date.today().year, m.group(2), m.group(3))
-    m = re.search(r"(?:(\d{4})\s*年\s*)?(\d{1,2})\s*月\s*(\d{1,2})\s*日\s*(?:前|截止|结束)", t)
+    m = re.search(r"(?:(?<!\d)(\d{4})(?!\d)\s*年\s*)?(?<!\d)(\d{1,2})(?!\d)\s*月\s*(?<!\d)(\d{1,2})(?!\d)\s*日\s*(?:前|截止|结束)", t)
     if m:
         return _mkdate(m.group(1) or datetime.date.today().year, m.group(2), m.group(3))
     # 英文：free until / offer ends / ends on / valid until Dec 31, 2026
+    # 日后加 (?!\d)：防 "until October 2026" 把年份前两位当日子（LocaSub 误标已结束根因）
     m = re.search(r"(?:free until|offer ends|ends on|valid until|sale ends|until)\s+"
-                  r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?(?:,?\s*(\d{4}))?",
+                  r"(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})(?!\d)(?:st|nd|rd|th)?(?:,?\s*(\d{4})(?!\d))?",
                   t, re.I)
     if m:
         return _mkdate(m.group(3) or datetime.date.today().year, MONTHS[m.group(1).lower()], m.group(2))
