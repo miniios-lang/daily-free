@@ -161,7 +161,7 @@ def parse_iap_json(page):
 def is_zero_price(price):
     """内购价格字符串是否零元（¥0.00/US$0.00/CN¥0/免费 等写法都认）。"""
     price = (price or "").strip()
-    if price in ("免费", "Free", "free"):
+    if price in ("免费", "免費", "Free", "free", "無料", "무료"):
         return True
     m = re.search(r"([\d.]+)\s*$", price)
     try:
@@ -169,31 +169,49 @@ def is_zero_price(price):
     except ValueError:
         return False
 
+REGION_CODE = {"国区":"cn","港区":"hk","台区":"tw","澳区":"mo","日区":"jp","韩区":"kr",
+               "新区":"sg","美区":"us","英区":"gb","加区":"ca","澳洲区":"au","德区":"de","法区":"fr"}
+REGION_LANG = {"cn":"zh-Hans-CN","hk":"zh-Hant-HK","tw":"zh-Hant-TW","mo":"zh-Hant-MO",
+               "jp":"ja","kr":"ko","sg":"zh-Hans-CN","us":"zh-Hans-CN","gb":"en-GB",
+               "ca":"en-CA","au":"en-AU","de":"de","fr":"fr"}
+FREE_WORDS = ("Free", "免费", "免費", "無料", "무료")
+
+def link_country(app):
+    m = re.search(r"apps\.apple\.com/([a-z]{2})/", app.get("claimUrl") or "")
+    return m.group(1) if m and m.group(1) in REGION_LANG else ""
+
 def check_appstore(app, recent=True):
     m = re.search(r"id(\d{6,})", app["claimUrl"])
     if not m or app.get("type") == "兑换链接":
         return
     app_id = m.group(1)
     if app.get("type") == "本体限免":
-        res = fetch_json(f"https://itunes.apple.com/lookup?id={app_id}&country=us")
+        # 按链接地区查本体价（港区独占限免不能拿美区价误判恢复），无地区段查美区
+        country = link_country(app) or "us"
+        res = fetch_json(f"https://itunes.apple.com/lookup?id={app_id}&country={country}")
         info = (res.get("results") or [{}])[0]
         price = info.get("formattedPrice", "")
-        if price and price != "Free":
+        if price and price not in FREE_WORDS:
             if set_field(app, "price", price, "App Store 本体已恢复付费"):
                 app["deal"] = f"本体已恢复 {price}，当前非免费"
-        elif price == "Free" and app.get("price") != "免费":
+        elif price in FREE_WORDS and app.get("price") != "免费":
             set_field(app, "price", "免费", "App Store 本体免费中")
     elif app.get("type") == "内购限免":
-        region = "cn" if "国区" in (app.get("regions") or []) else "us"
-        page = fetch(f"https://apps.apple.com/{region}/app/id{app_id}?l=zh-Hans-CN", min_gap=(3.0, 6.0))  # 内购页请求间隔拉长防限流
+        # 与采集选区一致: 国区有抓国区页，否则链接地区，否则美区
+        regions = app.get("regions") or []
+        lc = link_country(app)
+        region = "cn" if "国区" in regions else (lc if lc and REGION_CODE.get(
+            next((n for n, c in REGION_CODE.items() if c == lc), "")) and
+            next((n for n, c in REGION_CODE.items() if c == lc), "") in regions else "us")
+        page = fetch(f"https://apps.apple.com/{region}/app/id{app_id}?l={REGION_LANG[region]}", min_gap=(3.0, 6.0))  # 内购页请求间隔拉长防限流
         items = parse_iap_json(page)
         if not items:
-            i = next((page.find(h) for h in ("In-App Purchases", "App 内购买项目", "App 内购买", "应用内购买") if page.find(h) >= 0), -1)
+            i = next((page.find(h) for h in ("In-App Purchases", "App 内购买项目", "App 内购买", "应用内购买", "App 內購買", "應用程式內購買", "App内課金", "앱 내 구입") if page.find(h) >= 0), -1)
             if i < 0:
                 return
             seg = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page[i:i + 6000])))
             seg = seg.split("Learn More")[0].replace("In-App Purchases Yes", "").strip()
-            items = [(n.strip(), p) for n, p in re.findall(r"(.+?)\s+((?:US\$|[\$¥])[\d.]+)(?=\s|$)", seg) if n.strip()]
+            items = [(n.strip(), p) for n, p in re.findall(r"(.+?)\s+((?:US\$|HK\$|NT\$|[\$¥₩])[\d,]+(?:\.\d+)?)(?=\s|$)", seg) if n.strip()]
         if not items:
             return
         # 内购监控：只查今日+昨日（recent），请求间隔 3–6 秒。
