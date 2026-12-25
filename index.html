@@ -74,6 +74,11 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 .brief-cell.on b{color:var(--red)}
 .brief-cell.on span{color:var(--red)}
 .brief-cell.on span::before{background:var(--red)}
+.brief-cell.empty{cursor:default;color:var(--muted)}
+.brief-cell.empty b{font-size:15px;font-weight:700;letter-spacing:.04em;color:var(--muted)}
+.brief-cell.empty span::before{background:var(--muted)}
+.claim-btn.redeem{background:transparent;color:var(--red);border:2px solid var(--red);margin-top:10px}
+.claim-btn.redeem:hover{background:var(--red);color:var(--red-ink)}
 /* 筛选+搜索 */
 .story.claimed{opacity:.45;filter:grayscale(1)}
 .story.claimed .price{color:var(--muted)}
@@ -462,6 +467,15 @@ function descOf(a){
  if(iap)parts.push(iap+'限免');else if(a.type)parts.push(a.type);
  if(parts.length&&!a.description)return parts.join('，');
  return a.description||a.deal||''}
+function addedLabel(a,item){var t=a.addedAt||'';if(!t)return'';
+ if(t.length<=10){var today=new Date();var ts=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
+  return t===ts?'今日收录':t.slice(5).replace('-','月')+'日收录'}
+ var d=new Date(t.replace(' ','T'));if(isNaN(d))return'';
+ var diff=Date.now()-d.getTime();if(diff<3600000)return'刚刚收录';
+ if(diff<86400000)return Math.floor(diff/3600000)+' 小时前收录';
+ return (d.getMonth()+1)+'月'+d.getDate()+'日收录'}
+function remainLabel(a){var m=/剩余\s*([0-9]+\/[0-9]+)/.exec((a.redeemDeal||'')+' '+(a.deal||''));
+ return m?'剩余 '+m[1]:''}
 function tagsHtml(a,item){var t=[];var st=status(a);
  if(item&&repeatKeys[repeatKey(a)+'|'+item.date])t.push('<span class="hot">再次限免</span>');
  if(st==='tonight')t.push('<span class="hot"><span class="sh sh-tri"></span>今晚截止</span>');
@@ -471,6 +485,8 @@ function tagsHtml(a,item){var t=[];var st=status(a);
  if(a.devices&&a.devices.length)t.push('<span class="tag-device">'+esc(a.devices.join('·'))+'</span>');
  if(a.source&&a.source!=='App Store'&&a.source!=='兑换链接')t.push('<span class="tag-source">'+esc(a.source)+'</span>');
  if(a.category)t.push('<span class="tag-cat">'+esc(catZh(a.category))+'</span>');
+ var rl=remainLabel(a);if(rl)t.push('<span class="hot">'+esc(rl)+'</span>');
+ var al=addedLabel(a,item);if(al)t.push('<span>'+esc(al)+'</span>');
  return t.join('')}
 function detailTagsHtml(a,item){var t=[];var st=status(a);
  if(item&&repeatKeys[repeatKey(a)+'|'+item.date])t.push('<span class="hot">再次限免</span>');
@@ -478,6 +494,8 @@ function detailTagsHtml(a,item){var t=[];var st=status(a);
  if(st==='ended'&&a.platform!=='testflight'&&!isRestored(a))t.push('<span>已结束</span>');
  if(a.regions&&a.regions.length)t.push('<span class="tag-region">'+esc(a.regions.join('/'))+'</span>');
  if(a.category)t.push('<span class="tag-cat">'+esc(catZh(a.category))+'</span>');
+ var rl=remainLabel(a);if(rl)t.push('<span class="hot">'+esc(rl)+'</span>');
+ var al=addedLabel(a,item);if(al)t.push('<span>'+esc(al)+'</span>');
  return t.join('')}
 function claimLabel(a){if(isRestored(a))return'已恢复原价 · 前往查看';if(a.platform==='testflight')return'前往加入内测';if(a.platform==='github')return'前往查看项目';if(a.platform==='web')return'前往官网';return'前往领取'}
 function match(a){if(hideClaimed&&isClaimed(a))return false;if(board!=='all'&&a.platform!==board)return false;if(!query)return true;var q=query.toLowerCase();return (a.name+' '+(a.subtitle||'')+' '+(a.descriptionCN||'')+' '+(a.description||'')+' '+(a.category||'')+' '+(a.type||'')+' '+((a.regions||[]).join(' '))).toLowerCase().indexOf(q)>-1}
@@ -552,9 +570,9 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
   +'</section>'}
  var todayItems=items.filter(function(i){return i.date===latest.date});
  var tc={};BOARDS.slice(1).forEach(function(b){tc[b[0]]=todayItems.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
- var briefBoards=BOARDS.slice(1).filter(function(b){return tc[b[0]]>0||board===b[0]});
+ var briefBoards=BOARDS.slice(1);
  html+='<section class="brief'+(firstRender?' enter d2':'')+'"><div class="sec-head"><span class="no">01</span><h2>今日速览</h2><span class="rule"></span><span class="hint" id="nextCd" style="color:var(--red);font-weight:700"></span></div><div class="brief-grid" style="--n:'+briefBoards.length+'">'
-  +briefBoards.map(function(b){return '<div class="brief-cell'+(board===b[0]?' on':'')+'" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>'}).join('')
+  +briefBoards.map(function(b){return tc[b[0]]>0?'<div class="brief-cell'+(board===b[0]?' on':'')+'" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>':'<div class="brief-cell empty"><b>今日暂无</b><span>'+b[1]+'</span></div>'}).join('')
   +'</div></section>';
  html+='<div class="toolbar'+(firstRender?' enter d3':'')+'">'
   +'<label class="search"><span class="sq"></span><input id="q" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="搜索应用、分类…" value="'+esc(query)+'"></label><button class="hide-claimed-btn'+(hideClaimed?' on':'')+'" id="hideClaimedBtn" type="button">隐藏已领取</button></div>';
@@ -682,6 +700,8 @@ function sysSupport(a){if(a.minOS)return /mac/i.test((a.devices||[]).join(' '))&
 function extraFacts(item){var a=item.app,f=[];
  if(a.freeUntil)f.push(['截止',fmtFact('截止',a.freeUntil)+(status(a)==='tonight'?'（今晚截止）':status(a)==='ended'?'（已结束）':'')]);
  f.push(['刊期',item.date.replace(/-/g,'/')]);
+ if(a.addedAt)f.push(['收录',a.addedAt.replace(/-/g,'/')]);
+ if(a.redeemDeal)f.push(['兑换',a.redeemDeal]);
  if(a.platform==='testflight')f.push(['名额',betaLabel(a)]);
  if(a.version)f.push(['版本',a.version]);
  if(a.updatedDate)f.push(['更新',fmtFact('更新',a.updatedDate)]);
@@ -716,6 +736,7 @@ function detailPageHtml(item,i,n){var a=item.app;var brief=descOf(a);
  h+='<div class="dspacer"></div>';
  if(isClaimed(a))h+='<p class="claimed-note">这条已标记为已领取。<button type="button" data-unclaim="'+i+'">取消标记</button></p>';
  if(a.claimUrl)h+='<a class="claim-btn'+(isRestored(a)&&!isClaimed(a)?' restored':'')+'" data-claim="'+i+'" href="'+esc(claimHref(a))+'" target="_blank" rel="noopener"><span>'+(isClaimed(a)?'已领取 · 再次前往':claimLabel(a))+'</span><span class="arr">→</span></a>';
+ if(a.redeemUrl)h+='<a class="claim-btn redeem" data-claim="'+i+'" href="'+esc(a.redeemUrl)+'" target="_blank" rel="noopener"><span>兑换入口</span><span class="arr">→</span></a>';
  if(isClaimed(a))h+='<span class="claim-stamp">已领取</span>';
  return h+'</section>'}
 function setDetailPos(i){if(i<0||i>=detailList.length)return;detailIdx=i;detailItem=detailList[i];
