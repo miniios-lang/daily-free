@@ -115,6 +115,25 @@ def lookup_one(app_id, country):
         lookup_many([app_id], country)
     return LOOKUP_CACHE.get((app_id, country))
 
+# 地区通用化: 国家段 -> (地区名, 商店页语言参数, 头条/评分权重)
+# 新增热门地区只往这里加一行, 采集/页面/监控都认
+REGIONS = {
+    "cn": ("国区", "zh-Hans-CN", 0), "hk": ("港区", "zh-Hant-HK", 1),
+    "tw": ("台区", "zh-Hant-TW", 2), "mo": ("澳区", "zh-Hant-MO", 3),
+    "jp": ("日区", "ja", 4), "kr": ("韩区", "ko", 5),
+    "sg": ("新区", "zh-Hans-CN", 6), "us": ("美区", "zh-Hans-CN", 7),
+    "gb": ("英区", "en-GB", 8), "ca": ("加区", "en-CA", 9),
+    "au": ("澳洲区", "en-AU", 10), "de": ("德区", "de", 11),
+    "fr": ("法区", "fr", 12),
+}
+REGION_NAME = {c: v[0] for c, v in REGIONS.items()}
+NAME_REGION = {v[0]: c for c, v in REGIONS.items()}
+
+def region_of_url(url):
+    """App Store 链接国家段 -> 国家码, 无段/不认识返回 ''。"""
+    m = re.search(r"apps\.apple\.com/([a-z]{2})/", url or "")
+    return m.group(1) if m and m.group(1) in REGIONS else ""
+
 def fetch_json(url):
     return json.loads(fetch(url))
 
@@ -131,17 +150,18 @@ def page_title(page):
 def blank():
     return dict(platform="", source="", name="", icon="", category="", developer="",
                 type="", deal="", iapName="", iapPrice="", originalPrice="", price="免费", freeUntil="",
-                rating="", ratingCn="", ratingUs="", iapCount=0, languages=0, size="", description="", descriptionCN="",
+                rating="", ratingCn="", ratingUs="", ratings={}, iapCount=0, languages=0, size="", description="", descriptionCN="",
                 claimUrl="", redeemCode="", sample=False,
                 regions=[], devices=[], priceCN="", subtitle="", screenshots=[],
                 minOS="", version="", updatedDate="", ageRating="")
 
 def appstore_zh_url(url):
-    """美区 App Store 跳转链接统一带简体中文参数, 打开即中文页面。
-    已有查询串(兑换链接)用 & 拼接, 已带参数不重复加。"""
-    if "apps.apple.com" not in (url or "") or "l=zh-Hans-CN" in url:
+    """App Store 跳转链接带语言参数, 打开即对应语言页面（保留原地区段）。
+    港台澳繁体、日韩本地语言、其余简体中文。已有 l= 参数不重复加。"""
+    if "apps.apple.com" not in (url or "") or re.search(r"[?&]l=", url):
         return url
-    return url + ("&" if "?" in url else "?") + "l=zh-Hans-CN"
+    lang = REGIONS.get(region_of_url(url), (None, "zh-Hans-CN"))[1]
+    return url + ("&" if "?" in url else "?") + "l=" + lang
 
 def fmt_size(n):
     n = int(n or 0)
@@ -245,7 +265,7 @@ TIP_PATTERNS = (r"请.{0,6}吃", r"给.{0,6}加个", r"请.{0,6}喝")
 def is_zero_price(price):
     """商店页内购价格字符串是否零元（¥0.00/US$0.00/CN¥0/免费 等写法都认）。"""
     price = (price or "").strip()
-    if price in ("免费", "Free", "free"):
+    if price in ("免费", "免費", "Free", "free", "無料", "무료"):
         return True
     m = re.search(r"([\d.]+)\s*$", price)
     try:
@@ -264,7 +284,7 @@ def iap_all_tips(items):
     return True
 
 
-IAP_TITLE_RE = re.compile(r"(in[\s-]?app\s*purchase|app\s*[内內]购买|app\s*[內内]購買|應用程式內購買|應用內購買)", re.I)
+IAP_TITLE_RE = re.compile(r"(in[\s-]?app\s*purchase|app\s*[内內]购买|app\s*[內内]購買|應用程式內購買|應用內購買|App内課金|앱 내 구입)", re.I)
 def _json_str(raw):
     try: return json.loads('"' + raw + '"')
     except Exception: return raw
@@ -326,7 +346,7 @@ _GENRE_SUBTITLES = {
 def parse_iap_text(page):
     """页面纯文本正则兜底（?l=zh-Hans-CN 页标题为中文，一并认）。"""
     i=-1
-    for head in ("In-App Purchases","App 内购买项目","App 内购买","应用内购买"):
+    for head in ("In-App Purchases","App 内购买项目","App 内购买","应用内购买","App 內購買","應用程式內購買","App内課金","앱 내 구입"):
         i=page.find(head)
         if i>=0: break
     if i<0: return []
@@ -334,7 +354,7 @@ def parse_iap_text(page):
     seg=html.unescape(re.sub(r"\s+"," ",seg))
     seg=seg.split("Learn More")[0].split("了解更多")[0]
     seg=seg.replace("In-App Purchases Yes","").replace("App 内购买项目","").strip()
-    return [(n.strip(),pr) for n,pr in re.findall(r"(.+?)\s+((?:US\$|[\$¥])[\d.]+)(?=\s|$)",seg) if n.strip()]
+    return [(n.strip(),pr) for n,pr in re.findall(r"(.+?)\s+((?:US\$|HK\$|NT\$|[\$¥₩])[\d,]+(?:\.\d+)?)(?=\s|$)",seg) if n.strip()]
 
 def from_appstore(url, board, typ, desc_hint=""):
     e = blank(); e["claimUrl"] = url
@@ -347,21 +367,23 @@ def from_appstore(url, board, typ, desc_hint=""):
                  deal="点链接直接兑换，先到先得", redeemCode=code)
     info = {}
     infos = {}
+    link_region = region_of_url(url)
     if app_id:
-        for country in ("us", "cn"):
+        # 国区/美区照旧查（价格/评分口径不变），链接带其他地区段再多查该区
+        countries = ["us", "cn"] + ([link_region] if link_region not in ("", "us", "cn") else [])
+        for country in countries:
             r = lookup_one(app_id, country)
             if r:
                 infos[country] = r
-        info = infos.get("us") or infos.get("cn") or {}
-        if "cn" in infos: e["regions"].append("国区")
-        if "us" in infos: e["regions"].append("美区")
+        info = infos.get(link_region) or infos.get("us") or infos.get("cn") or {}
+        e["regions"] = [REGION_NAME[c] for c in sorted(infos, key=lambda c: REGIONS[c][2])]
         cn = infos.get("cn") or {}
         fp = cn.get("formattedPrice", "")
         if fp and fp not in ("免费", "Free", "¥0.00", "CN¥0.00"):
             e["priceCN"] = fp
     if info:
         # 名称先用美区 Lookup 英文名占位，中文名以下方 ?l=zh-Hans-CN 页面为准（不用国区 Lookup 中文名）
-        e["name"] = (infos.get("us") or {}).get("trackName", "")
+        e["name"] = (infos.get(link_region) or infos.get("us") or {}).get("trackName", "")
         e["icon"] = info.get("artworkUrl100", "")
         e["category"] = info.get("primaryGenreName", "")
         e["developer"] = info.get("sellerName", "")
@@ -375,16 +397,18 @@ def from_appstore(url, board, typ, desc_hint=""):
         e["ageRating"] = info.get("contentAdvisoryRating") or info.get("trackContentRating") or (infos.get("cn") or {}).get("contentAdvisoryRating","")
         cnt = info.get("userRatingCount") or 0
         e["rating"] = f"{info.get('averageUserRating',0):.1f}（{cnt}）" if cnt else "暂无评分"
-        # 国区/美区评分分开存，头条按评分数量优先、国区优先
-        for _cc, _key in (("cn", "ratingCn"), ("us", "ratingUs")):
-            _i = infos.get(_cc) or {}
+        # 各区评分分开存（ratings 按国家码），头条按地区权重取，ratingCn/ratingUs 兼容旧数据
+        for _cc, _i in infos.items():
             _c = _i.get("userRatingCount") or 0
-            e[_key] = f"{_i.get('averageUserRating',0):.1f}（{_c}）" if _c else ""
+            if _c:
+                e["ratings"][_cc] = f"{_i.get('averageUserRating',0):.1f}（{_c}）"
+        e["ratingCn"] = e["ratings"].get("cn", "")
+        e["ratingUs"] = e["ratings"].get("us", "")
         # 简介先按帖子中文说明 > 英文占位，中文简介以下方 ?l=zh-Hans-CN 页面为准（不用国区 Lookup 简介）
         if has_cjk(desc_hint):
             e["description"] = trunc(desc_hint)
         else:
-            e["description"] = trunc((infos.get("us") or {}).get("description", ""))
+            e["description"] = trunc((infos.get(link_region) or infos.get("us") or {}).get("description", ""))
         devs = info.get("supportedDevices") or []
         for label, prefix in (("iPhone","iPhone"),("iPad","iPad"),("Apple Watch","AppleWatch"),
                               ("Apple TV","AppleTV"),("Mac","Mac")):
@@ -407,11 +431,12 @@ def from_appstore(url, board, typ, desc_hint=""):
     items = []
     page_ok = False
     if app_id:
-        # 国区有应用抓国区页（内购价为人民币）、无国区抓美区页；统一带 ?l=zh-Hans-CN，
-        # 名称/简介/内购名都以该页简体中文地化版为准，只发一次页面请求
-        region = "cn" if "cn" in infos else "us"
+        # 页面抓取选区: 国区有抓国区页（内购人民币价+简体中文），否则链接地区
+        # （港台繁体中文、日韩本地语言），再否则美区简体中文页。只发一次请求。
+        region = "cn" if "cn" in infos else (link_region if link_region in infos else "us")
+        lang = REGIONS[region][1]
         try:
-            page = fetch(f"https://apps.apple.com/{region}/app/id{app_id}?l=zh-Hans-CN")
+            page = fetch(f"https://apps.apple.com/{region}/app/id{app_id}?l={lang}")
             page_ok = True
             page_name, page_desc = parse_app_ld(page)
             # 优先级: ?l=zh-Hans-CN 页面中文 > 帖子中文说明 > 英文（国区 Lookup 只核实价格/评分等，不作中文来源）
@@ -457,7 +482,7 @@ def from_appstore(url, board, typ, desc_hint=""):
     if e["type"] == "本体限免" and not e["deal"]:
         e["deal"] = "本体限时免费"
         e["originalPrice"] = e["originalPrice"] or e["priceCN"] or "付费应用"
-    if "美区" in e["regions"] or "/us/" in url:
+    if e["regions"] or region_of_url(url):
         e["claimUrl"] = appstore_zh_url(e["claimUrl"])
     return e
 
