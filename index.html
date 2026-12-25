@@ -314,12 +314,16 @@ body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .
 .read-prog i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
 .detail-prog{position:sticky;top:0;height:3px;z-index:5;background:transparent}
 .detail-nav{margin-left:auto;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
-.detail-in.flip-next{animation:flipNext .26s cubic-bezier(.22,.8,.28,1) both}
+.detail-in.flip-next{animation:flipNext .3s cubic-bezier(.22,.8,.28,1) both}
 .detail.open .detail-in.flip-next>*,.detail.open .detail-in.flip-prev>*{animation:none}
-.detail-in.flip-prev{animation:flipPrev .26s cubic-bezier(.22,.8,.28,1) both}
-@keyframes flipNext{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
-@keyframes flipPrev{from{opacity:0;transform:translateY(-46px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.detail-in.flip-next,.detail-in.flip-prev{animation:none}}
+.detail-in.flip-prev{animation:flipPrev .3s cubic-bezier(.22,.8,.28,1) both}
+@keyframes flipNext{from{opacity:0;transform:translateY(56px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes flipPrev{from{opacity:0;transform:translateY(-56px) scale(.985)}to{opacity:1;transform:none}}
+.flip-hint{position:fixed;left:0;right:0;z-index:62;pointer-events:none;text-align:center;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--muted);opacity:0;transition:opacity .18s ease,color .15s ease;padding:26px 0 14px}
+.flip-hint.top{top:0;background:linear-gradient(to bottom,var(--bg) 30%,transparent);padding-top:calc(14px + env(safe-area-inset-top))}
+.flip-hint.bot{bottom:0;background:linear-gradient(to top,var(--bg) 30%,transparent);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.flip-hint.ready{color:var(--red);font-weight:800}
+@media (prefers-reduced-motion:reduce){.detail-in.flip-next,.detail-in.flip-prev{animation:none}.flip-hint{transition:none}}
 .detail-prog i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
 .arch-row{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;padding:11px 2px;scroll-snap-align:start;border-bottom:1px solid var(--hair);font-size:14px}
 .arch-row:hover{color:var(--red)}
@@ -404,7 +408,7 @@ button,a,input,summary{-webkit-tap-highlight-color:transparent}
 <main class="page" id="app"><div class="skl" aria-label="正在排版今日刊"><div class="a" style="--i:0"></div><div class="b" style="--i:1"></div><div class="c" style="--i:2"></div><div class="d" style="--i:3"></div><div class="d" style="--i:4"></div><div class="d" style="--i:5"></div></div></main>
 <div class="read-prog" aria-hidden="true"><i id="readProg"></i></div><div class="mask" id="mask"></div>
 <aside class="drawer" id="drawer" aria-label="版面目录"></aside>
-<section class="detail" id="detail" aria-label="详情"></section>
+<section class="detail" id="detail" aria-label="详情"></section><div class="flip-hint top" id="flipHintTop" aria-hidden="true"></div><div class="flip-hint bot" id="flipHintBot" aria-hidden="true"></div>
 <div class="detail-cta" id="detailCta"></div>
 <div class="toast" id="toast"></div><div class="cmdk-mask" id="cmdkMask" role="dialog" aria-modal="true" aria-label="快速搜索"><div class="cmdk"><div class="cmdk-q"><span class="sq" style="width:10px;height:10px;background:var(--red);flex:none"></span><input id="cmdkInput" type="text" placeholder="搜索应用、分类…" autocomplete="off"><kbd>ESC</kbd></div><div class="cmdk-list" id="cmdkList"></div></div></div>
 <div class="wx-mask" id="wxMask" role="dialog" aria-modal="true" aria-label="微信内打开提示"><div class="wx-card"><span class="wx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 18L18 6M9 6h9v9"/></svg></span><h2>微信里打不开 App Store</h2><p>这是微信的限制，不是链接坏了。点右上角 <b>「···」</b>，选 <b>「在浏览器打开」</b>，回到页面再点领取；也可以复制链接，到 Safari 里粘贴打开。</p><div class="wx-actions"><button class="ok" id="wxCopy" type="button">复制领取链接</button><button id="wxClose" type="button">知道了</button></div></div></div>
@@ -679,49 +683,71 @@ function flipDetail(dir){if(!detailItem||detailList.length<2)return false;
 (function(){var d=document.getElementById('detail');
  // 翻条手势(保守防误触): 只有手势开始时已在顶/底部才武装翻条;
  // 滚动中滑到底的同一次手势/惯性绝不翻页, 必须抬手后二次过滑。
- var FLIP_PX=100; // 过滑阈值(px, 手指位移; 跟手位移按 0.35 阻尼)
+ var FLIP_PX=80; // 过滑阈值(px, 手指位移; 跟手位移按 0.5 阻尼, 渐隐到 0.55, 缩放 0.98)
+ var hintTop=document.getElementById('flipHintTop'),hintBot=document.getElementById('flipHintBot');
  var ty=null,t0=0,arm=0,inner=null,raf=0,pendingDy=0,flipping=false;
  function edges(){var max=d.scrollHeight-d.clientHeight;return{top:d.scrollTop<=2,bot:d.scrollTop>=max-2,scrollable:max>8}}
- function paint(){raf=0;if(inner)inner.style.transform='translate3d(0,'+Math.max(-64,Math.min(64,pendingDy*0.35))+'px,0)'}
+ function hideHints(){[hintTop,hintBot].forEach(function(h){if(h){h.style.opacity='0';h.classList.remove('ready')}})}
+ function paint(){raf=0;if(!inner)return;
+  var dy=pendingDy,prog=Math.min(1,Math.abs(dy)/FLIP_PX);
+  if(!REDUCED){var mv=Math.max(-80,Math.min(80,dy*0.5));
+   inner.style.transform='translate3d(0,'+mv+'px,0) scale('+(1-0.02*prog)+')';
+   inner.style.opacity=String(1-0.45*prog)}
+  // 边缘渐隐提示: 上滑(下一条)底部提示, 下滑(上一条)顶部提示
+  var k=detailList.indexOf(detailItem),hint=null,txt='';
+  if(dy<0){hint=hintBot;txt=k>=detailList.length-1?'已经是最后一条':(prog>=1?'松手看下一条':'继续上滑看下一条 ↑')}
+  else if(dy>0){hint=hintTop;txt=k<=0?'已经是第一条':(prog>=1?'松手看上一条':'继续下滑看上一条 ↓')}
+  [hintTop,hintBot].forEach(function(h){if(h&&h!==hint){h.style.opacity='0';h.classList.remove('ready')}});
+  if(hint){if(hint.textContent!==txt)hint.textContent=txt;
+   hint.style.opacity=String(Math.min(1,prog*1.4));
+   hint.classList.toggle('ready',prog>=1)}}
  function reset(animate){if(raf){cancelAnimationFrame(raf);raf=0}
-  if(inner){inner.style.transition=animate?'transform .22s ease':'';inner.style.transform='';inner.style.willChange=''}
+  hideHints();
+  if(inner){inner.style.transition=animate?'transform .34s cubic-bezier(.22,1.36,.36,1),opacity .26s ease':'';
+   inner.style.transform='';inner.style.opacity='';inner.style.willChange=''}
   ty=null;arm=0;inner=null}
  d.addEventListener('touchstart',function(e){
-  if(e.touches.length!==1||flipping){reset(false);return}
+  if(flipping)return;
+  if(e.touches.length!==1){reset(false);return}
   var ed=edges();
   ty=e.touches[0].clientY;t0=Date.now();
   // 内容可滚时: 起手在底->只能上滑翻下一条, 起手在顶->只能下滑翻上一条, 中段起手不武装
   // 内容不可滚(短条目): 双向武装
   arm=!ed.scrollable?3:(ed.bot?1:(ed.top?2:0));
   inner=arm?d.querySelector('.detail-in'):null;
-  if(inner){inner.style.transition='none';inner.style.willChange='transform'}
+  if(inner){inner.style.transition='none';inner.style.willChange='transform,opacity'}
  },{passive:true});
  d.addEventListener('touchmove',function(e){
-  if(ty===null||!arm||!inner)return;
+  if(ty===null||!arm||!inner||flipping)return;
   var dy=e.touches[0].clientY-ty;
   // 方向不对(底起手往下滑/顶起手往上滑)不跟手, 交给原生滚动
-  if((arm===1&&dy>0)||(arm===2&&dy<0)){pendingDy=0}
-  else pendingDy=dy;
+  pendingDy=((arm===1&&dy>0)||(arm===2&&dy<0))?0:dy;
   if(!raf)raf=requestAnimationFrame(paint);
  },{passive:true});
  d.addEventListener('touchend',function(e){
-  if(ty===null)return;
-  var dy=e.changedTouches[0].clientY-ty,dt=Date.now()-t0,a=arm;
-  reset(true);
-  if(!a||flipping)return;
-  // 阈值: 过滑>=100px; 极快甩动(<160ms)需>=150px, 防惯性误翻
-  var need=dt<160?150:FLIP_PX;
-  if(dy<=-need&&(a===1||a===3)){flipping=true;flipDetail(1);setTimeout(function(){flipping=false},350)}
-  else if(dy>=need&&(a===2||a===3)){flipping=true;flipDetail(-1);setTimeout(function(){flipping=false},350)}
+  if(ty===null||flipping)return;
+  var dy=e.changedTouches[0].clientY-ty,dt=Date.now()-t0,a=arm,el=inner;
+  // 阈值: 过滑>=80px; 极快甩动(<160ms)需>=120px, 防惯性误翻
+  var need=dt<160?120:FLIP_PX;
+  var dir=(dy<=-need&&(a===1||a===3))?1:((dy>=need&&(a===2||a===3))?-1:0);
+  var k=detailList.indexOf(detailItem);
+  if(!dir||k+dir<0||k+dir>=detailList.length){reset(true);
+   if(dir)toast(dir>0?'已经是最后一条':'已经是第一条');return}
+  // 旧条目滑出渐隐 -> 新条目反方向滑入渐显; 转场中锁定手势
+  flipping=true;hideHints();ty=null;arm=0;inner=null;
+  if(el&&!REDUCED){el.style.transition='transform .18s ease-in,opacity .18s ease-in';
+   el.style.transform='translate3d(0,'+(dir>0?-72:72)+'px,0) scale(.98)';el.style.opacity='0'}
+  setTimeout(function(){flipDetail(dir);
+   setTimeout(function(){flipping=false},320)},REDUCED?0:180);
  },{passive:true});
- d.addEventListener('touchcancel',function(){reset(true)},{passive:true});
+ d.addEventListener('touchcancel',function(){if(!flipping)reset(true)},{passive:true});
  document.addEventListener('keydown',function(e){if(!detailItem)return;
   if(e.key==='Escape'){closeDetail();return}
   if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
   var ed=edges();
   if(e.key==='ArrowDown'&&(!ed.scrollable||ed.bot)){e.preventDefault();flipDetail(1)}
   else if(e.key==='ArrowUp'&&(!ed.scrollable||ed.top)){e.preventDefault();flipDetail(-1)}})})();
-function closeDetail(){detailItem=null;document.getElementById('detail').classList.remove('open');document.getElementById('detailCta').classList.remove('show');document.body.style.overflow=''}
+function closeDetail(){detailItem=null;['flipHintTop','flipHintBot'].forEach(function(id){var h=document.getElementById(id);if(h){h.style.opacity='0';h.classList.remove('ready')}});document.getElementById('detail').classList.remove('open');document.getElementById('detailCta').classList.remove('show');document.body.style.overflow=''}
 function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={all:items.length};BOARDS.slice(1).forEach(function(b){counts[b[0]]=items.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
  document.getElementById('drawer').innerHTML='<h2>版面目录 <small>累计</small></h2>'
  +'<div class="board-grid">'+BOARDS.map(function(b){return '<button class="board-cell" data-board="'+b[0]+'" type="button"><span>'+b[1]+'</span><span class="mono">'+counts[b[0]]+'</span></button>'}).join('')+'<a class="board-cell" href="jb.html"><span>越狱进展</span><span class="mono">›</span></a></div>'
