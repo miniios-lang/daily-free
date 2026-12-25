@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>每日限免 · 吸附翻页样板</title>
+<style>
+  :root{--red:#e30613;--ink:#111;--grey:#777;--line:#ddd;--bar:52px}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{font-family:-apple-system,"PingFang SC","Helvetica Neue",Arial,sans-serif;color:var(--ink);background:#fff;overflow:hidden}
+  a{color:inherit;text-decoration:none}
+  /* 顶部固定栏:脱离吸附滚动层,永不随翻页错位 */
+  #bar{position:fixed;top:0;left:0;right:0;height:calc(var(--bar) + env(safe-area-inset-top));
+    padding:env(safe-area-inset-top) 16px 0;display:flex;align-items:center;gap:14px;
+    background:#fff;border-bottom:2px solid var(--ink);z-index:30}
+  #bar .back{font-size:20px;font-weight:700;line-height:1}
+  #bar .ttl{font-weight:800;font-size:15px;letter-spacing:.02em;white-space:nowrap}
+  #bar .ttl i{display:inline-block;width:10px;height:10px;background:var(--red);margin-right:8px}
+  #bar .pos{margin-left:auto;color:var(--grey);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #prog{position:fixed;top:calc(var(--bar) + env(safe-area-inset-top));left:0;height:3px;background:var(--red);width:0;z-index:31;transition:width .25s ease}
+  /* 吸附容器:原生滚动 + mandatory 吸附,惯性/回弹全是系统级 */
+  #deck{height:100dvh;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none}
+  #deck::-webkit-scrollbar{display:none}
+  .page{height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;
+    padding:calc(var(--bar) + env(safe-area-inset-top) + 14px) 20px calc(16px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;max-width:640px;margin:0 auto}
+  .board{color:var(--red);font-weight:800;font-size:13px;letter-spacing:.18em}
+  .board i{display:inline-block;width:10px;height:10px;background:var(--red);margin-right:8px}
+  .head{display:flex;gap:14px;align-items:flex-start;margin-top:10px}
+  .icon{width:56px;height:56px;flex:0 0 56px;border:1px solid var(--line);object-fit:cover;background:#f4f4f4}
+  h1{font-size:clamp(24px,7vw,34px);line-height:1.15;font-weight:800;letter-spacing:-.01em;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .sub{margin-top:8px;font-size:15px;line-height:1.45;color:#333;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .meta{margin-top:8px;color:var(--grey);font-size:13px;display:flex;flex-wrap:wrap;gap:6px 14px}
+  .grid{margin-top:14px;border:1px solid var(--line);border-top:2px solid var(--ink);
+    display:grid;grid-template-columns:repeat(3,1fr)}
+  .cell{padding:8px 10px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+  .cell:nth-child(3n){border-right:0}
+  .cell:nth-child(n+4){border-bottom:0}
+  .cell small{display:block;color:var(--grey);font-size:11px;margin-bottom:2px}
+  .cell b{font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  .cell b.red{color:var(--red)}
+  .shots{margin-top:14px;display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .shots::-webkit-scrollbar{display:none}
+  .shots img{height:min(30dvh,260px);width:auto;flex:0 0 auto;border:1px solid var(--line);
+    background:#f4f4f4;scroll-snap-align:start;object-fit:cover}
+  .noshot{margin-top:14px;height:min(18dvh,140px);border:1px dashed var(--line);color:var(--grey);
+    display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.1em}
+  .more{margin-top:12px;align-self:flex-start;background:none;border:0;border-bottom:2px solid var(--red);
+    font-size:14px;font-weight:700;padding:2px 0;cursor:pointer;color:var(--ink)}
+  .claim{margin-top:auto;display:flex;align-items:center;justify-content:space-between;
+    background:var(--red);color:#fff;font-size:18px;font-weight:800;letter-spacing:.06em;
+    padding:18px 20px}
+  .claim:active{opacity:.85}
+  .claim.grey{background:#999}
+  .hint{text-align:center;color:#bbb;font-size:11px;margin-top:10px;letter-spacing:.2em}
+  /* 长简介:底部弹层内部滚动,不破坏吸附 */
+  #sheet{position:fixed;inset:0;z-index:40;display:none}
+  #sheet.on{display:block}
+  #sheet .mask{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+  #sheet .panel{position:absolute;left:0;right:0;bottom:0;max-height:72dvh;background:#fff;
+    border-top:3px solid var(--ink);display:flex;flex-direction:column;
+    padding:16px 20px calc(20px + env(safe-area-inset-bottom));max-width:640px;margin:0 auto}
+  #sheet h2{font-size:18px;font-weight:800;padding-right:40px}
+  #sheet .body{margin-top:12px;overflow-y:auto;font-size:15px;line-height:1.7;color:#333;white-space:pre-wrap}
+  #sheet .x{position:absolute;top:10px;right:16px;background:none;border:0;font-size:22px;cursor:pointer;line-height:1}
+  #msg{height:100dvh;display:flex;align-items:center;justify-content:center;color:var(--grey);font-size:15px;letter-spacing:.1em}
+  @media (min-width:700px){.shots img{height:300px}}
+</style>
+</head>
+<body>
+<header id="bar">
+  <a class="back" href="./" aria-label="返回正式页">←</a>
+  <span class="ttl"><i></i>每日限免 · 吸附样板</span>
+  <span class="pos" id="pos">加载中</span>
+</header>
+<div id="prog"></div>
+<main id="deck"><div id="msg">加载今日刊…</div></main>
+
+<div id="sheet" role="dialog" aria-modal="true">
+  <div class="mask" id="sheetMask"></div>
+  <div class="panel">
+    <button class="x" id="sheetX" aria-label="关闭">✕</button>
+    <h2 id="sheetTitle"></h2>
+    <div class="body" id="sheetBody"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+var BOARD={ios:"iOS",android:"Android",game:"游戏",testflight:"TestFlight",github:"GitHub",web:"福利推荐"};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function claimHref(u){
+  if(!u)return "#";
+  if(u.indexOf("apps.apple.com")>=0&&u.indexOf("l=zh-Hans-CN")<0)
+    u+=(u.indexOf("?")>=0?"&":"?")+"l=zh-Hans-CN";
+  return u;
+}
+function brief(a){
+  if(a.subtitle&&/[\u4e00-\u9fff]/.test(a.subtitle))return a.subtitle;
+  if(a.descriptionCN)return a.descriptionCN;
+  if(a.subtitle)return a.subtitle;
+  var d=(a.description||"").trim();
+  if(d)return d.split(/[。！？\n]/)[0].slice(0,60);
+  return "";
+}
+function cell(k,v,red){return '<div class="cell"><small>'+esc(k)+'</small><b'+(red?' class="red"':'')+'>'+esc(v||"—")+"</b></div>";}
+function pageHtml(a,i,n){
+  var restored=a.platform==="ios"&&a.price&&a.price!=="免费"&&a.type!=="兑换链接";
+  var shots=(a.screenshots||[]).filter(Boolean);
+  var meta=[a.type,(a.regions||[]).join("/"),(a.devices||[]).join("·"),a.category].filter(Boolean);
+  var h='<section class="page" data-i="'+i+'">';
+  h+='<div class="board"><i></i>'+esc(BOARD[a.platform]||a.platform||"")+(restored?' · 已恢复':"")+"</div>";
+  h+='<div class="head">'+(a.icon?'<img class="icon" src="'+esc(a.icon)+'" alt="" loading="lazy" decoding="async">':"")
+    +"<h1>"+esc(a.name)+"</h1></div>";
+  var b=brief(a); if(b)h+='<p class="sub">'+esc(b)+"</p>";
+  if(meta.length)h+='<div class="meta">'+meta.map(function(m){return "<span>"+esc(m)+"</span>";}).join("")+"</div>";
+  h+='<div class="grid">'
+    +cell("价格",restored?a.price:(a.price||"免费"),!restored)
+    +cell("类型",a.type)
+    +cell("来源",a.source)
+    +cell("截止",a.freeUntil||"—")
+    +cell("评分",a.rating)
+    +cell("大小",a.size)
+    +"</div>";
+  if(shots.length){
+    h+='<div class="shots">'+shots.map(function(s){
+      return '<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async">';
+    }).join("")+"</div>";
+  }else{
+    h+='<div class="noshot">无截图</div>';
+  }
+  if(a.description&&a.description.trim().length>brief(a).length+10)
+    h+='<button class="more" data-more="'+i+'">展开简介</button>';
+  h+='<a class="claim'+(restored?" grey":"")+'" href="'+esc(claimHref(a.claimUrl))+'" target="_blank" rel="noopener"><span>'
+    +(restored?"已恢复原价 · 前往查看":"前往领取")+'</span><span>→</span></a>';
+  h+='<div class="hint">'+(i+1<n?"↑ 上下滑翻条 ↓":"已经是最后一条")+"</div>";
+  h+="</section>";
+  return h;
+}
+var deck=document.getElementById("deck"),pos=document.getElementById("pos"),prog=document.getElementById("prog");
+var apps=[];
+fetch("data.json",{cache:"no-store"}).then(function(r){
+  if(!r.ok)throw new Error(r.status);return r.json();
+}).then(function(d){
+  var day=(d.days&&d.days[0])||{apps:d.apps||[]};
+  apps=day.apps||[];
+  if(!apps.length)throw new Error("empty");
+  deck.innerHTML=apps.map(function(a,i){return pageHtml(a,i,apps.length);}).join("");
+  pos.textContent="1 / "+apps.length;
+  prog.style.width=(100/apps.length)+"%";
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting&&e.intersectionRatio>0.6){
+        var i=+e.target.dataset.i;
+        pos.textContent=(i+1)+" / "+apps.length;
+        prog.style.width=((i+1)*100/apps.length)+"%";
+      }
+    });
+  },{root:deck,threshold:[0.6]});
+  deck.querySelectorAll(".page").forEach(function(p){io.observe(p);});
+}).catch(function(){
+  deck.innerHTML='<div id="msg">数据加载失败，刷新试试</div>';pos.textContent="";
+});
+/* 长简介弹层 */
+var sheet=document.getElementById("sheet");
+deck.addEventListener("click",function(e){
+  var btn=e.target.closest("[data-more]");if(!btn)return;
+  var a=apps[+btn.dataset.more];if(!a)return;
+  document.getElementById("sheetTitle").textContent=a.name;
+  document.getElementById("sheetBody").textContent=
+    [a.subtitle,a.descriptionCN,a.description].filter(Boolean).join("\n\n");
+  sheet.classList.add("on");
+});
+function closeSheet(){sheet.classList.remove("on");}
+document.getElementById("sheetMask").addEventListener("click",closeSheet);
+document.getElementById("sheetX").addEventListener("click",closeSheet);
+/* 桌面键盘翻条 */
+document.addEventListener("keydown",function(e){
+  if(sheet.classList.contains("on")){if(e.key==="Escape")closeSheet();return;}
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){
+    e.preventDefault();
+    deck.scrollBy({top:(e.key==="ArrowDown"?1:-1)*deck.clientHeight,behavior:"smooth"});
+  }
+});
+</script>
+</body>
+</html>
