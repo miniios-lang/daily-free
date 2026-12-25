@@ -471,6 +471,13 @@ function tagsHtml(a,item){var t=[];var st=status(a);
  if(a.source&&a.source!=='App Store'&&a.source!=='兑换链接')t.push('<span class="tag-source">'+esc(a.source)+'</span>');
  if(a.category)t.push('<span class="tag-cat">'+esc(catZh(a.category))+'</span>');
  return t.join('')}
+function detailTagsHtml(a,item){var t=[];var st=status(a);
+ if(item&&repeatKeys[repeatKey(a)+'|'+item.date])t.push('<span class="hot">再次限免</span>');
+ if(st==='tonight')t.push('<span class="hot"><span class="sh sh-tri"></span>今晚截止</span>');
+ if(st==='ended'&&a.platform!=='testflight'&&!isRestored(a))t.push('<span>已结束</span>');
+ if(a.regions&&a.regions.length)t.push('<span class="tag-region">'+esc(a.regions.join('/'))+'</span>');
+ if(a.category)t.push('<span class="tag-cat">'+esc(catZh(a.category))+'</span>');
+ return t.join('')}
 function claimLabel(a){if(isRestored(a))return'已恢复原价 · 前往查看';if(a.platform==='testflight')return'前往加入内测';if(a.platform==='github')return'前往查看项目';if(a.platform==='web')return'前往官网';return'前往领取'}
 function match(a){if(hideClaimed&&isClaimed(a))return false;if(board!=='all'&&a.platform!==board)return false;if(!query)return true;var q=query.toLowerCase();return (a.name+' '+(a.subtitle||'')+' '+(a.descriptionCN||'')+' '+(a.description||'')+' '+(a.category||'')+' '+(a.type||'')).toLowerCase().indexOf(q)>-1}
 function ratingOf(a){var p=function(s){var m=/^([0-9.]+)（([0-9]+)）/.exec(s||'');return m?[parseFloat(m[1]),parseInt(m[2],10)]:[0,0]};var cn=p(a.ratingCn);if(cn[1]>0)return cn;var us=p(a.ratingUs);if(us[1]>0)return us;return p(a.rating)}
@@ -692,7 +699,7 @@ function detailPageHtml(item,i,n){var a=item.app;var brief=descOf(a);
  h+='<div class="dhead">'+(a.icon?'<img class="dicon" src="'+esc(a.icon)+'" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=\'<span class=&quot;dicon-fb&quot;>'+esc((a.name||'?').slice(0,1))+'</span>\'">':'<span class="dicon-fb">'+esc((a.name||'?').slice(0,1))+'</span>')
   +'<h1>'+esc(a.name)+(isRestored(a)?'<span class="tag-restored"><span class="sh sh-sq"></span>已恢复</span>':'')+'</h1></div>';
  if(brief)h+='<p class="dsub">'+esc(brief)+'</p>';
- h+='<div class="story-meta" style="margin-top:8px">'+tagsHtml(a,item)+'</div>';
+ var dtags=detailTagsHtml(a,item);if(dtags)h+='<div class="story-meta" style="margin-top:8px">'+dtags+'</div>';
  if(showMore)h+='<button class="dmore" type="button" data-more="'+i+'">展开简介<span>↓</span></button>';
  h+='<div class="dgrid">'
   +dcell('价格',priceHtml(a),!isRestored(a)&&a.platform!=='testflight')
