@@ -431,6 +431,36 @@ body,.toolbar,.detail,.drawer,.wh-card{transition:background-color .35s ease,col
 button,a,input,summary{-webkit-tap-highlight-color:transparent}
 /* 骨架 */
 .skl{padding:36px 0 80px}.skl div{background:var(--skeleton);margin-bottom:12px;animation:sklp 1.2s ease-in-out infinite alternate}.skl .a{height:14px;width:38%}.skl .b{height:64px;width:64%}.skl .c{height:44px}.skl .d{height:76px}@keyframes sklp{from{opacity:.45}to{opacity:1}}
+
+/* 宽屏双栏(>=1280):左主栏+右320 sticky侧栏;<1280单栏不变 */
+.side{display:none}
+@media(min-width:760px){.stories{display:grid;grid-template-columns:1fr 1fr}.stories .story:nth-child(odd){border-right:1px solid var(--hair);padding-right:28px}.stories .story:nth-child(even){padding-left:28px}}
+@media(min-width:1280px){
+ .page,.masthead{max-width:1400px}
+ .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+ .main-col{min-width:0}
+ .brief-main{display:none}
+ .side{display:block;position:sticky;top:24px;max-height:calc(100dvh - 48px);overflow-y:auto;scrollbar-width:none;padding-bottom:8px}
+ .side::-webkit-scrollbar{display:none;width:0;height:0}
+ .side .sec-head{padding-top:26px}
+ .side .brief-grid{grid-template-columns:repeat(2,1fr)}
+ .side .brief-cell{min-height:84px;padding:14px 12px 12px}
+ .side .brief-cell b{font-size:30px}
+ .side h2.side-h{font-size:20px;font-weight:800;margin:28px 0 8px;display:flex;align-items:baseline;gap:10px}
+ .side h2.side-h::before{content:"";width:10px;height:10px;background:var(--red);flex:0 0 auto}
+ .side h2.side-h small{font-size:12px;color:var(--muted);font-weight:700}
+ .side .board-grid{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--hair);border-left:1px solid var(--hair)}
+ .side .board-cell{display:flex;justify-content:space-between;align-items:baseline;padding:11px 12px;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);font-weight:700;font-size:14px;text-align:left}
+ .side .board-cell:hover{color:var(--red)}
+ .side .board-cell.on{color:var(--red);box-shadow:inset 0 -3px 0 var(--red)}
+ .side .board-cell .mono{color:var(--muted);font-size:12px}
+ .side .side-entries{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+ .side .side-entries .wheel-btn{text-align:center;padding:12px 14px;font-size:13px}
+ .side img.qr{width:100%;border:1px solid var(--hair);margin:8px 0}
+ .side a.row{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid var(--hair);font-weight:700;font-size:15px}
+ .side a.row:hover{color:var(--red)}
+ .hl-grid{grid-template-columns:120px 1fr 260px;gap:32px}
+}
 </style>
 </head>
 <body>
@@ -564,7 +594,7 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
  var week=['周日','周一','周二','周三','周四','周五','周六'];
  var ld=new Date(latest.date+'T00:00:00');
  var updEl=document.getElementById('updTime');if(updEl)updEl.textContent=fmtUpdated(DATA.updatedAt||latest.updatedAt||'');
- var html='<section class="mast'+(firstRender?' enter':'')+'"><div><h1>每日限免<span class="dot">.</span></h1><p class="mast-sub">每天汇总 <strong>iOS / Android / 游戏 / TestFlight / GitHub</strong> 的限时免费与开源推荐，看到就先领，过期不候。</p></div>'
+ var html='<div class="layout"><div class="main-col"><section class="mast'+(firstRender?' enter':'')+'"><div><h1>每日限免<span class="dot">.</span></h1><p class="mast-sub">每天汇总 <strong>iOS / Android / 游戏 / TestFlight / GitHub</strong> 的限时免费与开源推荐，看到就先领，过期不候。</p></div>'
   +'<div class="mast-meta"><div class="mast-geo" aria-hidden="true"><svg viewBox="-6 -6 162 162"><path d="M150 150 L150 0 A150 150 0 0 0 0 150 Z" fill="var(--ink)"/><path d="M150 150 L150 55 A95 95 0 0 0 55 150 Z" fill="var(--bg)"/><path d="M150 150 L150 95 A55 55 0 0 0 95 150 Z" fill="var(--red)"/><path d="M150 150 L150 120 A30 30 0 0 0 120 150 Z" fill="var(--bg)"/><circle cx="150" cy="150" r="7" fill="var(--ink)"/></svg></div><div class="mast-date">'+esc(latest.date.slice(5).replace('-','.'))+' <small>'+esc(latest.date.slice(0,4))+' · '+(isNaN(ld)?'':week[ld.getDay()])+'</small></div>'
   +'<div class="mast-count">今日共 <b>'+latest.apps.length+'</b> 条</div>'
   +'<button class="wheel-btn" id="wheelBtn" type="button">往期归档 ▾</button> <a class="wheel-btn" href="jb.html" style="display:inline-block;text-decoration:none">越狱进展 ›</a> <button class="wheel-btn" id="alipayBtn" type="button" style="color:var(--red);border-color:var(--red)">支付宝红包 ›</button></div></section>';
@@ -589,7 +619,7 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
  var todayItems=items.filter(function(i){return i.date===latest.date});
  var tc={};BOARDS.slice(1).forEach(function(b){tc[b[0]]=todayItems.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
  var briefBoards=BOARDS.slice(1);
- html+='<section class="brief'+(firstRender?' enter d2':'')+'"><div class="sec-head"><span class="no">01</span><h2>今日速览</h2><span class="rule"></span><span class="hint" id="nextCd" style="color:var(--red);font-weight:700"></span></div><div class="brief-grid" style="--n:'+briefBoards.length+'">'
+ html+='<section class="brief brief-main'+(firstRender?' enter d2':'')+'"><div class="sec-head"><span class="no">01</span><h2>今日速览</h2><span class="rule"></span><span class="hint nextCd" style="color:var(--red);font-weight:700"></span></div><div class="brief-grid" style="--n:'+briefBoards.length+'">'
   +briefBoards.map(function(b){return tc[b[0]]>0?'<div class="brief-cell'+(!cumulative&&board===b[0]?' on':'')+'" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>':'<div class="brief-cell is-empty"><b>0</b><span>'+b[1]+'</span></div>'}).join('')
   +'</div></section>';
  html+='<div class="toolbar'+(firstRender?' enter d3':'')+'">'
@@ -615,11 +645,23 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
   html+=head+body});
 
  if(!any)html+='<div class="empty"><b>'+(cumulative?'累计暂无.':'今日暂无.')+'</b><p>'+(cumulative?'该板块累计暂无条目。':'本频道今日暂无，明天再来看看。')+'</p><button class="btn ghost" style="margin-top:18px" data-board="all">看全部</button></div>';
+
+ var cumCounts={all:items.length};BOARDS.slice(1).forEach(function(b){cumCounts[b[0]]=items.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
+ var sideHtml='<aside class="side" aria-label="侧栏">'
+  +'<section class="brief"><div class="sec-head"><span class="no">01</span><h2>今日速览</h2><span class="rule"></span><span class="hint nextCd" style="color:var(--red);font-weight:700"></span></div><div class="brief-grid">'
+  +briefBoards.map(function(b){return tc[b[0]]>0?'<div class="brief-cell'+(!cumulative&&board===b[0]?' on':'')+'" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>':'<div class="brief-cell is-empty"><b>0</b><span>'+b[1]+'</span></div>'}).join('')
+  +'</div></section>'
+  +'<h2 class="side-h">版面目录 <small>累计</small></h2>'
+  +'<div class="board-grid">'+BOARDS.map(function(b){return '<button class="board-cell'+(cumulative&&board===b[0]?' on':'')+'" data-cum-board="'+b[0]+'" type="button"><span>'+b[1]+'</span><span class="mono">'+cumCounts[b[0]]+'</span></button>'}).join('')+'<a class="board-cell" href="jb.html"><span>越狱进展</span><span class="mono">›</span></a></div>'
+  +'<div class="side-entries"><button class="wheel-btn" id="wheelBtnSide" type="button">往期归档 ▾</button><a class="wheel-btn" href="jb.html" style="text-decoration:none">越狱进展 ›</a><button class="wheel-btn" id="alipayBtnSide" type="button" style="color:var(--red);border-color:var(--red)">支付宝红包 ›</button></div>'
+  +'<h2 class="side-h">关注我们</h2><img class="qr" src="wechat.jpg?v=2" alt="微信搜一搜 MiniiOS">'
+  +((DATA.contact||{}).groupUrl?'<a class="row" href="'+esc(DATA.contact.groupUrl)+'" target="_blank" rel="noopener"><span>交流群</span><span>›</span></a>':'')
+  +'</aside>';
  var c=DATA.contact||{};
  html+='<footer><div class="foot-grid">'
   +'<button class="foot-cell" id="footWx" type="button"><span><span class="k">公众号</span><span class="v">MiniiOS</span></span><span class="arr">→</span></button>'
   +(c.groupUrl?'<a class="foot-cell" href="'+esc(c.groupUrl)+'" target="_blank" rel="noopener"><span><span class="k">交流群</span><span class="v">iOS限免推送</span></span><span class="arr">→</span></a>':'')
-  +'</div><div class="foot-note"><strong>限免不等人，看到就先领</strong><br>价格与名额以打开页面为准 · 往期点上方「往期归档」查看</div></footer>';
+  +'</div><div class="foot-note"><strong>限免不等人，看到就先领</strong><br>价格与名额以打开页面为准 · 往期点上方「往期归档」查看</div></footer></div>'+sideHtml+'</div>';
  app.innerHTML=html;bindList();initCarousel();if(firstRender){countUp();firstRender=false}
  var q=document.getElementById('q');var composing=false;
  q.addEventListener('compositionstart',function(){composing=true});
@@ -663,7 +705,7 @@ function initCarousel(){var root=document.getElementById('heroCarousel');if(!roo
  document.onvisibilitychange=function(){if(document.hidden)stop();else play()};
  apply();play()}
 function countUp(){if(REDUCED)return;document.querySelectorAll('.brief-cell b,.mast-count b').forEach(function(el){var target=parseInt(el.textContent,10);if(isNaN(target)||target<2)return;var t0=null;function step(ts){if(!t0)t0=ts;var k=Math.min((ts-t0)/650,1);el.textContent=Math.round(target*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(step);else el.textContent=target}requestAnimationFrame(step)})}
-function bindList(){var wb=document.getElementById('wheelBtn');if(wb)wb.onclick=openWheel;var apb=document.getElementById('alipayBtn');if(apb)apb.onclick=alipayClaim;var fw=document.getElementById('footWx');if(fw)fw.onclick=function(){toggleDrawer(true);loadArchives()};var cb=document.getElementById('cumBack');if(cb)cb.onclick=function(){cumulative=false;board='all';selDate=null;query='';render();window.scrollTo(0,0)};
+function bindList(){var wb=document.getElementById('wheelBtn');if(wb)wb.onclick=openWheel;var apb=document.getElementById('alipayBtn');if(apb)apb.onclick=alipayClaim;var wbs=document.getElementById('wheelBtnSide');if(wbs)wbs.onclick=openWheel;var apbs=document.getElementById('alipayBtnSide');if(apbs)apbs.onclick=alipayClaim;document.querySelectorAll('#app [data-cum-board]').forEach(function(el){el.onclick=function(){board=el.getAttribute('data-cum-board');cumulative=true;selDate=null;query='';loadArchives();render();window.scrollTo(0,0)}});var fw=document.getElementById('footWx');if(fw)fw.onclick=function(){toggleDrawer(true);loadArchives()};var cb=document.getElementById('cumBack');if(cb)cb.onclick=function(){cumulative=false;board='all';selDate=null;query='';render();window.scrollTo(0,0)};
  document.querySelectorAll('#app [data-board]').forEach(function(el){el.onclick=function(){var nb=el.getAttribute('data-board');if(cumulative){cumulative=false;selDate=null;board=nb}else board=(nb===board&&nb!=='all')?'all':nb;render();window.scrollTo({top:0,behavior:'smooth'})}});
  document.querySelectorAll('[data-idx]').forEach(function(el){el.onclick=function(){openDetail(allApps()[+el.getAttribute('data-idx')])}});
  document.querySelectorAll('[data-code]').forEach(function(el){el.onclick=function(ev){ev.stopPropagation();copyCode(el.getAttribute('data-code'),el)}})}
@@ -1017,10 +1059,10 @@ vt.ready.then(function(){document.documentElement.animate({clipPath:['circle(0px
 var cdSlot=null;
 function bjNow(){var n=new Date();return new Date(n.getTime()+(n.getTimezoneOffset()+480)*60000)}
 function nextCollectSlot(){var bj=bjNow();var m=bj.getMinutes();var add=m<7?7-m:(m<37?37-m:67-m);var t=new Date(bj.getTime()+add*60000);t.setSeconds(0,0);return t}
-function tickCountdown(){var el=document.getElementById('nextCd');var slot=nextCollectSlot();var diff=slot-bjNow();
+function tickCountdown(){var els=document.querySelectorAll('.nextCd');var slot=nextCollectSlot();var diff=slot-bjNow();
  if(cdSlot&&slot.getTime()!==cdSlot){cdSlot=slot.getTime();setTimeout(refreshData,120000)}
  if(!cdSlot)cdSlot=slot.getTime();
- if(el){var mm=Math.floor(diff/60000),ss=Math.floor(diff%60000/1000);el.textContent='下次更新 '+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0')}}
+ if(els.length){var mm=Math.floor(diff/60000),ss=Math.floor(diff%60000/1000);var txt='下次更新 '+String(mm).padStart(2,'0')+':'+String(ss).padStart(2,'0');els.forEach(function(el){el.textContent=txt})}}
 function refreshData(){fetch('data.json?t='+Math.floor(Date.now()/60000)).then(function(r){return r.json()}).then(function(d){if(!DATA||d.updatedAt!==DATA.updatedAt){DATA=d;archivesLoaded=false;render();renderDrawer()}}).catch(function(){})}
 setInterval(tickCountdown,1000);
 fetch('data.json?t='+CACHE_BUCKET).then(function(r){return r.json()}).then(function(d){DATA=d;render();renderDrawer()}).catch(function(){document.getElementById('app').innerHTML='<div class="empty"><b>今日刊没拉下来.</b><p>网络开小差了，刷新重试。</p><button class="btn" style="margin-top:18px" onclick="location.reload()">重试</button></div>'});
