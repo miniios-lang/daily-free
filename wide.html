@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日限免 · 宽屏双栏样板</title>
+<style>
+:root{--bg:#fff;--ink:#0a0a0a;--muted:#6f6f6f;--faint:#a8a8a8;--hair:#e3e3e3;--red:#e30613;--hover:#f5f5f3;--sans:"Helvetica Neue",Helvetica,Arial,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif}
+html[data-theme=dark]{--bg:#0a0a0a;--ink:#f4f4f0;--muted:#9a9a94;--faint:#5c5c58;--hair:#2b2b28;--red:#ff2b1d;--hover:#161614}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;background:none;border:0;color:inherit;cursor:pointer}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px 64px}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--hair);font-size:12px;letter-spacing:.14em;font-weight:700}
+.topbar .sq{color:var(--red)}
+.topbar .right{display:flex;gap:16px;align-items:center;font-weight:400;letter-spacing:0;color:var(--muted)}
+#themeBtn{font-size:17px;color:var(--ink)}
+.sample-note{background:var(--ink);color:var(--bg);padding:8px 14px;font-size:12px;display:flex;justify-content:space-between;gap:12px}
+.sample-note a{color:var(--red);font-weight:700;text-decoration:none;white-space:nowrap}
+.layout{display:block}
+.masthead{padding:36px 0 24px;border-bottom:4px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.masthead h1{font-size:clamp(56px,7vw,104px);line-height:1;font-weight:900;letter-spacing:-.02em}
+.masthead h1 i{color:var(--red);font-style:normal}
+.masthead .sub{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.7;max-width:520px}
+.masthead .date{text-align:right}
+.masthead .date b{font-size:44px;font-weight:900}
+.masthead .date span{color:var(--muted);font-size:14px}
+.masthead .date p{margin-top:8px;font-size:13px;color:var(--muted)}
+.masthead .date p b{font-size:13px;color:var(--red)}
+.sec-head{display:flex;align-items:baseline;gap:10px;padding:28px 0 14px}
+.sec-head .no{color:var(--red);font-weight:900;font-size:13px}
+.sec-head h2{font-size:22px;font-weight:900}
+.sec-head .tail{margin-left:auto;color:var(--muted);font-size:12px}
+/* headline */
+.hero{border:1px solid var(--ink);padding:28px;display:grid;grid-template-columns:120px 1fr 240px;gap:28px;align-items:start}
+.hero .hno{font-size:84px;font-weight:900;color:var(--red);line-height:.9}
+.hero .hboard{font-size:12px;font-weight:700;margin-top:10px}
+.hero .hboard::before{content:"■ ";color:var(--red);font-size:9px}
+.hero img.icon{width:72px;height:72px;border:1px solid var(--hair)}
+.hero h3{font-size:34px;font-weight:900;line-height:1.15;margin:14px 0 10px}
+.hero .desc{color:var(--muted);line-height:1.7;font-size:14px}
+.hero .tags{margin-top:14px;font-size:12px;color:var(--muted);display:flex;gap:12px;flex-wrap:wrap}
+.hero .tags b{color:var(--ink)}
+.hero .meta{font-size:13px}
+.hero .meta div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--hair)}
+.hero .meta span{color:var(--muted)}
+.claim{display:flex;justify-content:space-between;align-items:center;background:var(--red);color:#fff;font-weight:700;padding:16px 18px;text-decoration:none;margin-top:16px;font-size:15px}
+.hero-nav{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--hair)}
+.hero-nav button{border:1px solid var(--ink);width:38px;height:38px;font-size:16px}
+.hero-nav .seg{flex:1;height:2px;background:var(--hair);position:relative;overflow:hidden}
+.hero-nav .seg i{position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(0)}
+.hero-nav .cnt{font-weight:900;font-size:13px}
+.hero-nav .cnt b{color:var(--red)}
+/* list */
+.grid{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--ink);border-left:1px solid var(--hair)}
+.card{border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:18px;display:flex;gap:14px;cursor:pointer;text-align:left;width:100%}
+.card:hover{background:var(--hover)}
+.card img{width:56px;height:56px;border:1px solid var(--hair);flex:none}
+.card .body{min-width:0;flex:1}
+.card h3{font-size:16px;font-weight:800;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .sub{color:var(--muted);font-size:12.5px;line-height:1.55;margin-top:5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card .tags{margin-top:10px;font-size:11.5px;color:var(--muted);display:flex;gap:9px;flex-wrap:wrap}
+.card .tags b{color:var(--ink)}
+.card .tags .free{color:var(--red);font-weight:900}
+.card .num{font-weight:900;color:var(--faint);font-size:13px}
+.empty{padding:56px 0;text-align:center;color:var(--muted)}
+/* aside */
+aside{margin-top:8px}
+.side-block{border-top:4px solid var(--ink);padding:18px 0 22px}
+.side-block h2{font-size:18px;font-weight:900;margin-bottom:14px}
+.side-block h2 .no{color:var(--red);font-size:12px;margin-right:8px}
+.brief{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-left:1px solid var(--hair)}
+.brief button{border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:14px;text-align:left;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.brief button:hover{background:var(--hover)}
+.brief button.on{box-shadow:inset 0 3px 0 var(--red)}
+.brief .n{font-size:30px;font-weight:900}
+.brief .l{font-size:12px;color:var(--muted)}
+.brief .l::before{content:"■ ";color:var(--red);font-size:8px}
+.brief button.is-empty{color:var(--faint);cursor:default}
+.brief button.is-empty .l::before{color:var(--faint)}
+.dir{border-top:1px solid var(--ink)}
+.dir button{display:flex;justify-content:space-between;width:100%;padding:12px 2px;border-bottom:1px solid var(--hair);font-weight:700;font-size:14px;text-align:left}
+.dir button:hover{background:var(--hover)}
+.dir button.on{color:var(--red)}
+.dir .n{color:var(--muted);font-weight:400}
+.entries{display:grid;gap:10px}
+.entries a,.entries select{border:1px solid var(--ink);padding:13px 14px;text-decoration:none;font-weight:700;font-size:14px;display:flex;justify-content:space-between;background:var(--bg);color:var(--ink);width:100%}
+.entries a.red{border-color:var(--red);color:var(--red)}
+.follow{color:var(--muted);font-size:13px;line-height:1.8}
+.follow b{color:var(--ink);font-size:16px}
+.viewbar{display:none;align-items:center;gap:14px;padding:12px 0;font-size:13px}
+.viewbar.show{display:flex}
+.viewbar button{border:1px solid var(--ink);padding:7px 12px;font-weight:700}
+/* detail modal */
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;z-index:50}
+.mask.show{display:block}
+.sheet{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 32px));max-height:88vh;overflow:auto;background:var(--bg);color:var(--ink);z-index:51;display:none;padding:28px;border-top:4px solid var(--red)}
+.sheet.show{display:block}
+.sheet .close{position:absolute;right:14px;top:10px;font-size:22px}
+.sheet .head{display:flex;gap:16px;align-items:center}
+.sheet .head img{width:72px;height:72px;border:1px solid var(--hair)}
+.sheet h3{font-size:24px;font-weight:900;line-height:1.25}
+.sheet .desc{color:var(--muted);line-height:1.8;margin:18px 0;font-size:14px;white-space:pre-wrap}
+.sheet .meta{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-left:1px solid var(--hair)}
+.sheet .meta div{border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);padding:12px}
+.sheet .meta span{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+.sheet .meta b{font-size:14px}
+.shots{display:flex;gap:10px;overflow-x:auto;margin-top:18px;padding-bottom:6px}
+.shots img{height:300px;border:1px solid var(--hair)}
+footer{border-top:1px solid var(--hair);margin-top:48px;padding-top:18px;color:var(--muted);font-size:12px;line-height:1.8}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:759px){.hero{grid-template-columns:1fr}.hero .hno{font-size:56px}.brief{grid-template-columns:repeat(2,1fr)}}
+/* wide dual column */
+@media(min-width:1280px){
+ .wrap{max-width:1400px;padding:0 32px 72px}
+ .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:44px;align-items:start}
+ aside{position:sticky;top:20px;margin-top:36px;max-height:calc(100vh - 40px);overflow:auto;scrollbar-width:none}
+ aside::-webkit-scrollbar{display:none}
+ .masthead h1{font-size:104px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="topbar"><span><span class="sq">■</span> DAILY FREE PICKS</span><span class="right"><span id="updated"></span><button id="themeBtn" title="切换深浅">◐</button></span></div>
+ <div class="sample-note"><span>宽屏双栏样板 · ≥1280px 双栏，窄屏回退单栏 · 详情为简化弹层</span><a href="./">正式版 ›</a></div>
+ <div class="layout">
+  <main>
+   <div class="masthead">
+    <div><h1>每日限免<i>.</i></h1><p class="sub">每天汇总 iOS / Android / 游戏 / TestFlight / GitHub 的限时免费与开源推荐，看到就先领，过期不候。</p></div>
+    <div class="date"><b id="dBig">--.--</b> <span id="dSmall"></span><p id="dCount"></p></div>
+   </div>
+   <div class="sec-head"><span class="no">01</span><h2>头条</h2><span class="tail" id="heroBoard"></span></div>
+   <div id="hero"></div>
+   <div class="viewbar" id="viewbar"><span id="viewTxt"></span><button id="backToday">返回今日刊</button></div>
+   <div class="sec-head"><span class="no">02</span><h2 id="listTitle">今日全部</h2><span class="tail" id="listCount"></span></div>
+   <div class="grid" id="list"></div>
+  </main>
+  <aside>
+   <div class="side-block"><h2><span class="no">01</span>今日速览</h2><div class="brief" id="brief"></div></div>
+   <div class="side-block"><h2><span class="no">02</span>版面目录 · 累计</h2><div class="dir" id="dir"></div></div>
+   <div class="side-block"><h2><span class="no">03</span>入口</h2><div class="entries">
+    <select id="archiveSel" aria-label="往期归档"></select>
+    <a href="jb.html">越狱进展 <span>›</span></a>
+    <a class="red" href="./">支付宝红包（正式版）<span>›</span></a>
+   </div></div>
+   <div class="side-block"><h2><span class="no">04</span>关注我们</h2><p class="follow">微信公众号<br><b>MiniiOS</b><br>微信搜一搜「MiniiOS」关注，每日限免不错过。</p></div>
+  </aside>
+ </div>
+ <footer>限免不等人，看到就先领。<br>价格与名额以打开页面为准 · 样板页数据与正式版同源</footer>
+</div>
+<div class="mask" id="mask"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
+<script>
+var BOARDS=[["ios","iOS"],["android","Android"],["game","游戏"],["testflight","TestFlight"],["github","GitHub"],["web","福利推荐"]];
+var DATA=null,view={mode:"today",board:"all",date:null},heroIdx=0,heroTimer=null,heroList=[];
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function boardName(p){for(var i=0;i<BOARDS.length;i++)if(BOARDS[i][0]===p)return BOARDS[i][1];return p||""}
+function claim(a){var u=a.claimUrl||"#";if(/apps\.apple\.com/.test(u)&&!/[?&]l=/.test(u))u+=(u.indexOf("?")>-1?"&":"?")+"l=zh-Hans-CN";return u}
+function rating(a){return a.rating&&a.rating!=="暂无评分"?a.rating:"暂无"}
+function ratingNum(a){var m=/\(([\d,]+)\)/.exec(a.rating||"");return m?parseInt(m[1].replace(/,/g,""),10):0}
+function addedTxt(a,dayDate){
+ if(!a.addedAt)return"";
+ var t=new Date(String(a.addedAt).replace(" ","T")),now=new Date();
+ if(isNaN(t))return a.addedAt===dayDate?"今日收录":"";
+ var h=(now-t)/36e5;
+ if(h<1)return"刚刚收录";if(h<24)return Math.floor(h)+" 小时前收录";
+ return a.addedAt.slice(5)+" 收录";
+}
+function priceTxt(a){return a.platform==="testflight"?(a.betaStatus==="full"?"已满员":"可加入"):(a.price||"免费")}
+function today(){return DATA.days[0]}
+function currentItems(){
+ var items=[];
+ if(view.mode==="today")items=today().apps.slice();
+ else if(view.mode==="date"){var d=DATA.days.filter(function(x){return x.date===view.date})[0];items=d?d.apps.slice():[]}
+ else DATA.days.forEach(function(d){d.apps.forEach(function(a){items.push(a)})});
+ if(view.board!=="all")items=items.filter(function(a){return a.platform===view.board});
+ return items;
+}
+function renderBrief(){
+ var t=today().apps,html="";
+ BOARDS.forEach(function(b){
+  var n=t.filter(function(a){return a.platform===b[0]}).length;
+  var on=view.mode==="today"&&view.board===b[0];
+  html+='<button class="'+(n?"":"is-empty")+(on?" on":"")+'" data-brief="'+b[0]+'" '+(n?"":"disabled")+ '><span class="n">'+n+'</span><span class="l">'+b[1]+'</span></button>';
+ });
+ document.getElementById("brief").innerHTML=html;
+}
+function renderDir(){
+ var all=[];DATA.days.forEach(function(d){all=all.concat(d.apps)});
+ var html='<button data-dir="all" class="'+(view.mode==="cum"&&view.board==="all"?"on":"")+'"><span>全部</span><span class="n">'+all.length+'</span></button>';
+ BOARDS.forEach(function(b){
+  var n=all.filter(function(a){return a.platform===b[0]}).length;
+  html+='<button data-dir="'+b[0]+'" class="'+(view.mode==="cum"&&view.board===b[0]?"on":"")+'"><span>'+b[1]+'</span><span class="n">'+n+'</span></button>';
+ });
+ document.getElementById("dir").innerHTML=html;
+}
+function renderHero(){
+ heroList=BOARDS.map(function(b){
+  var pool=today().apps.filter(function(a){return a.platform===b[0]});
+  pool.sort(function(x,y){return ratingNum(y)-ratingNum(x)});
+  return pool[0];
+ }).filter(Boolean);
+ if(!heroList.length){document.getElementById("hero").innerHTML='<div class="empty">今日头条整理中</div>';return}
+ heroIdx=((heroIdx%heroList.length)+heroList.length)%heroList.length;
+ var a=heroList[heroIdx];
+ document.getElementById("heroBoard").textContent=boardName(a.platform)+"头条";
+ document.getElementById("hero").innerHTML=
+  '<div class="hero"><div><div class="hno">'+String(heroIdx+1).padStart(2,"0")+'</div><div class="hboard">'+esc(boardName(a.platform))+'头条</div></div>'+
+  '<div>'+(a.icon?'<img class="icon" src="'+esc(a.icon)+'" alt="">':"")+'<h3>'+esc(a.name)+'</h3><p class="desc">'+esc(a.subtitle||a.descriptionCN||a.description||"")+'</p>'+
+  '<div class="tags"><b>'+esc(a.type||"")+'</b><span>'+esc((a.regions||[]).join(" / "))+'</span><span>'+esc((a.devices||[]).join("·"))+'</span><span>'+esc(a.category||"")+'</span><span>'+esc(addedTxt(a,today().date))+'</span></div></div>'+
+  '<div class="meta"><div><span>评分</span><b>'+esc(rating(a))+'</b></div><div><span>分类</span><b>'+esc(a.category||"—")+'</b></div><div><span>开发者</span><b>'+esc(a.developer||"—")+'</b></div><div><span>优惠</span><b>'+esc(a.deal||priceTxt(a))+'</b></div>'+
+  '<a class="claim" href="'+esc(claim(a))+'" target="_blank" rel="noopener">前往领取 <span>→</span></a></div></div>'+
+  '<div class="hero-nav"><button id="hPrev" aria-label="上一条">←</button><div class="seg"><i id="hBar"></i></div><span class="cnt"><b>'+String(heroIdx+1).padStart(2,"0")+'</b> / '+String(heroList.length).padStart(2,"0")+'</span><button id="hNext" aria-label="下一条">→</button></div>';
+ document.getElementById("hPrev").onclick=function(){heroIdx--;renderHero();restartHero()};
+ document.getElementById("hNext").onclick=function(){heroIdx++;renderHero();restartHero()};
+ restartHero();
+}
+function restartHero(){
+ clearInterval(heroTimer);
+ var bar=document.getElementById("hBar");if(!bar)return;
+ var start=Date.now();
+ heroTimer=setInterval(function(){
+  var p=(Date.now()-start)/4500;
+  if(p>=1){heroIdx++;renderHero();return}
+  bar.style.transform="scaleX("+p+")";
+ },50);
+}
+function renderList(){
+ var items=currentItems();
+ var title=view.mode==="cum"?"累计 · "+(view.board==="all"?"全部":boardName(view.board)):view.mode==="date"?view.date+" · "+(view.board==="all"?"全部":boardName(view.board)):"今日"+(view.board==="all"?"全部":boardName(view.board));
+ document.getElementById("listTitle").textContent=title;
+ document.getElementById("listCount").textContent=items.length+" 条";
+ var vb=document.getElementById("viewbar");
+ if(view.mode!=="today"){vb.className="viewbar show";document.getElementById("viewTxt").textContent=title+" 共 "+items.length+" 条"}
+ else vb.className="viewbar";
+ if(!items.length){document.getElementById("list").innerHTML='<div class="empty">暂无条目</div>';return}
+ document.getElementById("list").innerHTML=items.map(function(a,i){
+  return '<button class="card" data-i="'+i+'">'+(a.icon?'<img loading="lazy" src="'+esc(a.icon)+'" alt="">':"")+
+   '<span class="body"><h3>'+esc(a.name)+'</h3><span class="sub">'+esc(a.subtitle||a.descriptionCN||"")+'</span>'+
+   '<span class="tags"><b>'+esc(a.type||"")+'</b><span>'+esc((a.regions||[])[0]||"")+'</span><span>'+esc(a.category||"")+'</span><span class="free">'+esc(priceTxt(a))+'</span><span>★ '+esc(rating(a))+'</span><span>'+esc(addedTxt(a,today().date))+'</span></span></span>'+
+   '<span class="num">'+String(i+1).padStart(2,"0")+'</span></button>';
+ }).join("");
+ Array.prototype.forEach.call(document.querySelectorAll(".card"),function(el){
+  el.onclick=function(){openDetail(items[+el.dataset.i])};
+ });
+}
+function openDetail(a){
+ var cells=[["价格",priceTxt(a)],["类型",a.type],["来源",a.source],["系统支持",a.minOS?"iOS "+a.minOS+" 起":(a.devices||[]).join("·")],["评分",rating(a)],["大小",a.size]];
+ document.getElementById("sheet").innerHTML='<button class="close" id="dClose">✕</button>'+
+  '<div class="head">'+(a.icon?'<img src="'+esc(a.icon)+'" alt="">':"")+'<div><div style="color:var(--red);font-weight:700;font-size:12px">'+esc(boardName(a.platform))+'</div><h3>'+esc(a.name)+'</h3><div style="color:var(--muted);font-size:13px;margin-top:4px">'+esc(a.subtitle||"")+'</div></div></div>'+
+  '<p class="desc">'+esc(a.descriptionCN||a.description||"")+'</p>'+
+  '<div class="meta">'+cells.map(function(c){return '<div><span>'+c[0]+'</span><b>'+esc(c[1]||"—")+'</b></div>'}).join("")+'</div>'+
+  ((a.screenshots&&a.screenshots.length)?'<div class="shots">'+a.screenshots.slice(0,6).map(function(s){return '<img loading="lazy" src="'+esc(s)+'" alt="">'}).join("")+'</div>':"")+
+  '<a class="claim" href="'+esc(claim(a))+'" target="_blank" rel="noopener">前往领取 <span>→</span></a>';
+ document.getElementById("mask").className="mask show";
+ document.getElementById("sheet").className="sheet show";
+ document.body.style.overflow="hidden";
+ document.getElementById("dClose").onclick=closeDetail;
+}
+function closeDetail(){
+ document.getElementById("mask").className="mask";
+ document.getElementById("sheet").className="sheet";
+ document.body.style.overflow="";
+}
+function renderAll(){renderBrief();renderDir();renderList()}
+document.getElementById("mask").onclick=closeDetail;
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeDetail()});
+document.getElementById("backToday").onclick=function(){view={mode:"today",board:"all",date:null};renderAll()};
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-brief]"),d=e.target.closest("[data-dir]");
+ if(b&&!b.disabled){view={mode:"today",board:view.mode==="today"&&view.board===b.dataset.brief?"all":b.dataset.brief,date:null};renderAll()}
+ if(d){view={mode:"cum",board:d.dataset.dir,date:null};renderAll();window.scrollTo({top:0,behavior:"smooth"})}
+});
+var savedTheme=null;try{savedTheme=localStorage.getItem("wide-theme")}catch(e){}
+if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+else if(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";
+document.getElementById("themeBtn").onclick=function(){
+ var next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+ document.documentElement.dataset.theme=next;
+ try{localStorage.setItem("wide-theme",next)}catch(e){}
+};
+fetch("data.json").then(function(r){return r.json()}).then(function(d){
+ DATA=d;
+ var t=today(),parts=t.date.split("-");
+ document.getElementById("dBig").textContent=parts[1]+"."+parts[2];
+ document.getElementById("dSmall").textContent=parts[0];
+ document.getElementById("dCount").innerHTML="今日共 <b>"+t.apps.length+"</b> 条";
+ document.getElementById("updated").textContent="更新 "+(d.updatedAt||"");
+ var sel=document.getElementById("archiveSel");
+ sel.innerHTML='<option value="">往期归档 ▾</option>'+DATA.days.map(function(x){return '<option value="'+x.date+'">'+x.date+" · "+x.apps.length+" 条</option>"}).join("");
+ sel.onchange=function(){if(sel.value){view={mode:"date",board:"all",date:sel.value};renderAll();window.scrollTo({top:0,behavior:"smooth"})}};
+ renderHero();renderAll();
+}).catch(function(){
+ document.getElementById("list").innerHTML='<div class="empty">数据加载失败，刷新试试</div>';
+});
+</script>
+</body>
+</html>
