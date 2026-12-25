@@ -432,12 +432,14 @@ button,a,input,summary{-webkit-tap-highlight-color:transparent}
 /* 骨架 */
 .skl{padding:36px 0 80px}.skl div{background:var(--skeleton);margin-bottom:12px;animation:sklp 1.2s ease-in-out infinite alternate}.skl .a{height:14px;width:38%}.skl .b{height:64px;width:64%}.skl .c{height:44px}.skl .d{height:76px}@keyframes sklp{from{opacity:.45}to{opacity:1}}
 
-/* 宽屏双栏(>=1280):左主栏+右320 sticky侧栏;<1280单栏不变 */
+/* 宽屏双栏(>=1280):流体宽 min(1680,94vw),左主栏+右340 sticky侧栏;<1280单栏不变 */
 .side{display:none}
 @media(min-width:760px){.stories{display:grid;grid-template-columns:1fr 1fr}.stories .story:nth-child(odd){border-right:1px solid var(--hair);padding-right:28px}.stories .story:nth-child(even){padding-left:28px}}
 @media(min-width:1280px){
- .page,.masthead{max-width:1400px}
- .layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;align-items:start}
+ .page,.masthead{max-width:min(1680px,94vw)}
+ .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start}
+ .mast h1{font-size:clamp(88px,7.4vw,152px)}
+ .mast-date{font-size:clamp(46px,3.2vw,60px)}
  .main-col{min-width:0}
  .brief-main{display:none}
  .side{display:block;position:sticky;top:24px;max-height:calc(100dvh - 48px);overflow-y:auto;scrollbar-width:none;padding-bottom:8px}
@@ -460,6 +462,15 @@ button,a,input,summary{-webkit-tap-highlight-color:transparent}
  .side a.row{display:flex;justify-content:space-between;align-items:center;padding:13px 2px;border-bottom:1px solid var(--hair);font-weight:700;font-size:15px}
  .side a.row:hover{color:var(--red)}
  .hl-grid{grid-template-columns:120px 1fr 260px;gap:32px}
+}
+/* >=1600:主栏列表三列,头条右侧信息栏略放宽防失衡 */
+@media(min-width:1600px){
+ .stories{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .stories .story:nth-child(n){border-right:1px solid var(--hair);padding-left:24px;padding-right:24px}
+ .stories .story:nth-child(3n+1){padding-left:2px}
+ .stories .story:nth-child(3n){border-right:0;padding-right:2px}
+ .hl-grid{grid-template-columns:140px 1fr 300px;gap:36px}
+ .hero h1{font-size:clamp(40px,2.6vw,52px)}
 }
 </style>
 </head>
