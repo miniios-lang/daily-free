@@ -10,6 +10,7 @@
 :root{--bg:#fff;--ink:#0a0a0a;--muted:#6b6b6b;--hair:#e3e3e3;--red:#e30613;--surface:#f6f6f6}
 html[data-theme="dark"]{--bg:#0a0a0a;--ink:#f5f5f5;--muted:#9a9a9a;--hair:#2a2a2a;--red:#ff2b1d;--surface:#161616}
 *{box-sizing:border-box;margin:0;padding:0}
+html{overflow-y:scroll;scrollbar-gutter:stable}
 body{background:var(--bg);color:var(--ink);font-family:Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
 .wrap{max-width:880px;margin:0 auto;padding:18px 20px 60px}
 a{color:inherit;text-decoration:none}
@@ -72,6 +73,30 @@ footer .fine{color:var(--muted);font-size:12px}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .rise{animation:rise .5s both;animation-delay:var(--d,0ms)}
 @media(max-width:480px){.filters button{font-size:12px}.filters button .n{display:block;margin-left:0}}
+
+@media(min-width:1280px){
+ .wrap{max-width:none;width:min(1680px,94vw);padding:24px 0 72px}
+ .mast{padding:40px 0 28px}.mast h1{font-size:clamp(96px,7.4vw,152px)}
+ .layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:56px;align-items:start}
+ .side{position:sticky;top:24px;max-height:calc(100vh - 48px);overflow-y:auto;scrollbar-width:none}
+ .side::-webkit-scrollbar{display:none}
+ .side .sec-head{margin-top:0}.side .sec-head+.sec-head,.side section+section .sec-head{margin-top:34px}
+ .side .status-grid{grid-template-columns:1fr}
+ .side .status-cell{border-right:none;border-bottom:1px solid var(--hair)}
+ .side .status-cell:last-child{border-bottom:none}
+ .side .filters{grid-template-columns:1fr;margin-top:34px}
+ .side .filters button{border-right:none;border-bottom:1px solid var(--hair);text-align:left;padding:13px 14px}
+ .side .filters button:last-child{border-bottom:none}
+ .side .filters button.on::after{left:0;right:auto;top:0;bottom:0;width:3px;height:auto}
+ .timeline .sec-head{margin-top:0}
+ .item{grid-template-columns:96px 1fr;gap:20px;padding:20px 0}
+ .item h4{font-size:18px}.item .sum{max-width:72ch;font-size:14px}
+}
+@media(min-width:1600px){
+ .timeline .items{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}
+ .timeline .month{grid-column:1/-1}
+ .timeline .empty{grid-column:1/-1}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -101,14 +126,14 @@ function daysLeft(deadline){var now=new Date();var bj=new Date(now.getTime()+(no
 function render(){
  var d=DATA;if(!d)return;
  document.getElementById('updTime').textContent='更新于 '+(d.updatedAt||'');
- var html='<section class="rise"><div class="sec-head"><span class="no">01</span><h2>当前状态</h2><span class="rule"></span></div><div class="status-grid">'
+ var html='<div class="layout"><aside class="side"><section class="rise"><div class="sec-head"><span class="no">01</span><h2>当前状态</h2><span class="rule"></span></div><div class="status-grid">'
   +(d.status||[]).map(function(s){return '<div class="status-cell"><div class="k">'+esc(s.k)+'</div><div class="v">'+esc(s.v)+'</div></div>'}).join('')+'</div></section>';
  html+='<section class="rise" style="--d:80ms"><div class="sec-head"><span class="no">02</span><h2>窗口倒计时</h2><span class="rule"></span></div>'
   +(d.windows||[]).map(function(w){var left=daysLeft(w.deadline);var total=Math.max(1,Math.round((new Date(w.deadline.replace(' ','T'))-new Date(w.start))/86400000));var pct=Math.min(100,Math.max(0,Math.round((1-left/total)*100)));var hot=left<=45;
    return '<div class="win"><div class="win-top"><span class="win-name">'+esc(w.name)+'</span><span class="win-days'+(hot?' hot':'')+'">'+(left>0?left+' <small>天</small>':'已截止')+'</span></div><div class="win-meta">截止 '+esc(w.deadline)+'（北京时间）</div><div class="bar"><i class="'+(hot?'hot':'')+'" style="width:'+pct+'%"></i></div></div>'}).join('')+'</section>';
  var counts={};CATS.forEach(function(c){counts[c]=c==='全部'?d.items.length:d.items.filter(function(i){return i.cat===c}).length});
  html+='<nav class="filters" aria-label="分类筛选">'+CATS.map(function(c){return '<button type="button" data-cat="'+c+'" class="'+(c===curCat?'on':'')+'">'+c+'<span class="n">'+counts[c]+'</span></button>'}).join('')+'</nav>';
- html+='<section><div class="sec-head"><span class="no">03</span><h2>进展时间线</h2><span class="rule"></span></div>';
+ html+='</aside><section class="timeline"><div class="sec-head"><span class="no">03</span><h2>进展时间线</h2><span class="rule"></span></div><div class="items">';
  var list=d.items.filter(function(i){return curCat==='全部'||i.cat===curCat});
  if(!list.length)html+='<div class="empty"><b>暂无条目.</b><p>这个分类还没有记录，有新进展会自动出现在这里。</p></div>';
  var lastMonth='';
@@ -121,7 +146,7 @@ function render(){
    +'<h4><a href="'+esc(i.url)+'" target="_blank" rel="noopener">'+esc(i.title)+'</a></h4>'
    +(i.summary?'<p class="sum">'+esc(i.summary)+'</p>':'')
    +'<div class="src">'+esc(i.source)+'</div></div></article>'});
- html+='</section>';
+ html+='</div></section></div>';
  document.getElementById('app').innerHTML=html;
  document.querySelectorAll('.filters button').forEach(function(b){b.onclick=function(){curCat=b.getAttribute('data-cat');render()}});
 }
