@@ -341,6 +341,15 @@ body,.toolbar,.detail,.drawer,.wh-card{transition:background-color .35s ease,col
 .wx-card p b{color:var(--ink)}
 .wx-actions{display:flex;gap:10px;margin-top:18px}.wx-actions button{flex:1;padding:14px;border:1.5px solid var(--line);background:transparent;color:inherit;cursor:pointer;font-weight:800;font-size:15px}
 .wx-actions .ok{background:var(--red);color:var(--red-ink);border-color:var(--red)}
+/* 支付宝口令二维码(电脑端) */
+.ali-mask{position:fixed;inset:0;background:rgba(10,10,10,.55);display:none;align-items:center;justify-content:center;z-index:95;padding:20px}
+.ali-mask.on{display:flex}.ali-card{position:relative;background:var(--bg);color:var(--ink);width:min(360px,100%);border-top:6px solid var(--red);padding:22px 22px 20px;text-align:center;animation:whUp .34s cubic-bezier(.32,.72,.24,1) both}
+.ali-card h2{font-size:21px;font-weight:900;letter-spacing:.02em;margin-bottom:6px}
+.ali-card p{font-size:14px;line-height:1.65;color:var(--muted)}
+.ali-qr{background:#fff;border:2px solid var(--line);padding:14px;margin:16px auto 4px;width:248px;height:248px}
+.ali-qr svg{display:block;width:100%;height:100%}
+.ali-actions{display:flex;gap:10px;margin-top:16px}.ali-actions button{flex:1;padding:13px;border:1.5px solid var(--line);background:transparent;color:inherit;cursor:pointer;font-weight:800;font-size:15px}
+.ali-actions .ok{background:var(--red);color:var(--red-ink);border-color:var(--red)}
 /* 借鉴组件：档期目录/进度线/命令面板/几何/剪报/状态形状 */
 .read-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:85;pointer-events:none}
 .read-prog i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
@@ -436,6 +445,7 @@ button,a,input,summary{-webkit-tap-highlight-color:transparent}
 <div class="desc-sheet" id="descSheet" role="dialog" aria-modal="true" aria-label="简介"><div class="mask2" id="descMask"></div><div class="panel"><button class="x" id="descX" aria-label="关闭">✕</button><h2 id="descTitle"></h2><div class="body" id="descBody"></div></div></div>
 <div class="toast" id="toast"></div><div class="cmdk-mask" id="cmdkMask" role="dialog" aria-modal="true" aria-label="快速搜索"><div class="cmdk"><div class="cmdk-q"><span class="sq" style="width:10px;height:10px;background:var(--red);flex:none"></span><input id="cmdkInput" type="text" placeholder="搜索应用、分类…" autocomplete="off"><kbd>ESC</kbd></div><div class="cmdk-list" id="cmdkList"></div></div></div>
 <div class="wx-mask" id="wxMask" role="dialog" aria-modal="true" aria-label="微信内打开提示"><div class="wx-card"><span class="wx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 18L18 6M9 6h9v9"/></svg></span><h2>微信里打不开 App Store</h2><p>这是微信的限制，不是链接坏了。点右上角 <b>「···」</b>，选 <b>「在浏览器打开」</b>，回到页面再点领取；也可以复制链接，到 Safari 里粘贴打开。</p><div class="wx-actions"><button class="ok" id="wxCopy" type="button">复制领取链接</button><button id="wxClose" type="button">知道了</button></div></div></div>
+<div class="ali-mask" id="aliMask" role="dialog" aria-modal="true" aria-label="支付宝红包二维码"><div class="ali-card"><h2>支付宝红包</h2><p>手机扫码，复制口令后打开支付宝即可领取</p><div class="ali-qr" id="aliQr"></div><div class="ali-actions"><button class="ok" id="aliCopy" type="button">复制口令</button><button id="aliClose" type="button">关闭</button></div></div></div>
 <script>
 var DATA=null, board='all', query='', selDate=null;
 var firstRender=true, animateList=true, listFade=false;
@@ -661,9 +671,109 @@ function copyCode(code,btn){function done(){toast('兑换码 '+code+' 已复制'
 /* 微信内置浏览器拦截 App Store / TestFlight 跳转: 拦截领取点击, 引导去浏览器打开 */
 var IS_WX=/MicroMessenger/i.test(navigator.userAgent);
 var ALIPAY_CODE='q:/eipEFk268f1 或複至此消息打开吱f u`寳，虹包绽魅力，天天等着你  P:/n CZ5889 $151';
-function alipayClaim(){function go(){if(IS_WX){toast('口令已复制，打开支付宝即可领取',3600)}else if(/iPhone|iPad|Android/i.test(navigator.userAgent)){toast('口令已复制，正在打开支付宝',2600);setTimeout(function(){location.href='alipays://platformapi/startapp?appId=20000001'},350)}else toast('口令已复制，用手机打开支付宝即可领取',3600)}
- function fallback(){var ta=document.createElement('textarea');ta.value=ALIPAY_CODE;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();try{if(document.execCommand('copy'))go();else toast('复制失败，请稍后再试',3000)}catch(e){toast('复制失败，请稍后再试',3000)}ta.remove()}
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ALIPAY_CODE).then(go).catch(fallback)}else fallback()}
+/* 轻量 QR 编码(字节模式/ECC M/版本1-10),由口令文本动态生成,零依赖 */
+function qrMatrix(text){
+ var ECC=[[10,1,16],[16,1,28],[26,1,44],[18,2,64],[24,2,86],[16,4,108],[18,4,124],[22,4,154],[22,5,182],[26,5,216]];
+ var ALIGN=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+ var REM=[0,7,7,7,7,7,0,0,0,0];
+ var bytes=Array.from(new TextEncoder().encode(text));
+ var ver=0;for(var v=1;v<=10;v++){var cap=ECC[v-1][2]*8-(v<10?12:20);if(bytes.length*8<=cap){ver=v;break}}
+ if(!ver)return null;
+ var ecLen=ECC[ver-1][0],nBlk=ECC[ver-1][1],dataTotal=ECC[ver-1][2];
+ var bits=[];function put(val,len){for(var i=len-1;i>=0;i--)bits.push((val>>>i)&1)}
+ put(4,4);put(bytes.length,ver<10?8:16);bytes.forEach(function(b){put(b,8)});
+ var capBits=dataTotal*8;put(0,Math.min(4,capBits-bits.length));
+ while(bits.length%8)bits.push(0);
+ for(var p=0;bits.length<capBits;p++)put(p%2?0x11:0xec,8);
+ var data=[];for(var i=0;i<bits.length;i+=8){var b=0;for(var j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b)}
+ /* GF(256) */
+ var EXP=[],LOG=[];for(var i=0,x=1;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=0x11d}
+ function gmul(a,b){return a&&b?EXP[(LOG[a]+LOG[b])%255]:0}
+ var gen=[1];for(var i=0;i<ecLen;i++){var ng=new Array(gen.length+1).fill(0);for(var j=0;j<gen.length;j++){ng[j]^=gmul(gen[j],EXP[i]);ng[j+1]^=gen[j]}gen=ng}
+ function rsEc(msg){var res=new Array(ecLen).fill(0);msg.forEach(function(b){var f=b^res.shift();res.push(0);for(var i=0;i<ecLen;i++)res[i]^=gmul(gen[ecLen-1-i],f)});return res}
+ var shortLen=Math.floor(dataTotal/nBlk),nLong=dataTotal%nBlk,blocks=[],pos=0;
+ for(var i=0;i<nBlk;i++){var len=shortLen+(i>=nBlk-nLong?1:0);var blk=data.slice(pos,pos+len);pos+=len;blocks.push({d:blk,e:rsEc(blk)})}
+ var out=[];var maxLen=shortLen+1;
+ for(var i=0;i<maxLen;i++)blocks.forEach(function(b){if(i<b.d.length)out.push(b.d[i])});
+ for(var i=0;i<ecLen;i++)blocks.forEach(function(b){out.push(b.e[i])});
+ var outBits=[];out.forEach(function(b){for(var i=7;i>=0;i--)outBits.push((b>>>i)&1)});
+ for(var i=0;i<REM[ver-1];i++)outBits.push(0);
+ var size=ver*4+17;
+ function baseGrid(){
+  var m=[],fn=[];for(var y=0;y<size;y++){m.push(new Array(size).fill(0));fn.push(new Array(size).fill(false))}
+  function set(x,y,v){if(x>=0&&x<size&&y>=0&&y<size){m[y][x]=v;fn[y][x]=true}}
+  for(var i=0;i<size;i++){set(i,6,i%2?0:1);set(6,i,i%2?0:1)}
+  function finder(cx,cy){for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){var d=Math.max(Math.abs(dx),Math.abs(dy));set(cx+dx,cy+dy,(d!==2&&d!==4)?1:0)}}
+  finder(3,3);finder(size-4,3);finder(3,size-4);
+  var al=ALIGN[ver-1];
+  al.forEach(function(cy){al.forEach(function(cx){
+   if((cx===6&&cy===6)||(cx===6&&cy===size-7)||(cx===size-7&&cy===6))return;
+   for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)set(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1?1:0)})});
+  for(var i=0;i<9;i++){if(i!==6){set(8,i,0);set(i,8,0)}}
+  for(var i=0;i<8;i++){set(size-1-i,8,0);set(8,size-1-i,0)}
+  set(8,size-8,1);
+  if(ver>=7){for(var i=0;i<18;i++){var bit=0;set(size-11+i%3,Math.floor(i/3),bit);set(Math.floor(i/3),size-11+i%3,bit)}}
+  return{m:m,fn:fn}}
+ function drawFormat(m,mask){
+  var dataF=mask,rem=dataF;for(var i=0;i<10;i++)rem=(rem<<1)^(((rem>>>9)&1)*0x537);
+  var fmt=((dataF<<10)|rem)^0x5412;
+  function bit(i){return (fmt>>>i)&1}
+  for(var i=0;i<=5;i++)m[i][8]=bit(i);
+  m[7][8]=bit(6);m[8][8]=bit(7);m[8][7]=bit(8);
+  for(var i=9;i<15;i++)m[8][14-i]=bit(i);
+  for(var i=0;i<8;i++)m[8][size-1-i]=bit(i);
+  for(var i=8;i<15;i++)m[size-15+i][8]=bit(i);
+  m[size-8][8]=1}
+ function drawVersion(m){
+  if(ver<7)return;var rem=ver;for(var i=0;i<12;i++)rem=(rem<<1)^(((rem>>>11)&1)*0x1f25);
+  var info=(ver<<12)|rem;
+  for(var i=0;i<18;i++){var b=(info>>>i)&1;m[Math.floor(i/3)][size-11+i%3]=b;m[size-11+i%3][Math.floor(i/3)]=b}}
+ var MASKS=[function(x,y){return (x+y)%2===0},function(x,y){return y%2===0},function(x,y){return x%3===0},
+  function(x,y){return (x+y)%3===0},function(x,y){return (Math.floor(y/2)+Math.floor(x/3))%2===0},
+  function(x,y){var t=x*y;return t%2+t%3===0},function(x,y){var t=x*y;return (t%2+t%3)%2===0},
+  function(x,y){return ((x+y)%2+(x*y)%3)%2===0}];
+ function penalty(m){
+  var pen=0;
+  function runs(line){var r=1;for(var i=1;i<=line.length;i++){if(i<line.length&&line[i]===line[i-1])r++;else{if(r>=5)pen+=r-2;r=1}}}
+  for(var y=0;y<size;y++){runs(m[y]);var col=[];for(var x=0;x<size;x++)col.push(m[x][y]);runs(col)}
+  for(var y=0;y<size-1;y++)for(var x=0;x<size-1;x++)if(m[y][x]===m[y][x+1]&&m[y][x]===m[y+1][x]&&m[y][x]===m[y+1][x+1])pen+=3;
+  var pat1=[1,0,1,1,1,0,1,0,0,0,0],pat2=[0,0,0,0,1,0,1,1,1,0,1];
+  function findPat(line){for(var i=0;i+11<=line.length;i++){var a=true,b=true;for(var j=0;j<11;j++){if(line[i+j]!==pat1[j])a=false;if(line[i+j]!==pat2[j])b=false}if(a||b)pen+=40}}
+  for(var y=0;y<size;y++){findPat(m[y]);var col=[];for(var x=0;x<size;x++)col.push(m[x][y]);findPat(col)}
+  var dark=0;m.forEach(function(r){r.forEach(function(c){dark+=c})});
+  pen+=Math.floor(Math.abs(dark*20-size*size*10)/(size*size))*10;
+  return pen}
+ var best=null,bestPen=1e9;
+ for(var mask=0;mask<8;mask++){
+  var g=baseGrid(),m=g.m,fn=g.fn,idx=0;
+  for(var right=size-1;right>=1;right-=2){
+   if(right===6)right=5;
+   for(var vert=0;vert<size;vert++)for(var j=0;j<2;j++){
+    var x=right-j,up=((right+1)&2)===0,y=up?size-1-vert:vert;
+    if(!fn[y][x]){var bit=idx<outBits.length?outBits[idx++]:0;if(MASKS[mask](x,y))bit^=1;m[y][x]=bit}}}
+  drawFormat(m,mask);drawVersion(m);
+  var pen=penalty(m);if(pen<bestPen){bestPen=pen;best=m}}
+ return best}
+function isDesktop(){return window.innerWidth>=760&&!/iPhone|iPad|Android/i.test(navigator.userAgent)}
+var aliQrDone=false;
+function alipayShowQr(){
+ if(!aliQrDone){var m=qrMatrix(ALIPAY_CODE);if(m){var n=m.length,d='';
+  for(var y=0;y<n;y++)for(var x=0;x<n;x++)if(m[y][x])d+='M'+(x+4)+' '+(y+4)+'h1v1h-1z';
+  document.getElementById('aliQr').innerHTML='<svg viewBox="0 0 '+(n+8)+' '+(n+8)+'" role="img" aria-label="支付宝口令二维码"><rect width="'+(n+8)+'" height="'+(n+8)+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>';
+  aliQrDone=true}}
+ lockScroll('alipay');document.getElementById('aliMask').classList.add('on');
+ var c=document.getElementById('aliClose');if(c)setTimeout(function(){c.focus()},60)}
+function alipayHide(){var el=document.getElementById('aliMask');if(el&&el.classList.contains('on')){el.classList.remove('on');unlockScroll('alipay')}}
+function alipayCopy(done){
+ function fallback(){var ta=document.createElement('textarea');ta.value=ALIPAY_CODE;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();try{if(document.execCommand('copy'))done();else toast('复制失败，请稍后再试',3000)}catch(e){toast('复制失败，请稍后再试',3000)}ta.remove()}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ALIPAY_CODE).then(done).catch(fallback)}else fallback()}
+function alipayClaim(){
+ if(isDesktop()&&!IS_WX){alipayShowQr();return}
+ function go(){if(IS_WX){toast('口令已复制，打开支付宝即可领取',3600)}else if(/iPhone|iPad|Android/i.test(navigator.userAgent)){toast('口令已复制，正在打开支付宝',2600);setTimeout(function(){location.href='alipays://platformapi/startapp?appId=20000001'},350)}else toast('口令已复制，用手机打开支付宝即可领取',3600)}
+ alipayCopy(go)}
+document.getElementById('aliClose').onclick=alipayHide;
+document.getElementById('aliMask').addEventListener('click',function(e){if(e.target===this)alipayHide()});
+document.getElementById('aliCopy').onclick=function(){var btn=this;alipayCopy(function(){toast('口令已复制，用手机打开支付宝即可领取',3600);btn.textContent='已复制';setTimeout(function(){btn.textContent='复制口令'},1800)})};
 /* 统一滚动锁:按弹层 key 计数,首锁保存位置并 fixed body,全解锁恢复 */
 var lockKeys={},lockY=0;
 function lockScroll(k){if(lockKeys[k])return;var first=!Object.keys(lockKeys).length;lockKeys[k]=1;
@@ -840,7 +950,7 @@ function toggleDrawer(open){if(open)lockScroll('drawer');else unlockScroll('draw
 document.getElementById('drawer').addEventListener('keydown',function(e){trapTab(e,this)});
 document.getElementById('drawerBtn').onclick=function(){toggleDrawer(true);loadArchives()};
 document.getElementById('mask').onclick=function(){toggleDrawer(false)};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(document.getElementById('descSheet').classList.contains('on')){closeDesc();return}closeDetail();toggleDrawer(false);wxHide()}});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(document.getElementById('descSheet').classList.contains('on')){closeDesc();return}closeDetail();toggleDrawer(false);wxHide();alipayHide()}});
 /* 阅读进度线 */
 function updProg(){var rp=document.getElementById('readProg');if(rp){var h=document.documentElement;var max=h.scrollHeight-innerHeight;rp.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')'}}
 addEventListener('scroll',updProg,{passive:true});
