@@ -194,7 +194,7 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .btn.ghost:hover{background:var(--ink);color:var(--bg)}
 /* 详情:整页吸附翻条(一屏一条,原生滚动吸附) */
-.detail{--dbar:52px;position:fixed;inset:0;z-index:60;background:var(--bg);transform:translateY(100%);transition:transform .38s cubic-bezier(.32,.72,.24,1),visibility .38s,background-color .35s ease;visibility:hidden}
+.detail{--dbar:52px;position:fixed;inset:0;z-index:60;background:var(--bg);transform:translateY(100%);transition:transform .32s cubic-bezier(.32,.72,.24,1),visibility .32s,background-color .35s ease;visibility:hidden}
 .detail.open{transform:none;visibility:visible}
 .detail-bar{position:fixed;top:0;left:0;right:0;height:calc(var(--dbar) + env(safe-area-inset-top));display:flex;align-items:center;gap:8px;padding:env(safe-area-inset-top) var(--gutter) 0;background:var(--bg);border-bottom:1px solid var(--hair);z-index:63}
 .detail-bar b{letter-spacing:.14em;font-size:12px;white-space:nowrap}
@@ -278,7 +278,7 @@ footer{margin-top:64px;border-top:6px solid var(--line);padding-top:30px}
 .foot-cell .arr{font-size:24px;color:var(--red)}
 .foot-note{margin-top:24px;font-size:13px;color:var(--muted);line-height:1.9}
 .foot-note strong{color:var(--ink);font-size:15px}
-.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 22px;font-size:14px;font-weight:700;z-index:90;opacity:0;pointer-events:none;transition:.3s;max-width:88vw;text-align:center}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:12px 22px;font-size:14px;font-weight:700;z-index:90;opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.32,.72,.24,1),opacity .28s cubic-bezier(.32,.72,.24,1);max-width:88vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .fade{animation:fade .4s ease both}@keyframes fade{from{opacity:0}to{opacity:1}}
 
@@ -369,13 +369,18 @@ body,.toolbar,.detail,.drawer,.wh-card{transition:background-color .35s ease,col
 .story.claimed{opacity:1;filter:none;outline:1.5px dashed var(--faint);outline-offset:-5px}
 .story.claimed .num,.story.claimed .icon,.story.claimed .icon-fallback,.story.claimed .story-body,.story.claimed .story-side,.story.claimed .plus{opacity:.45;filter:grayscale(1)}
 .claim-stamp{position:absolute;right:34px;top:8px;border:2px solid var(--red);color:var(--red);font-size:11px;font-weight:900;letter-spacing:.14em;padding:2px 7px;transform:rotate(-8deg);pointer-events:none;background:var(--bg)}
+@keyframes stampIn{0%{opacity:0;transform:rotate(-8deg) scale(1.6)}70%{opacity:1;transform:rotate(-8deg) scale(.94)}100%{opacity:1;transform:rotate(-8deg) scale(1)}}
+.claim-stamp.stamp-in{animation:stampIn .22s cubic-bezier(.22,.8,.28,1) both}
+.story.fadein{animation:fade .18s ease both}
 .sh{display:inline-block;vertical-align:-1px;margin-right:5px}
 .sh-dot{width:8px;height:8px;border-radius:50%;background:currentColor}
 .sh-ring{width:8px;height:8px;border-radius:50%;border:2px solid currentColor}
 .sh-tri{width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:9px solid var(--red)}
 .sh-sq{width:8px;height:8px;background:var(--faint)}
 .cmdk-mask{position:fixed;inset:0;background:rgba(10,10,10,.5);display:none;z-index:96;padding:12vh 16px 16px}
-.cmdk-mask.on{display:block}
+.cmdk-mask.on{display:block;animation:fade .2s ease both}
+.cmdk-mask.on .cmdk{animation:cmdkIn .2s cubic-bezier(.32,.72,.24,1) both}
+@keyframes cmdkIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 .cmdk{max-width:560px;margin:0 auto;background:var(--bg);color:var(--ink);border:2px solid var(--line);box-shadow:8px 8px 0 var(--line)}
 .cmdk-q{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:2px solid var(--line)}
 .cmdk-q input{flex:1;border:0;background:none;outline:none;font:inherit;font-size:17px;font-weight:700;color:inherit;min-width:0}
@@ -393,7 +398,7 @@ body,.toolbar,.detail,.drawer,.wh-card{transition:background-color .35s ease,col
 /* 添加到主屏幕提醒 */
 .a2hs-mask{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(10,10,10,.28);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
 .a2hs-mask.on{display:flex}
-.a2hs-card{background:var(--bg);color:var(--ink);border-top:3px solid var(--red);width:min(480px,100%);padding:24px 22px calc(20px + env(safe-area-inset-bottom));animation:sheetUp .45s cubic-bezier(.3,1.2,.4,1)}
+.a2hs-card{background:var(--bg);color:var(--ink);border-top:3px solid var(--red);width:min(480px,100%);padding:24px 22px calc(20px + env(safe-area-inset-bottom));animation:sheetUp .34s cubic-bezier(.32,.72,.24,1)}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .a2hs-card h3{font-size:21px;font-weight:800;margin:0 0 8px}
 .a2hs-card p{color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 16px}
@@ -430,7 +435,7 @@ button,a,input,summary{-webkit-tap-highlight-color:transparent}
 <div class="wx-mask" id="wxMask" role="dialog" aria-modal="true" aria-label="微信内打开提示"><div class="wx-card"><span class="wx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 18L18 6M9 6h9v9"/></svg></span><h2>微信里打不开 App Store</h2><p>这是微信的限制，不是链接坏了。点右上角 <b>「···」</b>，选 <b>「在浏览器打开」</b>，回到页面再点领取；也可以复制链接，到 Safari 里粘贴打开。</p><div class="wx-actions"><button class="ok" id="wxCopy" type="button">复制领取链接</button><button id="wxClose" type="button">知道了</button></div></div></div>
 <script>
 var DATA=null, board='all', query='', selDate=null;
-var firstRender=true, animateList=true;
+var firstRender=true, animateList=true, listFade=false;
 var heroIdx=0, heroRaf=null, heroSuppressClick=false;
 var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var BOARDS=[['all','全部'],['ios','iOS'],['android','Android'],['game','游戏'],['testflight','TestFlight'],['github','GitHub'],['web','福利推荐']];
@@ -504,7 +509,7 @@ function ratingOf(a){var p=function(s){var m=/^([0-9.]+)（([0-9]+)）/.exec(s||
 function sortHeat(a){if(a.platform==='github')return starOf(a);if(a.platform==='android')return Math.max(heatOf(a),downloadsOf(a)/1000);return heatOf(a)}
 function sortedApps(list){return list.map(function(i,k){return{i:i,k:k}}).sort(function(x,y){var a=x.i.app,b=y.i.app;var ea=(status(a)==='ended'||isRestored(a))?1:0,eb=(status(b)==='ended'||isRestored(b))?1:0;if(ea!==eb)return ea-eb;var ha=sortHeat(a),hb=sortHeat(b);if(hb!==ha)return hb-ha;var ta=status(a)==='tonight'?0:1,tb=status(b)==='tonight'?0:1;if(ta!==tb)return ta-tb;var bw={active:0,'not-accepting':1,full:2};var ba=bw[a.betaStatus]==null?1:bw[a.betaStatus],bb=bw[b.betaStatus]==null?1:bw[b.betaStatus];if(a.platform==='testflight'&&b.platform==='testflight'&&ba!==bb)return ba-bb;var ra=Math.max(ratingOf(a)[0],plainRating(a)),rb=Math.max(ratingOf(b)[0],plainRating(b));if(rb!==ra)return rb-ra;var da=downloadsOf(a),db=downloadsOf(b);if(db!==da)return db-da;var pa=priceNum(a),pb=priceNum(b);if(pb!==pa)return pb-pa;return x.k-y.k}).map(function(o){return o.i})}
 function storyHtml(item,idx,num){var a=item.app;var r=ratingOf(a);
- return '<article class="story'+(animateList&&!REDUCED?' rise':'')+(status(a)==='ended'?' ended':'')+(isClaimed(a)?' claimed':'')+'" style="--d:'+Math.min(Math.max(num-1,0)*35,420)+'ms" data-idx="'+idx+'">'
+ return '<article class="story'+(animateList&&!REDUCED?(listFade?' fadein':(num<=12?' rise':'')):'')+(status(a)==='ended'?' ended':'')+(isClaimed(a)?' claimed':'')+'" style="--d:'+Math.min(Math.max(num-1,0)*35,420)+'ms" data-idx="'+idx+'">'
  +'<span class="num">'+String(num).padStart(2,'0')+'</span>'
  +(a.icon?'<img class="icon" src="'+esc(a.icon)+'" alt="" loading="lazy" onerror="this.outerHTML=\'<span class=&quot;icon-fallback&quot;>'+esc((a.name||'?').slice(0,1))+'</span>\'">':'<span class="icon-fallback">'+esc((a.name||'?').slice(0,1))+'</span>')
   +'<div class="story-body"><h3 class="story-title">'+esc(a.name)+(isRestored(a)?'<span class="tag-restored"><span class="sh sh-sq"></span>已恢复</span>':'')+'</h3>'
@@ -606,7 +611,7 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
  q.addEventListener('compositionend',function(){composing=false;doSearch()});
  q.addEventListener('input',function(e){if(composing||e.isComposing)return;doSearch()});
  var hcb=document.getElementById('hideClaimedBtn');if(hcb)hcb.onclick=function(){hideClaimed=!hideClaimed;try{localStorage.setItem('df-hide-claimed',hideClaimed?'1':'0')}catch(e){}animateList=false;render();animateList=true};
- function doSearch(){query=q.value.trim();if(query)loadArchives();var pos=q.selectionStart;animateList=false;render();animateList=true;var nq=document.getElementById('q');nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}}}
+ function doSearch(){query=q.value.trim();if(query)loadArchives();var pos=q.selectionStart;listFade=true;render();listFade=false;var nq=document.getElementById('q');nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}}}
 
 
 function initCarousel(){var root=document.getElementById('heroCarousel');if(!root)return;
@@ -789,7 +794,7 @@ function openDetail(item){if(!item)return;
   if(cl){var ci=+cl.getAttribute('data-claim'),ca=detailList[ci].app;setClaimed(ca,true);
    var pg2=deck.children[ci];pg2.classList.add('claimed');cl.classList.remove('restored');
    cl.querySelector('span').textContent='已领取 · 再次前往';
-   if(!pg2.querySelector('.claim-stamp')){var s=document.createElement('span');s.className='claim-stamp';s.textContent='已领取';pg2.appendChild(s)}}
+   if(!pg2.querySelector('.claim-stamp')){var s=document.createElement('span');s.className='claim-stamp stamp-in';s.textContent='已领取';pg2.appendChild(s)}var li=allApps().findIndex(function(i){return appKey(i.app)===appKey(ca)});var card=li>=0?document.querySelector('.story[data-idx="'+li+'"]'):null;if(card&&!card.querySelector('.claim-stamp')){card.classList.add('claimed');var ls=document.createElement('span');ls.className='claim-stamp stamp-in';ls.textContent='已领取';card.appendChild(ls);var pr=card.querySelector('.price');if(pr)pr.innerHTML=''}}
  });
  if(detailObs)detailObs.disconnect();
  if(window.IntersectionObserver){detailObs=new IntersectionObserver(function(es){
