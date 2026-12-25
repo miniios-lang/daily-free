@@ -3,11 +3,10 @@
 逐个用 iTunes Lookup 核实美区现价为 0 才合并进 data.json 当天批次 iOS 板块。
 
 背景与规则:
-  - AppHunt 首页兑换码区 2026-12-23 起采：收 Lifetime 终身版、Pack 礼包，
-    以及 1 year 且详情页文案明确无自动续费（nothing renews / nothing is
-    charged / without automatic renewal 等）的；剩余量>0、本体价核实为 0，
-    详情页 JSON 有 appId/codesLeft/到期日可核实；自动续费订阅试用、未写清
-    是否自动续费的 1 year、1 month、折扣码不采（与 promies 同口径）。
+  - AppHunt 首页兑换码区 2026-12-23 起采：只收 Lifetime 终身版、Pack 礼包；
+    剩余量>0、本体价核实为 0，详情页 JSON 有 appId/codesLeft/到期日可核实；
+    时长型免费（1 year/1 month 等，不管写没写无自动续费）、订阅试用、
+    折扣码不采（与 promies 同口径，2026-12-25 用户改口径撤销年费放宽）。
   - deals 页是付费 App 本体限免清单（美区价格每日检查），SSR HTML +
     JSON-LD 结构化，条目含 App ID/评分/限免起始日/原价，可自动核实。
   - 只收限免起始日在最近 3 天内的条目，避免把长期免费的旧条目当今日限免；
@@ -31,16 +30,6 @@ LIMIT = 5
 MAX_VERIFY = 10
 RECENT_DAYS = 3
 DEALS_URL = "https://apphunt.app/zh-hans/deals"
-# 1 年免费放行条件：详情页文案明确无自动续费；没写清的不收
-NO_AUTO_RENEW = re.compile(
-    r"(no\s+auto[- ]?renew|without\s+automatic\s+renewal"
-    r"|nothing\s+renews|does\s+not\s+auto[- ]?renew"
-    r"|won'?t\s+be\s+charged|will\s+not\s+be\s+charged"
-    r"|nothing\s+(is\s+)?charged|no\s+automatic\s+renewal)", re.I)
-AUTO_RENEW = re.compile(
-    r"(auto[- ]?renewing|renews\s+automatically"
-    r"|then\s+[^.]{0,30}?(per\s+month|/month|monthly\s+subscription)"
-    r"|cancel\s+before\s+(it\s+)?renews|unless\s+cancel)", re.I)
 
 
 def parse_start_date(text, today):
@@ -87,16 +76,15 @@ def candidates(today):
 
 
 def redeem_candidates():
-    """首页兑换码 tile: [{slug,name,remain,total,kind}]，留 Lifetime/Pack/1 year。"""
+    """首页兑换码 tile: [{slug,name,remain,total,kind}]，只留 Lifetime/Pack。"""
     page = C.fetch("https://apphunt.app/")
     out, seen_slug = [], set()
     for slug, seg in re.findall(r'<a class="tile" href="/app/([^"]+)">(.*?)</a>', page, re.S):
         if slug in seen_slug or "Promo code" not in seg:
             continue
         chips = [c.strip() for c in re.findall(r'class="offer-chip">([^<]+)<', seg)]
-        # Lifetime 终身版 + Pack 礼包（2026-12-23 放宽，前提免费）；
-        # 1 year 先留候选，详情页核实明确无自动续费才收；1 month 不收
-        kind = next((c for c in chips if c in ("Lifetime", "Pack", "1 year")), "")
+        # 只收 Lifetime 终身版 + Pack 礼包；1 year/1 month 时长型不收
+        kind = next((c for c in chips if c in ("Lifetime", "Pack")), "")
         if not kind:
             continue
         m = re.search(r'class="codes-left"><strong>([\d,]+)</strong> of ([\d,]+) codes left', seg)
@@ -122,12 +110,9 @@ def redeem_detail(slug):
     left = re.search(r'\\"codesLeft\\":(\d+)', page) or re.search(r'"codesLeft":(\d+)', page)
     exp = re.search(r'\\"expiresAt\\":\\"([0-9T:.-]+)Z\\"', page) or \
         re.search(r'"expiresAt":"([0-9T:.-]+)Z"', page)
-    text = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page)))
     return dict(app_id=m.group(1),
                 remain=int(left.group(1)) if left else None,
-                expires=exp.group(1)[:10] if exp else "",
-                no_auto=bool(NO_AUTO_RENEW.search(text)),
-                auto_bad=bool(AUTO_RENEW.search(text)))
+                expires=exp.group(1)[:10] if exp else "")
 
 
 def main():
@@ -212,7 +197,7 @@ def main():
     except Exception as ex:
         print(f"[告警] AppHunt 兑换码区抓取失败: {ex}，跳过本区")
         rcands = []
-    print(f"AppHunt 兑换码区 Lifetime/Pack/1年免费候选 {len(rcands)} 个")
+    print(f"AppHunt 兑换码区 Lifetime/Pack 候选 {len(rcands)} 个")
     checked = 0
     for c in rcands:
         if upgraded + sum(1 for e in fresh if e.get("type") == "兑换链接") >= LIMIT:
@@ -228,8 +213,6 @@ def main():
             print(f"跳过 [详情抓取失败 {ex}] {c['name']}"); continue
         if not det:
             print(f"跳过 [详情无 appId] {c['name']}"); continue
-        if c.get("kind") == "1 year" and (det["auto_bad"] or not det["no_auto"]):
-            print(f"跳过 [1年免费但自动续费或未写清无自动续费] {c['name']}"); continue
         remain = det["remain"] if det["remain"] is not None else c["remain"]
         if remain <= 0:
             print(f"跳过 [已领完] {c['name']}"); continue
@@ -243,8 +226,7 @@ def main():
         if not info or (info.get("price") or 0) != 0:
             print(f"跳过 [本体价非0/无] {c['name']}"); continue
         promo_url = f"https://apphunt.app/app/{c['slug']}"
-        kind_txt = {"Lifetime": "终身版", "Pack": "礼包",
-                    "1 year": "Pro 免费1年、无自动续费"}.get(c.get("kind"), "终身版")
+        kind_txt = {"Lifetime": "终身版", "Pack": "礼包"}.get(c.get("kind"), "终身版")
         deal = (f"限量兑换码：{kind_txt}，点链接领码后在 App Store 兑换，"
                 f"先到先得（剩余 {remain}/{c['total']}）")
         if is_upgrade:
