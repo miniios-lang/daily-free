@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""TestFlight 内测链接定时采集：聚合表 + GitHub 新链接 + 搜索引擎兜底。
+"""TestFlight 内测链接定时采集：vime50 存量逐页 + 聚合表 + GitHub 新链接 + 搜索引擎兜底。
 
-主源 pluwen/awesome-testflight-link 聚合表（每日更新状态，只取近7天
+存量源 vime50.com/testflight?sort=heat（共1802页、每页24条、按点击热度降序，
+状态 Y可用/F满员/N不可用）：一天只采一页（热门页先采，逐页往冷门推进），进度存 data-tfstate.json 的
+vime50.nextPage（workflow 的 git add data.json data-*.json 已覆盖，yml 不用改），
+从第1页起逐页推进、采完循环；同一天重复运行不重复推进（lastDate 守卫），
+抓取失败不推进下轮重试。跨源合并按 中文热门>中文>英文热门>其余 分级（热度=vime50点击数，
+聚合表/GitHub无热度数据按中文/其余档），同档热度降序，页内先采热门达上限；
+其后 pluwen/awesome-testflight-link 聚合表（每日更新状态，只取近7天
 更新的行防静态表反复收录，中文名优先）；次源 GitHub Issues 近7天新建
 里出现的 join 链接（开发者自荐，够新）；两源都无候选才降级搜索引擎
 （Google→Bing→DuckDuckGo）。单源失效只跳过该源，不报错整轮。
@@ -108,7 +114,7 @@ def discover_aggregate(today):
     ordered = sorted(rows.items(), key=lambda kv: kv[1][:2], reverse=True)
     print(f"[聚合表] 近7天更新候选 {len(ordered)} 个"
           f"（中文名 {sum(1 for _, v in ordered if v[0])} 个）", file=sys.stderr)
-    return [code for code, _ in ordered]
+    return [(code, v[0], 0) for code, v in ordered]  # 无热度数据
 
 
 # ---- 检索源 2: GitHub Issues 近7天新建里的 join 链接 (开发者自荐) ----
@@ -127,14 +133,86 @@ def discover_github_issues(today):
             if code not in codes:
                 codes.append(code)
     print(f"[GitHub Issues] 近7天新链接 {len(codes)} 个", file=sys.stderr)
-    return codes
+    return [(c, False, 0) for c in codes]  # 名称/热度未知, 归其余档
 
 
-def discover():
-    """返回 (有序候选 codes, 来源说明)。聚合表+GitHub 合并去重,
+# ---- 检索源 0: vime50 存量逐页 (一天一页, 进度持久化) ----
+VIME_URL = "https://www.vime50.com/testflight?sort=heat&page={page}"
+VIME_STATE = HERE / "data-tfstate.json"
+VIME_ROW_RE = re.compile(
+    r"<h2[^>]*>(.*?)</h2>.*?title=\"(\d+) 次点击\".*?"
+    r"<p class=\"mt-1[^\"]*\">([A-Za-z0-9]+)<!-- --> · ([^<]+?)<!-- -->"
+    r" · ([A-Z])<!-- --> · 更新于 ([\d\- :]+)</p>.*?"
+    r"<p class=\"mt-3[^\"]*\">(.*?)</p>", re.S)
+VIME_PAGES_RE = re.compile(r"(\d+)<!-- -->\s*/\s*<!-- -->(\d+)")
+
+
+def discover_vime50(today, dry=False):
+    """一天采一页: 返回 (有序 codes, 待写状态 dict 或 None)。
+    今天已采过返回空; 抓取/解析失败抛错由调用方跳过且不推进。"""
+    state = {}
+    if VIME_STATE.exists():
+        try:
+            state = json.loads(VIME_STATE.read_text(encoding="utf-8"))
+        except Exception:
+            state = {}
+    v = state.get("vime50") or {}
+    if v.get("lastDate") == today.isoformat() and not dry:
+        print(f"[vime50] 今天已采第 {v.get('lastPage')} 页, 不重复推进",
+              file=sys.stderr)
+        return [], None
+    page = int(v.get("nextPage") or 1)
+    body = get(VIME_URL.format(page=page))
+    rows = VIME_ROW_RE.findall(body)
+    if not rows:
+        raise RuntimeError(f"第{page}页解析到 0 条, 疑似站点改版")
+    m = VIME_PAGES_RE.search(body)
+    total = int(m.group(2)) if m else int(v.get("totalPages") or page)
+    if page > total:  # 站点缩页, 回到第1页重采
+        page = 1
+        body = get(VIME_URL.format(page=page))
+        rows = VIME_ROW_RE.findall(body)
+    rank = {"Y": 0, "F": 1}
+    def meta(r):
+        name, heat, code, _pf, st, _upd, desc = r
+        zh = bool(CJK_RE.search(html.unescape(name))
+                  or CJK_RE.search(html.unescape(desc)))
+        return code, zh, int(heat), st
+    items = [meta(r) for r in rows]
+    # 页内热门优先: 中文热门>中文>英文热门>其余, 同档点击降序, Y>F>N
+    def tier(it):
+        _c, zh, heat, _st = it
+        return 0 if zh and heat else 1 if zh else 2 if heat else 3
+    items.sort(key=lambda it: (tier(it), -it[2], rank.get(it[3], 2)))
+    codes = [(c, zh, heat) for c, zh, heat, _st in items]
+    zh_n = sum(1 for _c, zh, _h, _s in items if zh)
+    print(f"[vime50] 热度排序第 {page}/{total} 页候选 {len(codes)} 个"
+          f"（最高点击 {max((h for _c, _z, h in codes), default=0)}）"
+          f"（中文 {zh_n} 个, 状态 "
+          + "/".join(f"{st}:{sum(1 for r in rows if r[4] == st)}"
+                     for st in sorted({r[4] for r in rows})) + ")",
+          file=sys.stderr)
+    new_state = {"vime50": {"nextPage": page % total + 1, "lastPage": page,
+                            "lastDate": today.isoformat(),
+                            "totalPages": total}}
+    return codes, (None if dry else new_state)
+
+
+
+def discover(today=None, dry=False):
+    """返回 (有序候选 codes, 来源说明, vime50待写状态)。
+    vime50 当天一页排最前, 聚合表+GitHub 其后合并去重,
     都无候选才降级搜索引擎; 单源失败只跳过。"""
-    today = datetime.datetime.now(TZ).date()
-    codes, sources = [], []
+    today = today or datetime.datetime.now(TZ).date()
+    items, sources, vime_state = [], [], None
+    try:
+        found, vime_state = discover_vime50(today, dry)
+        if found:
+            sources.append("vime50")
+            items.extend(found)
+    except Exception as ex:
+        print(f"[vime50] 检索失败, 跳过该源且不推进页码: {ex}", file=sys.stderr)
+    time.sleep(random.uniform(1, 2))
     for label, fn in (("聚合表", discover_aggregate),
                       ("GitHub Issues", discover_github_issues)):
         try:
@@ -144,13 +222,22 @@ def discover():
             continue
         if found:
             sources.append(label)
-            for code in found:
-                if code not in codes:
-                    codes.append(code)
+            items.extend(found)
         time.sleep(random.uniform(1, 2))
-    if codes:
-        return codes, "+".join(sources)
-    return discover_search_engines()
+    if items:
+        # 跨源分级: 中文热门>中文>英文热门>其余, 同档热度降序(稳定排序保源内序)
+        seen_c, uniq = set(), []
+        for code, zh, heat in items:
+            if code not in seen_c:
+                seen_c.add(code)
+                uniq.append((code, zh, heat))
+        def tier(it):
+            _c, zh, heat = it
+            return 0 if zh and heat else 1 if zh else 2 if heat else 3
+        uniq.sort(key=lambda it: (tier(it), -it[2]))
+        return [c for c, _z, _h in uniq], "+".join(sources), vime_state
+    codes, engine = discover_search_engines()
+    return codes, engine, vime_state
 
 
 def discover_search_engines():
@@ -195,7 +282,7 @@ def main():
             if m:
                 seen.add(m.group(1))
 
-    codes, engine = discover()
+    codes, engine, vime_state = discover(dry=dry)
     print(f"检索完成：引擎={engine}，共发现 {len(codes)} 个 join 链接", file=sys.stderr)
 
     # 同名去重: 聚合表同一应用可能有多个 join code, 近7天同名只收一条
@@ -267,8 +354,13 @@ def main():
     if dry:
         print(json.dumps(fresh, ensure_ascii=False, indent=2))
         return
+    if vime_state:  # 页码推进与有无新增无关, 先落盘保证一天一页
+        VIME_STATE.write_text(json.dumps(vime_state, ensure_ascii=False),
+                              encoding="utf-8")
+        print(f"[vime50] 进度已存: 下次采第 "
+              f"{vime_state['vime50']['nextPage']} 页", file=sys.stderr)
     if not fresh:
-        print("无新增，不改 data.json", file=sys.stderr)
+        print("无新增，不改 data.json（vime50 页码已推进）", file=sys.stderr)
         return
 
     now = datetime.datetime.now(TZ)
