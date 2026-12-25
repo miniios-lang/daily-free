@@ -229,9 +229,10 @@ def apphookup(data, now):
             e = C.collect(link, "ios", "兑换链接")
         elif is_iap:
             e = C.collect(link.split("?")[0], "ios", "内购限免")
-            iap = e.get("iapName") or ""
-            if not re.search(r"[\$¥]0(\.00)?\b", iap) and e.get("type") != "本体限免":
-                print(f"跳过 [内购清单未核实到0元项: {iap[:60]}] {e.get('name')}"); continue
+            # 零元判定已在 collect 按商店页内购清单原始数据做完（_skip/_iapZero），
+            # 这里只认结构化结果，不再拿展示字符串反推（单项零元曾被误跳）。
+            if e.get("type") != "本体限免" and not e.get("_iapZero"):
+                print(f"跳过 [内购清单未核实到0元项: {e.get('_skip') or '清单为空'}] {e.get('name')}"); continue
         else:
             us = C.lookup_one(app_id, "us")
             if not us or (us.get("price") or 0) != 0:
