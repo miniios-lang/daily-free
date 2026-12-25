@@ -203,7 +203,7 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 @media(min-width:700px){.fact{grid-template-columns:repeat(12,minmax(0,1fr))}.fact>div{grid-column:span 3}.fact.drem1>div:last-child{grid-column:span 12}.fact.drem2>div:nth-last-child(-n+2){grid-column:span 6}.fact.drem3>div:nth-last-child(-n+3){grid-column:span 4}.fact b{font-size:16px}}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
 .shots img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--skeleton)}
-@media(max-width:560px){.shots{display:flex;overflow-x:auto;scrollbar-width:none}.shots::-webkit-scrollbar{display:none}.shots img{height:300px;width:auto;flex:0 0 auto;aspect-ratio:auto}}
+@media(max-width:560px){.shots{display:flex;overflow-x:auto;scrollbar-width:none}.shots::-webkit-scrollbar{display:none}.shots img{height:300px;width:auto;min-width:170px;flex:0 0 auto;aspect-ratio:auto;background:var(--skeleton)}}
 .detail-in p.desc{font-size:15px;line-height:1.8;color:var(--muted);white-space:pre-wrap}
 .detail-cta{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--bg);border-top:2px solid var(--line);padding:12px var(--gutter) calc(12px + env(safe-area-inset-bottom));display:none;justify-content:center}
 .detail-cta.show{display:flex}
@@ -314,11 +314,12 @@ body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .
 .read-prog i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
 .detail-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:64;pointer-events:none;background:transparent}
 .detail-nav{margin-left:auto;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
-.detail-in.flip-next{animation:flipNext .3s cubic-bezier(.22,.8,.28,1) both}
+.detail-in.flip-next{animation:flipNext .28s cubic-bezier(.22,.8,.28,1) both}
 .detail.open .detail-in.flip-next>*,.detail.open .detail-in.flip-prev>*{animation:none}
-.detail-in.flip-prev{animation:flipPrev .3s cubic-bezier(.22,.8,.28,1) both}
-@keyframes flipNext{from{opacity:0;transform:translateY(56px) scale(.985)}to{opacity:1;transform:none}}
-@keyframes flipPrev{from{opacity:0;transform:translateY(-56px) scale(.985)}to{opacity:1;transform:none}}
+.detail-in.flip-prev{animation:flipPrev .28s cubic-bezier(.22,.8,.28,1) both}
+.flip-clone{position:fixed;left:0;right:0;z-index:62;pointer-events:none}
+@keyframes flipNext{from{opacity:.35;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes flipPrev{from{opacity:.35;transform:translateY(-24px)}to{opacity:1;transform:none}}
 .flip-hint{position:fixed;left:0;right:0;z-index:62;pointer-events:none;text-align:center;font-size:12px;font-weight:700;letter-spacing:.18em;color:var(--muted);opacity:0;transition:opacity .18s ease,color .15s ease;padding:26px 0 14px}
 .flip-hint.top{top:0;background:linear-gradient(to bottom,var(--bg) 30%,transparent);padding-top:calc(14px + env(safe-area-inset-top))}
 .flip-hint.bot{bottom:0;background:linear-gradient(to top,var(--bg) 30%,transparent);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
@@ -677,10 +678,24 @@ function openDetail(item,flipDir){if(!item)return;var a=item.app;
  d.querySelectorAll('[data-code]').forEach(function(el){el.onclick=function(){copyCode(el.getAttribute('data-code'),el)}});
  cta.querySelectorAll('[data-code]').forEach(function(el){el.onclick=function(){copyCode(el.getAttribute('data-code'),el)}})}
 
+var flipClone=null,flipTimer=0;
+function clearFlipClone(){if(flipTimer){clearTimeout(flipTimer);flipTimer=0}if(flipClone){flipClone.remove();flipClone=null}}
 function flipDetail(dir){if(!detailItem||detailList.length<2)return false;
  var k=detailList.indexOf(detailItem)+dir;
  if(k<0||k>=detailList.length){toast(dir>0?'已经是最后一条':'已经是第一条');return false}
- openDetail(detailList[k],dir>0?'next':'prev');return true}
+ var d=document.getElementById('detail'),old=d.querySelector('.detail-in'),st=d.scrollTop;
+ clearFlipClone();
+ // 先渲染新条目(DOM就绪/scrollTop归零), 再让旧条目克隆层与之交叉渐隐, 无白帧间隙
+ openDetail(detailList[k],dir>0?'next':'prev');d.scrollTop=0;
+ if(old&&!REDUCED){var c=old.cloneNode(true);c.classList.remove('flip-next','flip-prev');c.classList.add('flip-clone');
+  c.style.top=(-st)+'px';c.style.transition='none';c.style.willChange='transform,opacity';
+  if(!c.style.opacity)c.style.opacity='1';
+  d.appendChild(c);flipClone=c;
+  requestAnimationFrame(function(){if(flipClone!==c)return;
+   c.style.transition='transform .28s cubic-bezier(.22,.8,.28,1),opacity .28s ease';
+   c.style.transform='translate3d(0,'+(dir>0?-24:24)+'px,0)';c.style.opacity='0'});
+  flipTimer=setTimeout(clearFlipClone,300)}
+ return true}
 (function(){var d=document.getElementById('detail');
  // 翻条手势(保守防误触): 只有手势开始时已在顶/底部才武装翻条;
  // 滚动中滑到底的同一次手势/惯性绝不翻页, 必须抬手后二次过滑。
@@ -693,7 +708,7 @@ function flipDetail(dir){if(!detailItem||detailList.length<2)return false;
   var dy=pendingDy,prog=Math.min(1,Math.abs(dy)/FLIP_PX);
   if(!REDUCED){var mv=Math.max(-80,Math.min(80,dy*0.5));
    inner.style.transform='translate3d(0,'+mv+'px,0) scale('+(1-0.02*prog)+')';
-   inner.style.opacity=String(1-0.45*prog)}
+   inner.style.opacity=String(1-0.3*prog)}
   // 边缘渐隐提示: 上滑(下一条)底部提示, 下滑(上一条)顶部提示
   var k=detailList.indexOf(detailItem),hint=null,txt='';
   if(dy<0){hint=hintBot;txt=k>=detailList.length-1?'已经是最后一条':(prog>=1?'松手看下一条':'继续上滑看下一条 ↑')}
@@ -709,7 +724,7 @@ function flipDetail(dir){if(!detailItem||detailList.length<2)return false;
    if(animate)setTimeout(function(){if(el2&&el2.isConnected)el2.style.transition=''},360)}
   ty=null;arm=0;inner=null}
  d.addEventListener('touchstart',function(e){
-  if(flipping){if(Date.now()-flipAt>700){flipping=false;d.style.overflowY=''}else return}
+  if(flipping){clearFlipClone();flipping=false;d.style.overflowY=''} // 连翻打断: 直接接手, 不排队
   if(e.touches.length!==1){reset(false);return}
   var ed=edges();
   ty=e.touches[0].clientY;t0=Date.now();
@@ -736,11 +751,9 @@ function flipDetail(dir){if(!detailItem||detailList.length<2)return false;
   if(!dir||k+dir<0||k+dir>=detailList.length){reset(true);
    if(dir)toast(dir>0?'已经是最后一条':'已经是第一条');return}
   // 旧条目滑出渐隐 -> 新条目反方向滑入渐显; 转场中锁定手势
-  flipping=true;flipAt=Date.now();hideHints();ty=null;arm=0;inner=null;d.style.overflowY='hidden';
-  if(el&&!REDUCED){el.style.transition='transform .18s ease-in,opacity .18s ease-in';
-   el.style.transform='translate3d(0,'+(dir>0?-72:72)+'px,0) scale(.98)';el.style.opacity='0'}
-  setTimeout(function(){flipDetail(dir);d.scrollTop=0;
-   setTimeout(function(){flipping=false;d.style.overflowY='';d.scrollTop=0},320)},REDUCED?0:180);
+  flipping=true;flipAt=Date.now();hideHints();ty=null;arm=0;inner=null;
+  flipDetail(dir);d.scrollTop=0; // 交叉渐隐在 flipDetail 内, 总转场 .28s
+  setTimeout(function(){flipping=false;d.scrollTop=0},REDUCED?0:290);
  },{passive:true});
  d.addEventListener('touchcancel',function(){if(!flipping)reset(true)},{passive:true});
  document.addEventListener('keydown',function(e){if(!detailItem)return;
