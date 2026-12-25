@@ -44,6 +44,18 @@ def load_data():
                               "apps": data["apps"]}
     data["days"] = [days[d] for d in sorted(days, reverse=True)]
     data.pop("apps", None)
+    # priceHistory 是内部监控数据，单独存 data-monitor.json（workflow 的
+    # git add data.json data-*.json 已覆盖），不进 data.json 发给访客
+    mon = HERE / "data-monitor.json"
+    if mon.exists():
+        try:
+            data["priceHistory"] = json.loads(
+                mon.read_text(encoding="utf-8")).get("priceHistory", {})
+        except Exception:
+            pass
+    for day in data["days"]:
+        for app in day.get("apps", []):
+            app["_loaded"] = 1  # save 时区分存量与新收录（打收录时间用）
     return data
 
 
@@ -115,14 +127,65 @@ def fill_description_cn(data, cap=15):
                 fails += 1
     return done
 
+
+# ---------- 同日同应用合并（本体+兑换双条目合一） ----------
+def _app_id_of(app):
+    m = re.search(r"(?:/id|id=)(\d{6,})", app.get("claimUrl") or "")
+    return m.group(1) if m else str(app.get("appId") or "")
+
+def _norm_name(app):
+    return re.sub(r"\s+", "", (app.get("name") or "")).lower()
+
+def merge_same_day(data):
+    """同日同应用只留一条：同 appId，或同名且一条是兑换链接。
+    合并时保留信息更全的本体条目，兑换入口存 redeemUrl 不丢。"""
+    merged = 0
+    for day in data.get("days", []):
+        apps = day.get("apps", [])
+        keep = []
+        for app in apps:
+            dup = None
+            for k in keep:
+                same_id = _app_id_of(app) and _app_id_of(app) == _app_id_of(k)
+                same_name_redeem = (_norm_name(app) and _norm_name(app) == _norm_name(k)
+                                    and "兑换" in (app.get("type") or "") + (k.get("type") or ""))
+                if same_id or same_name_redeem:
+                    dup = k
+                    break
+            if dup is None:
+                keep.append(app)
+                continue
+            merged += 1
+            redeem = app if "兑换" in (app.get("type") or "") else dup
+            base = dup if redeem is app else app
+            if redeem.get("claimUrl") and redeem["claimUrl"] != base.get("claimUrl"):
+                base["redeemUrl"] = redeem["claimUrl"]
+            if redeem.get("redeemCode") and not base.get("redeemCode"):
+                base["redeemCode"] = redeem["redeemCode"]
+            if redeem.get("deal") and "兑换" in redeem["deal"]:
+                base["redeemDeal"] = redeem["deal"]
+            for key, val in redeem.items():
+                if val and not base.get(key):
+                    base[key] = val
+            if base is app:  # 新条目更全，替换保留位
+                keep[keep.index(dup)] = base
+        day["apps"] = keep
+    return merged
+
 def save_data(data):
     try:
         fill_description_cn(data)
     except Exception:
         pass
     data.pop("apps", None)
+    merge_same_day(data)
+    now_s = datetime.datetime.now(
+        datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     for day in data.get("days", []):
         for app in day.get("apps", []):
+            if not app.get("addedAt"):
+                # 新收录打当前时间；存量无字段的用刊期日期兜底
+                app["addedAt"] = day["date"] if app.get("_loaded") else now_s
             for key in [k for k in app if k.startswith("_")]:
                 app.pop(key, None)
     days = sorted(data.get("days", []), key=lambda d: d["date"], reverse=True)
@@ -151,6 +214,12 @@ def save_data(data):
     out = dict(data)
     out["days"] = recent
     out["archives"] = archives
+    hist = out.pop("priceHistory", None)
+    if hist is not None:
+        payload = _dump({"priceHistory": hist})
+        mon = HERE / "data-monitor.json"
+        if not mon.exists() or mon.read_text(encoding="utf-8") != payload:
+            mon.write_text(payload, encoding="utf-8")
     (HERE / "data.json").write_text(_dump(out), encoding="utf-8")
     return out
 
