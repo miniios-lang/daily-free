@@ -128,7 +128,7 @@ function pageHtml(a,i,n){
     +cell("价格",restored?a.price:(a.price||"免费"),!restored)
     +cell("类型",a.type)
     +cell("来源",a.source)
-    +cell("截止",a.freeUntil||"—")
+    +cell("系统支持",a.minOS?(/mac/i.test((a.devices||[]).join(" "))&&!/iPhone|iPad/.test((a.devices||[]).join(" "))?"macOS "+a.minOS:"iOS "+a.minOS+" 起"):((a.devices||[]).join("·")||"—"))
     +cell("评分",a.rating)
     +cell("大小",a.size)
     +"</div>";
