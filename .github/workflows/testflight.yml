@@ -23,19 +23,30 @@ jobs:
         run: TZ=Asia/Shanghai python3 testflight_collect.py
       - name: 有新增才提交
         run: |
-          if git diff --quiet -- data.json 'data-*.json' && [ -z "$(git ls-files --others --exclude-standard -- 'data-*.json')" ]; then
-            echo "无新增，不提交"
-            exit 0
-          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           shopt -s nullglob
-          git add data.json data-*.json
-          git commit -m "采集TestFlight内测 $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
-          pushed=0
-          for i in 1 2 3; do
-            if git pull --rebase && git push; then pushed=1; break; fi
+          # 防冲突自愈：push 被拒（期间有人推了新提交）时不做 rebase，
+          # 拉最新版 reset 后重跑采集再提交。reset 会丢本地 commit，
+          # 重跑靠采集脚本的去重保证不重复收录，新增会重新采回来。
+          for attempt in 1 2 3; do
+            if git diff --quiet -- data.json 'data-*.json' && [ -z "$(git ls-files --others --exclude-standard -- 'data-*.json')" ]; then
+              echo "无新增，不提交"
+              exit 0
+            fi
+            git add data.json data-*.json
+            git commit -m "采集TestFlight内测 $(TZ=Asia/Shanghai date '+%Y-%m-%d %H:%M')"
+            if git push; then
+              echo "推送成功（第 $attempt 轮）"
+              exit 0
+            fi
+            [ "$attempt" = 3 ] && break
+            echo "推送被拒，拉最新版重跑采集（第 $attempt 轮）"
             git rebase --abort 2>/dev/null || true
-            sleep 5
+            git fetch origin
+            git reset --hard origin/main
+            git clean -f -- 'data-*.json' >/dev/null 2>&1 || true
+            TZ=Asia/Shanghai python3 testflight_collect.py
           done
-          [ "$pushed" = 1 ]
+          echo "重试 3 轮仍推送失败"
+          exit 1
