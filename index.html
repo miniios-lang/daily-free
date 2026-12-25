@@ -186,10 +186,10 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 /* 详情 */
 .detail{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;transform:translateY(100%);transition:transform .38s cubic-bezier(.32,.72,.24,1);visibility:hidden}
 .detail.open{transform:none;visibility:visible}
-.detail-bar{position:sticky;top:0;display:flex;align-items:center;gap:8px;padding:10px var(--gutter);background:var(--bg);border-bottom:1px solid var(--hair);z-index:2}
+.detail-bar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:10px var(--gutter);background:var(--bg);border-bottom:1px solid var(--hair);z-index:63}
 .detail-bar b{letter-spacing:.14em;font-size:12px}
 .detail-bar .sq{width:10px;height:10px;background:var(--red)}
-.detail-in{max-width:860px;margin:0 auto;padding:30px var(--gutter) 130px}
+.detail-in{max-width:860px;margin:0 auto;padding:98px var(--gutter) 130px}
 .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.22em;color:var(--red)}
 .kicker::before{content:"";width:10px;height:10px;background:var(--red)}
 .detail-in h1{font-size:clamp(30px,7vw,48px);font-weight:800;line-height:1.12;letter-spacing:-.02em;margin:14px 0 8px}
@@ -312,7 +312,7 @@ body,.toolbar,.detail,.drawer,.wh-card,.detail-cta{transition:background-color .
 /* 借鉴组件：档期目录/进度线/命令面板/几何/剪报/状态形状 */
 .read-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:85;pointer-events:none}
 .read-prog i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
-.detail-prog{position:sticky;top:0;height:3px;z-index:5;background:transparent}
+.detail-prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:64;pointer-events:none;background:transparent}
 .detail-nav{margin-left:auto;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
 .detail-in.flip-next{animation:flipNext .3s cubic-bezier(.22,.8,.28,1) both}
 .detail.open .detail-in.flip-next>*,.detail.open .detail-in.flip-prev>*{animation:none}
@@ -669,6 +669,7 @@ function openDetail(item,flipDir){if(!item)return;var a=item.app;
   +(a.claimUrl?'<a class="claim-btn'+(isRestored(a)&&!isClaimed(a)?' restored':'')+'" href="'+esc(claimHref(a))+'" target="_blank" rel="noopener"><span>'+(isClaimed(a)?'已领取 · 再次前往':claimLabel(a))+'</span><span class="arr">→</span></a>':'')
   +(isClaimed(a)?'<p class="claimed-note">这条已标记为已领取。<button id="unclaimBtn" type="button">取消标记</button></p>':'');
  d.classList.add('open');cta.classList.add('show');document.body.style.overflow='hidden';d.scrollTop=0;updProg();
+ var _di=d.querySelector('.detail-in');if(_di)_di.addEventListener('animationend',function(){_di.classList.remove('flip-next','flip-prev');_di.style.transform='';_di.style.opacity='';_di.style.willChange=''});requestAnimationFrame(function(){d.scrollTop=0});
  document.getElementById('backBtn').onclick=closeDetail;
  var ub=document.getElementById('unclaimBtn');if(ub)ub.onclick=function(){setClaimed(a,false);openDetail(item);animateList=false;render();animateList=true};
  // 空闲时预加载相邻条目截图, 翻条不白屏/不卡解码
@@ -685,7 +686,7 @@ function flipDetail(dir){if(!detailItem||detailList.length<2)return false;
  // 滚动中滑到底的同一次手势/惯性绝不翻页, 必须抬手后二次过滑。
  var FLIP_PX=80; // 过滑阈值(px, 手指位移; 跟手位移按 0.5 阻尼, 渐隐到 0.55, 缩放 0.98)
  var hintTop=document.getElementById('flipHintTop'),hintBot=document.getElementById('flipHintBot');
- var ty=null,t0=0,arm=0,inner=null,raf=0,pendingDy=0,flipping=false;
+ var ty=null,t0=0,arm=0,inner=null,raf=0,pendingDy=0,flipping=false,flipAt=0;
  function edges(){var max=d.scrollHeight-d.clientHeight;return{top:d.scrollTop<=2,bot:d.scrollTop>=max-2,scrollable:max>8}}
  function hideHints(){[hintTop,hintBot].forEach(function(h){if(h){h.style.opacity='0';h.classList.remove('ready')}})}
  function paint(){raf=0;if(!inner)return;
@@ -703,11 +704,12 @@ function flipDetail(dir){if(!detailItem||detailList.length<2)return false;
    hint.classList.toggle('ready',prog>=1)}}
  function reset(animate){if(raf){cancelAnimationFrame(raf);raf=0}
   hideHints();
-  if(inner){inner.style.transition=animate?'transform .34s cubic-bezier(.22,1.36,.36,1),opacity .26s ease':'';
-   inner.style.transform='';inner.style.opacity='';inner.style.willChange=''}
+  if(inner){var el2=inner;el2.style.transition=animate?'transform .34s cubic-bezier(.22,1.36,.36,1),opacity .26s ease':'';
+   el2.style.transform='';el2.style.opacity='';el2.style.willChange='';
+   if(animate)setTimeout(function(){if(el2&&el2.isConnected)el2.style.transition=''},360)}
   ty=null;arm=0;inner=null}
  d.addEventListener('touchstart',function(e){
-  if(flipping)return;
+  if(flipping){if(Date.now()-flipAt>700){flipping=false;d.style.overflowY=''}else return}
   if(e.touches.length!==1){reset(false);return}
   var ed=edges();
   ty=e.touches[0].clientY;t0=Date.now();
@@ -734,11 +736,11 @@ function flipDetail(dir){if(!detailItem||detailList.length<2)return false;
   if(!dir||k+dir<0||k+dir>=detailList.length){reset(true);
    if(dir)toast(dir>0?'已经是最后一条':'已经是第一条');return}
   // 旧条目滑出渐隐 -> 新条目反方向滑入渐显; 转场中锁定手势
-  flipping=true;hideHints();ty=null;arm=0;inner=null;
+  flipping=true;flipAt=Date.now();hideHints();ty=null;arm=0;inner=null;d.style.overflowY='hidden';
   if(el&&!REDUCED){el.style.transition='transform .18s ease-in,opacity .18s ease-in';
    el.style.transform='translate3d(0,'+(dir>0?-72:72)+'px,0) scale(.98)';el.style.opacity='0'}
-  setTimeout(function(){flipDetail(dir);
-   setTimeout(function(){flipping=false},320)},REDUCED?0:180);
+  setTimeout(function(){flipDetail(dir);d.scrollTop=0;
+   setTimeout(function(){flipping=false;d.style.overflowY='';d.scrollTop=0},320)},REDUCED?0:180);
  },{passive:true});
  d.addEventListener('touchcancel',function(){if(!flipping)reset(true)},{passive:true});
  document.addEventListener('keydown',function(e){if(!detailItem)return;
