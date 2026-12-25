@@ -1,7 +1,7 @@
 {
  "title": "每日限免",
  "date": "2026-12-25",
- "updatedAt": "2026-12-25 17:20",
+ "updatedAt": "2026-12-25 17:21",
  "boards": [
   {
    "id": "ios",
@@ -75,8 +75,42 @@
  "days": [
   {
    "date": "2026-12-25",
-   "updatedAt": "2026-12-25 16:53",
+   "updatedAt": "2026-12-25 17:21",
    "apps": [
+    {
+     "platform": "github",
+     "source": "GitHub",
+     "name": "Reloc2",
+     "icon": "https://github.com/Reukix.png",
+     "category": "Go",
+     "developer": "Reukix",
+     "type": "开源推荐",
+     "deal": "AGPL-3.0 开源",
+     "iapName": "",
+     "iapPrice": "",
+     "originalPrice": "",
+     "price": "开源免费",
+     "freeUntil": "",
+     "rating": "★ 617",
+     "ratingCn": "",
+     "ratingUs": "",
+     "iapCount": 0,
+     "languages": 0,
+     "size": "",
+     "description": "iPhone 虚拟定位，免费开源。手机免装免签免越狱，电脑/VPS/软路由跑 Go 程序，手机填手动代理或配 Surge/Loon/小火箭+Tailscale，网页地图选点调精度。仅供研究学习。",
+     "claimUrl": "https://github.com/Reukix/Reloc2",
+     "redeemCode": "",
+     "sample": false,
+     "regions": [],
+     "devices": [],
+     "priceCN": "",
+     "subtitle": "",
+     "screenshots": [],
+     "minOS": "",
+     "version": "",
+     "updatedDate": "",
+     "ageRating": ""
+    },
     {
      "platform": "ios",
      "source": "App Store",
@@ -2719,8 +2753,7 @@
      "minOS": "15.5",
      "version": "2.0",
      "updatedDate": "2026-12-24",
-     "ageRating": "4+",
-     "_iapZero": []
+     "ageRating": "4+"
     },
     {
      "platform": "web",
