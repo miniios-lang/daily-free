@@ -44,7 +44,7 @@ RSS = "https://apps.oodata.net/rss.xml"
 NS = {"c": "http://purl.org/rss/1.0/modules/content/"}
 SUMMARY_WORDS = ("汇总", "合集", "清单", "回顾", "往日", "昨日限免", "今日限免汇总", "限免汇总")
 
-APP_RE = re.compile(r"^https://apps\.apple\.com/(?:[a-z]{2}/)?app/(?:[^/]+/)?id(\d+)")
+APP_RE = re.compile(r"^https://apps\.apple\.com/(?:([a-z]{2})/)?app/(?:[^/]+/)?id(\d+)")
 REDEEM_RE = re.compile(r"^https://apps\.apple\.com/redeem/?\?id=(\d+)&code=([A-Za-z0-9]+)")
 EPIC_RE = re.compile(r"^https://store\.epicgames\.com/(?:[a-z]{2}(?:-[A-Za-z]{2,4})?/)?"
                      r"(p|bundles|product)/([A-Za-z0-9][A-Za-z0-9-]*)")
@@ -142,7 +142,9 @@ def classify(post):
             continue
         m = APP_RE.match(u)
         if m:
-            apps[m.group(1)] = f"https://apps.apple.com/app/id{m.group(1)}"
+            # 保留地区段（港区/日区等链接别剥成无地区，否则地区判定丢失）
+            seg = f"{m.group(1)}/" if m.group(1) else ""
+            apps[m.group(2)] = f"https://apps.apple.com/{seg}app/id{m.group(2)}"
             continue
         # 官网福利候选: 非已知域名外链, 路径或标题带活动信号
         hm = re.match(r"^https://([^/]+)(/[^?#]*)?", u)
