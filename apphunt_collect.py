@@ -236,6 +236,8 @@ def main():
                 e["claimUrl"] = promo_url
                 e["appId"] = aid
                 e["deal"] = deal
+                e["remaining"], e["total"] = remain, c["total"]
+                e["offerKind"] = "pack" if c.get("kind") == "Pack" else "lifetime"
                 if det["expires"]:
                     e["freeUntil"] = det["expires"]
             upgraded += 1
@@ -248,6 +250,8 @@ def main():
         e["claimUrl"] = promo_url
         e["appId"] = aid
         e["deal"] = deal
+        e["remaining"], e["total"] = remain, c["total"]
+        e["offerKind"] = "pack" if c.get("kind") == "Pack" else "lifetime"
         if det["expires"]:
             e["freeUntil"] = det["expires"]
         fresh.append(e)
