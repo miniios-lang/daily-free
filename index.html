@@ -93,7 +93,12 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 .hide-claimed-btn.on{background:var(--ink);color:var(--bg)}
 .claimed-note{margin-top:12px;font-size:13px;color:var(--muted)}
 .claimed-note button{border:0;background:none;color:var(--red);font:inherit;font-weight:700;cursor:pointer;padding:0}
-.toolbar{display:flex;gap:10px;align-items:stretch;position:sticky;top:0;z-index:30;background:var(--bg);margin-top:34px;padding-top:6px;border-top:6px solid var(--line)}
+.toolbar{display:flex;gap:10px;align-items:stretch;position:sticky;top:0;z-index:30;background:var(--bg);margin-top:18px;padding-top:6px;border-top:6px solid var(--line)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:13px;font-weight:800;letter-spacing:.04em;padding:9px 16px;min-height:40px;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--red);color:var(--red)}
+.chip.on{background:var(--red);border-color:var(--red);color:var(--red-ink)}
+.chip .n{font-weight:500;opacity:.75;margin-left:6px}
 .search{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--line)}
 .search input{flex:1;border:0;background:none;outline:none;height:52px;min-width:0;font-size:17px;font-weight:700}
 .search input::placeholder{color:var(--faint);font-weight:500}
@@ -228,12 +233,14 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 .dcell b s{color:var(--faint);font-weight:500;margin-left:5px;font-size:12px}
 .dshots{margin-top:14px;display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
 .dshots::-webkit-scrollbar{display:none}
-.dshots img{height:min(27dvh,260px);width:auto;min-width:120px;flex:0 0 auto;border:1px solid var(--hair);background:var(--skeleton);scroll-snap-align:start;object-fit:cover}
+.dcond{margin-top:12px;border:1px solid var(--hair);border-left:4px solid var(--red);padding:10px 12px;font-size:14px;font-weight:700;line-height:1.5;display:flex;flex-wrap:wrap;gap:2px 14px}
+.dcond small{color:var(--muted);font-size:11px;font-weight:700;letter-spacing:.12em;align-self:center}
+.dshots img{height:min(24dvh,260px);width:auto;min-width:120px;flex:0 0 auto;border:1px solid var(--hair);background:var(--skeleton);scroll-snap-align:start;object-fit:cover}
 .dnoshot{margin-top:14px;height:min(18dvh,140px);border:1px dashed var(--hair);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.1em}
 .dspacer{flex:1;min-height:0}
 .dpage .claim-btn{margin-top:24px}
-@media(min-width:700px){.dshots img{height:min(32dvh,300px)}}
-@media(max-height:700px){.dshots img{height:22dvh}.dpage h1{font-size:24px}.dnoshot{height:14dvh}}
+@media(min-width:700px){.dshots img{height:min(29dvh,300px)}}
+@media(max-height:700px){.dshots img{height:19dvh}.dpage h1{font-size:24px}.dnoshot{height:14dvh}}
 /* 长简介弹层 */
 .desc-sheet{position:fixed;inset:0;z-index:66;display:none}
 .desc-sheet.on{display:block}
@@ -489,6 +496,7 @@ button,a,input,summary{-webkit-tap-highlight-color:transparent}
 <div class="ali-mask" id="aliMask" role="dialog" aria-modal="true" aria-label="支付宝红包二维码"><div class="ali-card"><h2>支付宝红包</h2><p>手机扫码，复制口令后打开支付宝即可领取</p><div class="ali-qr" id="aliQr"></div><div class="ali-actions"><button class="ok" id="aliCopy" type="button">复制口令</button><button id="aliClose" type="button">关闭</button></div></div></div>
 <script>
 var DATA=null, board='all', query='', selDate=null, cumulative=false;
+var onlyLifetime=false, onlyCn=false;
 var firstRender=true, animateList=true, listFade=false;
 var heroIdx=0, heroRaf=null, heroSuppressClick=false;
 var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -533,8 +541,27 @@ function addedLabel(a,item){var t=a.addedAt||'';if(!t)return'';
  var diff=Date.now()-d.getTime();if(diff<3600000)return'刚刚收录';
  if(diff<86400000)return Math.floor(diff/3600000)+' 小时前收录';
  return (d.getMonth()+1)+'月'+d.getDate()+'日收录'}
-function remainLabel(a){var m=/剩余\s*([0-9]+\/[0-9]+)/.exec((a.redeemDeal||'')+' '+(a.deal||''));
- return m?'剩余 '+m[1]:''}
+function remainOf(a){if(a.remaining!=null)return{left:a.remaining,total:a.total||0};
+ var t=(a.redeemDeal||'')+' '+(a.deal||'');var m=/剩余\s*([0-9,]+)\s*\/\s*([0-9,]+)/.exec(t);
+ if(m)return{left:parseInt(m[1].replace(/,/g,''),10),total:parseInt(m[2].replace(/,/g,''),10)};
+ m=/剩余\s*([0-9,]+)\s*个/.exec(t);if(m)return{left:parseInt(m[1].replace(/,/g,''),10),total:0};
+ return null}
+function isGone(a){var r=remainOf(a);return !!r&&r.left<=0}
+function isLowStock(a){var r=remainOf(a);if(!r||r.left<=0)return false;
+ return r.left<=30||(r.total>0&&r.left/r.total<=0.1)}
+function remainHtml(a){var r=remainOf(a);if(!r)return'';
+ if(r.left<=0)return'<span class="hot">已领完</span>';
+ var txt=r.total>0?'剩 '+r.left+'/'+r.total:'剩 '+r.left+' 个';
+ return '<span'+(isLowStock(a)?' class="hot"':'')+'>'+esc(txt)+'</span>'}
+function isLifetime(a){if(a.offerKind)return a.offerKind==='lifetime';
+ var deal=(a.deal||'')+' '+(a.redeemDeal||'');
+ if(a.type==='兑换链接')return /终身|永久|lifetime|完整版/i.test(deal)&&!/礼包/.test(deal);
+ if(a.type==='内购限免'){var segs=String(a.iapName||'').split(' / ');
+  for(var i=0;i<segs.length;i++){var seg=segs[i].trim();var pr=seg.split(' ').pop();
+   if(/^(免费|免費|Free|free)$/.test(pr)||/[¥$₩]0(\.0+)?$/.test(pr))
+    if(/终身|永久|lifetime/i.test(seg))return true}}
+ return false}
+function isCnClaim(a){return (a.regions||[]).indexOf('国区')>-1}
 function tagsHtml(a,item){var t=[];var st=status(a);
  if(item&&repeatKeys[repeatKey(a)+'|'+item.date])t.push('<span class="hot">再次限免</span>');
  if(st==='tonight')t.push('<span class="hot"><span class="sh sh-tri"></span>今晚截止</span>');
@@ -544,7 +571,7 @@ function tagsHtml(a,item){var t=[];var st=status(a);
  if(a.devices&&a.devices.length)t.push('<span class="tag-device">'+esc(a.devices.join('·'))+'</span>');
  if(a.source&&a.source!=='App Store'&&a.source!=='兑换链接')t.push('<span class="tag-source">'+esc(a.source)+'</span>');
  if(a.category)t.push('<span class="tag-cat">'+esc(catZh(a.category))+'</span>');
- var rl=remainLabel(a);if(rl)t.push('<span class="hot">'+esc(rl)+'</span>');
+ var rl=remainHtml(a);if(rl)t.push(rl);
  var al=addedLabel(a,item);if(al)t.push('<span>'+esc(al)+'</span>');
  return t.join('')}
 function detailTagsHtml(a,item){var t=[];var st=status(a);
@@ -553,15 +580,15 @@ function detailTagsHtml(a,item){var t=[];var st=status(a);
  if(st==='ended'&&a.platform!=='testflight'&&!isRestored(a))t.push('<span>已结束</span>');
  if(a.regions&&a.regions.length)t.push('<span class="tag-region">'+esc(a.regions.join('/'))+'</span>');
  if(a.category)t.push('<span class="tag-cat">'+esc(catZh(a.category))+'</span>');
- var rl=remainLabel(a);if(rl)t.push('<span class="hot">'+esc(rl)+'</span>');
+ var rl=remainHtml(a);if(rl)t.push(rl);
  var al=addedLabel(a,item);if(al)t.push('<span>'+esc(al)+'</span>');
  return t.join('')}
-function claimLabel(a){if(isRestored(a))return'已恢复原价 · 前往查看';if(a.platform==='testflight')return'前往加入内测';if(a.platform==='github')return'前往查看项目';if(a.platform==='web')return'前往官网';return'前往领取'}
-function match(a){if(hideClaimed&&isClaimed(a))return false;if(board!=='all'&&a.platform!==board)return false;if(!query)return true;var q=query.toLowerCase();return (a.name+' '+(a.subtitle||'')+' '+(a.descriptionCN||'')+' '+(a.description||'')+' '+(a.category||'')+' '+(a.type||'')+' '+((a.regions||[]).join(' '))).toLowerCase().indexOf(q)>-1}
+function claimLabel(a){if(isGone(a))return'已领完 · 前往查看';if(isRestored(a))return'已恢复原价 · 前往查看';if(a.platform==='testflight')return'前往加入内测';if(a.platform==='github')return'前往查看项目';if(a.platform==='web')return'前往官网';return'前往领取'}
+function match(a){if(hideClaimed&&isClaimed(a))return false;if(board!=='all'&&a.platform!==board)return false;if(onlyLifetime&&!isLifetime(a))return false;if(onlyCn&&!isCnClaim(a))return false;if(!query)return true;var q=query.toLowerCase();return (a.name+' '+(a.subtitle||'')+' '+(a.descriptionCN||'')+' '+(a.description||'')+' '+(a.category||'')+' '+(a.type||'')+' '+((a.regions||[]).join(' '))).toLowerCase().indexOf(q)>-1}
 var REGION_ORDER=['cn','hk','tw','mo','jp','kr','sg','us','gb','ca','au','de','fr'];
 function ratingOf(a){var p=function(s){var m=/^([0-9.]+)（([0-9]+)）/.exec(s||'');return m?[parseFloat(m[1]),parseInt(m[2],10)]:[0,0]};var rs=a.ratings||{};for(var i=0;i<REGION_ORDER.length;i++){var r=p(rs[REGION_ORDER[i]]);if(r[1]>0)return r}var cn=p(a.ratingCn);if(cn[1]>0)return cn;var us=p(a.ratingUs);if(us[1]>0)return us;return p(a.rating)}
 function sortHeat(a){if(a.platform==='github')return starOf(a);if(a.platform==='android')return Math.max(heatOf(a),downloadsOf(a)/1000);return heatOf(a)}
-function sortedApps(list){return list.map(function(i,k){return{i:i,k:k}}).sort(function(x,y){var a=x.i.app,b=y.i.app;var ea=(status(a)==='ended'||isRestored(a))?1:0,eb=(status(b)==='ended'||isRestored(b))?1:0;if(ea!==eb)return ea-eb;var ha=sortHeat(a),hb=sortHeat(b);if(hb!==ha)return hb-ha;var ta=status(a)==='tonight'?0:1,tb=status(b)==='tonight'?0:1;if(ta!==tb)return ta-tb;var bw={active:0,'not-accepting':1,full:2};var ba=bw[a.betaStatus]==null?1:bw[a.betaStatus],bb=bw[b.betaStatus]==null?1:bw[b.betaStatus];if(a.platform==='testflight'&&b.platform==='testflight'&&ba!==bb)return ba-bb;var ra=Math.max(ratingOf(a)[0],plainRating(a)),rb=Math.max(ratingOf(b)[0],plainRating(b));if(rb!==ra)return rb-ra;var da=downloadsOf(a),db=downloadsOf(b);if(db!==da)return db-da;var pa=priceNum(a),pb=priceNum(b);if(pb!==pa)return pb-pa;return x.k-y.k}).map(function(o){return o.i})}
+function sortedApps(list){return list.map(function(i,k){return{i:i,k:k}}).sort(function(x,y){var a=x.i.app,b=y.i.app;var ea=(status(a)==='ended'||isRestored(a)||isGone(a))?1:0,eb=(status(b)==='ended'||isRestored(b)||isGone(b))?1:0;if(ea!==eb)return ea-eb;var ha=sortHeat(a),hb=sortHeat(b);if(hb!==ha)return hb-ha;var ta=status(a)==='tonight'?0:1,tb=status(b)==='tonight'?0:1;if(ta!==tb)return ta-tb;var bw={active:0,'not-accepting':1,full:2};var ba=bw[a.betaStatus]==null?1:bw[a.betaStatus],bb=bw[b.betaStatus]==null?1:bw[b.betaStatus];if(a.platform==='testflight'&&b.platform==='testflight'&&ba!==bb)return ba-bb;var ra=Math.max(ratingOf(a)[0],plainRating(a)),rb=Math.max(ratingOf(b)[0],plainRating(b));if(rb!==ra)return rb-ra;var da=downloadsOf(a),db=downloadsOf(b);if(db!==da)return db-da;var pa=priceNum(a),pb=priceNum(b);if(pb!==pa)return pb-pa;return x.k-y.k}).map(function(o){return o.i})}
 function storyHtml(item,idx,num){var a=item.app;var r=ratingOf(a);
  return '<article class="story'+(animateList&&!REDUCED?(listFade?' fadein':(num<=12?' rise':'')):'')+(status(a)==='ended'?' ended':'')+(isClaimed(a)?' claimed':'')+'" style="--d:'+Math.min(Math.max(num-1,0)*35,420)+'ms" data-idx="'+idx+'">'
  +'<span class="num">'+String(num).padStart(2,'0')+'</span>'
@@ -579,7 +606,7 @@ function priceNum(a){var m=/([0-9]+(?:\.[0-9]+)?)/.exec(a.originalPrice||a.iapPr
 function plainRating(a){var m=/^([0-9.]+)$/.exec((a.rating||'').trim());return m?parseFloat(m[1]):0}
 function heatOf(a){var r=ratingOf(a);var m=/评分[^0-9]*([0-9,]+)/.exec(a.deal||'');var dealCount=m?parseInt(m[1].replace(/,/g,''),10):0;return Math.max(r[1],dealCount,starOf(a))}
 function heroCompare(boardKey){return function(x,y){var a=x.app,b=y.app;
- var wa=status(a)==='ended'?1:0,wb=status(b)==='ended'?1:0;if(wa!==wb)return wa-wb;
+ var wa=(status(a)==='ended'||isGone(a))?1:0,wb=(status(b)==='ended'||isGone(b))?1:0;if(wa!==wb)return wa-wb;
  if(boardKey==='github')return starOf(b)-starOf(a);
  if(boardKey==='android'){var ha=heatOf(a),hb=heatOf(b);if(hb!==ha)return hb-ha;var dd=downloadsOf(b)-downloadsOf(a);if(dd)return dd;var dr=plainRating(b)-plainRating(a);if(dr)return dr;return priceNum(b)-priceNum(a)}
  if(boardKey==='game'){var ha2=heatOf(a),hb2=heatOf(b);if(hb2!==ha2)return hb2-ha2;var ta=status(a)==='tonight'?0:1,tb=status(b)==='tonight'?0:1;if(ta!==tb)return ta-tb;var dp=priceNum(b)-priceNum(a);if(dp)return dp;return (a.freeUntil||'9999')<(b.freeUntil||'9999')?-1:1}
@@ -587,7 +614,7 @@ function heroCompare(boardKey){return function(x,y){var a=x.app,b=y.app;
  if(boardKey==='web'){var fa=a.freeUntil||'9999-12-31',fb=b.freeUntil||'9999-12-31';if(fa!==fb)return fa<fb?-1:1;return heatOf(b)-heatOf(a)}
  var rx=ratingOf(x.app),ry=ratingOf(y.app);return ry[1]-rx[1]||ry[0]-rx[0]}}
 function gameTier(a){if(a.source==='Epic'||/store\.epicgames\.com/.test(a.claimUrl||''))return 0;if(a.source==='Steam'||/store\.steampowered\.com/.test(a.claimUrl||''))return 1;return 2}
-function pickHeroSlides(items,latestDate){var out=[];BOARDS.slice(1).forEach(function(b){var pool=items.filter(function(i){return i.date===latestDate&&i.app.platform===b[0]&&!isRestored(i.app)});if(!pool.length)return;var cmp=heroCompare(b[0]);if(b[0]==='game')pool.sort(function(x,y){return gameTier(x.app)-gameTier(y.app)||cmp(x,y)});else pool.sort(cmp);out.push({board:b[0],label:b[1],item:pool[0]})});return out}
+function pickHeroSlides(items,latestDate){var out=[];BOARDS.slice(1).forEach(function(b){var pool=items.filter(function(i){return i.date===latestDate&&i.app.platform===b[0]&&!isRestored(i.app)&&!isGone(i.app)});if(!pool.length)return;var cmp=heroCompare(b[0]);if(b[0]==='game')pool.sort(function(x,y){return gameTier(x.app)-gameTier(y.app)||cmp(x,y)});else pool.sort(cmp);out.push({board:b[0],label:b[1],item:pool[0]})});return out}
 function heroMeta(h,label){var meta=[];var hr=ratingOf(h);
  if(hr[1]>0)meta.push(['评分','<span class="star">★</span> '+hr[0].toFixed(1)+'（'+hr[1].toLocaleString('en-US')+'）']);
  else if(h.rating)meta.push(['评分',esc(h.rating)]);
@@ -600,7 +627,7 @@ function heroMeta(h,label){var meta=[];var hr=ratingOf(h);
 function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}computeRepeats();var app=document.getElementById('app');var ds=days();var latest=ds[0]||{date:'',apps:[]};
  var items=allApps();var dayItems=items.filter(function(i){return i.date===(selDate||latest.date)});var counts={all:dayItems.length};BOARDS.slice(1).forEach(function(b){counts[b[0]]=dayItems.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
  var heroSlides=pickHeroSlides(items,latest.date);
- var carouselShown=heroSlides.length>0&&board==='all'&&!query&&!selDate&&!cumulative;
+ var carouselShown=heroSlides.length>0&&board==='all'&&!query&&!selDate&&!cumulative&&!onlyLifetime&&!onlyCn;
  var codes=items.filter(function(i){return i.app.redeemCode});
  var week=['周日','周一','周二','周三','周四','周五','周六'];
  var ld=new Date(latest.date+'T00:00:00');
@@ -633,6 +660,14 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
  html+='<section class="brief brief-main'+(firstRender?' enter d2':'')+'"><div class="sec-head"><span class="no">01</span><h2>今日速览</h2><span class="rule"></span><span class="hint nextCd" style="color:var(--red);font-weight:700"></span></div><div class="brief-grid" style="--n:'+briefBoards.length+'">'
   +briefBoards.map(function(b){return tc[b[0]]>0?'<div class="brief-cell'+(!cumulative&&board===b[0]?' on':'')+'" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>':'<div class="brief-cell is-empty"><b>0</b><span>'+b[1]+'</span></div>'}).join('')
   +'</div></section>';
+ var _ol=onlyLifetime,_oc=onlyCn;onlyLifetime=false;onlyCn=false;
+ var chipScope=((cumulative||query)?items:dayItems).filter(function(i){return match(i.app)});
+ onlyLifetime=_ol;onlyCn=_oc;
+ var ltN=chipScope.filter(function(i){return isLifetime(i.app)}).length;
+ var cnN=chipScope.filter(function(i){return isCnClaim(i.app)}).length;
+ html+='<div class="chips" role="group" aria-label="快捷筛选">'
+  +'<button class="chip'+(onlyLifetime?' on':'')+'" id="chipLifetime" type="button" aria-pressed="'+onlyLifetime+'">只看终身版<span class="n">'+ltN+'</span></button>'
+  +'<button class="chip'+(onlyCn?' on':'')+'" id="chipCn" type="button" aria-pressed="'+onlyCn+'">只看国区可领<span class="n">'+cnN+'</span></button></div>';
  html+='<div class="toolbar'+(firstRender?' enter d3':'')+'">'
   +'<label class="search"><span class="sq"></span><input id="q" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="搜索应用、分类…" value="'+esc(query)+'"></label><button class="hide-claimed-btn'+(hideClaimed?' on':'')+'" id="hideClaimedBtn" type="button">隐藏已领取</button></div>';
  if(cumulative){var cumLabel=(BOARDS.filter(function(b){return b[0]===board})[0]||BOARDS[0])[1];var cumCount=items.filter(function(i){return match(i.app)}).length;
@@ -678,6 +713,8 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
  q.addEventListener('compositionstart',function(){composing=true});
  q.addEventListener('compositionend',function(){composing=false;doSearch()});
  q.addEventListener('input',function(e){if(composing||e.isComposing)return;doSearch()});
+ var cl=document.getElementById('chipLifetime');if(cl)cl.onclick=function(){onlyLifetime=!onlyLifetime;animateList=false;render();animateList=true};
+ var cc=document.getElementById('chipCn');if(cc)cc.onclick=function(){onlyCn=!onlyCn;animateList=false;render();animateList=true};
  var hcb=document.getElementById('hideClaimedBtn');if(hcb)hcb.onclick=function(){hideClaimed=!hideClaimed;try{localStorage.setItem('df-hide-claimed',hideClaimed?'1':'0')}catch(e){}animateList=false;render();animateList=true};
  function doSearch(){query=q.value.trim();if(query)loadArchives();var pos=q.selectionStart;listFade=true;render();listFade=false;var nq=document.getElementById('q');nq.focus();try{nq.setSelectionRange(pos,pos)}catch(e){}}}
 
@@ -888,6 +925,20 @@ function extraFacts(item){var a=item.app,f=[];
  if(a.deal)f.push(['优惠',a.deal]);
  return f}
 function dcell(k,vHtml,red){return '<div class="dcell"><small>'+esc(k)+'</small><b'+(red?' class="red"':'')+'>'+vHtml+'</b></div>'}
+function condParts(a){var parts=[];
+ if(a.offerKind==='lifetime')parts.push('终身版');
+ else if(a.offerKind==='pack')parts.push('礼包');
+ else if(isLifetime(a))parts.push('终身版');
+ else if(a.type)parts.push(a.type);
+ var orig=a.originalPrice||a.iapPrice||'';
+ if(!orig){var m=/原价\s*([^，,。\s]+)/.exec(a.deal||'');if(m)orig=m[1]}
+ if(orig&&orig!=='付费应用')parts.push('原价 '+orig);
+ if(a.platform==='ios'&&a.supportsChinese===true)parts.push('支持中文');
+ else if(a.platform==='ios'&&a.supportsChinese===false)parts.push('不支持中文');
+ var regs=a.regions||[];
+ if(regs.length===1)parts.push('仅'+regs[0]+'可领');
+ else if(regs.length>1)parts.push(regs.join('/')+'可领');
+ return parts}
 function detailPageHtml(item,i,n){var a=item.app;var brief=descOf(a);
  var full=[a.subtitle,a.descriptionCN,a.description].filter(Boolean).join('\n\n');
  var showMore=full.length>brief.length+10||extraFacts(item).length>1;
@@ -908,11 +959,12 @@ function detailPageHtml(item,i,n){var a=item.app;var brief=descOf(a);
   +dcell('评分',esc(fmtFact('评分',a.rating||'—')))
   +dcell('大小',esc(a.size||'—'))
   +'</div>';
+ var cond=condParts(a);if(cond.length)h+='<div class="dcond"><small>领取条件</small>'+cond.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>';
  if(shots.length)h+='<div class="dshots">'+shots.map(function(s){return '<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">'}).join('')+'</div>';
  else h+='<div class="dnoshot">无截图</div>';
  h+='<div class="dspacer"></div>';
  if(isClaimed(a))h+='<p class="claimed-note">这条已标记为已领取。<button type="button" data-unclaim="'+i+'">取消标记</button></p>';
- if(a.claimUrl)h+='<a class="claim-btn'+(isRestored(a)&&!isClaimed(a)?' restored':'')+'" data-claim="'+i+'" href="'+esc(claimHref(a))+'" target="_blank" rel="noopener"><span>'+(isClaimed(a)?'已领取 · 再次前往':claimLabel(a))+'</span><span class="arr">→</span></a>';
+ if(a.claimUrl)h+='<a class="claim-btn'+((isRestored(a)||isGone(a))&&!isClaimed(a)?' restored':'')+'" data-claim="'+i+'" href="'+esc(claimHref(a))+'" target="_blank" rel="noopener"><span>'+(isClaimed(a)?'已领取 · 再次前往':claimLabel(a))+'</span><span class="arr">→</span></a>';
  if(a.redeemUrl)h+='<a class="claim-btn redeem" data-claim="'+i+'" href="'+esc(a.redeemUrl)+'" target="_blank" rel="noopener"><span>兑换入口</span><span class="arr">→</span></a>';
  if(isClaimed(a))h+='<span class="claim-stamp">已领取</span>';
  return h+'</section>'}
