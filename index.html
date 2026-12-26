@@ -957,7 +957,7 @@ function detailPageHtml(item,i,n){var a=item.app;var brief=descOf(a);
   +dcell('评分',esc(fmtFact('评分',a.rating||'—')))
   +dcell('大小',esc(a.size||'—'))
   +'</div>';
- var cond=condParts(a);if(cond.length)h+='<div class="dcond"><small>领取条件</small>'+cond.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>';
+ var cond=condParts(a);if(cond.length)h+='<div class="dcond"><small>提示</small>'+cond.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div>';
  if(shots.length)h+='<div class="dshots">'+shots.map(function(s){return '<img src="'+esc(s)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">'}).join('')+'</div>';
  else h+='<div class="dnoshot">无截图</div>';
  h+='<div class="dspacer"></div>';
