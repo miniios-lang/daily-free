@@ -195,6 +195,8 @@ def main():
                 e["claimUrl"] = promo_url
                 e["appId"] = c["app_id"]  # claimUrl 变 promies 后留 app id 防其他渠道重复收录
                 e["deal"] = deal_text(c)
+                e["remaining"], e["total"] = c["remain"], c["total"]
+                e["offerKind"] = "pack" if re.search(r"\bpack\b", c["desc"], re.I) else "lifetime"
                 if c["orig"]:
                     e["originalPrice"] = c["orig"]
                 print(f"升级 [ios/兑换链接] {e['name']} 剩余{c['remain']}/{c['total']}")
@@ -208,6 +210,8 @@ def main():
         e["claimUrl"] = promo_url
         e["appId"] = c["app_id"]
         e["deal"] = deal_text(c)
+        e["remaining"], e["total"] = c["remain"], c["total"]
+        e["offerKind"] = "pack" if re.search(r"\bpack\b", c["desc"], re.I) else "lifetime"
         if c["orig"]:
             e["originalPrice"] = c["orig"]
         fresh.append(e)
