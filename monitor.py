@@ -354,6 +354,111 @@ def snapshot_prices(data):
     # 每天 08 时那轮一起落盘, 减少无意义构建
     return added
 
+# ---------- 兑换剩余量刷新（promies / AppHunt / Premium Drops） ----------
+def set_remaining(app, remain, total, why):
+    """更新 remaining/total 并同步 deal 文案里的数字。归零也写（已领完）。"""
+    changed = False
+    if app.get("remaining") != remain:
+        CHANGES.append(f"{app.get('name')}: remaining {app.get('remaining')!r} -> {remain!r}（{why}）")
+        app["remaining"] = remain
+        changed = True
+    if total is not None and app.get("total") != total:
+        app["total"] = total
+        changed = True
+    deal = app.get("deal") or ""
+    if total is not None:
+        new_deal = re.sub(r"剩余\s*[\d,]+\s*/\s*[\d,]+",
+                          f"剩余 {remain}/{total}", deal)
+    else:
+        new_deal = re.sub(r"剩余\s*[\d,]+\s*个", f"剩余 {remain} 个", deal)
+    if new_deal != deal:
+        app["deal"] = new_deal
+        changed = True
+    return changed
+
+
+def refresh_remaining(data):
+    """三源各抓一次列表页，刷新近 7 天兑换条目剩余量；抓不到跳过不误判。"""
+    apps = [a for day in data.get("days", []) for a in day.get("apps", [])]
+    # promies: 列表页 uuid -> (remain,total)
+    prom = [a for a in apps if "promies.net/promotion/" in (a.get("claimUrl") or "")]
+    if prom:
+        try:
+            page = fetch("https://www.promies.net/promotions", min_gap=(1.0, 2.0))
+            pool = {}
+            for seg in re.split(r'class="card-container', page)[1:]:
+                um = re.search(r'href="/promotion/([0-9a-fA-F-]{36})"', seg)
+                rm = re.search(r"<span>\s*([\d,]+)\s*</span>\s*<span>/</span>"
+                               r"\s*<span>\s*([\d,]+)\s*</span>", seg)
+                if um and rm:
+                    pool[um.group(1)] = (int(rm.group(1).replace(",", "")),
+                                         int(rm.group(2).replace(",", "")))
+            for a in prom:
+                m = re.search(r"promies\.net/promotion/([0-9a-fA-F-]{36})",
+                              a.get("claimUrl") or "")
+                if m and m.group(1) in pool:
+                    r, t = pool[m.group(1)]
+                    set_remaining(a, r, t, "promies 剩余量")
+        except Exception as ex:
+            print(f"promies 剩余量刷新失败: {ex}", file=sys.stderr)
+    # AppHunt: 首页 tile slug -> (remain,total)；不在首页的查详情 codesLeft
+    hunt = [a for a in apps if "apphunt.app/app/" in (a.get("claimUrl") or "")]
+    if hunt:
+        pool = {}
+        try:
+            page = fetch("https://apphunt.app/", min_gap=(1.0, 2.0))
+            for slug, seg in re.findall(
+                    r'<a class="tile" href="/app/([^"]+)">(.*?)</a>', page, re.S):
+                m = re.search(r'class="codes-left"><strong>([\d,]+)</strong> of '
+                              r'([\d,]+) codes left', seg)
+                if m:
+                    pool[slug] = (int(m.group(1).replace(",", "")),
+                                  int(m.group(2).replace(",", "")))
+        except Exception as ex:
+            print(f"AppHunt 剩余量刷新失败: {ex}", file=sys.stderr)
+        for a in hunt:
+            m = re.search(r"apphunt\.app/app/([^/?#]+)", a.get("claimUrl") or "")
+            if not m:
+                continue
+            slug = m.group(1)
+            if slug in pool:
+                r, t = pool[slug]
+                set_remaining(a, r, t, "AppHunt 剩余量")
+            else:
+                try:
+                    det = fetch(f"https://apphunt.app/app/{slug}",
+                                min_gap=(1.0, 2.0))
+                    lm = re.search(r'\\"codesLeft\\":(\d+)', det) or \
+                        re.search(r'"codesLeft":(\d+)', det)
+                    if lm:
+                        set_remaining(a, int(lm.group(1)), a.get("total"),
+                                      "AppHunt 详情剩余量")
+                except Exception as ex:
+                    print(f"AppHunt 详情剩余量失败 {slug}: {ex}", file=sys.stderr)
+    # Premium Drops: 列表页 slug -> left（All gone=0）
+    prem = [a for a in apps if a.get("dropSlug")]
+    if prem:
+        try:
+            page = fetch("https://premiumappdrops.com/drops", min_gap=(1.0, 2.0),
+                         headers={**UA, "Accept-Language": "en-US,en;q=0.9"})
+            starts = list(re.finditer(
+                r'data-testid="drop-card-([^"]+)"', page))
+            pool = {}
+            for idx, sm in enumerate(starts):
+                end = starts[idx + 1].start() if idx + 1 < len(starts) \
+                    else sm.start() + 9000
+                seg = page[sm.start():end]
+                lm = re.search(r"(\d+) codes left", seg) or \
+                    re.search(r"剩余\s*(\d+)\s*个兑换码", seg)
+                pool[sm.group(1)] = int(lm.group(1)) if lm else 0
+            for a in prem:
+                if a["dropSlug"] in pool:
+                    set_remaining(a, pool[a["dropSlug"]], None,
+                                  "Premium Drops 剩余量")
+        except Exception as ex:
+            print(f"Premium Drops 剩余量刷新失败: {ex}", file=sys.stderr)
+
+
 def main():
     data = common.load_data()
     if not data.get("days"):
@@ -382,6 +487,7 @@ def main():
             checked += 1
             check_app(app, epic_free, recent=day["date"] >= recent_from)
     print(f"本轮检查 {checked} 条（往期{'含' if now_dt.hour == 8 else '跳过'}）")
+    refresh_remaining(data)
     add_new_epic(data, epic_free)
     snap_added = snapshot_prices(data) or 0
     if not CHANGES and not (snap_added and now_dt.hour == 8):
