@@ -62,8 +62,9 @@ def load_data():
 
 # ---------- 英文简介补中文一句话 ----------
 # 采集入库时 description 是英文(无中文)就翻一句中文存 descriptionCN, 页面优先显示中文。
-# 免费接口双路(Google GTX -> MyMemory), 无需 key; 失败保留英文, 下轮 save 自动重试补。
-# 每轮最多翻 15 条、间隔 1.5s、连败 3 次停手, 绝不拖垮采集。
+# 首选哔哩 Index-Translate 官方免费 API(免 key, 9B 约 2s/条, 术语准),
+# 失败回退 Google GTX -> MyMemory; 全失败保留英文, 下轮 save 自动重试补。
+# 每轮最多翻 6 条、间隔 1s、连败 3 次停手, 绝不拖垮采集。
 _CJK = re.compile(r"[\u4e00-\u9fff]")
 def _desc_needs_cn(app):
     desc = (app.get("description") or "").strip()
@@ -80,7 +81,34 @@ def _one_sentence(text):
         t = t[:160].rsplit(" ", 1)[0]
     return t
 
+def _translate_bilibili(text):
+    body = json.dumps({
+        "model": "Index-Translate-9B",
+        "messages": [
+            {"role": "system", "content": "把英文应用简介译成一句中文简介，40字内，只输出译文，不要解释。"},
+            {"role": "user", "content": text}],
+        "temperature": 0, "enable_thinking": False}).encode()
+    req = urllib.request.Request(
+        "https://index-translate.bilibili.com/v1/chat/completions",
+        data=body, headers={
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15",
+            "Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        data = json.loads(r.read().decode("utf-8", "ignore"))
+    out = (data["choices"][0]["message"].get("content") or "").strip()
+    out = re.sub(r"\s+", " ", out).strip().strip('"“”')
+    if out and _CJK.search(out):
+        return out[:100].rstrip() + ("…" if len(out) > 100 else "")
+    return ""
+
 def _translate_cn(text):
+    try:
+        out = _translate_bilibili(text)
+        if out:
+            print("descriptionCN via bilibili Index-Translate-9B")
+            return out
+    except Exception as e:
+        print(f"bilibili translate failed, fallback machine: {e}")
     q = urllib.parse.quote(text)
     ua = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15"}
     urls = [
@@ -105,7 +133,7 @@ def _translate_cn(text):
             continue
     return ""
 
-def fill_description_cn(data, cap=15):
+def fill_description_cn(data, cap=6):
     done = fails = 0
     for day in data.get("days", []):
         for app in day.get("apps", []):
@@ -117,7 +145,7 @@ def fill_description_cn(data, cap=15):
             if not src:
                 continue
             if done or fails:
-                time.sleep(1.5)
+                time.sleep(1)
             cn = _translate_cn(src)
             if cn:
                 app["descriptionCN"] = cn
