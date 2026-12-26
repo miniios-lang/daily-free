@@ -926,18 +926,16 @@ function extraFacts(item){var a=item.app,f=[];
  return f}
 function dcell(k,vHtml,red){return '<div class="dcell"><small>'+esc(k)+'</small><b'+(red?' class="red"':'')+'>'+vHtml+'</b></div>'}
 function condParts(a){var parts=[];
- if(a.offerKind==='lifetime')parts.push('终身版');
- else if(a.offerKind==='pack')parts.push('礼包');
- else if(isLifetime(a))parts.push('终身版');
- else if(a.type)parts.push(a.type);
- var orig=a.originalPrice||a.iapPrice||'';
- if(!orig){var m=/原价\s*([^，,。\s]+)/.exec(a.deal||'');if(m)orig=m[1]}
- if(orig&&orig!=='付费应用')parts.push('原价 '+orig);
+ var kind=a.offerKind==='lifetime'?'终身版':a.offerKind==='pack'?'礼包':isLifetime(a)?'终身版':'';
+ if(kind&&kind!==a.type)parts.push(kind);
  if(a.platform==='ios'&&a.supportsChinese===true)parts.push('支持中文');
  else if(a.platform==='ios'&&a.supportsChinese===false)parts.push('不支持中文');
  var regs=a.regions||[];
  if(regs.length===1)parts.push('仅'+regs[0]+'可领');
- else if(regs.length>1)parts.push(regs.join('/')+'可领');
+ var deal=(a.deal||'')+' '+(a.redeemDeal||'');
+ if(/免费注册/.test(deal))parts.push('需免费注册领码');
+ else if(/注册/.test(deal)&&!/免注册|无需注册|不用注册/.test(deal))parts.push('需注册');
+ if(/新用户/.test(deal))parts.push('新用户限定');
  return parts}
 function detailPageHtml(item,i,n){var a=item.app;var brief=descOf(a);
  var full=[a.subtitle,a.descriptionCN,a.description].filter(Boolean).join('\n\n');
