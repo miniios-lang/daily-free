@@ -167,10 +167,67 @@ def merge_same_day(data):
             for key, val in redeem.items():
                 if val and not base.get(key):
                     base[key] = val
+            for key in ("remaining", "total", "offerKind", "dropSlug"):
+                if redeem.get(key) is not None and base.get(key) is None:
+                    base[key] = redeem[key]
             if base is app:  # 新条目更全，替换保留位
                 keep[keep.index(dup)] = base
         day["apps"] = keep
     return merged
+
+
+# ---------- 剩余量 / 优惠类型结构化 ----------
+_REMAIN_PAIR = re.compile(r"剩余\s*([\d,]+)\s*/\s*([\d,]+)")
+_REMAIN_ONE = re.compile(r"剩余\s*([\d,]+)\s*个")
+_LIFETIME_RE = re.compile(r"终身|永久|lifetime", re.I)
+_PACK_RE = re.compile(r"礼包|\bpack\b", re.I)
+
+def extract_remaining(app):
+    """从 deal/redeemDeal 文案提取 remaining/total（已有结构化字段不覆盖）。"""
+    if app.get("remaining") is not None:
+        return
+    text = (app.get("redeemDeal") or "") + " " + (app.get("deal") or "")
+    m = _REMAIN_PAIR.search(text)
+    if m:
+        app["remaining"] = int(m.group(1).replace(",", ""))
+        app["total"] = int(m.group(2).replace(",", ""))
+        return
+    m = _REMAIN_ONE.search(text)
+    if m:
+        app["remaining"] = int(m.group(1).replace(",", ""))
+
+def infer_offer_kind(app):
+    """优惠类型 lifetime/pack：兑换看 deal 文案，内购看零元项名称。
+    判定不了留空，不猜。"""
+    if app.get("offerKind"):
+        return
+    deal = (app.get("deal") or "") + " " + (app.get("redeemDeal") or "")
+    if app.get("type") == "兑换链接":
+        if _PACK_RE.search(deal):
+            app["offerKind"] = "pack"
+        elif _LIFETIME_RE.search(deal) or "完整版" in deal:
+            app["offerKind"] = "lifetime"
+        return
+    if app.get("type") == "内购限免":
+        for seg in (app.get("iapName") or "").split(" / "):
+            seg = seg.strip()
+            if not seg:
+                continue
+            price = seg.rsplit(" ", 1)[-1]
+            zero = price in ("免费", "免費", "Free", "free") or \
+                bool(re.search(r"0(?:\.0+)?$", price)) and bool(re.search(r"[¥$₩]", price))
+            if zero and _LIFETIME_RE.search(seg):
+                app["offerKind"] = "lifetime"
+                return
+            if zero and _PACK_RE.search(seg):
+                app["offerKind"] = "pack"
+                return
+
+def backfill_structured(data):
+    for day in data.get("days", []):
+        for app in day.get("apps", []):
+            extract_remaining(app)
+            infer_offer_kind(app)
 
 def save_data(data):
     try:
@@ -179,6 +236,7 @@ def save_data(data):
         pass
     data.pop("apps", None)
     merge_same_day(data)
+    backfill_structured(data)
     now_s = datetime.datetime.now(
         datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     for day in data.get("days", []):
@@ -247,6 +305,8 @@ def redeem_code_of(url, app=None):
     m = re.search(r"apphunt\.app/app/([^/?#]+)", u)
     if m:
         return "apphunt:" + m.group(1).lower()
+    if app and app.get("dropSlug"):
+        return "premium:" + str(app["dropSlug"]).lower()
     if app and app.get("redeemCode"):
         return str(app["redeemCode"])
     return ""
