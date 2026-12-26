@@ -388,7 +388,9 @@ def from_appstore(url, board, typ, desc_hint=""):
         e["category"] = info.get("primaryGenreName", "")
         e["developer"] = info.get("sellerName", "")
         e["size"] = fmt_size(info.get("fileSizeBytes"))
-        e["languages"] = len(info.get("languageCodesISO2A") or [])
+        _langs = info.get("languageCodesISO2A") or []
+        e["languages"] = len(_langs)
+        e["supportsChinese"] = "ZH" in [str(x).upper() for x in _langs]
         # Lookup 补充字段（零额外请求）：最低系统/版本/更新日期/年龄分级
         e["minOS"] = info.get("minimumOsVersion") or (infos.get("cn") or {}).get("minimumOsVersion","")
         e["version"] = info.get("version") or (infos.get("cn") or {}).get("version","")
