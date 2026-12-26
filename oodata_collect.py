@@ -156,9 +156,15 @@ def classify(post):
     ids = list(dict.fromkeys(list(apps) + list(redeems)))
     if not ids and not games and not plays and not betas and not repos and not webs:
         return [], "无官方应用/兑换链接（吐槽或推广帖）"
-    if any(w in post["title"] for w in SUMMARY_WORDS) or \
-            len(ids) + len(games) + len(plays) + len(betas) + len(repos) >= 4:
+    if any(w in post["title"] for w in SUMMARY_WORDS):
         return [], "汇总帖"
+    if len(ids) + len(games) + len(plays) + len(betas) + len(repos) >= 4:
+        # 一帖多应用的兑换批次（如 APPRAVEN 一帖 4 个终身版兑换）不是汇总帖:
+        # 只采其中的兑换链接，其余条目防汇总帖把过期旧条目带进来
+        if not redeems:
+            return [], "汇总帖"
+        ids = [i for i in ids if i in redeems]
+        games, plays, betas, repos, webs = {}, {}, {}, {}, {}
     if "内购限免" in post["title"] or "#IAP" in post["title"]:
         typ = "内购限免"
     elif "本体限免" in post["title"] or "#LTF" in post["title"]:
@@ -365,7 +371,14 @@ def main():
     posts = fetch_posts()
     todo, seen_ids = [], set()
     for p in posts:
-        if p["pub"].strftime("%Y-%m-%d") != day_date:
+        # 跨午夜补漏: 昨日 23:30 后发的帖子赶不上当日最后一轮(:37)，
+        # 次日首轮一并采进今日刊，去重防重复
+        pub_date = p["pub"].strftime("%Y-%m-%d")
+        yesterday = (datetime.date.fromisoformat(day_date)
+                     - datetime.timedelta(days=1)).isoformat()
+        if pub_date != day_date and not (
+                pub_date == yesterday and p["pub"].hour == 23
+                and p["pub"].minute >= 30):
             continue
         entries, skip = classify(p)
         if skip:
