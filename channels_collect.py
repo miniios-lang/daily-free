@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """新增采集渠道：GamerPower 游戏 / r/AppHookup Telegram 镜像 / LootScraper 备份。
 
-用法: python3 channels_collect.py [gamerpower|apphookup|lootscraper|all] [--dry-run]
+用法: python3 channels_collect.py [gamerpower|apphookup|lootscraper|premiumdrops|all] [--dry-run]
 
 规则（与现有渠道一致）:
   - 只认官方直链并核实免费状态；loot/beta/demo/限量码/评论领取/推广跳转一律跳过。
@@ -310,8 +310,153 @@ def lootscraper(data, now):
     return fresh
 
 
+# ---------- 4. Premium App Drops（每周五 15:00 UTC 开一期） ----------
+PD_URL = "https://premiumappdrops.com/drops"
+PD_LIMIT = 15
+PD_MONTHS = {m: i + 1 for i, m in enumerate(
+    ["Jan", "Feb", "Mar", "Apr", "May", "Jun",
+     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
+
+
+def pd_parse(page, now):
+    """解析当前期: (期号, 截止日ISO, 卡片列表)。
+    卡片: slug/name/kind/worth/left(0=已领完)/stores/languages。"""
+    _txt = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page)))
+    m = re.search(r"Live now\s*Drop #(\d+)", _txt) or \
+        re.search(r"Drop #(\d+)\s+\S+\s+\d+月\d+日\s+进行中", _txt)
+    drop_no = m.group(1) if m else ""
+    closes = ""
+    cm = re.search(r"Closes\s+\w{3}\s+(\d{1,2})\s+(\w{3}),\s*15:00 UTC", page)
+    if cm and cm.group(2) in PD_MONTHS:
+        d = datetime.date(now.year, PD_MONTHS[cm.group(2)], int(cm.group(1)))
+        if d < now.date() - datetime.timedelta(days=30):
+            d = d.replace(year=d.year + 1)
+        closes = d.isoformat()
+    if not closes:
+        zm = re.search(r"(\d{1,2})月(\d{1,2})日\s*15:00 UTC\s*开启", _txt)
+        if zm:
+            d = datetime.date(now.year, int(zm.group(1)), int(zm.group(2)))
+            if d < now.date() - datetime.timedelta(days=30):
+                d = d.replace(year=d.year + 1)
+            closes = d.isoformat()
+    cards = []
+    # 每张卡是一个 <li data-stores=...>，以 drop-card testid 切分并回看 stores
+    starts = list(re.finditer(
+        r'data-stores="([^"]*)"[^>]*>\s*<a[^>]*data-testid="drop-card-([^"]+)"',
+        page))
+    for idx, seg_m in enumerate(starts):
+        end = starts[idx + 1].start() if idx + 1 < len(starts) else seg_m.start() + 9000
+        seg = page[seg_m.start():end]
+        name_m = re.search(r"<h2[^>]*>(.*?)</h2>", seg, re.S)
+        kind_m = re.search(r'data-testid="card-offer-kind">(.*?)</p>', seg, re.S)
+        worth_m = re.search(r"Worth \$([\d.]+)", seg)
+        left_m = re.search(r"(\d+) codes left", seg) or \
+            re.search(r"剩余\s*(\d+)\s*个兑换码", seg)
+        lang_m = re.search(r'data-testid="app-languages">(?:Languages|支持语言)[:：]\s*([^<]+)</p>', seg)
+        cards.append(dict(
+            slug=seg_m.group(2), stores=seg_m.group(1).split(),
+            name=html.unescape(re.sub(r"<[^>]+>", "", name_m.group(1))).strip()
+                 if name_m else "",
+            kind=html.unescape(re.sub(r"<[^>]+>", "", kind_m.group(1))).strip()
+                 if kind_m else "",
+            worth=worth_m.group(1) if worth_m else "",
+            left=int(left_m.group(1)) if left_m else 0,
+            languages=lang_m.group(1).strip() if lang_m else ""))
+    return drop_no, closes, cards
+
+
+def premiumdrops(data, now):
+    urls, ids, names = seen_keys(data, now)
+    seen_slug = set()
+    for day in data.get("days", []):
+        if not common.in_dedup_window(day.get("date"), now.strftime("%Y-%m-%d")):
+            continue
+        for a in day.get("apps", []):
+            if a.get("dropSlug"):
+                seen_slug.add(a["dropSlug"])
+    try:
+        page = C.fetch(PD_URL, headers={"Accept-Language": "en-US,en;q=0.9"})
+    except Exception as ex:
+        print(f"[告警] Premium Drops 抓取失败: {ex}，本轮退出")
+        return []
+    drop_no, closes, cards = pd_parse(page, now)
+    print(f"Premium Drops 当前期 #{drop_no or '?'} 截止 {closes or '?'} "
+          f"解析到卡片 {len(cards)} 个")
+    if not cards:
+        print("[告警] 解析到 0 个卡片（页面结构可能已变），本轮退出")
+        return []
+    if closes and closes < now.strftime("%Y-%m-%d"):
+        print("本期已截止，跳过")
+        return []
+    fresh = []
+    for c in cards:
+        if len(fresh) >= PD_LIMIT:
+            break
+        # 只收 iOS 终身版/礼包且有余码；时长型/付费应用免费/已领完不收
+        if "ios" not in c["stores"]:
+            continue
+        if not re.match(r"(?i)lifetime\b", c["kind"]) and "终身" not in c["kind"] and \
+                not re.search(r"(?i)\bpack\b", c["kind"]) and "礼包" not in c["kind"]:
+            print(f"跳过 [非终身/礼包: {c['kind'] or '时长型'}] {c['name']}")
+            continue
+        if c["left"] <= 0:
+            print(f"跳过 [已领完] {c['name']}")
+            continue
+        if c["slug"] in seen_slug:
+            print(f"跳过 [本期已收录] {c['name']}")
+            continue
+        # 详情页拿 App Store id（列表页无商店直链）
+        try:
+            det = C.fetch(f"https://premiumappdrops.com/drops/{c['slug']}")
+        except Exception as ex:
+            print(f"跳过 [详情抓取失败 {ex}] {c['name']}")
+            continue
+        id_m = re.search(r"apps\.apple\.com/app/id(\d{6,})", det)
+        if not id_m:
+            print(f"跳过 [详情无 App Store id] {c['name']}")
+            continue
+        app_id = id_m.group(1)
+        if app_id in ids and common.find_recent_dup(
+                data, f"https://apps.apple.com/app/id{app_id}",
+                now.strftime("%Y-%m-%d")):
+            print(f"跳过 [近7天已收录 id{app_id}] {c['name']}")
+            continue
+        info = C.lookup_one(app_id, "us")
+        if not info or (info.get("price") or 0) != 0:
+            print(f"跳过 [本体价非0/无] {c['name']}")
+            continue
+        e = C.collect(f"https://apps.apple.com/app/id{app_id}", "ios", "兑换链接")
+        if not e.get("name") or e["name"].startswith("（抓取失败"):
+            print(f"跳过 [采集失败] {c['name']}")
+            continue
+        kind_txt = "礼包" if (re.search(r"(?i)\bpack\b", c["kind"])
+                              or "礼包" in c["kind"]) else "终身版"
+        e["type"] = "兑换链接"
+        e["source"] = "Premium App Drops"
+        e["claimUrl"] = PD_URL
+        e["appId"] = app_id
+        e["dropSlug"] = c["slug"]
+        e["remaining"] = c["left"]
+        e["offerKind"] = "pack" if kind_txt == "礼包" else "lifetime"
+        if c["worth"]:
+            e["originalPrice"] = f"${c['worth']}"
+        if closes:
+            e["freeUntil"] = closes
+            _cd = datetime.date.fromisoformat(closes)
+            close_txt = f"，{_cd.month}月{_cd.day}日截止"
+        else:
+            close_txt = ""
+        e["deal"] = (f"{kind_txt}原价 ${c['worth']}，DROP #{drop_no} 限量码"
+                     f"剩余 {c['left']} 个，免费注册领码{close_txt}")
+        fresh.append(e)
+        ids.add(app_id)
+        seen_slug.add(c["slug"])
+        print(f"新增 [ios/兑换链接] {e['name']} 原价${c['worth']} 剩余{c['left']}")
+    return fresh
+
+
 SOURCES = {"gamerpower": gamerpower, "apphookup": apphookup,
-           "lootscraper": lootscraper}
+           "lootscraper": lootscraper, "premiumdrops": premiumdrops}
 
 
 def main():
@@ -328,10 +473,14 @@ def main():
             print(f"[告警] {name} 异常: {ex}，跳过本源")
             got = []
         # 跨源去重（同轮）
-        seen_now = {(e.get("claimUrl") or "").split("?")[0].lower() for e in fresh}
+        def _key(e):
+            return (e.get("dropSlug") or e.get("appId")
+                    or (e.get("claimUrl") or "").split("?")[0].lower())
+        seen_now = {_key(e) for e in fresh}
         for e in got:
-            if (e.get("claimUrl") or "").split("?")[0].lower() not in seen_now:
+            if _key(e) not in seen_now:
                 fresh.append(e)
+                seen_now.add(_key(e))
     if dry:
         print(json.dumps(fresh, ensure_ascii=False, indent=2))
         print(f"dry-run：将新增 {len(fresh)} 条，未写文件")
