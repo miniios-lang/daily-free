@@ -5,7 +5,9 @@ GitHub 仓库链接合并进 data.json 当天批次。
 
 跳过规则:
   - 吐槽帖: 没有官方应用/兑换链接 (只有开发者页、纯文字吐槽等)
-  - 汇总帖: 标题含汇总/合集/清单/回顾等, 或一篇含 4 个以上不同应用
+  - 汇总帖: 标题含汇总/合集/清单/回顾等, 或一篇含 9 个以上不同应用
+    (oodata 正常批次一帖最多 4 个应用, 2026-12-27 两帖各 4 个本体限免
+     被旧的 >=4 阈值整帖误杀漏采 8 条; 4-8 个逐个核实价格/内购后收)
   - 推广链接: 只认 apps.apple.com 应用/兑换、Epic/Steam 游戏、play.google.com、
     testflight.apple.com/join、github.com 仓库官方链接, kee.so/t.me/promies.net
     等第三方跳转与推广域名一律不采
@@ -162,7 +164,7 @@ def classify(post):
         return [], "无官方应用/兑换链接（吐槽或推广帖）"
     if any(w in post["title"] for w in SUMMARY_WORDS):
         return [], "汇总帖"
-    if len(ids) + len(games) + len(plays) + len(betas) + len(repos) >= 4:
+    if len(ids) + len(games) + len(plays) + len(betas) + len(repos) >= 9:
         # 一帖多应用的兑换批次（如 APPRAVEN 一帖 4 个终身版兑换）不是汇总帖:
         # 只采其中的兑换链接，其余条目防汇总帖把过期旧条目带进来
         if not redeems:
@@ -447,6 +449,16 @@ def main():
                 continue
         else:
             e = C.collect(url, board, typ if typ != "兑换链接" else None, desc_hint=hint)
+            if e.get("_skip") == "内购清单无0元项" and re.search(
+                    r"claim lifetime|领取终身|登录[^，。]{0,6}领|sign in[^，。]{0,20}claim|offer=",
+                    p["title"] + " " + hint + " " + " ".join(p["links"]), re.I):
+                # 应用内登录领取终身版 (如 Ambry ?offer=newyear): 商店内购清单
+                # 本来就没有 0 元项, 靠帖子明示的领取方式核实, 不按无0元项跳过
+                # (2026-12-27 Ambry 漏采根因)
+                del e["_skip"]
+                e["type"] = "内购限免"
+                e["deal"] = "登录领取终身版（以应用内提示为准）"
+                e["offerKind"] = "lifetime"
             if e.get("_skip"):
                 print(f"跳过 [{e['_skip']}] {e.get('name')} {url}"); continue
         if "redeem" in url:  # redeem 结构一律标兑换链接，不按帖子内购标注
