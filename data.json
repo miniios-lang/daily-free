@@ -1,7 +1,7 @@
 {
  "title": "每日限免",
  "date": "2026-12-28",
- "updatedAt": "2026-12-28 00:08",
+ "updatedAt": "2026-12-28 00:10",
  "boards": [
   {
    "id": "ios",
@@ -75,7 +75,7 @@
  "days": [
   {
    "date": "2026-12-28",
-   "updatedAt": "2026-12-28 00:08",
+   "updatedAt": "2026-12-28 00:10",
    "apps": [
     {
      "platform": "github",
@@ -163,6 +163,104 @@
      "ageRating": "4+",
      "supportsChinese": true,
      "addedAt": "2026-12-28 00:08"
+    },
+    {
+     "platform": "ios",
+     "source": "App Store",
+     "name": "TTSHub",
+     "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/85/31/d6/8531d6e2-b3d9-c51f-51ec-02d638ec8026/AppIcon-0-0-1x_U007epad-0-1-85-220.png/100x100bb.jpg",
+     "category": "Utilities",
+     "developer": "Danh Cao",
+     "type": "本体限免",
+     "deal": "本体限时免费（无内购，美区）",
+     "iapName": "",
+     "iapPrice": "",
+     "originalPrice": "",
+     "price": "免费",
+     "freeUntil": "",
+     "rating": "暂无评分",
+     "ratingCn": "",
+     "ratingUs": "",
+     "ratings": {},
+     "iapCount": 0,
+     "languages": 2,
+     "size": "100.2 MB",
+     "description": "TTSHub chuyển văn bản thành giọng nói tự nhiên, hoàn toàn trên iPhone và iPad của bạn. RIÊNG TƯ NGAY TỪ THIẾT ",
+     "descriptionCN": "本地文本转语音，隐私优先，无需账号。",
+     "claimUrl": "https://apps.apple.com/us/app/id6815530101?l=zh-Hans-CN",
+     "redeemCode": "",
+     "sample": false,
+     "regions": [
+      "美区"
+     ],
+     "devices": [
+      "iPhone",
+      "iPad"
+     ],
+     "priceCN": "",
+     "subtitle": "",
+     "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5d/1a/fd/5d1afdf8-f77e-9c84-6f38-6a80497bf0b4/01-editor.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/22/e2/6f/22e26f89-5be8-de2d-3034-1709c34a285c/02-voices.png/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/16/c2/a6/16c2a6e9-986c-aeec-05c2-90a74ef3c029/03-conversation.png/320x480bb.jpg"
+     ],
+     "minOS": "17.6",
+     "version": "1.0.6",
+     "updatedDate": "2026-12-22",
+     "ageRating": "4+",
+     "supportsChinese": false,
+     "addedAt": "2026-12-28 00:10"
+    },
+    {
+     "platform": "ios",
+     "source": "App Store",
+     "name": "家谱族谱制作 · Kinlore",
+     "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/29/d2/67/29d26726-acd0-8c01-986a-57d978516739/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg",
+     "category": "Reference",
+     "developer": "Benigno Jr III Castroverde",
+     "type": "兑换链接",
+     "deal": "限量兑换码：终身版，点链接领码后在 App Store 兑换，先到先得（剩余 9472/10000）",
+     "iapName": "Kinlore Pro 终身版",
+     "iapPrice": "",
+     "originalPrice": "",
+     "price": "免费",
+     "freeUntil": "",
+     "rating": "暂无评分",
+     "ratingCn": "",
+     "ratingUs": "",
+     "ratings": {},
+     "iapCount": 0,
+     "languages": 44,
+     "size": "4.9 MB",
+     "description": "Kinlore 让你在 iPhone 上简单、美观地制作家谱。从你自己开始，添加父母，看着家族一枝一叶地生长——祖父母、堂表亲、姻亲，一个都不少。 【隐私至上】 你的家族信息只留在你身边。Kinlore 无需账户、无需注",
+     "descriptionCN": "家谱族谱制作工具，终身版兑换码限量发放。",
+     "claimUrl": "https://apphunt.app/app/kinlore-pro",
+     "redeemCode": "",
+     "sample": false,
+     "regions": [
+      "国区",
+      "美区"
+     ],
+     "devices": [
+      "iPhone",
+      "iPad"
+     ],
+     "priceCN": "免费",
+     "subtitle": "",
+     "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/47/11/70/471170e7-2e33-735c-b25d-5706a8266d56/1_tree.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/a2/aa/a4/a2aaa4ff-df6e-6a68-fde1-54143ffd4736/2_profile.jpg/320x480bb.jpg",
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/98/44/72/9844728c-4c72-f79d-ce10-f6627f591bcb/3_kinship.jpg/320x480bb.jpg"
+     ],
+     "minOS": "17.0",
+     "version": "1.1.0",
+     "updatedDate": "2026-12-23",
+     "ageRating": "4+",
+     "supportsChinese": true,
+     "addedAt": "2026-12-28 00:10",
+     "remaining": 9472,
+     "total": 10000,
+     "offerKind": "lifetime"
     }
    ]
   },
