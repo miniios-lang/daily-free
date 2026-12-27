@@ -154,6 +154,10 @@ def classify(post):
                 if not re.search(r"/(find|search|login|signup|support|feedback)", path, re.I):
                     webs[u.split("#")[0]] = u.split("#")[0]
     ids = list(dict.fromkeys(list(apps) + list(redeems)))
+    if ids:
+        # 同帖已有应用/兑换链接时, 外链多为开发者站或帖内其他推广,
+        # 再生成福利条目会与应用条目重复且链接对不上 (2026-12-27 Vape 脏条目两次被采回)
+        webs = {}
     if not ids and not games and not plays and not betas and not repos and not webs:
         return [], "无官方应用/兑换链接（吐槽或推广帖）"
     if any(w in post["title"] for w in SUMMARY_WORDS):
@@ -317,6 +321,7 @@ def collect_web(url, hint, title):
     # 名称: 帖子标题去标签/优惠码段, 兜底 og:title
     name = re.split(r"Promo Code|优惠码|兑换码", title)[0]
     name = re.sub(r"\[[^\]]*\]", " ", name)
+    name = re.sub(r"#\S+", " ", name)  # 去掉 #IAP #内购限免 等帖子标签
     name = re.sub(r"\s+", " ", name).strip(" -·：:")
     if not name:
         name = C.og(page, "title") or url
