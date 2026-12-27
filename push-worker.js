@@ -1,6 +1,8 @@
 // Cloudflare Worker: Web Push subscriptions (KV: SUBS) + dynamic RSS
 // Secrets: VAPID_PRIVATE_KEY, PUSH_TOKEN. Vars: VAPID_PUBLIC_KEY, VAPID_SUBJECT
 // Routes: POST /subscribe, POST /notify (Bearer PUSH_TOKEN), GET /feed.xml, GET /vapid
+// Cron: every 30 min compare data.json addedAt vs KV state:lastSeen, push new items.
+// Redeploy note: set Cron Trigger */30 * * * * in Cloudflare Worker settings.
 const esc=s=>String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 async function feed(){
  const d=await (await fetch('https://miniios.loc.cc/data.json')).json();
@@ -11,28 +13,53 @@ async function feed(){
  }
  return new Response(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>每日限免</title><link>https://miniios.loc.cc/</link><description>每日限免</description><language>zh-CN</language>${items}</channel></rss>`,{headers:{'Content-Type':'application/rss+xml; charset=utf-8','Access-Control-Allow-Origin':'*'}});
 }
-export default{async fetch(req,env){
+const CORS={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Methods':'GET,POST,OPTIONS','Access-Control-Allow-Headers':'Content-Type,Authorization'};
+async function broadcast(env,payload){
+ const list=await env.SUBS.list();let sent=0,dead=0;
+ for(const k of list.keys){
+  if(k.name.startsWith('state:'))continue;
+  const raw=await env.SUBS.get(k.name);if(!raw)continue;
+  let sub;try{sub=JSON.parse(raw)}catch(e){continue}
+  if(!sub.endpoint)continue;
+  const r=await sendPush(sub,payload,env);
+  if(r.ok)sent++;else if(r.status===404||r.status===410){await env.SUBS.delete(k.name);dead++;}
+ }
+ return{sent,dead};
+}
+async function checkNew(env){
+ const d=await (await fetch('https://miniios.loc.cc/data.json')).json();
+ const items=[];
+ for(const day of (d.days||[]).slice(0,2))for(const a of day.apps||[])if(a.addedAt)items.push(a);
+ if(!items.length)return;
+ const max=items.map(a=>a.addedAt).sort().pop();
+ const last=await env.SUBS.get('state:lastSeen');
+ await env.SUBS.put('state:lastSeen',max);
+ if(!last)return; // first run: record only, no blast
+ const fresh=items.filter(a=>a.addedAt>last).sort((x,y)=>x.addedAt<y.addedAt?-1:1);
+ if(!fresh.length)return;
+ const names=fresh.slice(0,3).map(a=>a.name).join('、');
+ const payload=JSON.stringify({title:'每日限免 · 新增 '+fresh.length+' 条',body:names+(fresh.length>3?' 等':''),url:'https://miniios.loc.cc/'});
+ await broadcast(env,payload);
+}
+export default{
+ async scheduled(event,env,ctx){ctx.waitUntil(checkNew(env));},
+ async fetch(req,env){
  const u=new URL(req.url);
+ if(req.method==='OPTIONS')return new Response(null,{headers:CORS});
  if(u.pathname==='/feed.xml')return feed();
- if(u.pathname==='/vapid')return Response.json({publicKey:env.VAPID_PUBLIC_KEY});
+ if(u.pathname==='/vapid')return Response.json({publicKey:env.VAPID_PUBLIC_KEY},{headers:CORS});
  if(u.pathname==='/subscribe'&&req.method==='POST'){
   const sub=await req.json();
   if(!sub.endpoint)return new Response('bad',{status:400});
   await env.SUBS.put(await sha(sub.endpoint),JSON.stringify(sub));
-  return Response.json({ok:true});
+  return Response.json({ok:true},{headers:CORS});
  }
  if(u.pathname==='/notify'&&req.method==='POST'){
   if(req.headers.get('Authorization')!=='Bearer '+env.PUSH_TOKEN)return new Response('unauthorized',{status:401});
   const payload=await req.text();
-  const list=await env.SUBS.list();let sent=0,dead=0;
-  for(const k of list.keys){
-   const sub=JSON.parse(await env.SUBS.get(k.name));
-   const r=await sendPush(sub,payload,env);
-   if(r.ok)sent++;else if(r.status===404||r.status===410){await env.SUBS.delete(k.name);dead++;}
-  }
-  return Response.json({sent,dead});
+  return Response.json(await broadcast(env,payload),{headers:CORS});
  }
- return new Response('每日限免 push', {headers:{'Access-Control-Allow-Origin':'*'}});
+ return new Response('每日限免 push', {headers:CORS});
 }};
 async function sha(s){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('');}
 // Web Push with VAPID + aes128gcm encryption (RFC 8291)
