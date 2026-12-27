@@ -1,7 +1,7 @@
 {
  "title": "每日限免",
  "date": "2026-12-28",
- "updatedAt": "2026-12-28 00:05",
+ "updatedAt": "2026-12-28 00:08",
  "boards": [
   {
    "id": "ios",
@@ -75,7 +75,7 @@
  "days": [
   {
    "date": "2026-12-28",
-   "updatedAt": "2026-12-28 00:05",
+   "updatedAt": "2026-12-28 00:08",
    "apps": [
     {
      "platform": "github",
@@ -117,6 +117,52 @@
      "updatedDate": "2026-12-27",
      "ageRating": "",
      "addedAt": "2026-12-28 00:05"
+    },
+    {
+     "platform": "ios",
+     "source": "App Store",
+     "name": "流光回路",
+     "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/17/69/e1/1769e1a9-13cf-a89c-b9a7-7de4ab383591/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg",
+     "category": "Lifestyle",
+     "developer": "艺龙 王",
+     "type": "本体限免",
+     "deal": "商店版随时下架尽快下载；打开后右上角问号输入 666 提交，语言须简体中文",
+     "iapName": "",
+     "iapPrice": "",
+     "originalPrice": "",
+     "price": "免费",
+     "freeUntil": "",
+     "rating": "",
+     "ratingCn": "",
+     "ratingUs": "",
+     "ratings": {},
+     "iapCount": 0,
+     "languages": 1,
+     "size": "62.7 MB",
+     "description": "商店搜索不到，只能通过链接跳商店下载，随时下架请尽快下载。打开软件后点右上角问号，输入框输入 666 后点提交即可；语言必须要简体中文，无法变身时切换网络多试几次。商店页为接通光路的休闲解谜小游戏。",
+     "descriptionCN": "",
+     "claimUrl": "https://apps.apple.com/cn/app/id6850043829?l=zh-Hans-CN",
+     "redeemCode": "",
+     "sample": false,
+     "regions": [
+      "国区",
+      "美区"
+     ],
+     "devices": [
+      "iPhone",
+      "iPad"
+     ],
+     "priceCN": "免费",
+     "subtitle": "",
+     "screenshots": [
+      "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/e4/6d/f4/e46df411-23b2-d801-7e19-3b7d355aea3d/Screenshot_iPhone_18_Pro_12-21-2026_at_11.17.43_U202fAM.png/320x480bb.jpg"
+     ],
+     "minOS": "15.0",
+     "version": "1.1",
+     "updatedDate": "2026-12-25",
+     "ageRating": "4+",
+     "supportsChinese": true,
+     "addedAt": "2026-12-28 00:08"
     }
    ]
   },
