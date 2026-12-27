@@ -44,8 +44,8 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
                     "(KHTML, like Gecko) Chrome/120.0 Safari/537.36",
       "Accept-Language": "en-US,en;q=0.9"}
 MAX_NEW = 10
-MAX_POPULAR_CHECKS = 12
-MAX_CANDIDATES = 60  # 单轮最多逐个核实的候选数, 防聚合表大批连发  # 单轮热门核实上限, 防 App Store/GitHub 查询连发限流
+MAX_POPULAR_CHECKS = 60  # 2026-12-27: 12 会被字母序靠前的冷门英文候选耗尽, TikTok/Notion 等排后面轮不到; 60 基本覆盖全部英文候选
+MAX_CANDIDATES = 100  # 单轮最多逐个核实的候选数 (join页+热门核实均有节流, 10分钟超时内)
 QUERIES = [
     "site:testflight.apple.com/join",
     '"testflight.apple.com/join"',
@@ -293,8 +293,11 @@ def main():
         for a in day.get("apps", []):
             if a.get("platform") == "testflight" and a.get("name"):
                 seen_names.add(C._compact(C._core_name(a["name"])))
-    fresh, skipped = [], []
-    popular_checks = 0
+    # 两阶段核实 (2026-12-27 修复 0 入库): 先把候选 join 页全核实一遍,
+    # 中文直接收; 英文逐个做热门核实。聚合表字母序把 TikTok/Notion/
+    # Reddit 排在冷门候选之后, 旧上限 12 先被冷门耗尽, 整轮 0 入库;
+    # 上限提到 60 覆盖全部英文候选, 收满 10 条即停。
+    fresh, skipped, eligible = [], [], []
     checked = 0
     for code in codes:
         if checked >= MAX_CANDIDATES:
@@ -306,8 +309,7 @@ def main():
             continue
         url = f"https://testflight.apple.com/join/{code}"
         checked += 1
-        time.sleep(random.uniform(1, 2))  # join 页核实节流
-        try:
+        try:  # C.fetch 自带 1-3s 节流, 不再叠加 sleep
             page = C.fetch(url)
         except Exception as ex:
             skipped.append((code, f"打不开 {ex}"))
@@ -323,31 +325,38 @@ def main():
         if e.get("betaStatus") in ("expired", "ended"):
             skipped.append((code, f"{e['name']} 测试已结束/过期"))
             continue
-        # 中文应用直接收; 纯英文须热门 (App Store 评分量/GitHub star 达门槛) 才收
-        # 简介取 og:description, 不用 collect.py 生成的通用中文模板文案判断
+        seen_names.add(C._compact(C._core_name(e["name"])))
         intro = C.og(page, "description")
         if re.match(r"^(适用于|Available for)\b", intro):
             intro = ""  # 界面文案不是应用简介, 不能据此判中文应用
         is_chinese = bool(CJK_RE.search(e.get("name") or "") or CJK_RE.search(intro))
-        evidence = None
-        if not is_chinese:
-            if popular_checks >= MAX_POPULAR_CHECKS:
-                skipped.append((code, f"{e['name']} 非中文且本轮热门核实已达上限"))
-                continue
-            popular_checks += 1
-            evidence = C.testflight_popularity(e["name"])
-            if not evidence:
-                skipped.append((code, f"{e['name']} 非中文且未达热门门槛，跳过"))
-                continue
-            e["deal"] = f"TestFlight 公开内测 · {evidence}"
+        eligible.append((code, url, e, is_chinese))
+    # 中文优先直接收
+    for code, url, e, is_chinese in eligible:
+        if not is_chinese or len(fresh) >= MAX_NEW:
+            continue
         fresh.append(e)
-        seen_names.add(C._compact(C._core_name(e["name"])))
-        print(f"[新增] {e['name']} 状态={e.get('betaStatus')}"
-              + (f" 热门证据={evidence}" if evidence else "")
-              + f" <- {url}", file=sys.stderr)
+        print(f"[新增] {e['name']} 状态={e.get('betaStatus')} <- {url}",
+              file=sys.stderr)
+    # 英文须热门: 按候选原序核实 (短名优先会放大 Plate/Split 通用词误判), 达上限/收满即停
+    english = [x for x in eligible if not x[3]]
+    popular_checks = 0
+    for code, url, e, _zh in english:
         if len(fresh) >= MAX_NEW:
-            print(f"达到单次上限 {MAX_NEW} 条，其余下次再采", file=sys.stderr)
-            break
+            skipped.append((code, f"{e['name']} 本轮已收满 {MAX_NEW} 条"))
+            continue
+        if popular_checks >= MAX_POPULAR_CHECKS:
+            skipped.append((code, f"{e['name']} 非中文且本轮热门核实已达上限"))
+            continue
+        popular_checks += 1
+        evidence = C.testflight_popularity(e["name"])
+        if not evidence:
+            skipped.append((code, f"{e['name']} 非中文且未达热门门槛，跳过"))
+            continue
+        e["deal"] = f"TestFlight 公开内测 · {evidence}"
+        fresh.append(e)
+        print(f"[新增] {e['name']} 状态={e.get('betaStatus')}"
+              f" 热门证据={evidence} <- {url}", file=sys.stderr)
     for code, why in skipped:
         print(f"[跳过] {code}: {why}", file=sys.stderr)
 
