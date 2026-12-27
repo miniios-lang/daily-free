@@ -481,6 +481,10 @@ def from_appstore(url, board, typ, desc_hint=""):
         e["_skip"] = "内购清单无0元项"
     if e["type"] == "内购限免" and not e["deal"]:
         e["deal"] = "内购限时免费"
+    if e["type"] == "本体限免" and infos and all((i.get("price") or 0) > 0 for i in infos.values()):
+        # 本体限免须至少一个已查地区现价为 0; 全区付费 = 已恢复原价或误报,
+        # 不收 (2026-12-27 Schulte/iDevice 帖发时限免、补采时已恢复)
+        e["_skip"] = "本体全区付费（已恢复原价）"
     if e["type"] == "本体限免" and not e["deal"]:
         e["deal"] = "本体限时免费"
         e["originalPrice"] = e["originalPrice"] or e["priceCN"] or "付费应用"
