@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """新增采集渠道：GamerPower 游戏 / r/AppHookup Telegram 镜像 / LootScraper 备份。
 
-用法: python3 channels_collect.py [gamerpower|apphookup|lootscraper|premiumdrops|appinn|all] [--dry-run]
+用法: python3 channels_collect.py [gamerpower|apphookup|lootscraper|premiumdrops|appinn|geekshare|all] [--dry-run]
 
 规则（与现有渠道一致）:
   - 只认官方直链并核实免费状态；loot/beta/demo/限量码/评论领取/推广跳转一律跳过。
@@ -455,22 +455,28 @@ def premiumdrops(data, now):
     return fresh
 
 
-# ---------- 5. 小众软件 appinn（RSS） ----------
+# ---------- 5. 博客 RSS（小众软件 appinn / 极客分享 geekshare） ----------
 APPINN_FEED = "https://www.appinn.com/feed/"
 APPINN_SKIP_CAT = ("不知道怎么用", "真的没什么用", "这可太没用了", "业界消息", "安全情报")
+GEEKSHARE_FEED = "https://geekshare.org/feed/"
+# geekshare 更新频率低、无 iOS/游戏限免史，主出 GitHub 开源；
+# 教程/VPS 优惠/币圈/壁纸盘点是主要噪声，整篇跳过
+GEEKSHARE_SKIP_CAT = ("VPS", "数字游民", "binance", "zabank", "黑五")
+GEEKSHARE_SKIP_TITLE = re.compile(r"教程|优惠|提现|壁纸推荐|搜索语法|盘点")
 APPINN_GAME = re.compile(r"限时免费|免费领取|赛博领鸡蛋|限免")
 APPINN_IOS = re.compile(r"限免|免费|终身")
 
 
-def appinn(data, now):
+def _blog_rss(data, now, feed_url, label, skip_cats, skip_title=None,
+              gh_need_open=True, gh_min_stars=50):
     urls, ids, names = seen_keys(data, now)
     try:
-        feed = C.fetch(APPINN_FEED)
+        feed = C.fetch(feed_url)
     except Exception as ex:
-        print(f"[告警] 小众软件 RSS 失败: {ex}，本轮退出")
+        print(f"[告警] {label} RSS 失败: {ex}，本轮退出")
         return []
     items = re.findall(r"<item>(.*?)</item>", feed, re.S)
-    print(f"小众软件 RSS 解析到 {len(items)} 篇")
+    print(f"{label} RSS 解析到 {len(items)} 篇")
     fresh = []
     for seg in items:
         if len(fresh) >= LIMIT:
@@ -478,8 +484,10 @@ def appinn(data, now):
         title_m = re.search(r"<title>(.*?)</title>", seg, re.S)
         title = html.unescape(title_m.group(1)).strip() if title_m else ""
         cats = re.findall(r"<category><!\[CDATA\[(.*?)\]\]>", seg)
-        if any(c in APPINN_SKIP_CAT for c in cats):
+        if any(k in c for k in skip_cats for c in cats):
             print(f"跳过 [资讯/无用类 {cats}] {title[:50]}"); continue
+        if skip_title and skip_title.search(title):
+            print(f"跳过 [教程/优惠/盘点类] {title[:50]}"); continue
         pub = re.search(r"<pubDate>(.*?)</pubDate>", seg)
         try:
             when = datetime.datetime.strptime(pub.group(1).strip(),
@@ -585,14 +593,17 @@ def appinn(data, now):
             continue
         # GitHub 开源：标题明示开源 + 仓库直链，星数门槛防噪声
         gh = [l for l in links if re.match(r"https?://github\.com/[^/]+/[^/#]+/?$", l)]
-        if gh and "开源" in title:
+        gh_repos = {l.rstrip("/").lower() for l in gh}
+        if len(gh_repos) > 2 or re.search(r"\d+\s*款", title):
+            print(f"跳过 [多仓库盘点] {title[:50]}"); continue
+        if gh and (not gh_need_open or "开源" in title or "开源" in cats):
             link = gh[0].rstrip("/")
             if link.lower() in urls:
                 print(f"跳过 [GitHub 已收录] {link}"); continue
             e = C.collect(link, "github", "开源推荐")
             stars_m = re.search(r"★\s*([\d,]+)", e.get("rating") or "")
             stars = int(stars_m.group(1).replace(",", "")) if stars_m else 0
-            if stars < 50:
+            if stars < gh_min_stars:
                 print(f"跳过 [GitHub 星数过低 ★{stars}] {e.get('name')}"); continue
             e["description"] = C.trunc(title) if not C.has_cjk(e.get("description") or "") else e["description"]
             urls.add(link.lower())
@@ -604,8 +615,20 @@ def appinn(data, now):
 
 
 
+def appinn(data, now):
+    return _blog_rss(data, now, APPINN_FEED, "小众软件", APPINN_SKIP_CAT)
+
+
+def geekshare(data, now):
+    # 标题不一定写开源（如免费 API 类），放宽到单仓库直链+星数>=100 兜底
+    return _blog_rss(data, now, GEEKSHARE_FEED, "极客分享", GEEKSHARE_SKIP_CAT,
+                     skip_title=GEEKSHARE_SKIP_TITLE,
+                     gh_need_open=False, gh_min_stars=100)
+
+
 SOURCES = {"gamerpower": gamerpower, "apphookup": apphookup,
-           "lootscraper": lootscraper, "premiumdrops": premiumdrops, "appinn": appinn}
+           "lootscraper": lootscraper, "premiumdrops": premiumdrops,
+           "appinn": appinn, "geekshare": geekshare}
 
 
 def main():
