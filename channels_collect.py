@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """新增采集渠道：GamerPower 游戏 / r/AppHookup Telegram 镜像 / LootScraper 备份。
 
-用法: python3 channels_collect.py [gamerpower|apphookup|lootscraper|premiumdrops|all] [--dry-run]
+用法: python3 channels_collect.py [gamerpower|apphookup|lootscraper|premiumdrops|appinn|all] [--dry-run]
 
 规则（与现有渠道一致）:
   - 只认官方直链并核实免费状态；loot/beta/demo/限量码/评论领取/推广跳转一律跳过。
@@ -455,8 +455,157 @@ def premiumdrops(data, now):
     return fresh
 
 
+# ---------- 5. 小众软件 appinn（RSS） ----------
+APPINN_FEED = "https://www.appinn.com/feed/"
+APPINN_SKIP_CAT = ("不知道怎么用", "真的没什么用", "这可太没用了", "业界消息", "安全情报")
+APPINN_GAME = re.compile(r"限时免费|免费领取|赛博领鸡蛋|限免")
+APPINN_IOS = re.compile(r"限免|免费|终身")
+
+
+def appinn(data, now):
+    urls, ids, names = seen_keys(data, now)
+    try:
+        feed = C.fetch(APPINN_FEED)
+    except Exception as ex:
+        print(f"[告警] 小众软件 RSS 失败: {ex}，本轮退出")
+        return []
+    items = re.findall(r"<item>(.*?)</item>", feed, re.S)
+    print(f"小众软件 RSS 解析到 {len(items)} 篇")
+    fresh = []
+    for seg in items:
+        if len(fresh) >= LIMIT:
+            break
+        title_m = re.search(r"<title>(.*?)</title>", seg, re.S)
+        title = html.unescape(title_m.group(1)).strip() if title_m else ""
+        cats = re.findall(r"<category><!\[CDATA\[(.*?)\]\]>", seg)
+        if any(c in APPINN_SKIP_CAT for c in cats):
+            print(f"跳过 [资讯/无用类 {cats}] {title[:50]}"); continue
+        pub = re.search(r"<pubDate>(.*?)</pubDate>", seg)
+        try:
+            when = datetime.datetime.strptime(pub.group(1).strip(),
+                                              "%a, %d %b %Y %H:%M:%S %z") if pub else None
+        except ValueError:
+            when = None
+        if not when or (now - when.astimezone(TZ)).days > 3:
+            continue  # 只采近3天
+        links = [html.unescape(x).split("?utm_")[0]
+                 for x in re.findall(r'href="([^"]+)"', seg)]
+        # 游戏：Epic/GOG/Steam 官方直链 + 限免语境，逐个核实免费
+        game_links = [l for l in links if re.search(
+            r"store\.epicgames\.com/p/|gog\.com|store\.steampowered\.com/app/", l)]
+        if game_links and APPINN_GAME.search(title + " ".join(cats)):
+            for link in game_links:
+                if len(fresh) >= LIMIT:
+                    break
+                if link.split("?")[0].rstrip("/").lower() in urls:
+                    print(f"跳过 [游戏已收录] {link}"); continue
+                host = urlparse(link).netloc.lower()
+                if "epicgames" in host:
+                    slug = urlparse(link).path.rstrip("/").split("/")[-1]
+                    until, orig, gtitle, icon = C.epic_free_until(slug)
+                    if not until:
+                        print(f"跳过 [Epic 未核实到免费] {slug}"); continue
+                    e = C.collect(link, "game", "本体限免")
+                    e.update(platform="game", source="Epic", type="本体限免",
+                             price="免费", freeUntil=until)
+                    if orig:
+                        e["originalPrice"] = orig
+                    if gtitle and (not e.get("name") or "抓取失败" in e["name"]):
+                        e["name"] = gtitle
+                    if icon and not e.get("icon"):
+                        e["icon"] = icon
+                    e["deal"] = "Epic 限时免费领取入库" + (f"，原价 {orig}" if orig else "")
+                elif "steampowered" in host:
+                    e = C.collect(link, "game", "本体限免")
+                    if re.search(r"\b(DLC|Pack)\b", e.get("name") or ""):
+                        print(f"跳过 [Steam DLC] {e.get('name')}"); continue
+                    if e.get("price") not in ("免费", "$0.00", "0"):
+                        print(f"跳过 [Steam 现价非0] {link}"); continue
+                    e.update(platform="game", source="Steam", type="本体限免", price="免费")
+                    e["deal"] = "Steam 限时免费领取入库"
+                else:  # GOG giveaway 页无商品直链时用文章标题命名，截止从正文提取
+                    text = html.unescape(re.sub(r"<[^>]+>", " ", seg))
+                    dm = re.search(r"截止[^0-9]*(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日", text)
+                    until = (f"{dm.group(1)}-{int(dm.group(2)):02d}-{int(dm.group(3)):02d}"
+                             if dm else C.extract_deadline(text))
+                    if until and until < now.strftime("%Y-%m-%d"):
+                        print(f"跳过 [GOG 已截止 {until}] {title[:40]}"); continue
+                    name_m = re.search(r"《([^》]+)》", title)
+                    gname = name_m.group(1) if name_m else title
+                    if gname.lower() in names:
+                        print(f"跳过 [游戏已收录] {gname}"); continue
+                    e = C.blank()
+                    pm = re.search(r"原价[^$]*(\$[\d.]+)", text)
+                    e.update(platform="game", source="GOG", type="本体限免",
+                             originalPrice=pm.group(1) if pm else "",
+                             price="免费", claimUrl=link, category="游戏",
+                             name=gname, freeUntil=until or "",
+                             description=C.trunc(title),
+                             deal="GOG 限时免费领取入库（DRM-free）")
+                    names.add(gname.lower())
+                if not e.get("name") or "抓取失败" in e["name"]:
+                    print(f"跳过 [游戏采集失败] {link}"); continue
+                if e["name"].lower() in names and "gog" not in host:
+                    print(f"跳过 [游戏已收录] {e['name']}"); continue
+                names.add(e["name"].lower())
+                urls.add(link.split("?")[0].rstrip("/").lower())
+                fresh.append(e)
+                print(f"新增 [game/{e['source']}] {e['name']} 截止{e.get('freeUntil') or '?'}")
+            continue
+        # iOS 限免：App Store 直链 + 限免语境，验价/内购0元（终身规则同 apphookup）
+        ios_links = [l for l in links if "apps.apple.com" in l]
+        if ios_links and APPINN_IOS.search(title):
+            for link in ios_links:
+                if len(fresh) >= LIMIT:
+                    break
+                m = re.search(r"(?:/id|id=)(\d{6,})", link)
+                if not m:
+                    continue
+                app_id = m.group(1)
+                if app_id in ids and common.find_recent_dup(
+                        data, link, now.strftime("%Y-%m-%d")):
+                    print(f"跳过 [近7天已收录 id{app_id}] {title[:40]}"); continue
+                if "/redeem" in link:
+                    e = C.collect(link, "ios", "兑换链接")
+                else:
+                    e = C.collect(link.split("?")[0], "ios", "内购限免")
+                    if e.get("type") != "本体限免" and not e.get("_iapZero"):
+                        print(f"跳过 [内购无0元项] {e.get('name')}"); continue
+                    if e.get("type") == "本体限免":
+                        us = C.lookup_one(app_id, "us")
+                        cn = C.lookup_one(app_id, "cn")
+                        prices = [i.get("price") for i in (us, cn) if i]
+                        if not prices or all((p or 0) != 0 for p in prices):
+                            print(f"跳过 [本体现价非0] {e.get('name')}"); continue
+                if not e.get("name") or "抓取失败" in e["name"]:
+                    continue
+                ids.add(app_id)
+                fresh.append(e)
+                print(f"新增 [ios/{e.get('type')}] {e['name']}")
+            continue
+        # GitHub 开源：标题明示开源 + 仓库直链，星数门槛防噪声
+        gh = [l for l in links if re.match(r"https?://github\.com/[^/]+/[^/#]+/?$", l)]
+        if gh and "开源" in title:
+            link = gh[0].rstrip("/")
+            if link.lower() in urls:
+                print(f"跳过 [GitHub 已收录] {link}"); continue
+            e = C.collect(link, "github", "开源推荐")
+            stars_m = re.search(r"★\s*([\d,]+)", e.get("rating") or "")
+            stars = int(stars_m.group(1).replace(",", "")) if stars_m else 0
+            if stars < 50:
+                print(f"跳过 [GitHub 星数过低 ★{stars}] {e.get('name')}"); continue
+            e["description"] = C.trunc(title) if not C.has_cjk(e.get("description") or "") else e["description"]
+            urls.add(link.lower())
+            fresh.append(e)
+            print(f"新增 [github] {e['name']} ★{stars}")
+            continue
+        print(f"跳过 [不符合采集规则] {title[:50]}")
+    return fresh
+
+
+
 SOURCES = {"gamerpower": gamerpower, "apphookup": apphookup,
-           "lootscraper": lootscraper, "premiumdrops": premiumdrops}
+           "lootscraper": lootscraper, "premiumdrops": premiumdrops, "appinn": appinn}
 
 
 def main():
