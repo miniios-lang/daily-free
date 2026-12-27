@@ -1,7 +1,7 @@
 {
  "title": "每日限免",
  "date": "2026-12-28",
- "updatedAt": "2026-12-28 00:10",
+ "updatedAt": "2026-12-28 00:11",
  "boards": [
   {
    "id": "ios",
@@ -75,8 +75,51 @@
  "days": [
   {
    "date": "2026-12-28",
-   "updatedAt": "2026-12-28 00:10",
+   "updatedAt": "2026-12-28 00:11",
    "apps": [
+    {
+     "platform": "testflight",
+     "source": "TestFlight",
+     "name": "c0nsole：Cloudflare 客户端",
+     "icon": "https://c0nsole.com/icon-192.png",
+     "category": "开发者工具",
+     "developer": "All Right LLC",
+     "type": "内测",
+     "deal": "TestFlight 申请制内测，测试期间免费",
+     "iapName": "",
+     "iapPrice": "",
+     "originalPrice": "",
+     "price": "内测",
+     "freeUntil": "",
+     "rating": "",
+     "ratingCn": "",
+     "ratingUs": "",
+     "ratings": {},
+     "iapCount": 0,
+     "languages": 0,
+     "size": "",
+     "description": "iPhone/iPad/Apple Watch 上的 Cloudflare 第三方客户端：域名/DNS/SSL/缓存/防火墙、Workers 实时日志与回滚、D1/R2/KV 存储、Tunnel/Zero Trust、告警推送与小组件，OAuth 登录、凭证只存钥匙串。无公开 TestFlight 直链，需在官网底部填申请表，Apple 邮件发邀请；测试期间免费，正式价格未定。需 iOS/iPadOS 18+。",
+     "descriptionCN": "",
+     "claimUrl": "https://c0nsole.com/zh-Hans",
+     "redeemCode": "",
+     "sample": false,
+     "regions": [],
+     "devices": [
+      "iPhone",
+      "iPad"
+     ],
+     "priceCN": "",
+     "subtitle": "你的 Cloudflare，放进口袋",
+     "screenshots": [
+      "https://c0nsole.com/screens/now.zh-Hans.webp"
+     ],
+     "minOS": "18.0",
+     "version": "",
+     "updatedDate": "",
+     "ageRating": "",
+     "betaStatus": "active",
+     "addedAt": "2026-12-28 00:11"
+    },
     {
      "platform": "github",
      "source": "GitHub",
