@@ -257,12 +257,40 @@ def backfill_structured(data):
             extract_remaining(app)
             infer_offer_kind(app)
 
+
+# ---------- GitHub 板块内容过滤：NSFW / 脏话不进刊 ----------
+# 2026-12-28 NSFW AI 生成器与简介带脏话的 LiteloaderCC 混入今日刊后加。
+# 只查 github 板块的名称/简介/链接，命中整条丢弃，save 时统一拦截防各渠道采回。
+_GH_BLOCK_RE = re.compile(
+    r"nsfw|porn|hentai|erotic|onlyfans|sexchat|ai[- ]?girlfriend|"
+    r"去马赛克|色情|成人内容|黄游|"
+    r"\bfuck\b|\bshit\b|\bbitch\b|\basshole\b|傻逼|操你|他妈的|尼玛",
+    re.I)
+
+def drop_blocked_github(data):
+    dropped = []
+    for day in data.get("days", []):
+        keep = []
+        for app in day.get("apps", []):
+            if app.get("platform") == "github":
+                text = " ".join(str(app.get(k) or "") for k in
+                                ("name", "description", "descriptionCN", "claimUrl"))
+                if _GH_BLOCK_RE.search(text):
+                    dropped.append(app.get("name"))
+                    continue
+            keep.append(app)
+        day["apps"] = keep
+    if dropped:
+        print("过滤 GitHub NSFW/脏话条目:", dropped)
+    return dropped
+
 def save_data(data):
     try:
         fill_description_cn(data)
     except Exception:
         pass
     data.pop("apps", None)
+    drop_blocked_github(data)
     merge_same_day(data)
     backfill_structured(data)
     now_s = datetime.datetime.now(
