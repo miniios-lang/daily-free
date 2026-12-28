@@ -1049,7 +1049,7 @@ function renderDrawer(){var c=DATA.contact||{};var items=allApps();var counts={a
  +'<img class="qr" src="wechat.jpg?v=2" alt="微信搜一搜 MiniiOS">'
  +(c.groupUrl?'<a class="row" href="'+esc(c.groupUrl)+'" target="_blank" rel="noopener"><span>交流群</span><span>›</span></a>':'')
  +'<button class="row" id="alipayRow" type="button"><span>支付宝红包 · 每天领</span><span>›</span></button>'
- +'<button class="row" id="pushRow" type="button"><span>订阅推送 · 新限免提醒</span><span>›</span></button>'
+ +'<button class="row" id="pushRow" type="button"><span>订阅推送 · 新限免提醒'+(/iPhone|iPad|iPod/i.test(navigator.userAgent)&&!(navigator.standalone||window.matchMedia('(display-mode: standalone)').matches)?' · 需先加主屏':'')+'</span><span>›</span></button>'
  
  +'<details class="gloss-box"><summary><span>名词解释</span><span>›</span></summary>'
  +[['内购限免','应用免费下载，里面的付费项目（会员、解锁功能等）限时免费，按详情页说明在应用内领取。'],['本体限免','应用本身原价收费，限时免费下载，下载后永久拥有。'],['TestFlight','苹果官方内测平台，点链接加入后用 TestFlight 应用安装测试版，名额有限、可能已满，以打开页面为准。内测版内购不扣费（仅限走 Apple 支付 API 的内购，应用内第三方支付不在此列）。']].map(function(g){return '<div class="gloss"><b>'+g[0]+'</b>　'+g[1]+'</div>'}).join('')+'</details>';
@@ -1151,9 +1151,9 @@ function openWheel(){
 </script>
 <div class="a2hs-mask" id="a2hsMask" role="dialog" aria-label="添加到主屏幕">
  <div class="a2hs-card">
-  <h3>添加到主屏幕</h3>
-  <p>把每日限免放到主屏幕，像 App 一样打开，每天瞄一眼更方便。</p>
-  <div class="a2hs-steps">
+  <h3 id="a2hsTitle">添加到主屏幕</h3>
+  <p id="a2hsText">把每日限免放到主屏幕，像 App 一样打开，每天瞄一眼更方便。</p>
+  <div class="a2hs-steps" id="a2hsSteps">
    <div><b>1</b>点 Safari 底部「分享」按钮</div>
    <div><b>2</b>下滑选「添加到主屏幕」</div>
    <div><b>3</b>点右上角「添加」完成</div>
@@ -1166,11 +1166,27 @@ function openWheel(){
 (function(){
  var ua=navigator.userAgent;
  var isIOS=/iPhone|iPad|iPod/i.test(ua);
+ var isSafari=isIOS&&/Safari/i.test(ua)&&!/CriOS|FxiOS|MicroMessenger|QQ|Weibo/i.test(ua);
+ var standalone=window.navigator.standalone||window.matchMedia('(display-mode: standalone)').matches;
+ function showA2HS(forPush){
+  var mask=document.getElementById('a2hsMask');
+  document.getElementById('a2hsTitle').textContent=forPush?'先添加到主屏幕':'添加到主屏幕';
+  document.getElementById('a2hsText').textContent=forPush?'iPhone 的推送只能在添加到主屏幕后开启。添加后从主屏幕打开每日限免，再点「订阅推送」即可。':'把每日限免放到主屏幕，像 App 一样打开，每天瞄一眼更方便。';
+  document.getElementById('a2hsSteps').innerHTML=(isSafari?'<div><b>1</b>点 Safari 底部「分享」按钮</div>':'<div><b>1</b>在 Safari 中打开本页，点「分享」按钮</div>')+'<div><b>2</b>下滑选「添加到主屏幕」</div><div><b>3</b>点右上角「添加」完成</div>';
+  document.getElementById('a2hsNever').style.display=forPush?'none':'';
+  if(window.lockScroll)lockScroll('a2hs');mask.classList.add('on');
+  if(!forPush){try{localStorage.setItem('df-a2hs-last',String(Date.now()))}catch(e){}}
+  var done=function(){mask.classList.remove('on');if(window.unlockScroll)unlockScroll('a2hs')};
+  document.getElementById('a2hsOk').onclick=done;
+  document.getElementById('a2hsNever').onclick=function(){try{localStorage.setItem('df-a2hs-never','1')}catch(e){}done()};
+  mask.onclick=function(e){if(e.target===mask)done()};
+ }
 /* Web Push 订阅 + Service Worker */
 var PUSH_WORKER='https://push.miniios.loc.cc';
 function urlB64ToU8(b){var pad='='.repeat((4-b.length%4)%4);var raw=atob((b+pad).replace(/-/g,'+').replace(/_/g,'/'));var out=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out}
 async function subscribePush(){
- if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){toast('当前浏览器不支持推送，iPhone 请先添加到主屏幕再从主屏幕打开',3600);return}
+ if(isIOS&&!standalone){showA2HS(true);return}
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window)){toast('当前浏览器不支持推送',3600);return}
  try{
   var reg=await navigator.serviceWorker.register('/sw.js');
   await navigator.serviceWorker.ready;
@@ -1188,19 +1204,11 @@ async function subscribePush(){
 }
 window.subscribePush=subscribePush;
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
- var isSafari=isIOS&&/Safari/i.test(ua)&&!/CriOS|FxiOS|MicroMessenger|QQ|Weibo/i.test(ua);
- var standalone=window.navigator.standalone||window.matchMedia('(display-mode: standalone)').matches;
  if(!isSafari||standalone)return;
  try{if(localStorage.getItem('df-a2hs-never'))return;
  var last=+localStorage.getItem('df-a2hs-last')||0;
  if(Date.now()-last<7*24*3600*1000)return;}catch(e){}
- setTimeout(function(){
-  var mask=document.getElementById('a2hsMask');if(window.lockScroll)lockScroll('a2hs');mask.classList.add('on');
-  try{localStorage.setItem('df-a2hs-last',String(Date.now()))}catch(e){}
-  var done=function(){mask.classList.remove('on');if(window.unlockScroll)unlockScroll('a2hs')};document.getElementById('a2hsOk').onclick=done;
-  document.getElementById('a2hsNever').onclick=function(){try{localStorage.setItem('df-a2hs-never','1')}catch(e){}done()};
-  mask.addEventListener('click',function(e){if(e.target===mask)done()});
- },900);
+ setTimeout(function(){showA2HS(false)},900);
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0fb33c0b184468b8989b987809a4a00"}'></script><!-- End Cloudflare Web Analytics --></body>
