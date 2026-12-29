@@ -415,18 +415,40 @@ body,.toolbar,.detail,.drawer,.wh-card{transition:background-color .35s ease,col
 .cmdk-it span{color:var(--muted);font-size:12px;white-space:nowrap}
 .cmdk-it.on span{color:var(--faint)}
 .cmdk-empty{padding:22px 16px;color:var(--muted);font-size:14px}
-/* 添加到主屏幕提醒 */
-.a2hs-mask{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(10,10,10,.28);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+/* 添加到主屏幕:底部悬浮条 + 弹层(瑞士风) */
+.a2hs-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:55;display:none;align-items:center;gap:12px;background:var(--bg);color:var(--ink);border:2px solid var(--line);box-shadow:6px 6px 0 var(--line);padding:10px 10px 10px 12px}
+.a2hs-bar.on{display:flex;animation:a2hsBarIn .4s cubic-bezier(.32,.72,.24,1) both}
+@keyframes a2hsBarIn{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.a2hs-bar img{width:44px;height:44px;flex:none;border:1px solid var(--hair)}
+.a2hs-bar .tx{flex:1;min-width:0}
+.a2hs-bar .tx b{display:block;font-size:16px;font-weight:800;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.a2hs-bar .tx span{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.a2hs-bar .go{flex:none;background:var(--red);color:var(--red-ink);border:0;padding:12px 14px;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap}
+.a2hs-bar .go:active{transform:translate(1px,1px)}
+.a2hs-bar .x{flex:none;width:36px;height:44px;display:grid;place-items:center;font-size:18px;color:var(--muted);cursor:pointer}
+body.a2hs-on .page{padding-bottom:150px}
+@media(min-width:760px){.a2hs-bar{left:50%;right:auto;transform:translateX(-50%);width:min(560px,calc(100vw - 48px))}@keyframes a2hsBarIn{from{transform:translate(-50%,24px);opacity:0}to{transform:translate(-50%,0);opacity:1}}}
+.a2hs-mask{position:fixed;inset:0;z-index:90;display:none;align-items:flex-end;justify-content:center;background:rgba(10,10,10,.45);backdrop-filter:blur(10px) saturate(1.1);-webkit-backdrop-filter:blur(10px) saturate(1.1)}
 .a2hs-mask.on{display:flex}
-.a2hs-card{background:var(--bg);color:var(--ink);border-top:3px solid var(--red);width:min(480px,100%);padding:24px 22px calc(20px + env(safe-area-inset-bottom));animation:sheetUp .34s cubic-bezier(.32,.72,.24,1)}
+.a2hs-card{position:relative;background:var(--bg);color:var(--ink);border-top:4px solid var(--red);width:min(520px,100%);max-height:92dvh;overflow-y:auto;padding:26px 22px calc(18px + env(safe-area-inset-bottom));animation:sheetUp .34s cubic-bezier(.32,.72,.24,1)}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
-.a2hs-card h3{font-size:21px;font-weight:800;margin:0 0 8px}
-.a2hs-card p{color:var(--muted);font-size:14px;line-height:1.75;margin:0 0 16px}
-.a2hs-steps{display:flex;gap:10px;margin-bottom:18px}
-.a2hs-steps div{flex:1;border:1px solid var(--hair);padding:12px 10px;font-size:13px;line-height:1.6}
-.a2hs-steps b{display:block;color:var(--red);font-size:16px;margin-bottom:4px}
-.a2hs-ok{width:100%;background:var(--ink);color:var(--bg);border:0;padding:14px;font-size:15px;font-weight:700;cursor:pointer}
-.a2hs-never{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer}
+.a2hs-card h3{font-size:24px;font-weight:800;letter-spacing:-.01em;margin:0 44px 8px 0}
+.a2hs-card p{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 18px}
+.a2hs-close{position:absolute;top:18px;right:18px;width:38px;height:38px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:17px;cursor:pointer;background:var(--bg)}
+.a2hs-domain{display:flex;align-items:center;gap:12px;border:2px solid var(--line);padding:14px 16px;margin-bottom:18px}
+.a2hs-domain b{flex:1;min-width:0;font-size:17px;font-weight:800;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a2hs-domain .share{flex:none;width:46px;height:46px;border:2px solid var(--red);color:var(--red);display:grid;place-items:center}
+.a2hs-steps{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.a2hs-steps div{display:flex;align-items:center;gap:14px;padding:13px 14px;font-size:15px;font-weight:700;line-height:1.55;border:1px solid transparent}
+.a2hs-steps div b{flex:none;width:30px;height:30px;display:grid;place-items:center;background:var(--surface-2);color:var(--muted);font-size:15px;font-weight:800}
+.a2hs-steps div.cur{border-color:var(--hair);background:var(--surface-2)}
+.a2hs-steps div.cur b{background:var(--red);color:var(--red-ink)}
+.a2hs-actions{display:flex;gap:10px}
+.a2hs-next{flex:1;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:15px;font-size:15px;font-weight:800;cursor:pointer}
+.a2hs-ok{flex:1.6;background:var(--red);color:var(--red-ink);border:0;padding:15px;font-size:15px;font-weight:800;cursor:pointer}
+.a2hs-never{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer;padding:6px}
+@media(max-width:400px){.a2hs-bar{gap:9px;padding-left:10px}.a2hs-bar img{width:40px;height:40px}.a2hs-bar .tx b{font-size:15px}.a2hs-bar .tx span{display:none}.a2hs-bar .go{padding:11px 10px;font-size:13px}.a2hs-bar .x{width:30px}}
+@media(prefers-reduced-motion:reduce){.a2hs-bar.on,.a2hs-card{animation:none}}
 /* 主题切换：圆形扩散（View Transitions）+ ◐ 旋转 */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){z-index:1}
@@ -491,7 +513,7 @@ button,a,input,summary{-webkit-tap-highlight-color:transparent}
 <div class="read-prog" aria-hidden="true"><i id="readProg"></i></div><div class="mask" id="mask"></div>
 <aside class="drawer" id="drawer" aria-label="版面目录"></aside>
 <section class="detail" id="detail" aria-label="详情"></section>
-<div class="desc-sheet" id="descSheet" role="dialog" aria-modal="true" aria-label="简介"><div class="mask2" id="descMask"></div><div class="panel"><button class="x" id="descX" aria-label="关闭">✕</button><h2 id="descTitle"></h2><div class="body" id="descBody"></div></div></div>
+<div class="desc-sheet" id="descSheet" role="dialog" aria-modal="true" aria-label="简介"><div class="mask2" id="descMask"></div><div class="panel"><button class="x" id="descX" aria-label="关闭">×</button><h2 id="descTitle"></h2><div class="body" id="descBody"></div></div></div>
 <div class="toast" id="toast"></div><div class="cmdk-mask" id="cmdkMask" role="dialog" aria-modal="true" aria-label="快速搜索"><div class="cmdk"><div class="cmdk-q"><span class="sq" style="width:10px;height:10px;background:var(--red);flex:none"></span><input id="cmdkInput" type="text" placeholder="搜索应用、分类…" autocomplete="off"><kbd>ESC</kbd></div><div class="cmdk-list" id="cmdkList"></div></div></div>
 <div class="wx-mask" id="wxMask" role="dialog" aria-modal="true" aria-label="微信内打开提示"><div class="wx-card"><span class="wx-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 18L18 6M9 6h9v9"/></svg></span><h2>微信里打不开 App Store</h2><p>这是微信的限制，不是链接坏了。点右上角 <b>「···」</b>，选 <b>「在浏览器打开」</b>，回到页面再点领取；也可以复制链接，到 Safari 里粘贴打开。</p><div class="wx-actions"><button class="ok" id="wxCopy" type="button">复制领取链接</button><button id="wxClose" type="button">知道了</button></div></div></div>
 <div class="ali-mask" id="aliMask" role="dialog" aria-modal="true" aria-label="支付宝红包二维码"><div class="ali-card"><h2>支付宝红包</h2><p>手机扫码，复制口令后打开支付宝即可领取</p><div class="ali-qr" id="aliQr"></div><div class="ali-actions"><button class="ok" id="aliCopy" type="button">复制口令</button><button id="aliClose" type="button">关闭</button></div></div></div>
@@ -1157,17 +1179,24 @@ function openWheel(){
  mask.querySelectorAll('[data-arch]').forEach(function(el){el.onclick=function(){var dt=el.getAttribute('data-arch');selDate=(dt===ds[0].date)?null:dt;cumulative=false;mask.remove();unlockScroll('wheel');render();window.scrollTo(0,0)}});
 }
 </script>
-<div class="a2hs-mask" id="a2hsMask" role="dialog" aria-label="添加到主屏幕">
+<div class="a2hs-bar" id="a2hsBar" role="region" aria-label="添加到主屏幕">
+ <img src="icon.png" alt="">
+ <div class="tx"><b>随时看限免</b><span>加到主屏幕，像 App 一样打开</span></div>
+ <button class="go" id="a2hsBarGo" type="button">添加到主屏幕</button>
+ <button class="x" id="a2hsBarX" type="button" aria-label="关闭">×</button>
+</div>
+<div class="a2hs-mask" id="a2hsMask" role="dialog" aria-modal="true" aria-label="添加到主屏幕">
  <div class="a2hs-card">
+  <button class="a2hs-close" id="a2hsClose" type="button" aria-label="关闭">×</button>
   <h3 id="a2hsTitle">添加到主屏幕</h3>
   <p id="a2hsText">把每日限免放到主屏幕，像 App 一样打开，每天瞄一眼更方便。</p>
-  <div class="a2hs-steps" id="a2hsSteps">
-   <div><b>1</b>点 Safari 底部「分享」按钮</div>
-   <div><b>2</b>下滑选「添加到主屏幕」</div>
-   <div><b>3</b>点右上角「添加」完成</div>
+  <div class="a2hs-domain"><b>miniios.loc.cc</b><span class="share" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v8h14v-8"/></svg></span></div>
+  <div class="a2hs-steps" id="a2hsSteps"></div>
+  <div class="a2hs-actions">
+   <button class="a2hs-next" id="a2hsNext" type="button">继续</button>
+   <button class="a2hs-ok" id="a2hsOk" type="button">知道了</button>
   </div>
-  <button class="a2hs-ok" id="a2hsOk" type="button">知道了</button>
-  <button class="a2hs-never" id="a2hsNever" type="button">不再提醒</button>
+  <button class="a2hs-never" id="a2hsNever" type="button">已添加，不再提醒</button>
  </div>
 </div>
 <script>
@@ -1176,19 +1205,31 @@ function openWheel(){
  var isIOS=/iPhone|iPad|iPod/i.test(ua);
  var isSafari=isIOS&&/Safari/i.test(ua)&&!/CriOS|FxiOS|MicroMessenger|QQ|Weibo/i.test(ua);
  var standalone=window.navigator.standalone||window.matchMedia('(display-mode: standalone)').matches;
+ var bar=document.getElementById('a2hsBar');
+ function hideBar(){bar.classList.remove('on');document.body.classList.remove('a2hs-on')}
+ function showBar(){bar.classList.add('on');document.body.classList.add('a2hs-on')}
  function showA2HS(forPush){
   var mask=document.getElementById('a2hsMask');
   document.getElementById('a2hsTitle').textContent=forPush?'先添加到主屏幕':'添加到主屏幕';
   document.getElementById('a2hsText').textContent=forPush?'iPhone 的推送只能在添加到主屏幕后开启。添加后从主屏幕打开每日限免，再点「订阅推送」即可。':'把每日限免放到主屏幕，像 App 一样打开，每天瞄一眼更方便。';
-  document.getElementById('a2hsSteps').innerHTML=(isSafari?'<div><b>1</b>点 Safari 底部「分享」按钮</div>':'<div><b>1</b>在 Safari 中打开本页，点「分享」按钮</div>')+'<div><b>2</b>下滑选「添加到主屏幕」</div><div><b>3</b>点右上角「添加」完成</div>';
+  var steps=[isSafari?'轻点分享图标，或从菜单选择分享':'先在 Safari 中打开本页，再轻点分享图标','添加到主屏幕','如有「作为网页 App 打开」，保持开启，再点「添加」'];
+  document.getElementById('a2hsSteps').innerHTML=steps.map(function(t,i){return '<div'+(i===0?' class="cur"':'')+'><b>'+(i+1)+'</b><span>'+t+'</span></div>'}).join('');
   document.getElementById('a2hsNever').style.display=forPush?'none':'';
   if(window.lockScroll)lockScroll('a2hs');mask.classList.add('on');
-  if(!forPush){try{localStorage.setItem('df-a2hs-last',String(Date.now()))}catch(e){}}
   var done=function(){mask.classList.remove('on');if(window.unlockScroll)unlockScroll('a2hs')};
   document.getElementById('a2hsOk').onclick=done;
-  document.getElementById('a2hsNever').onclick=function(){try{localStorage.setItem('df-a2hs-never','1')}catch(e){}done()};
+  document.getElementById('a2hsClose').onclick=done;
+  document.getElementById('a2hsNext').onclick=function(){
+   var items=document.querySelectorAll('#a2hsSteps div');var cur=0;
+   items.forEach(function(el,i){if(el.classList.contains('cur'))cur=i});
+   if(cur>=items.length-1){done();return}
+   items[cur].classList.remove('cur');items[cur+1].classList.add('cur');
+  };
+  document.getElementById('a2hsNever').onclick=function(){try{localStorage.setItem('df-a2hs-never','1')}catch(e){}hideBar();done()};
   mask.onclick=function(e){if(e.target===mask)done()};
  }
+ document.getElementById('a2hsBarGo').onclick=function(){showA2HS(false)};
+ document.getElementById('a2hsBarX').onclick=function(){try{localStorage.setItem('df-a2hs-last',String(Date.now()))}catch(e){}hideBar()};
 /* Web Push 订阅 + Service Worker */
 var PUSH_WORKER='https://push.miniios.loc.cc';
 function urlB64ToU8(b){var pad='='.repeat((4-b.length%4)%4);var raw=atob((b+pad).replace(/-/g,'+').replace(/_/g,'/'));var out=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out}
@@ -1212,11 +1253,11 @@ async function subscribePush(){
 }
 window.subscribePush=subscribePush;
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
- if(!isSafari||standalone)return;
+ if(!isIOS||standalone)return;
  try{if(localStorage.getItem('df-a2hs-never'))return;
  var last=+localStorage.getItem('df-a2hs-last')||0;
  if(Date.now()-last<7*24*3600*1000)return;}catch(e){}
- setTimeout(function(){showA2HS(false)},900);
+ setTimeout(showBar,900);
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0fb33c0b184468b8989b987809a4a00"}'></script><!-- End Cloudflare Web Analytics --></body>
