@@ -517,6 +517,12 @@ button,a,input,summary{-webkit-tap-highlight-color:transparent}
 .nf{display:inline-flex;overflow:hidden;line-height:1;vertical-align:bottom}.nf-d{display:inline-block;height:1em;overflow:hidden}.nf-c{display:flex;flex-direction:column;transition:transform .7s var(--ease)}.nf-c i{font-style:normal;height:1em;line-height:1;display:block}
 .story.flip{transition:transform .45s var(--spring);will-change:transform}
 .brief-cell span.nf{display:inline-flex;overflow:hidden}.brief-cell span.nf-d{display:inline-block;height:1em;overflow:hidden}.brief-cell span.nf-c{display:flex;flex-direction:column}.brief-cell span.nf::before,.brief-cell .nf span::before{content:none;display:none}.brief-cell b span.nf,.brief-cell b span.nf-d,.brief-cell b span.nf-c{font-size:inherit;font-weight:inherit;letter-spacing:inherit;line-height:1}
+.back-top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:54;width:48px;height:48px;display:grid;place-items:center;background:var(--ink);color:var(--bg);border:2px solid var(--line);box-shadow:4px 4px 0 rgba(10,10,10,.22);opacity:0;visibility:hidden;transform:translateY(14px);pointer-events:none;transition:opacity .28s var(--ease),transform .28s var(--ease),visibility .28s,bottom .28s var(--ease)}
+.back-top.on{opacity:1;visibility:visible;transform:none;pointer-events:auto}
+.back-top:active{transform:translate(2px,2px);box-shadow:2px 2px 0 rgba(10,10,10,.22)}
+body.a2hs-on .back-top{bottom:calc(104px + env(safe-area-inset-bottom))}
+@media(min-width:760px){.back-top{right:28px;bottom:calc(28px + env(safe-area-inset-bottom))}body.a2hs-on .back-top{bottom:calc(116px + env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.back-top{transition:none}}
 </style>
 </head>
 <body>
@@ -1202,6 +1208,7 @@ function openWheel(){
  mask.querySelectorAll('[data-arch]').forEach(function(el){el.onclick=function(){var dt=el.getAttribute('data-arch');selDate=(dt===ds[0].date)?null:dt;cumulative=false;mask.remove();unlockScroll('wheel');render();window.scrollTo(0,0)}});
 }
 </script>
+<button class="back-top" id="backTop" type="button" aria-label="回到顶部" title="回到顶部"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7"/></svg></button>
 <div class="a2hs-bar" id="a2hsBar" role="region" aria-label="添加到主屏幕">
  <img src="icon.png" alt="">
  <div class="tx"><b>随时看限免</b><span>加到主屏幕，像 App 一样打开</span></div>
@@ -1318,6 +1325,18 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener(
  }
  setTimeout(maybeShowBar,400);
  addEventListener('pageshow',function(e){if(e.persisted)maybeShowBar()});
+})();
+</script>
+<script>
+(function(){
+ var btn=document.getElementById('backTop');if(!btn)return;
+ var ticking=false;
+ function update(){ticking=false;var y=window.scrollY||document.documentElement.scrollTop||0;btn.classList.toggle('on',y>window.innerHeight*1.5)}
+ function onScroll(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
+ addEventListener('scroll',onScroll,{passive:true});
+ addEventListener('resize',onScroll,{passive:true});
+ btn.onclick=function(){var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;window.scrollTo({top:0,behavior:reduced?'auto':'smooth'})};
+ update();
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0fb33c0b184468b8989b987809a4a00"}'></script><!-- End Cloudflare Web Analytics --></body>
