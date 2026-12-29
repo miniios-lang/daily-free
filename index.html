@@ -1202,7 +1202,7 @@ function openWheel(){
 <script>
 (function(){
  var ua=navigator.userAgent;
- var isIOS=/iPhone|iPad|iPod/i.test(ua);
+ var isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  var isSafari=isIOS&&/Safari/i.test(ua)&&!/CriOS|FxiOS|MicroMessenger|QQ|Weibo/i.test(ua);
  var standalone=window.navigator.standalone||window.matchMedia('(display-mode: standalone)').matches;
  var bar=document.getElementById('a2hsBar');
@@ -1225,11 +1225,11 @@ function openWheel(){
    if(cur>=items.length-1){done();return}
    items[cur].classList.remove('cur');items[cur+1].classList.add('cur');
   };
-  document.getElementById('a2hsNever').onclick=function(){try{localStorage.setItem('df-a2hs-never','1')}catch(e){}hideBar();done()};
+  document.getElementById('a2hsNever').onclick=function(){try{localStorage.setItem('df-a2hs-bar-never','1')}catch(e){}hideBar();done()};
   mask.onclick=function(e){if(e.target===mask)done()};
  }
  document.getElementById('a2hsBarGo').onclick=function(){showA2HS(false)};
- document.getElementById('a2hsBarX').onclick=function(){try{localStorage.setItem('df-a2hs-last',String(Date.now()))}catch(e){}hideBar()};
+ document.getElementById('a2hsBarX').onclick=function(){try{localStorage.setItem('df-a2hs-bar-last',String(Date.now()))}catch(e){}hideBar()};
 /* Web Push 订阅 + Service Worker */
 var PUSH_WORKER='https://push.miniios.loc.cc';
 function urlB64ToU8(b){var pad='='.repeat((4-b.length%4)%4);var raw=atob((b+pad).replace(/-/g,'+').replace(/_/g,'/'));var out=new Uint8Array(raw.length);for(var i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out}
@@ -1253,11 +1253,17 @@ async function subscribePush(){
 }
 window.subscribePush=subscribePush;
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){})})}
- if(!isIOS||standalone)return;
- try{if(localStorage.getItem('df-a2hs-never'))return;
- var last=+localStorage.getItem('df-a2hs-last')||0;
- if(Date.now()-last<7*24*3600*1000)return;}catch(e){}
- setTimeout(showBar,900);
+ /* 旧自动卡的 df-a2hs-never/last 不再抑制悬浮条:清掉,悬浮条用独立标记 */
+ try{localStorage.removeItem('df-a2hs-never');localStorage.removeItem('df-a2hs-last')}catch(e){}
+ function maybeShowBar(){
+  if(!isIOS||standalone)return;
+  try{if(localStorage.getItem('df-a2hs-bar-never'))return;
+  var last=+localStorage.getItem('df-a2hs-bar-last')||0;
+  if(Date.now()-last<7*24*3600*1000)return;}catch(e){}
+  showBar();
+ }
+ setTimeout(maybeShowBar,400);
+ addEventListener('pageshow',function(e){if(e.persisted)maybeShowBar()});
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "d0fb33c0b184468b8989b987809a4a00"}'></script><!-- End Cloudflare Web Analytics --></body>
