@@ -435,9 +435,20 @@ body.a2hs-on .page{padding-bottom:150px}
 .a2hs-card h3{font-size:24px;font-weight:800;letter-spacing:-.01em;margin:0 44px 8px 0}
 .a2hs-card p{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 18px}
 .a2hs-close{position:absolute;top:18px;right:18px;width:38px;height:38px;border:1.5px solid var(--line);display:grid;place-items:center;font-size:17px;cursor:pointer;background:var(--bg)}
-.a2hs-domain{display:flex;align-items:center;gap:12px;border:2px solid var(--line);padding:14px 16px;margin-bottom:18px}
-.a2hs-domain b{flex:1;min-width:0;font-size:17px;font-weight:800;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.a2hs-domain .share{flex:none;width:46px;height:46px;border:2px solid var(--red);color:var(--red);display:grid;place-items:center}
+.a2hs-preview{position:relative;height:80px;border:2px solid var(--line);margin-bottom:18px;overflow:hidden;background:var(--bg)}
+.a2hs-preview .pv{position:absolute;inset:0;display:flex;align-items:center;gap:12px;padding:14px 16px;opacity:0;transform:translateY(14px);transition:opacity .38s ease,transform .38s cubic-bezier(.32,.72,.24,1);pointer-events:none}
+.a2hs-preview .pv.on{opacity:1;transform:none}
+.a2hs-preview .pv b{flex:1;min-width:0;font-size:17px;font-weight:800;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.a2hs-preview .pv img{width:46px;height:46px;flex:none;border:1px solid var(--hair)}
+.a2hs-preview .pv-act{position:relative;flex:none;display:grid;place-items:center;border:2px solid var(--red);color:var(--red);font-weight:800}
+.a2hs-preview .pv-act.share,.a2hs-preview .pv-act.plus{width:46px;height:46px}
+.a2hs-preview .pv-act.add{padding:10px 18px;font-size:15px;background:var(--red);color:var(--red-ink)}
+.a2hs-preview .tap{position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;border-radius:50%;background:var(--ink);opacity:.55;animation:a2hsTap 1.3s ease-in-out infinite}
+@keyframes a2hsTap{0%,100%{transform:scale(.75);opacity:.35}50%{transform:scale(1.15);opacity:.65}}
+.a2hs-preview .pv-prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--red)}
+.a2hs-steps div{cursor:pointer;transition:background .3s ease,border-color .3s ease}
+.a2hs-steps div b{transition:background .3s ease,color .3s ease}
+.a2hs-next svg{vertical-align:-2px;margin-right:6px}
 .a2hs-steps{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
 .a2hs-steps div{display:flex;align-items:center;gap:14px;padding:13px 14px;font-size:15px;font-weight:700;line-height:1.55;border:1px solid transparent}
 .a2hs-steps div b{flex:none;width:30px;height:30px;display:grid;place-items:center;background:var(--surface-2);color:var(--muted);font-size:15px;font-weight:800}
@@ -448,7 +459,7 @@ body.a2hs-on .page{padding-bottom:150px}
 .a2hs-ok{flex:1.6;background:var(--red);color:var(--red-ink);border:0;padding:15px;font-size:15px;font-weight:800;cursor:pointer}
 .a2hs-never{display:block;margin:14px auto 0;background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer;padding:6px}
 @media(max-width:400px){.a2hs-bar{gap:9px;padding-left:10px}.a2hs-bar img{width:40px;height:40px}.a2hs-bar .tx b{font-size:15px}.a2hs-bar .tx span{display:none}.a2hs-bar .go{padding:11px 10px;font-size:13px}.a2hs-bar .x{width:30px}}
-@media(prefers-reduced-motion:reduce){.a2hs-bar.on,.a2hs-card{animation:none}}
+@media(prefers-reduced-motion:reduce){.a2hs-bar.on,.a2hs-card,.a2hs-preview .tap{animation:none}.a2hs-preview .pv{transition:none}}
 /* 主题切换：圆形扩散（View Transitions）+ ◐ 旋转 */
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-new(root){z-index:1}
@@ -1190,7 +1201,12 @@ function openWheel(){
   <button class="a2hs-close" id="a2hsClose" type="button" aria-label="关闭">×</button>
   <h3 id="a2hsTitle">添加到主屏幕</h3>
   <p id="a2hsText">把每日限免放到主屏幕，像 App 一样打开，每天瞄一眼更方便。</p>
-  <div class="a2hs-domain"><b>miniios.loc.cc</b><span class="share" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v8h14v-8"/></svg></span></div>
+  <div class="a2hs-preview" id="a2hsPreview" aria-hidden="true">
+  <div class="pv on"><b>miniios.loc.cc</b><span class="pv-act share"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v8h14v-8"/></svg><i class="tap"></i></span></div>
+  <div class="pv"><b>添加到主屏幕</b><span class="pv-act plus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><rect x="4" y="4" width="16" height="16"/><path d="M12 8v8M8 12h8"/></svg><i class="tap"></i></span></div>
+  <div class="pv"><img src="icon.png" alt=""><b>每日限免</b><span class="pv-act add">添加<i class="tap"></i></span></div>
+  <i class="pv-prog" id="a2hsProg"></i>
+ </div>
   <div class="a2hs-steps" id="a2hsSteps"></div>
   <div class="a2hs-actions">
    <button class="a2hs-next" id="a2hsNext" type="button">继续</button>
@@ -1213,20 +1229,46 @@ function openWheel(){
   document.getElementById('a2hsTitle').textContent=forPush?'先添加到主屏幕':'添加到主屏幕';
   document.getElementById('a2hsText').textContent=forPush?'iPhone 的推送只能在添加到主屏幕后开启。添加后从主屏幕打开每日限免，再点「订阅推送」即可。':'把每日限免放到主屏幕，像 App 一样打开，每天瞄一眼更方便。';
   var steps=[isSafari?'轻点分享图标，或从菜单选择分享':'先在 Safari 中打开本页，再轻点分享图标','添加到主屏幕','如有「作为网页 App 打开」，保持开启，再点「添加」'];
-  document.getElementById('a2hsSteps').innerHTML=steps.map(function(t,i){return '<div'+(i===0?' class="cur"':'')+'><b>'+(i+1)+'</b><span>'+t+'</span></div>'}).join('');
+  var stepsEl=document.getElementById('a2hsSteps');
+  stepsEl.innerHTML=steps.map(function(t,i){return '<div data-i="'+i+'"><b>'+(i+1)+'</b><span>'+t+'</span></div>'}).join('');
   document.getElementById('a2hsNever').style.display=forPush?'none':'';
   if(window.lockScroll)lockScroll('a2hs');mask.classList.add('on');
-  var done=function(){mask.classList.remove('on');if(window.unlockScroll)unlockScroll('a2hs')};
+  var items=stepsEl.querySelectorAll('div');
+  var pvs=document.querySelectorAll('#a2hsPreview .pv');
+  var prog=document.getElementById('a2hsProg');
+  var btn=document.getElementById('a2hsNext');
+  var DUR=2600,cur=0,playing=false,finished=false,timer=null,startedAt=0,remain=DUR;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ICON={pause:'<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><rect x="1" y="1" width="3.5" height="10"/><rect x="7.5" y="1" width="3.5" height="10"/></svg>暂停',
+   play:'<svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1l9 5-9 5z"/></svg>继续',
+   replay:'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"><path d="M4 10a8 8 0 1 1 2 6"/><path d="M4 4v6h6"/></svg>重播'};
+  function render(){
+   items.forEach(function(el,i){el.classList.toggle('cur',i===cur)});
+   pvs.forEach(function(el,i){el.classList.toggle('on',i===cur)});
+   btn.innerHTML=finished?ICON.replay:(playing?ICON.pause:ICON.play);
+  }
+  function tick(){
+   var left=remain-(Date.now()-startedAt);
+   if(left<=0){advance();return}
+   prog.style.width=((cur+(1-left/DUR))/3*100)+'%';
+  }
+  function startTimer(){startedAt=Date.now();clearInterval(timer);timer=setInterval(tick,50);tick()}
+  function play(){if(finished){cur=0;finished=false;remain=DUR}playing=true;render();startTimer()}
+  function pause(){remain=Math.max(0,remain-(Date.now()-startedAt));playing=false;clearInterval(timer);render()}
+  function advance(){
+   if(cur>=2){finished=true;playing=false;clearInterval(timer);prog.style.width='100%';render();return}
+   cur++;remain=DUR;render();if(playing)startTimer();
+  }
+  function go(i){cur=i;finished=false;remain=DUR;prog.style.width=(cur/3*100)+'%';render();if(playing)startTimer()}
+  items.forEach(function(el,i){el.onclick=function(){go(i)}});
+  btn.onclick=function(){if(finished||!playing)play();else pause()};
+  var done=function(){clearInterval(timer);mask.classList.remove('on');if(window.unlockScroll)unlockScroll('a2hs')};
   document.getElementById('a2hsOk').onclick=done;
   document.getElementById('a2hsClose').onclick=done;
-  document.getElementById('a2hsNext').onclick=function(){
-   var items=document.querySelectorAll('#a2hsSteps div');var cur=0;
-   items.forEach(function(el,i){if(el.classList.contains('cur'))cur=i});
-   if(cur>=items.length-1){done();return}
-   items[cur].classList.remove('cur');items[cur+1].classList.add('cur');
-  };
   document.getElementById('a2hsNever').onclick=function(){try{localStorage.setItem('df-a2hs-bar-never','1')}catch(e){}hideBar();done()};
   mask.onclick=function(e){if(e.target===mask)done()};
+  go(0);
+  if(!reduced)play();else render();
  }
  document.getElementById('a2hsBarGo').onclick=function(){showA2HS(false)};
  document.getElementById('a2hsBarX').onclick=function(){try{localStorage.setItem('df-a2hs-bar-last',String(Date.now()))}catch(e){}hideBar()};
