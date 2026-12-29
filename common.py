@@ -60,19 +60,23 @@ def load_data():
 
 
 
-# ---------- 英文简介补中文一句话 ----------
-# 采集入库时 description 是英文(无中文)就翻一句中文存 descriptionCN, 页面优先显示中文。
+# ---------- 外文简介补中文 ----------
+# descriptionCN=中文一句话(列表/详情摘要), descriptionFullCN=全文中文(展开简介),
+# subtitleCN=外文副标题中文。展开简介只显示中文, 不再拼外文原文。
 # 首选哔哩 Index-Translate 官方免费 API(免 key, 9B 约 2s/条, 术语准),
-# 失败回退 Google GTX -> MyMemory; 全失败保留英文, 下轮 save 自动重试补。
+# 失败回退 Google GTX -> MyMemory; 全失败下轮 save 自动重试补。
 # 每轮最多翻 6 条、间隔 1s、连败 3 次停手, 绝不拖垮采集。
 _CJK = re.compile(r"[\u4e00-\u9fff]")
+_FOREIGN = re.compile(r"[A-Za-zÀ-ɏЀ-ӿ぀-ヿ가-힯]")
+def _is_foreign(text):
+    """外文为主: 无中文且有外文字母, 或外文字母远多于中文(如英文简介+中文尾巴)。"""
+    t = text or ""
+    cjk = len(_CJK.findall(t)); foreign = len(_FOREIGN.findall(t))
+    return foreign >= 3 and (cjk == 0 or foreign > cjk * 2 and foreign > 40)
 def _desc_needs_cn(app):
     desc = (app.get("description") or "").strip()
-    # 已有中文副标题时页面优先显示副标题，不必再花请求翻译英文简介
-    if _CJK.search(app.get("subtitle") or ""):
-        return False
-    return bool(desc) and not app.get("descriptionCN") and not _CJK.search(desc) \
-        and re.search(r"[A-Za-z]{3}", desc)
+    return bool(desc) and _is_foreign(desc) and \
+        (not app.get("descriptionCN") or not app.get("descriptionFullCN"))
 
 def _one_sentence(text):
     t = re.sub(r"https?://\S+", "", text or "")
@@ -81,11 +85,14 @@ def _one_sentence(text):
         t = t[:160].rsplit(" ", 1)[0]
     return t
 
-def _translate_bilibili(text):
+def _translate_bilibili(text, full=False):
+    prompt = ("把下面应用简介完整译成中文，只输出译文，不要解释，保留专有名词和已有中文。"
+              if full else
+              "把外文应用简介译成一句中文简介，40字内，只输出译文，不要解释。")
     body = json.dumps({
         "model": "Index-Translate-9B",
         "messages": [
-            {"role": "system", "content": "把英文应用简介译成一句中文简介，40字内，只输出译文，不要解释。"},
+            {"role": "system", "content": prompt},
             {"role": "user", "content": text}],
         "temperature": 0, "enable_thinking": False}).encode()
     req = urllib.request.Request(
@@ -98,12 +105,12 @@ def _translate_bilibili(text):
     out = (data["choices"][0]["message"].get("content") or "").strip()
     out = re.sub(r"\s+", " ", out).strip().strip('"“”')
     if out and _CJK.search(out):
-        return out[:100].rstrip() + ("…" if len(out) > 100 else "")
+        return out if full else out[:100].rstrip() + ("…" if len(out) > 100 else "")
     return ""
 
-def _translate_cn(text):
+def _translate_cn(text, full=False):
     try:
-        out = _translate_bilibili(text)
+        out = _translate_bilibili(text, full=full)
         if out:
             print("descriptionCN via bilibili Index-Translate-9B")
             return out
@@ -128,7 +135,7 @@ def _translate_cn(text):
             out = re.sub(r"\s+", " ", out).strip()
             if out and _CJK.search(out) and "QUERY LENGTH" not in out.upper() \
                     and "INVALID" not in out.upper():
-                return out[:100].rstrip() + ("…" if len(out) > 100 else "")
+                return out if full else out[:100].rstrip() + ("…" if len(out) > 100 else "")
         except Exception:
             continue
     return ""
@@ -139,18 +146,29 @@ def fill_description_cn(data, cap=6):
         for app in day.get("apps", []):
             if done >= cap or fails >= 3:
                 return done
-            if not _desc_needs_cn(app):
-                continue
-            src = _one_sentence(app.get("description"))
-            if not src:
+            sub = (app.get("subtitle") or "").strip()
+            need_sub = bool(sub) and _is_foreign(sub) and not app.get("subtitleCN")
+            if not _desc_needs_cn(app) and not need_sub:
                 continue
             if done or fails:
                 time.sleep(1)
-            cn = _translate_cn(src)
-            if cn:
-                app["descriptionCN"] = cn
-                done += 1
-                fails = 0
+            ok = False
+            if _desc_needs_cn(app):
+                desc = re.sub(r"\s+", " ", app.get("description") or "").strip()
+                if not app.get("descriptionFullCN"):
+                    full = _translate_cn(desc[:800], full=True)
+                    if full:
+                        app["descriptionFullCN"] = full; ok = True
+                if not app.get("descriptionCN"):
+                    cn = _translate_cn(_one_sentence(desc))
+                    if cn:
+                        app["descriptionCN"] = cn; ok = True
+            if need_sub:
+                cn = _translate_cn(sub)
+                if cn:
+                    app["subtitleCN"] = cn; ok = True
+            if ok:
+                done += 1; fails = 0
             else:
                 fails += 1
     return done
