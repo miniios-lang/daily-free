@@ -284,6 +284,42 @@ def drop_blocked_github(data):
         print("过滤 GitHub NSFW/脏话条目:", dropped)
     return dropped
 
+# ---------- 时长型兑换过滤：只收终身版/礼包，年费不收 ----------
+# 2026-12-29 MailBoom「free for an entire year」与 2026-12-26 Compress
+# Video「1 Year Pro Giveaway」被 promies 兜底放行并默认标终身版后加：
+# promies 条目原价正好等于订阅内购价、且没有同价终身内购时，兑换的是
+# 订阅不是终身版，save 时统一丢弃防各渠道采回（文案规则在 promies 脚本）。
+_SUB_IAP_RE = re.compile(r"annual|yearly|monthly|weekly|subscription|年|月|周", re.I)
+
+def drop_duration_redeem(data):
+    dropped = []
+    for day in data.get("days", []):
+        keep = []
+        for app in day.get("apps", []):
+            drop = False
+            if "promies.net/promotion/" in (app.get("claimUrl") or ""):
+                m = re.search(r"[\d.]+", str(app.get("originalPrice") or ""))
+                if m:
+                    orig = float(m.group(0))
+                    sub_hit = life_hit = False
+                    for seg in (app.get("iapName") or "").split(" / "):
+                        pm = re.search(r"US\$\s*([\d.]+)", seg)
+                        if not pm or abs(float(pm.group(1)) - orig) > 0.001:
+                            continue
+                        if _LIFETIME_RE.search(seg) or "forever" in seg.lower():
+                            life_hit = True
+                        elif _SUB_IAP_RE.search(seg):
+                            sub_hit = True
+                    drop = sub_hit and not life_hit
+            if drop:
+                dropped.append(app.get("name"))
+                continue
+            keep.append(app)
+        day["apps"] = keep
+    if dropped:
+        print("过滤时长型兑换条目（原价=订阅价，非终身版）:", dropped)
+    return dropped
+
 def save_data(data):
     try:
         fill_description_cn(data)
@@ -291,6 +327,7 @@ def save_data(data):
         pass
     data.pop("apps", None)
     drop_blocked_github(data)
+    drop_duration_redeem(data)
     merge_same_day(data)
     backfill_structured(data)
     now_s = datetime.datetime.now(
