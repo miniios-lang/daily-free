@@ -94,9 +94,9 @@ h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}img{display:block;max-width:
 .claimed-note{margin-top:12px;font-size:13px;color:var(--muted)}
 .claimed-note button{border:0;background:none;color:var(--red);font:inherit;font-weight:700;cursor:pointer;padding:0}
 .toolbar{display:flex;gap:10px;align-items:stretch;position:sticky;top:0;z-index:30;background:var(--bg);margin-top:18px;padding-top:6px;border-top:6px solid var(--line)}
-.chips{display:flex;gap:8px;flex-wrap:nowrap;margin-top:22px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:22px}
 .chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:12.5px;font-weight:800;letter-spacing:.02em;padding:8px 10px;min-height:38px;cursor:pointer;white-space:nowrap}
-@media(max-width:560px){.chips{gap:6px}.chip{flex:1 1 0;min-width:0;font-size:12px;letter-spacing:0;padding:8px 2px}.chip .n{margin-left:3px}}
+@media(max-width:560px){.chips{gap:6px}.chip{min-width:0;font-size:12.5px;letter-spacing:0;padding:8px 2px}.chip .n{margin-left:4px}}
 .chip:hover{border-color:var(--red);color:var(--red)}
 .chip.on{background:var(--red);border-color:var(--red);color:var(--red-ink)}
 .chip .n{font-weight:500;opacity:.75;margin-left:6px}
@@ -497,7 +497,7 @@ button,a,input,summary{-webkit-tap-highlight-color:transparent}
 <div class="ali-mask" id="aliMask" role="dialog" aria-modal="true" aria-label="支付宝红包二维码"><div class="ali-card"><h2>支付宝红包</h2><p>手机扫码，复制口令后打开支付宝即可领取</p><div class="ali-qr" id="aliQr"></div><div class="ali-actions"><button class="ok" id="aliCopy" type="button">复制口令</button><button id="aliClose" type="button">关闭</button></div></div></div>
 <script>
 var DATA=null, board='all', query='', selDate=null, cumulative=false;
-var onlyLifetime=false, onlyCn=false, onlyZh=false;
+var typeFilter='', onlyCn=false, onlyZh=false;
 var firstRender=true, animateList=true, listFade=false;
 var heroIdx=0, heroRaf=null, heroSuppressClick=false;
 var REDUCED=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -586,7 +586,7 @@ function detailTagsHtml(a,item){var t=[];var st=status(a);
  var al=addedLabel(a,item);if(al)t.push('<span>'+esc(al)+'</span>');
  return t.join('')}
 function claimLabel(a){if(isGone(a))return'已领完 · 前往查看';if(isRestored(a))return'已恢复原价 · 前往查看';if(a.platform==='testflight')return'前往加入内测';if(a.platform==='github')return'前往查看项目';if(a.platform==='web')return'前往官网';return'前往领取'}
-function match(a){if(hideClaimed&&isClaimed(a))return false;if(board!=='all'&&a.platform!==board)return false;if(onlyLifetime&&!isLifetime(a))return false;if(onlyCn&&!isCnClaim(a))return false;if(onlyZh&&!isZh(a))return false;if(!query)return true;var q=query.toLowerCase();return (a.name+' '+(a.subtitle||'')+' '+(a.descriptionCN||'')+' '+(a.description||'')+' '+(a.category||'')+' '+(a.type||'')+' '+((a.regions||[]).join(' '))).toLowerCase().indexOf(q)>-1}
+function match(a){if(hideClaimed&&isClaimed(a))return false;if(board!=='all'&&a.platform!==board)return false;if(typeFilter&&a.type!==typeFilter)return false;if(onlyCn&&!isCnClaim(a))return false;if(onlyZh&&!isZh(a))return false;if(!query)return true;var q=query.toLowerCase();return (a.name+' '+(a.subtitle||'')+' '+(a.descriptionCN||'')+' '+(a.description||'')+' '+(a.category||'')+' '+(a.type||'')+' '+((a.regions||[]).join(' '))).toLowerCase().indexOf(q)>-1}
 var REGION_ORDER=['cn','hk','tw','mo','jp','kr','sg','us','gb','ca','au','de','fr'];
 function ratingOf(a){var p=function(s){var m=/^([0-9.]+)（([0-9]+)）/.exec(s||'');return m?[parseFloat(m[1]),parseInt(m[2],10)]:[0,0]};var rs=a.ratings||{};for(var i=0;i<REGION_ORDER.length;i++){var r=p(rs[REGION_ORDER[i]]);if(r[1]>0)return r}var cn=p(a.ratingCn);if(cn[1]>0)return cn;var us=p(a.ratingUs);if(us[1]>0)return us;return p(a.rating)}
 function sortHeat(a){if(a.platform==='github')return starOf(a);if(a.platform==='android')return Math.max(heatOf(a),downloadsOf(a)/1000);return heatOf(a)}
@@ -629,7 +629,7 @@ function heroMeta(h,label){var meta=[];var hr=ratingOf(h);
 function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}computeRepeats();var app=document.getElementById('app');var ds=days();var latest=ds[0]||{date:'',apps:[]};
  var items=allApps();var dayItems=items.filter(function(i){return i.date===(selDate||latest.date)});var counts={all:dayItems.length};BOARDS.slice(1).forEach(function(b){counts[b[0]]=dayItems.filter(function(i){return b[0]==='code'?!!i.app.redeemCode:i.app.platform===b[0]}).length});
  var heroSlides=pickHeroSlides(items,latest.date);
- var carouselShown=heroSlides.length>0&&board==='all'&&!query&&!selDate&&!cumulative&&!onlyLifetime&&!onlyCn&&!onlyZh;
+ var carouselShown=heroSlides.length>0&&board==='all'&&!query&&!selDate&&!cumulative&&!typeFilter&&!onlyCn&&!onlyZh;
  var codes=items.filter(function(i){return i.app.redeemCode});
  var week=['周日','周一','周二','周三','周四','周五','周六'];
  var ld=new Date(latest.date+'T00:00:00');
@@ -662,14 +662,16 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
  html+='<section class="brief brief-main'+(firstRender?' enter d2':'')+'"><div class="sec-head"><span class="no">01</span><h2>今日速览</h2><span class="rule"></span><span class="hint nextCd" style="color:var(--red);font-weight:700"></span></div><div class="brief-grid" style="--n:'+briefBoards.length+'">'
   +briefBoards.map(function(b){return tc[b[0]]>0?'<div class="brief-cell'+(!cumulative&&board===b[0]?' on':'')+'" data-board="'+b[0]+'"><b>'+tc[b[0]]+'</b><span>'+b[1]+'</span></div>':'<div class="brief-cell is-empty"><b>0</b><span>'+b[1]+'</span></div>'}).join('')
   +'</div></section>';
- var _ol=onlyLifetime,_oc=onlyCn,_oz=onlyZh;onlyLifetime=false;onlyCn=false;onlyZh=false;
+ var _tf=typeFilter,_oc=onlyCn,_oz=onlyZh;typeFilter='';onlyCn=false;onlyZh=false;
  var chipScope=((cumulative||query)?items:dayItems).filter(function(i){return match(i.app)});
- onlyLifetime=_ol;onlyCn=_oc;onlyZh=_oz;
- var ltN=chipScope.filter(function(i){return isLifetime(i.app)}).length;
+ typeFilter=_tf;onlyCn=_oc;onlyZh=_oz;
+ var iapN=chipScope.filter(function(i){return i.app.type==='内购限免'}).length;
+ var bodyN=chipScope.filter(function(i){return i.app.type==='本体限免'}).length;
  var cnN=chipScope.filter(function(i){return isCnClaim(i.app)}).length;
  var zhN=chipScope.filter(function(i){return isZh(i.app)}).length;
  html+='<div class="chips" role="group" aria-label="快捷筛选">'
-  +'<button class="chip'+(onlyLifetime?' on':'')+'" id="chipLifetime" type="button" aria-pressed="'+onlyLifetime+'">只看终身版<span class="n">'+ltN+'</span></button>'
+  +'<button class="chip'+(typeFilter==='内购限免'?' on':'')+'" id="chipIap" type="button" aria-pressed="'+(typeFilter==='内购限免')+'">只看内购限免<span class="n">'+iapN+'</span></button>'
+  +'<button class="chip'+(typeFilter==='本体限免'?' on':'')+'" id="chipBody" type="button" aria-pressed="'+(typeFilter==='本体限免')+'">只看本体限免<span class="n">'+bodyN+'</span></button>'
   +'<button class="chip'+(onlyCn?' on':'')+'" id="chipCn" type="button" aria-pressed="'+onlyCn+'">只看国区可领<span class="n">'+cnN+'</span></button>'
   +'<button class="chip'+(onlyZh?' on':'')+'" id="chipZh" type="button" aria-pressed="'+onlyZh+'">只看支持中文<span class="n">'+zhN+'</span></button></div>';
  html+='<div class="toolbar'+(firstRender?' enter d3':'')+'">'
@@ -717,7 +719,8 @@ function render(){if(heroRaf){cancelAnimationFrame(heroRaf);heroRaf=null}compute
  q.addEventListener('compositionstart',function(){composing=true});
  q.addEventListener('compositionend',function(){composing=false;doSearch()});
  q.addEventListener('input',function(e){if(composing||e.isComposing)return;doSearch()});
- var cl=document.getElementById('chipLifetime');if(cl)cl.onclick=function(){onlyLifetime=!onlyLifetime;animateList=false;render();animateList=true};
+ var ci=document.getElementById('chipIap');if(ci)ci.onclick=function(){typeFilter=typeFilter==='内购限免'?'':'内购限免';animateList=false;render();animateList=true};
+ var cb=document.getElementById('chipBody');if(cb)cb.onclick=function(){typeFilter=typeFilter==='本体限免'?'':'本体限免';animateList=false;render();animateList=true};
  var cc=document.getElementById('chipCn');if(cc)cc.onclick=function(){onlyCn=!onlyCn;animateList=false;render();animateList=true};
  var cz=document.getElementById('chipZh');if(cz)cz.onclick=function(){onlyZh=!onlyZh;animateList=false;render();animateList=true};
  var hcb=document.getElementById('hideClaimedBtn');if(hcb)hcb.onclick=function(){hideClaimed=!hideClaimed;try{localStorage.setItem('df-hide-claimed',hideClaimed?'1':'0')}catch(e){}animateList=false;render();animateList=true};
