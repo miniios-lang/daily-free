@@ -572,6 +572,13 @@ function descOf(a){
  if(iap)parts.push(iap+'限免');else if(a.type)parts.push(a.type);
  if(parts.length&&!a.description)return parts.join('，');
  return a.description||a.deal||''}
+function isForeign(s){s=s||'';var cjk=(s.match(/[\u4e00-\u9fff]/g)||[]).length;var f=(s.match(/[A-Za-zÀ-ɏЀ-ӿ぀-ヿ가-힯]/g)||[]).length;return f>=3&&(cjk===0||(f>cjk*2&&f>40))}
+function fullDescOf(a){
+ // 展开简介只显示中文: 全文译文 > 中文一句话(外文原文不拼) > 中文原文
+ var sub=a.subtitleCN||(a.subtitle&&!isForeign(a.subtitle)?a.subtitle:'');
+ var body=a.descriptionFullCN||(isForeign(a.description)?(a.descriptionCN||''):(a.description||''));
+ if(body&&sub&&body.indexOf(sub)>-1)sub='';
+ return [sub,body].filter(Boolean).join('\n\n')}
 function addedLabel(a,item){var t=a.addedAt||'';if(!t)return'';
  if(t.length<=10){var today=new Date();var ts=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0');
   return t===ts?'今日收录':t.slice(5).replace('-','月')+'日收录'}
@@ -984,7 +991,7 @@ function condParts(a){var parts=[];
  if(/新用户/.test(deal))parts.push('新用户限定');
  return parts}
 function detailPageHtml(item,i,n){var a=item.app;var brief=descOf(a);
- var full=[a.subtitle,a.descriptionCN,a.description].filter(Boolean).join('\n\n');
+ var full=fullDescOf(a);
  var showMore=full.length>brief.length+10||extraFacts(item).length>1;
  var shots=(a.screenshots||[]).filter(Boolean);
  var boardLabel=(BOARDS.filter(function(b){return b[0]===a.platform})[0]||['','限免'])[1];
@@ -1020,7 +1027,7 @@ function openDesc(i){var item=detailList[i];if(!item)return;var a=item.app;
  var facts=extraFacts(item).map(function(f){return f[0]+'：'+f[1]}).join('\n');
  var db=document.getElementById('descBody');
  db.textContent=
-  [[a.subtitle,a.descriptionCN,a.description].filter(Boolean).join('\n\n'),facts].filter(Boolean).join('\n\n');
+  [fullDescOf(a),facts].filter(Boolean).join('\n\n');
  db.scrollTop=0;
  var sh=document.getElementById('descSheet');
  clearTimeout(descTimer);sh.classList.remove('closing');
